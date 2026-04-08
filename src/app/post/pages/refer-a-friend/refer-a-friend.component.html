@@ -1,0 +1,129 @@
+<app-display-pop-up></app-display-pop-up>
+<div class="page-container ">
+  <div class="tab-content mt-3">
+    <div class="tab-pane fade show active" id="pills-one" role="tabpanel" aria-labelledby="pills-one-tab">
+      <form name="ReferForm" id="ReferForm" [formGroup]="ReferForm" (ngSubmit)="onSubmitClick()">
+
+        <div class="container pt-4 bg-white radius-bottom-lg pb-3">
+          <div class="content mb-3 p-3">
+            <div class="container-border">
+              <div style="background-color: #E6F7FD; border-top-left-radius: 10px; border-top-right-radius: 10px;"
+                class="text-center p-2 w-100 radius-top-lg mb-2">
+                <h6 style="color: #2A2076; font-size: 12px; font-weight: 400; text-transform: uppercase;"
+                  class="mb-0">
+                  Refer a Friend or a Family Member
+                </h6>
+              </div>
+
+              <h6 class="font-blue mb-4">Please fill the details below to help us reach out to
+              your friend or family member</h6>
+              <div class="row g-3">
+
+
+
+                <div class="col-md-12 mb-2">
+                  <div class="mobile-input-wrapper mb-2">
+                    <div class="mobile-input-container">
+                      <div class="input-block">
+                        <input type="text" id="name" name="name" formControlName="name"
+                          minlength="2" maxlength="40" (input)="sanitizeName($event)"
+                          class="mobile-input" placeholder="">
+                          <label for="name" class="form-label">
+                            Friend/Family Member's Name<span class="text-danger">*</span>
+                          </label>
+                        </div>
+                      </div>
+                      @if (f.name.errors?.['required']) {
+                        <span>
+                          @if (f.name.invalid && (f.name.dirty || f.name.touched)) {
+                            <small
+                              class="text-danger" style="font-size: 12px;">
+                              Please enter Friend/Family Member's name.
+                            </small>
+                          }</span>
+                        }
+
+                      </div>
+                    </div>
+
+                    <div class="col-md-12 mb-2">
+                      <div class="mobile-input-wrapper mb-2">
+                        <div class="mobile-input-container">
+                          <div class="input-block">
+                            <input type="text" id="mobile" minlength="10" maxlength="10"
+                              name="phone" formControlName="phone" pattern="^[0-9]{10}$"
+                              (input)="sanitizeMobile($event)" class="mobile-input"
+                              placeholder="">
+                              <label for="mobile" class="form-label">
+                                Mobile<span class="text-danger">*</span>
+                              </label>
+                            </div>
+                          </div>
+                          <!-- <small class="text-muted"><img src="../../assets/images/ShieldCheck.svg" />
+                          We don’t
+                        spam</small> -->
+                        @if (f.phone.touched && f.phone.invalid) {
+                          <small class="text-danger"
+                            style="font-size: 12px;">
+                            Please enter valid 10 digit Mobile Number
+                          </small>
+                        }
+                      </div>
+                    </div>
+
+                    <div class="col-md-12 mb-2">
+                      <div class="mobile-input-wrapper mb-2">
+                        <div class="mobile-input-container">
+                          <div class="input-block">
+                            <input type="email" id="email" name="email"
+                              (input)="sanitizeEmail($event)"
+                              (keydown.space)="$event.preventDefault()" formControlName="email"
+                              minlength="2" maxlength="50" class="mobile-input" placeholder="">
+                              <label for="email" class="form-label">
+                                Email
+                              </label>
+                            </div>
+                          </div>
+                          @if (f.email.touched && f.email.invalid) {
+                            <small class="text-danger"
+                              style="font-size: 12px;">
+                              Please enter valid Email Id
+                            </small>
+                          }
+                        </div>
+                      </div>
+
+                      <div class="col-md-12 mb-2">
+                        <div class="mobile-input-wrapper mb-2">
+
+                          <div class="input-block">
+                            <div class="mobile-input-container">
+                              <div class="input-block">
+                                <input id="cityId" type="text" name="city" formControlName="city"
+                                  (input)="sanitizeCity($event)" minlength="2" maxlength="40"
+                                  placeholder="" class="mobile-input" />
+                                  <label for="cityId" class="form-label">
+                                    City
+                                  </label>
+                                </div>
+                              </div>
+                              <!-- <small *ngIf="f.email?.touched && f.email?.invalid" class="text-danger" style="font-size: 12px;">
+                              Please enter valid Email Id
+                            </small> -->
+                          </div>
+                        </div>
+                      </div>
+
+                    </div>
+
+                  </div>
+                </div>
+                <div class="bottom-btn">
+                  <button class="btn blue-btn w-100  mb-3" type="submit">Refer</button>
+                </div>
+              </div>
+
+            </form>
+          </div>
+        </div>
+      </div>

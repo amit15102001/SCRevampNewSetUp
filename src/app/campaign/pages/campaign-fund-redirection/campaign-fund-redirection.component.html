@@ -1,0 +1,46 @@
+<app-display-pop-up></app-display-pop-up>
+<!-- ///{{policyData | json}}\\\<br> -->
+
+@if (!policyData) {
+<div class="mobile-container position-relative">
+  <div class="content">
+    <!-- <h6 class="mb-3 col-md-mb-2 container-head gradient-text text-center">
+      Premium redirection lets you select a new combination of funds into which your future premiums will be allocated,
+      based on the allocation percentage.
+    </h6> -->
+    <div class="mobile-input-wrapper mb-3 w-100">
+      <app-policy-input-with-dob></app-policy-input-with-dob>
+    </div>
+    <div class=" mb-2 col-md-12 blue-btn">
+      <button class="sbi-btn w-100" (click)="onClickGenerateOTP()">Generate OTP</button>
+    </div>
+    <div class="d-flex w-100 justify-content-center align-items-center mt-3  py-2 logo ">
+      <img src="assets/images/logo.svg" />
+    </div>
+  </div>
+</div>
+}
+
+
+<app-shared-verify-otp-popup #otpPopup (otpResult)="onOtpResult($event)">
+</app-shared-verify-otp-popup>
+
+<!-- {{isShow}}inputData{{inputData | json}}<br> -->
+@if (isShow && inputData.mobileNumber) {
+<div>
+  <app-policy-tab-headers (policyNumber)="onPolicySelect($event)" [preLogin]='loginType' [policyData]="inputData"
+    pageName="pwq"></app-policy-tab-headers>
+</div>
+}
+
+<!-- policyData{{policyData | json}}<br>
+personalDatails{{personalDatails | json}} <br>{{pageName}} {{isShow}} -->
+
+@if (policyData) {
+<div>
+  @if (policyData) {
+  <share-fund-redirection [policyData]="policyData" [personalDatails]="personalDatails" [isOTPVerified]="true"
+    [categoryPage]="'campaign'" (noPolicyFalse)="redirectToFalse($event)"></share-fund-redirection>
+  }
+</div>
+}

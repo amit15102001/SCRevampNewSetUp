@@ -1,0 +1,27 @@
+<!-- <div class="he">
+    Annuity Number
+    <span class="errColor" [ngStyle]="mandatoryMark" id="mandatoryMarkId" *ngIf="isGroupProduct">*</span>
+</div>
+
+<div class="form-group" id="annuityNoDiv">
+    <i class="icon">
+        <img src="assets/Images/svgicons/Policy No-01.svg" alt="" />
+    </i>
+    <input type="text" class="form-control input text-start" id="annuityno" name="annuityno"
+        placeholder="Your Annuity Number" [(ngModel)]="annutiyNumber" maxlength="14"
+        [disabled]="isGroupProduct == false" [required]="isGroupProduct" (keyup)="capitalizeAnnuityNumber($event)" />
+    <div class="errColor">{{ annuityNumberErr }}</div>
+</div> -->
+
+<div class="mobile-input-container my-3" id="annuityNoDiv">
+    <div class="input-block">
+        <input type="text" [(ngModel)]="annutiyNumber" maxlength="14" id="annuityno" name="annuityno" placeholder=""
+            class="mobile-input" [disabled]="!isGroupProduct" [required]="isGroupProduct"
+            (keyup)="capitalizeAnnuityNumber($event)" />
+        <label for="policy" class="form-label">
+            Annuity Number
+            <span class="errColor" [ngStyle]="mandatoryMark" id="mandatoryMarkId" *ngIf="isGroupProduct">*</span>
+        </label>
+    </div>
+    <span class="errColor">{{ annuityNumberErr }}</span>
+</div>

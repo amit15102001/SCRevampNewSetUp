@@ -1,0 +1,30 @@
+.otp-input {
+  width: 48px;
+  height: 48px;
+  font-size: 1.25rem;
+  border-radius: 6px;
+  border-color: #595959;
+}
+
+.otp-text{
+    color:#186FD6;
+    font-family: var(--font-family);
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.confirm{
+    color:#918FA3;
+    font-family: var(--font-family);
+    font-size: 16px;
+    font-weight: 400;
+}
+
+.setup-mpin{
+  background-color: #2A2076;
+  border-radius: 10px;
+  font-weight: 600;
+  color:'white';
+  padding: 8px 20px;
+  transition: all 0.3s ease;
+}

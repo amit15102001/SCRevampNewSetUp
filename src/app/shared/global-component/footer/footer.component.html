@@ -1,0 +1,30 @@
+<app-display-pop-up></app-display-pop-up>
+<!-- =====[ Bottom Navbar ]==== -->
+<div
+    class="bottom-nav d-flex gap-3 w-100 px-4 bg-white justify-content-between align-items-center position-fixed" style="z-index: 999;">
+    <div class="d-flex flex-column align-items-center" routerLink="/post/home">
+
+        <!-- <i class="bi bi-house fs-3"></i> -->
+        <img class="" src="assets/images/navHome.png" />
+        <span style="font-size: smaller;" class="h6">Home</span>
+    </div>
+
+    <div class="d-flex flex-column align-items-center" routerLink="/post/my-policy">
+        <!-- <i class="bi bi-file-earmark-text fs-4"></i> -->
+        <img class="" src="assets/updated-icons/My Policy.svg" />
+        <!-- <img class="" src="assets/images/polici.png" /> -->
+        <span style="font-size: smaller;" class="h6">My Policy</span>
+    </div>
+
+    <div class="d-flex flex-column align-items-center" routerLink="/post/pay-renewal">
+        <!-- <i class="bi bi-wallet2 fs-4"></i> -->
+        <img class="" src="assets/images/pay.png" />
+        <span style="font-size: smaller;" class="h6">Pay</span>
+    </div>
+
+    <div class="d-flex flex-column align-items-center" (click)="openRightNav()">
+        <!-- <i class="bi bi-person fs-4"></i> -->
+        <img class="" src="assets/images/user.png" />
+        <span style="font-size: smaller;" class="h6" >Profile</span>
+    </div>
+</div>

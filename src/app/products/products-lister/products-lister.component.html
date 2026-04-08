@@ -1,0 +1,163 @@
+<app-display-pop-up></app-display-pop-up>
+<app-request-callback-popup></app-request-callback-popup>
+
+<div class="container-fluid">
+  <div class="row">
+    <div class="container">
+      <div class="MainPageWrapper">
+        <div class="animate__animated animate__zoomIn">
+          <div class="Personal-DetailsWrapper w-100" style="max-width: unset">
+            <div class="accordionBox" id="productDataListId">
+              <div *ngFor="let category of products; let i = index">
+                <div *ngIf="category.productCategory !== 'Online Plans'">
+                  <div class="accordion" (click)="toggleAccordion(i)" style="box-shadow: -1px 12px 16px 3px rgba(50, 120, 237, 0.16);">
+                    <div class="ques">
+                      <i class="icon">
+                        <img
+                          src="assets/Images/svgicons/{{
+                            category.productCategory.replaceAll(' ', '_')
+                          }}.svg"
+                          alt=""
+                        />
+                      </i>
+                      <span>{{ category.productCategory }}</span>
+                      <i
+                        class="icon2"
+                        [ngClass]="{
+                          rotate180: products[i].isAccordionActive,
+                        }"
+                      ></i>
+                    </div>
+                  </div>
+                  <div
+                    class="panel"
+                    [ngStyle]="{
+                      'max-height': isActive(i) ? 'none' : 0,
+                    }"
+                  >
+                    <div class="Buyonlineproducts-wrapper mt-3" style="background-color: transparent;">
+                      <div class="row">
+                        <div
+                          *ngFor="let product of category.products"
+                          class="col-12 col-md-6 p-3"
+                        >
+                          <div class="productbox" style="box-shadow: -1px 12px 16px 3px rgba(50, 120, 237, 0.16);">
+                            <div class="headding">
+                              <div class="logo"></div>
+                              <h3>
+                                {{ product.productName }}
+                              </h3>
+                              <h4
+                                *ngIf="
+                                  product.productCode == '3D' ||
+                                  product.productCode == '3F' ||
+                                  product.productCode == '3Q' ||
+                                  product.productCode == '3N' ||
+                                  product.productCode == '3M' ||
+                                  product.productCode == '3K' ||
+                                  product.productCode == '3S' ||
+                                  product.productCode == '3H' ||
+                                  product.productCode == '3W' ||
+                                  product.productCode == '45' ||
+                                  product.productCode == '4E' ||
+                                  product.productCode == '3G' ||
+                                  product.productCode == '3X' ||
+                                  product.productCode == '3Y' ||
+                                  product.productCode == '3Z' ||
+                                  product.productCode == '4B' ||
+                                  product.productCode == '4C' ||
+                                  product.productCode == '4D'
+                                "
+                                style="
+                                  border: 1px solid red;
+                                  border-radius: 6px;
+                                  color: red;
+                                  margin: auto;
+                                  font-size: 0.9rem;
+                                  width: 37px;
+                                  text-align: center;
+                                "
+                                id="blinking-text"
+                              >
+                                New
+                              </h4>
+                            </div>
+                            <p class="t2">
+                              {{ product.uinNumber }}
+                            </p>
+                            <p class="t1">
+                              {{ product.description }}
+                            </p>
+                            <ul>
+                              <li hidden>
+                                <a href="{{ product.productDetailPath }}"
+                                  >Know More</a
+                                >
+                              </li>
+                              <li hidden>|</li>
+                              <li>
+                                <a
+                                  href="{{ product.brochureDownloadLink }}"
+                                  target="_blank"
+                                  >Download Brochure</a
+                                >
+                              </li>
+                            </ul>
+
+                            <div
+                              *ngIf="product.productCode !== '2T' && product.productCode !== '1Q'"
+                              style="display: contents"
+                            >
+                              <!-- <a class="btn-default-w arrow"  routerLink= {{product.premiumCalcPath}} >Get a Quote</a> -->
+                              <a
+                                class="btn-default-w arrow"
+                                [routerLink]="['product']"
+                                [queryParams]="{
+                                  product: product.premiumCalcPath,
+                                }"
+                                >Get a Quote</a
+                              >
+                            </div>
+                            <div
+                              *ngIf="
+                                product.isOnlineProduct;
+                                then buy;
+                                else contact
+                              "
+                            ></div>
+                            <ng-template #buy>
+                              <a
+                                class="btn-default green arrow"
+                                [href]="product.buyNowLink"
+                                target="_blank"
+                                >BUY NOW</a
+                              >
+                            </ng-template>
+
+                            <ng-template #contact>
+                              <div
+                                *ngIf="isMobile; then mobile; else laptop"
+                              ></div>
+                              <ng-template #mobile>
+                                <a
+                                  class="btn-default green arrow"
+                                  (click)="clickToCall()"
+                                  >Click to Call</a
+                                >
+                              </ng-template>
+                              <ng-template #laptop> </ng-template>
+                            </ng-template>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

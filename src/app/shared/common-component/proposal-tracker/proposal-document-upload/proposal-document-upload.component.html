@@ -1,0 +1,220 @@
+ <app-display-pop-up></app-display-pop-up>
+ <div class="proposal-detail">
+  <!-- <div class="card premium-card py-3 px-2 p-md-3 mt-3 mb-4">
+        <div class="date-box pb-4 mb-3">
+            <div class="container">
+                <div class=" border-0">
+                    <div class="d-flex justify-content-between align-items-start flex-wrap mb-3">
+                        <div class="d-flex flex-column align-items-start gap-2 gap-md-2">
+                            <h6 class="mb-0 text-uppercase" style="color:#2A2076">
+                               {{proposalData.PRODUCTNAME}}</h6>
+                         
+                        </div>
+                    </div>
+
+                    <div class="sr-details-card p-3 rounded-4">
+
+                        <div class="detail-row d-flex justify-content-between py-2">
+                            <span class="label">Proposal no.</span>
+                            <span class="value">{{ proposalData.PL_PROP_NUM }}</span>
+                        </div>
+
+                        <div class="detail-row d-flex justify-content-between py-2">
+                            <span class="label">Premium</span>
+                            <span class="value">{{
+                                proposalData.PREMIUMGROSSAMOUNT
+                                | currency: "INR" : "symbol" : "1.2-2" : "en-IN"
+                                }}</span>
+                        </div>
+
+                        <div class="detail-row d-flex justify-content-between py-2">
+                            <span class="label">Sum assured</span>
+                            <span class="value">{{
+                                proposalData.POLICYSUMASSURED
+                                | currency: "INR" : "symbol" : "1.2-2" : "en-IN"
+                                }}</span>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+       
+    </div> -->
+   
+  <div class="card premium-card py-3 px-2 p-md-3 mt-3 mb-4">
+        <div class="date-box pb-4 mb-3">
+            <div class="container">
+                <div class=" border-0">
+                    <div class="d-flex justify-content-between align-items-start flex-wrap mb-3">
+                        <div class="d-flex flex-column align-items-start gap-2 gap-md-2">
+                            <h6 class="mb-0 text-uppercase" style="color:#2A2076">
+                                {{proposalData.PRODUCTNAME}}</h6>
+                            <!-- <div class="d-flex align-items-center gap-3 mt-md-0">
+                                <span class="font-blue small">Proposal Number:
+                                    <strong>{{ proposalData.PL_PROP_NUM }}</strong></span>
+                            </div> -->
+                            <!-- <div class="d-flex align-items-center gap-3 mt-md-0">
+                                <span class="font-blue small">Life Assured Name:
+                                    <strong>{{
+                                        proposalData.NAME
+                                        | currency: "INR" : "symbol" : "1.2-2" : "en-IN"
+                                        }}</strong></span>
+                            </div> -->
+                        </div>
+                    </div>
+
+                    <div class="sr-details-card p-3 rounded-4">
+
+                        <div class="detail-row d-flex justify-content-between py-2">
+                            <span class="label">Proposal no.</span>
+                            <span class="value">{{ proposalData.PL_PROP_NUM }}</span>
+                        </div>
+
+                        <div class="detail-row d-flex justify-content-between py-2">
+                            <span class="label">Premium</span>
+                            <span class="value">{{
+                                proposalData.PREMIUMGROSSAMOUNT
+                                | currency: "INR" : "symbol" : "1.2-2" : "en-IN"
+                                }}</span>
+                        </div>
+
+                        <div class="detail-row d-flex justify-content-between py-2">
+                            <span class="label">Sum assured</span>
+                            <span class="value">{{
+                                proposalData.POLICYSUMASSURED
+                                | currency: "INR" : "symbol" : "1.2-2" : "en-IN"
+                                }}</span>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+       
+    </div>
+
+<div class="content mt-2 mt-2 p-md-0 py-3">
+ 
+  <!-- <h5 class="font-blue mb-3">Upload Documents</h5> -->
+  <div class="table-container">
+    <table class="table table-hover" style="background-color: #d8d6e6">
+      <tbody>
+        @for(docType of documentList;track docType.name){
+        <tr>
+          <td width="50%">
+            @if(docType.type !== 'other' && docType.type !== 'photo'){
+            <select
+              id="{{ docType.type }}_doc"
+              name="{{ docType.type }}_doc"
+              class="form-control select defult"
+              [(ngModel)]="docType.value"
+              (ngModelChange)="onDocTypeChange(docType)"
+              required
+              style="margin-top: 1.4rem"
+            >
+              <option [ngValue]="''">Select {{ docType.name }}</option>
+              @for(docOption of docType.data;track docOption){
+              <option [ngValue]="docOption">
+                {{ docOption }}
+              </option>
+              }
+            </select>
+            } @else{
+            <input
+              type="text"
+              name="{{ docType.type }}_doc"
+              id="{{ docType.type }}_doc"
+              class="form-control input default ps-4 my-4"
+              [(ngModel)]="docType.value"
+             
+              placeholder="{{
+                docType.type == 'other' ? 'Other Document' : 'Recent Photograph'
+              }}"
+            />
+            }
+            
+          </td>
+          <td>
+            <div class="col-12 text-center">
+              <label
+                class="btn upload-btn-docs d-flex justify-content-center align-items-center gap-2 my-1"
+              >
+                <img src="assets/images/upload.svg" alt="upload" />
+                Browse
+                <input
+                  type="file"
+                  id="fileUpload"
+                  (change)="compressFile(docType.type, $event)"
+                  hidden
+                />
+              </label>
+            </div>
+            @if(docType.fileName){
+              <div class="col-12 text-center">
+                <label
+                class="btn upload-btn-docs d-flex justify-content-center align-items-center gap-2 my-1"
+                >
+                <img src="assets/images/view.png" alt="view" />
+                View
+                <input
+                type="button"
+                id="fileUpload"
+                  (click)="onClickViewButton(docType)"
+                  hidden
+                  />
+                </label>
+              </div>
+            }
+          </td>
+        </tr>
+        @if(docType.fileName){
+        <tr>
+          <td class="text-primary-emphasis text-decoration-underline">
+            {{ docType.fileName }}
+          </td>
+          <td  *ngIf="!docType.isUploaded">
+            <div class="col-12 text-center">
+              <label
+                class="btn upload-btn-docs d-flex justify-content-center align-items-center gap-2 my-1"
+              >
+                <img src="assets/images/upload.svg" alt="upload" />
+                Upload
+                <input
+                  type="button"
+                  id="fileUpload"
+                  (click)="uploadDoc(docType)"
+                  hidden
+                />
+              </label>
+            </div>
+          </td>
+            <td  *ngIf="docType.isUploaded">
+            <div class="col-12 text-center">
+              <label
+                class="btn upload-btn-docs d-flex justify-content-center align-items-center gap-2 my-1"
+              >
+                <img src="assets/Icons/icon-completed.png" alt="upload" />
+                Uploaded
+                <input
+                  type="button"
+                  id="fileUpload"
+                  
+                />
+              </label>
+            </div>
+          </td>
+        </tr>
+
+        } }
+      </tbody>
+    </table>
+  </div>
+  @if(showAadhaarDiv){
+    <aadhaar-consent></aadhaar-consent>
+  }
+  <!-- <button class="btn sbi-btn w-100">Submit</button> -->
+</div>
+ </div>

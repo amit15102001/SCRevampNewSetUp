@@ -1,0 +1,69 @@
+<!-- <app-display-pop-up></app-display-pop-up> -->
+<div class="desktop-box">
+  <!-- <app-display-pop-up></app-display-pop-up> -->
+  <div class="mobile-container">
+    <h4 class="mb-3 container-head"> <span class="gradient-text">Verify</span> with OTP</h4>
+    <!-- <div class="text-center mb-4 container-head">
+    <p class="text-muted text-start container-head">We’ve sent an <span class="otp-text">OTP on your registered
+      {{ isEmail(data.loginBy) ? 'Email' : 'mobile number'}}:
+    {{data.loginBy | maskContact}},</span> Please enter it here to continue.</p>
+  </div> -->
+    <div class="text-center mb-4 container-head">
+      <p class="text-muted text-start container-head">OTP has been sent to registered <span class="otp-text">mobile
+          number {{ maskedMobile }} & Email Id {{maskedEmail}}</span> . NRI Customers may please check the registered
+        email ID
+        for OTP sent.</p>
+    </div>
+    <div class="container content py-2">
+      <h5 class="container-head">Enter OTP</h5>
+      <!-- OTP Input Boxes -->
+      <form [formGroup]="otpForm">
+        <div class="d-flex justify-content-center gap-2 mb-3">
+
+          @for (box of [0,1,2,3,4,5]; track box; let i = $index) {
+          <!-- <input type="tel" maxlength="1" class="form-control otp-input text-center otp-box"
+            (input)="onOtpInput($event, i)" (keydown)="onOtpKeyDown($event, i)" #otpInput /> -->
+            <input
+              type="tel"
+              [attr.maxlength]="i === 0 ? 6 : 1"
+              class="form-control otp-input text-center otp-box"
+              (input)="onOtpInput($event, i)"
+              (keydown)="onOtpKeyDown($event, i)"
+              #otpInput
+              [attr.autocomplete]="i === 0 ? 'one-time-code' : null"
+              inputmode="numeric"
+            />
+          }
+        </div>
+        <div class="text-danger mt-2">{{ otpErrorMsg }}</div>
+        <!-- Timer and Resend -->
+        <div class="d-flex justify-content-between align-items-center mb-4 col-md-6 timer">
+          <span class="text-danger fw-semibold me-3" id="otp-timer" [attr.aria-disabled]="countdown === 0"
+            [style.pointer-events]="countdown === 0 ? 'none' : 'auto'" [style.opacity]="countdown === 0 ? 0.5 : 1">{{
+            countdown === 0 ? "" : formattedCountdown }}</span>
+          <a href="javascript:void(0)" (click)="sendOTP()" class="text-primary text-decoration-none"
+            [class.disabled]="countdown > 0" [attr.aria-disabled]="countdown > 0"
+            [style.pointer-events]="countdown > 0 ? 'none' : 'auto'" [style.opacity]="countdown > 0 ? 0.6 : 1">Resend
+            OTP</a>
+        </div>
+
+        <!-- Continue Button -->
+        <div class="text-center w-100">
+          <button type="button" class="cta-btn cta-btn-otp" [class.disabled]="loading" (click)="validateOTP()">
+              <div class="d-flex justify-content-center">
+                <span>
+                  {{loading ? 'Validating OTP...' : 'Continue'}}
+                </span>
+                <img style="width: 30px;" src="assets/updated-icons/Continue-CTA-white.svg" />
+              </div>
+              
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <div class="d-flex w-100 justify-content-center align-items-center logo my-5">
+      <img src="assets/images/logo.svg" />
+    </div>
+  </div>
+</div>

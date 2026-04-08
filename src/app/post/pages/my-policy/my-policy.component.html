@@ -1,0 +1,362 @@
+<app-display-pop-up></app-display-pop-up>
+
+<div class="tabs-container d-flex align-items-center bg-white px-2">
+
+    <!-- Left Arrow only for web -->
+    @if (isWebView ) {
+    <button class="nav-arrow" (click)="prevTabs()" [disabled]="startIndex === 0"><img src="assets/images/previous.svg"
+            style="margin-top: -1rem;"></button>
+    }
+
+    <div #tabsWrapper class="tabs-scroll-wrapper tab-nav flex-grow-1">
+        <ul class="nav nav-pills gap-2 custom-pills" id="pills-tab" role="tablist">
+
+            @for (policy of visiblePolicies; let i = $index; track i) {
+            @if (policy.POLICYNO && policy.POLICYNO.trim() !== '') {
+
+            <li class="nav-item" role="presentation">
+                <button #policyTab class="nav-link custom-tab"
+                    [class.active]="policy.POLICYNO === selectedPolicyNo || (!selectedPolicyNo && i === 0)"
+                    id="tab-{{ policy.POLICYNO }}-btn" data-bs-toggle="pill"
+                    [attr.data-bs-target]="'#tab-' + policy.POLICYNO" type="button" role="tab"
+                    (click)="fetchFunValueDetails(policy.POLICYNO)">
+                    {{ policy.PRODUCTNAME }}<br>
+                    <small>(UIN:{{policy.UIN}}) | {{ policy.POLICYNO }}</small>
+                </button>
+            </li>
+            }
+            }
+        </ul>
+    </div>
+
+    <!-- Right Arrow only for web -->
+    @if (isWebView ) {
+    <button class="nav-arrow" (click)="nextTabs()"
+        [disabled]="startIndex + visibleCount >= policyDetails.Table.length"><img src="assets/images/previous.svg"
+            style="transform: rotate(180deg); margin-top: -1rem;"></button>
+    }
+
+</div>
+
+<div class="home-container mb-5 p-2">
+
+    <nav class="section-nav d-flex gap-4 my-3">
+        <a class="nav-link-section active">About</a>
+        <a (click)="scrollTo('actions')" class="nav-link-section">Actions</a>
+        <a (click)="scrollTo('documents')" class="nav-link-section">Documents</a>
+    </nav>
+
+    <div class="tab-content">
+        <!-- Tab1 -->
+        @for (policy of policyDetails.Table; let i = $index; track i) {
+
+        <div class="tab-pane fade"
+            [class.show]="policy.POLICYNO &&(policy.POLICYNO === selectedPolicyNo || (!selectedPolicyNo && i === 0))"
+            [class.active]="policy.POLICYNO &&(policy.POLICYNO === selectedPolicyNo || (!selectedPolicyNo && i === 0))"
+            id="tab-{{ i }}" role="tabpanel">
+            <ng-container *ngIf="getMatchedPolicy(policy) as matchedPolicy">
+
+                <!-- POLICY CARD -->
+                <div class="policy-card border rounded p-4 shadow-sm mb-4">
+                    <div class="d-flex justify-content-between align-items-start gap-3">
+                        <div>
+                            <div class="d-flex align-items-center gap-2">
+                                <h5 class="fw-semibold mb-0 font-blue">
+                                    {{ getDisplayProductName(policy.PRODUCTNAME) }}
+                                </h5>
+
+                                <span style="background-color: #523C9F;font-size: 0.875rem;font-weight: 550!important;"
+                                    class="badge rounded-pill fw-light px-3 py-2">
+                                    {{ policy?.POLICYTYPE | policyCategory: policy?.POLICYTYPESUB }}
+                                </span>
+                            </div>
+
+                            <p class="text-muted small mb-1">
+                                Policy no.
+                                <span class="fw-semibold">{{ policy.POLICYNO }}</span>
+                                <i class="bi bi-copy ms-1" style="cursor:pointer;"></i>
+                            </p>
+                        </div>
+
+                        <span class="badge rounded-pill px-3 py-2 small" [style.background-color]="policy.badgeColor">
+                            {{ policy.badge }}
+                        </span>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <span class="fw-semibold">Status</span>
+                        <span class="fw-bold font-blue">{{ matchedPolicy?.STATUS }}</span>
+                    </div>
+                    <hr>
+
+                    <div class="d-flex justify-content-between">
+                        <span class="fw-semibold">Premium</span>
+                        <span class="fw-bold font-blue">{{ matchedPolicy?.INST_PREM | currency: "INR" : "symbol" :
+                            "1.0-0" : "en-IN"}}</span>
+                    </div>
+                    <hr>
+
+                    <!-- PAY DATE -->
+                    <div class="d-flex justify-content-between align-items-center">
+                        <small class="text-muted">Next Due Date</small>
+                        <div class="fw-semibold">
+                            {{ matchedPolicy.FUP_DATE ? (matchedPolicy.FUP_DATE | date:'dd-MMM-yyyy') : 'Fully Paid' }}
+                        </div>
+                    </div>
+                    <hr>
+
+                    <div class="d-flex justify-content-between align-items-center">
+                        <small class="text-muted">Payment Frequency</small>
+                        <div class="fw-semibold">
+                            <span class="mx-1">{{ policy?.FREQUENCY }}</span>
+                            <img routerLink="/post/update-frequency" [queryParams]="{ policy: policy?.POLICYNO }"
+                                src="assets/images/penEdit.svg" class="cursor-pointer" *ngIf="policy?.isInforcePolicy" />
+                        </div>
+                    </div>
+                    <hr>
+
+                    <div class="d-flex justify-content-between align-items-center">
+                        <small class="text-muted">Premium Payment Term</small>
+                        <div class="fw-semibold">
+                            <span>
+                                {{ matchedPolicy?.PAYMENT_TERM }}
+                            </span>
+                        </div>
+                    </div>
+                    <hr>
+
+                    <div class="d-flex justify-content-between align-items-center">
+                        <small class="text-muted">Comments</small>
+                        <div class="fw-semibold">
+                            <span>{{ matchedPolicy?.COMMENTS}}</span>
+                        </div>
+                    </div>
+                    <hr>
+
+                    <div class="d-flex justify-content-between align-items-center">
+                        <small class="text-muted">Date of commencement</small>
+                        <div class="fw-semibold">
+                            {{ matchedPolicy?.DOC ? (matchedPolicy.DOC | date:'dd-MMM-yyyy') : 'Fully Paid' }}
+                        </div>
+                    </div>
+                    <hr>
+
+                    <div class="d-flex justify-content-between align-items-center">
+                        <small class="text-muted">Sum Assured</small>
+                        <div class="fw-semibold">
+                            {{ matchedPolicy?.SUM_ASSURED ? (matchedPolicy.SUM_ASSURED | currency:'INR':'symbol':'1.0-0'
+                            ) :
+                            'FullyPaid' }}
+                        </div>
+                    </div>
+                    <hr>
+
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <small class="text-muted">Alternate Mode Registration</small>
+                        <div class="fw-semibold">{{ alternateMode ? alternateMode : "-" }}
+                            <img routerLink="/post/set-auto-pay" [queryParams]="{ policy: policy?.POLICYNO }"
+                                src="assets/images/penEdit.svg" class="cursor-pointer" *ngIf="policy?.isInforcePolicy" />
+                        </div>
+                    </div>
+                    <hr>
+
+                    <div class="d-flex justify-content-between align-items-center" *ngIf="isUlipPolicy">
+                        <small class="text-muted">Total Fund Value</small>
+                        <div class="fw-semibold">
+                            {{ totalFundValue | currency: "INR" : "symbol" : "1.2-2" : "en-IN"}}
+                        </div>
+                    </div>
+                    <hr>
+
+                    <!-- PAY DATE -->
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <small class="text-muted">Date of Maturity</small>
+                        <div class="fw-semibold">
+                            <span>{{ policy?.MATURITYDATE }}</span>
+                        </div>
+                    </div>
+                    <hr>
+
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <small class="text-muted">NOMINEE</small>
+                            <div class="fw-semibold">
+                                <span
+                                    class="text-muted">{{singlePolicyDetails?.CustomerPolicyDetails[0]?.NOMINEE}}</span>
+                            </div>
+                        </div>
+                        <img src="assets/images/penEdit.svg" class="cursor-pointer" />
+                    </div>
+                </div>
+            </ng-container>
+
+            <div id="actions-{{policy.POLICYNO}}" class="bg-white mb-4" style="border-radius: 15px;"
+                *ngIf="showAutoDebit || (isFUP && diffinDays < -180)">
+                <div class="d-flex justify-content-between align-items-center pb-2 container pt-3">
+                    <span class="head-title font-blue">ACTIONS</span>
+                </div>
+                <div class="d-flex flex-wrap mb-4 align-items-start justify-content-start gap-3 p-2 icons-rows">
+                    <div class="home-icon-container-row" *ngIf="showAutoDebit"
+                        (click)="redirecttocomponent(policy.POLICYNO,'post/set-auto-pay')">
+                        <div class="home-icons-row ">
+                            <img class="" src="assets/images/purse.png" />
+                        </div>
+                        <span class="home-icon-lable-row">Set Auto Debit</span>
+                    </div>
+                    <div class="home-icon-container-row" *ngIf="isFUP && diffinDays < -180">
+                        <div class="home-icons-row ">
+                            <img class="" src="assets/images/fund.png" />
+                        </div>
+                        <span class="home-icon-lable-row">COE</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="container my-4 px-0" *ngIf="isFUP">
+                <div class="payment-card p-4 shadow-sm">
+
+                    <p class="text-uppercase fw-semibold text-secondary small mb-2">
+                        Pending Payment
+                    </p>
+                    <h5 class="fw-semibold mb-0">{{ policy.name }}</h5>
+                    <p class="text-muted mb-3">
+                        Policy no. <span class="fw-semibold text-black">{{ policy.POLICYNO }}</span>
+                    </p>
+
+                    <div class="d-flex justify-content-between mb-4">
+                        <div>
+                            <span class="text-muted">Amount</span><br />
+                            <span class="fw-semibold fs-5 font-blue">Rs. {{policy.PREMIUMAMOUNT || 0}}</span>
+                        </div>
+
+                        <div class="text-end" *ngIf="paymentDueText">
+                            <span class="text-muted">Payment Due</span><br />
+                            <span class="fw-semibold text-danger fs-6">
+                                {{ paymentDueText }}
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <div>
+                       <!-- MOBILE: SLIDER -->
+                            <div *ngIf="canShowAction() && isMobileDevice()" class="d-block">
+
+                            <div class="slide-container w-100">
+                                <div class="slide-track"
+                                    #sliderTrack
+                                    (mousedown)="startDrag($event)"
+                                    (touchstart)="startDrag($event)"
+                                    (mousemove)="onDrag($event)"
+                                    (touchmove)="onDrag($event)"
+                                    (mouseup)="endDrag(policy?.POLICYNO)"
+                                    (mouseleave)="endDrag(policy?.POLICYNO)"
+                                    (touchend)="endDrag(policy?.POLICYNO)">
+
+                                <span class="slide-thumb"
+                                        [style.left.%]="thumbPosition">
+                                    &raquo;
+                                </span>
+
+                                <span class="slide-text" *ngIf="!isSlidingDone">
+                                    {{ showsSlideNaming }}
+                                </span>
+
+                                <span class="slide-text-done" *ngIf="isSlidingDone">
+                                    Redirecting...
+                                </span>
+
+                                </div>
+                            </div>
+
+                            </div>
+
+
+                            <!-- DESKTOP: BUTTON -->
+                            <div *ngIf="canShowAction() && !isMobileDevice()" class="d-block">
+                            <button class="revive-btn w-100"
+                                    (click)="onReviveSlide(null, policy?.POLICYNO)">
+                                {{ showsSlideNaming?.replace('Slide to ', '') || 'Proceed' }}
+                            </button>
+                            </div>
+
+
+                            <!-- COMMON NOTE -->
+                            <p class="text-center text-muted small mt-1"
+                            *ngIf="showsSlideNaming?.includes('Revive') && canShowAction()">
+                            Renew before the policy moves to termination.
+                            </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="container px-0">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h6 class="mb-4 head-title" style="font-size: smaller;">Premium Certificate</h6>
+                    <div class="d-flex justify-content-end mb-3">
+                        <select [(ngModel)]="selectedYear" (change)="onYearChange($event,policy?.POLICYNO)">
+                            <option value="" disabled>Sort By - Month</option>
+                            <option *ngFor="let year of yearList; trackBy: trackByYear" [value]="year">{{ year }}
+                            </option>
+                        </select>
+                    </div>
+
+                </div>
+                <!-- Receipt Item -->
+                <div class="receipt-scroll">
+                    <div class="receipt-card" *ngFor="let year of yearList; trackBy: trackByYear"
+                        [id]="'year-' + policy?.POLICYNO + '-' + year" [class.active-card]="selectedYear === year"
+                        #yearElement>
+                        <div class="receipt- mb-3">
+                            <div class="receipt-thumbnail">
+                                <img src="assets/images/PC.svg" />
+                            </div>
+                            <div class="text-start w-100">
+                                <small class="helper-text">RECEIPT</small>
+                                <div class="fw-medium font-blue">Financial Year {{ year }}</div>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center gap-3 w-100">
+                            <button class="btn" style="background-color: #E9E7F8;"
+                                (click)="onClickDownload(policy?.POLICYNO, 'PPC', year, '', false)">
+                                <img src="assets/images/download.svg" alt="download" />
+                                Download
+                            </button>
+                            <button class="btn" style="background-color: #E9E7F8;"
+                                (click)="onClickDownload(policy?.POLICYNO, 'PPC', year, '', true)">
+                                <img src="assets/images/email.svg" alt="share" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white mb-4" style="border-radius: 15px;">
+                <div id="documents-{{policy.POLICYNO}}"
+                    class="d-flex justify-content-between align-items-center pb-2 container pt-3">
+                    <span class="head-title">ALL DOCUMENTS</span>
+                </div>
+                <div
+                    class="d-flex flex-wrap mb-4 align-items-start justify-content-start gap-3 row-gap-3 py-3 home-section">
+                    <div class="home-icon-container" *ngFor="let item of downloadlist"
+                        (click)="redirecttocomponent(policy.POLICYNO,item.route)" [ngStyle]="{
+                        'display': item.label === 'Unit Statement' && policy?.POLICYTYPE?.toLowerCase() !== 'ulip' ? 'none' : null
+                        }">
+                        <div *ngIf="item.label != ''">
+                            <div class="home-icons"
+                                [ngStyle]="{'border':item.label == '' ? 'none' : '1px solid #efefef' }">
+                                <img [src]="item.icon" />
+                            </div>
+                            <span class="home-icon-lable">
+                                {{ item.label }}
+                            </span>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        }
+    </div>
+</div>

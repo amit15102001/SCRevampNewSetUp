@@ -1,0 +1,51 @@
+<app-display-pop-up></app-display-pop-up>
+<div class="mobile-container position-relative p-0" >
+    <div class="content" style="display: block;">
+        <!-- <h4 class="mb-3 col-md-mb-2 container-head gradient-text text-center w-100">
+            Rinn-Raksha Regional Customer Information Sheet
+        </h4> -->
+        <app-form-num-input [formNumber]="formNumber" [isDisabled]="isFormDisabled"></app-form-num-input>
+        <div class="mb-2 col-md-12 blue-btn">
+            <button (click)="onclickDownloadButton()" class="sbi-btn w-100" type="submit">Download</button>
+        </div>
+
+        <div *ngIf="consent">
+            <div class="animate__animated animate__zoomIn animate__delay-2s">
+                <div class="Notebox">
+                    <p>
+                        Please read the Customer Information Sheet that has been downloaded.
+                    </p>
+                </div>
+            </div>
+            <br />
+
+            <input style="margin-right: 5px" type="checkbox" [(ngModel)]="isChecked" (change)="onCheckboxChange()" />
+            <span>I acknowledge the CIS and confirm of having it read and noted the details
+                mentioned in Customer Information Sheet (CIS)</span>
+            <br />
+
+            <input style="margin-right: 5px" type="checkbox" [(ngModel)]="isLanguage"
+                (change)="onCheckOfLanguage($event)" />
+            <span>I want the Customer Information Sheet in the below language</span>
+            <div class="form-group">
+                <select class="form-control select defult" *ngIf="showLanguageDrpdwn"
+                    (change)="onSelectoflanguage($event)">
+                    <option *ngFor="let item of listOfLanguages" [value]="item">
+                        {{ item }}
+                    </option>
+                </select>
+            </div>
+            <div>
+                <button class="btn-default arrow" [disabled]="buttonDisabled" [ngClass]="{ disabled: buttonDisabled }"
+                    (click)="submit()">
+                    Submit
+                </button>
+            </div>
+        </div>
+
+        <div class="d-flex w-100 justify-content-center align-items-center mt-3 py-2 logo">
+            <img src="assets/images/logo.svg" />
+        </div>
+
+    </div>
+</div>

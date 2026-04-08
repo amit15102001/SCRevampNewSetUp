@@ -1,0 +1,29 @@
+<header>
+  <div class="container">
+    <div class="leftNavigation">
+      <div class="menuicon" style="cursor: pointer">
+        <img
+          src="assets/Images/arrowback.png"
+          width="19"
+          height="18"
+          alt=""
+          routerLink="products"
+        />
+      </div>
+      <div class="box-header pageHeaderDiv" style="padding-top: 0px">
+        <h3 class="box-title">
+          <div>
+            <span class="productName" id="productNameId">
+              {{ productObj.productName }}</span
+            ><br />
+            <span class="productCode" id="uinNumberId"
+              >(UIN: {{ productObj.uinNumber }} | Product Code:
+              {{ productObj.productCode }})</span
+            >
+          </div>
+        </h3>
+      </div>
+    </div>
+    <div class="RightNavigation" id="menu_nav"></div>
+  </div>
+</header>

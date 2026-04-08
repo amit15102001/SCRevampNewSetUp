@@ -1,0 +1,384 @@
+<app-display-pop-up></app-display-pop-up>
+<app-double-action-popup (nextAction2)="resetForm()"
+    (nextAction1)=" proceedWithExistingBank()"></app-double-action-popup>
+
+
+<div class="content mt-md-3">
+    <div class="date-box">
+        <div class="container">
+            <div class=" border-0">
+                <div class="d-flex justify-content-between align-items-start flex-wrap">
+                    <div class="d-flex flex-column align-items-start gap-2 gap-md-2">
+                        <div class="badge bg-warning text-dark d-flex align-items-center gap-2 px-3 py-2 rounded-pill">
+                            {{ loanObj.policy?.policyType | policyCategory: loanObj.policy?.policySubType }}
+                        </div>
+                        <h5 class="mb-0" style="color:#2A2076">{{ loanObj.policy?.productName}}</h5>
+                        <div class="d-flex align-items-center gap-3 mt-md-0">
+                            <span class="text-muted small">POLICY NUMBER:
+                                <strong>{{ loanObj.policy?.policyNumber}}</strong></span>
+                        </div>
+                    </div>
+                    <span class="badge pill-active px-3 py-2 rounded-pill">{{ loanObj.policy?.status}}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <form *ngIf="!isShowBankConfirmation" [formGroup]="bankAccUpdateForm" autocomplete="off">
+        <div class="bank-details my-2 w-100 py-3">
+            <h6 class="font-blue mt-3" *ngIf="isAccountAvailale">Bank Details for Loan Disbursement</h6>
+            <h6 class="font-blue mt-3" *ngIf="!isAccountAvailale">Enter New Bank Account Details</h6>
+            <hr>
+
+            <div class="row g-3 mt-3">
+               
+
+                <div class="col-md-12">
+                    <div class="mobile-input-wrapper mb-2">
+                        <div class="mobile-input-container">
+                           
+                            <div class="input-block">
+                                <input #bankAccNumber [type]="showPassword ? 'text' : 'password'" id="account" min="0"
+                                    class="mobile-input-policy" formControlName="bankAccNo" style="width:30rem ;"
+                                    placeholder="Bank Account Number" value=""
+                                    (keyup)="bankAccUpdateForm.controls['bankAccNo'].patchValue(validationService.numberOnly($event))"
+                                    appBlockCopyPaste>
+                                <label for="account" class="form-label" *ngIf="isAccountAvailale"
+                                    style="width: 8.5rem;">Bank Account
+                                    Number<span class="text-danger">*</span></label>
+                                <label for="account" class="form-label" *ngIf="!isAccountAvailale"
+                                    style="width: 13.5rem;">Enter Bank Account
+                                    Number<span class="text-danger">*</span></label>
+                                <img [src]="showPassword ? 'assets/images/eye-slash-regular-full.svg':'assets/images/view.png'"
+                                    class="input-icon fa-eye" alt="" (click)="showAccountNumber()">
+                            </div>
+                        </div>
+                        <small class="text-danger" style="font-size: 12px   ;"
+                            *ngIf="bankAccUpdateForm.controls['bankAccNo'].hasError('required') && bankAccUpdateForm.controls['bankAccNo'].touched">{{stringConstantService.enterValidBankAccNo}}</small>
+                    </div>
+                </div>
+
+                <div class="col-md-12">
+                    <div class="mobile-input-wrapper mb-2">
+                        <div class="mobile-input-container">
+                            <div class="input-block">
+                                <input type="text" min="0" id="account" class="mobile-input-policy"
+                                    formControlName="bankAccNoRe" style="width:30rem ;" style="width: 10rem;"
+                                    placeholder="Re-enter Account Number"
+                                    (keyup)="bankAccUpdateForm.controls['bankAccNoRe'].patchValue(validationService.numberOnly($event))"
+                                    appBlockCopyPaste>
+                                <label for="account" class="form-label" *ngIf="isAccountAvailale"
+                                    style="width: 9.5rem;">Existing Bank Account
+                                    No<span class="text-danger">*</span></label>
+                                <label for="account" class="form-label" *ngIf="!isAccountAvailale"
+                                    style="width: 14.9rem;">Re-enter Bank Account
+                                    Number<span class="text-danger">*</span></label>
+                                <!-- <img src="assets/images/view.png" alt="Toggle" class="input-icon"> -->
+                            </div>
+                        </div>
+                        <small class="text-danger" style="font-size: 12px;"
+                            *ngIf="bankAccUpdateForm.controls['bankAccNoRe'].hasError('required') && bankAccUpdateForm.controls['bankAccNoRe'].touched">
+                            {{stringConstantService.enterValidBankAccNo}}</small>
+                    </div>
+                </div>
+
+
+
+                <div class="col-md-12 select-box mb-2">
+                    <div class="mobile-input-wrapper mb-2">
+
+                        <div class="input-block">
+                            <div class="mobile-input-container">
+                                <select id="select-three" class="mobile-input " formControlName="bankAccType" required>
+                                  
+                                    <option value="SAV" selected>Savings</option>
+                                    <option value="CUR">Current</option>
+                                </select>
+                                <label for="select-three" class="form-label-select" *ngIf="!isAccountAvailale"
+                                    style="width: 9.1rem;">Enter
+                                    Bank Account Type</label>
+                                <label for="select-three" class="form-label-select" *ngIf="isAccountAvailale"
+                                    style="width: 6.9rem;">Bank
+                                    Account
+                                    type</label>
+                            </div>
+                            <div *ngIf="bankAccUpdateForm.controls['bankAccType'].touched ">
+                                <small class="text-danger" style="font-size: 12px;"
+                                    *ngIf=" bankAccUpdateForm.controls['bankAccType'].hasError('required')">{{stringConstantService.selectBankAccType}}</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-12">
+                    <div class="mobile-input-wrapper mb-2">
+                        <div class="mobile-input-container">
+                            <div class="input-block">
+                                <input formControlName="bankIFSCCode" style="width:30rem ;" type="text"
+                                    (keyup)="onIFSCKeyUp($event)" id="ifsc" class="mobile-input-policy"
+                                    placeholder="Enter IFSC Code" value="">
+                                <label for="ifsc" class="form-label" *ngIf="!isAccountAvailale"
+                                    style="width: 8.5rem;">Enter IFSC Code<span class="text-danger">*</span></label>
+                                <label for="ifsc" class="form-label" *ngIf="isAccountAvailale"
+                                    style="width: 4.3rem;">IFSC Code<span class="text-danger">*</span></label>
+                            </div>
+                        </div>
+                        <div *ngIf="bankAccUpdateForm.controls['bankIFSCCode'].touched ">
+                            <small class="text-danger" style="font-size: 12px;"
+                                *ngIf=" bankAccUpdateForm.controls['bankIFSCCode'].hasError('required')">{{stringConstantService.enterIFSCCode}}</small>
+                            <small class="text-danger" style="font-size: 12px;" *ngIf=" !bankAccUpdateForm.controls['bankIFSCCode'].hasError('required')
+                   &&bankAccUpdateForm.controls['bankIFSCCode'].hasError('minlength')">Please enter a
+                                valid 11 digit IFSC code</small>
+
+                            <small class="text-danger" style="font-size: 12px;"
+                                *ngIf=" !branchDetails.isIFSCValid && !bankAccUpdateForm.controls['bankIFSCCode'].hasError('required')
+                   && !bankAccUpdateForm.controls['bankIFSCCode'].hasError('minlength')">{{stringConstantService.enteredValidIFSCCode}}</small>
+                        </div>
+
+                    </div>
+                </div>
+
+              
+                <ng-container class="form-group mb-3" *ngIf="branchDetails.isIFSCValid">
+                    <div id="bankNameParaId">
+                        Bank Name - <b class="branchDetails" style="color: #2a2076;">{{ branchDetails.bn_NAME }}</b>
+                    </div>
+                    <div id="branchNameParaId">
+                        Branch Name -
+                        <b class="branchDetails" style="color: #2a2076;">{{ branchDetails.br_NAME }}</b>
+                    </div>
+                </ng-container>
+            </div>
+
+            <div class="container-border mt-3" *ngIf="isUploadDocument">
+                <div class="p-md-0 p-3">
+                    <h4 class="mb-3" style="font-size: 1rem;">Bank Proof Details</h4>
+                    <!-- <p class="helper-text">You can upload Aadhaar Card, Driving License or your
+                        passport
+                        in
+                        JPEG, JPG, PNG JFIF, PDF format only.</p> -->
+
+                    <div class="row w-100 pt-2">
+
+                        <div class="col-md-6 col-12 select-box mb-3 mb-md-0">
+                            <div class="mobile-input-wrapper mb-2">
+                                <div class="input-block">
+                                    <div class="mobile-input-container" style="padding: 0.3rem !important;">
+                                        <select id="select-one" class="mobile-input " placeholder="Select Document"
+                                            formControlName="bankDocType" required>
+                                            <!-- <option value="" disabled selected>Select Document
+                                            </option> -->
+                                            <option value="" disabled selected>Select Document</option>
+                                            <option *ngFor="let bank of bankDocOption" [value]="bank">
+                                                {{ bank }}
+                                            </option>
+                                        </select>
+                                        <label for="select-one" class="form-label-select">Select
+                                            Document<span class="text-danger">*</span></label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 col-12 text-center">
+                            <label class="btn upload-btn d-flex justify-content-center align-items-center gap-2 mb-0">
+                                <img src="assets/images/upload.svg" alt="upload" />
+                                Upload
+                                <input type="file" id="fileUpload" #fileUpload
+                                    (change)="onBrowseDocument($event, 'bank_doc_id')" hidden>
+                            </label>
+                        </div>
+                        <div class="col-md-4 col-12 text-center" style="display: flex; justify-content: space-between;">
+                            <span *ngIf="statusTrId" class="text-success fst-italic">
+                                {{ statusTrId }}
+                            </span>
+                            <button type="button" class="btn btn-sm " title="Remove" *ngIf="statusTrId"
+                                (click)="removeDoc()">
+                                &#9932;
+                            </button>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+        <div class="row g-3 w-100">
+            <div class="col-12 col-md-6" *ngIf="isAccountAvailale">
+                <button class="sbi-btn w-100" (click)="resetForm()">
+                    Change Bank
+                    Account
+                </button>
+              
+            </div>
+            <div class="col-12 col-md-6" *ngIf="isAccountAvailale">
+               
+                <button class="sbi-btn w-100" (click)="onNewBankDetailsProcced()">
+                    Proceed with
+                    Existing Bank A/c
+                </button>
+            </div>
+            <div class="col-12 col-md-12" *ngIf="!isAccountAvailale">
+                <button class="sbi-btn w-100" (click)="onNewBankDetailsProcced()">
+                    Confirm
+                </button>
+            </div>
+        </div>
+    </form>
+
+
+    <form *ngIf="isShowBankConfirmation">
+        <div class="bank-details my-2 w-100 py-3">
+            <!-- <h6 class="font-blue mt-3">Request Summary</h6> -->
+            <h6 class="font-blue mt-3"> Please Confirm your Details
+                Before proceeding further</h6>
+            <hr>
+
+            <div class="row g-3 mt-3">
+                <div class="col-md-12 mb-2">
+                    <div class="mobile-input-wrapper mb-2">
+                        <div class="mobile-input-container">
+                            <div class="input-block">
+                                <input type="text" id="holder" class="mobile-input"
+                                    placeholder="Enter Account holder name"
+                                    value="{{isImpsDetailsForm ? isImpsResponse?.bank_acct_name:accountHolderName }}"
+                                    disabled>
+                                <label for="holder" class="form-label">
+                                    Bank Account Holder Name<span class="text-danger">*</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-12 mb-2">
+                    <div class="mobile-input-wrapper mb-2">
+                        <div class="mobile-input-container">
+                            <div class="input-block">
+                                <input type="number" id="account" class="mobile-input"
+                                    placeholder="Enter Account Number"
+                                    value="{{ bankAccUpdateForm.controls['bankAccNoRe'].value}}" disabled>
+                                <label for="account" class="form-label">Bank Account Number<span
+                                        class="text-danger">*</span></label>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-12 select-box mb-2">
+                    <div class="mobile-input-wrapper mb-2">
+
+                        <div class="input-block">
+                            <div class="mobile-input-container">
+                                <!-- <select id="select-three" class="mobile-input form-select" required
+                                                disabled>
+                                                <option value="aadhaar_card" selected>SAVINGS</option>
+                                                <option value="driving_license">OTHERS</option>
+                                            </select> -->
+                                <input id="bankAccTypeId" type="text" class="mobile-input form-control"
+                                    value="{{ bankAccUpdateForm.controls['bankAccType'].value}}" disabled />
+                                <label for="select-three" class="form-label-select">Bank Account
+                                    type</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-12 mb-2">
+                    <div class="mobile-input-wrapper mb-2">
+                        <div class="mobile-input-container">
+                            <div class="input-block">
+                                <input type="text" id="ifsc" class="mobile-input" placeholder="Enter IFSC Code"
+                                    value="{{ bankAccUpdateForm.controls['bankIFSCCode'].value}}" disabled>
+                                <label for="ifsc" class="form-label">IFSC Code<span class="text-danger">*</span></label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-12 mb-2" *ngIf="branchDetails.isIFSCValid">
+                    <div class="mobile-input-wrapper mb-2">
+                        <div class="mobile-input-container">
+                            <div class="input-block">
+                                <input type="text" id="ifsc" class="mobile-input" placeholder="Enter Bank Name" disabled
+                                    value="{{ branchDetails.bn_NAME}}">
+                                <label for="ifsc" class="form-label">Bank Name<span class="text-danger">*</span></label>
+                                <!-- <b class="branchDetails">{{ branchDetails.bn_NAME }}</b> -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-12 mb-2" *ngIf="branchDetails.isIFSCValid">
+                    <div class="mobile-input-wrapper mb-2">
+                        <div class="mobile-input-container">
+                            <div class="input-block">
+                                <input type="text" id="ifsc" class="mobile-input" placeholder="Enter Branch Name"
+                                    disabled value="{{ branchDetails.br_NAME}}">
+                                <label for="ifsc" class="form-label">Branch Name<span
+                                        class="text-danger">*</span></label>
+                                <!-- <b class="branchDetails">{{
+                                    branchDetails.br_NAME }}</b> -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-12 mb-2" *ngIf="!campaignCall">
+                    <div class="mobile-input-wrapper mb-2">
+                        <div class="mobile-input-container">
+                            <div class="input-block">
+                                <input type="text" id="ifsc" class="mobile-input" placeholder="Enter Branch Name" value="{{loanObj.loanDetails?.loanAmount  | currency
+                                : 'INR'
+                                : 'symbol'
+                                : '1.2-2'
+                                : 'en-IN' }}" disabled>
+                                <label for="ifsc" class="form-label">Disbursement
+                                    amount to be
+                                    credit in this A/c<span class="text-danger">*</span></label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ///campaign call -->
+                <div class="col-md-12 mb-2" *ngIf="campaignCall">
+                    <div class="mobile-input-wrapper mb-2">
+                        <div class="mobile-input-container">
+                            <div class="input-block">
+                                <input type="text" id="ifsc" class="mobile-input" placeholder="Enter Branch Name" value="{{loanAmtCamp  | currency
+                                : 'INR'
+                                : 'symbol'
+                                : '1.2-2'
+                                : 'en-IN' }}" disabled>
+                                <label for="ifsc" class="form-label">Disbursement
+                                    amount to be
+                                    credit in this A/c<span class="text-danger">*</span></label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="row g-3 w-100">
+            <!-- //it was written back -->
+            <div *ngIf="isEditable" class="col-12 col-md-12">
+                <button class="sbi-btn w-100" (click)="resetForm()">
+                    Edit Details
+                </button>
+            </div>
+            <div *ngIf="!isEditable" class="col-12 col-md-12">
+                <button class="sbi-btn w-100" (click)="onNewBankDetailsProcced()">
+                    Proceed
+                </button>
+            </div>
+        </div>
+    </form>
+
+
+</div>

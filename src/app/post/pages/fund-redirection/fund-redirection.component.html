@@ -1,0 +1,87 @@
+<app-display-pop-up></app-display-pop-up>
+@if (!policyData.isPolicyObjAvailable) {
+<app-policy-tab-headers (policyNumber)="onPolicySelect($event)" pageName="pwq" [particularpolicy]="policynum"></app-policy-tab-headers>
+}
+<!-- *ngIf="policyList?.length" -->
+<!-- <p class="t1 text-center mt-3">
+Premium redirection lets you select a new combination of funds into which your future premiums will be allocated,
+based on the allocation percentage.
+</p> -->
+<div class="tab-content mt-3">
+  <div class="tab-pane fade show active" id="pills-home" role="tabpanel" aria-labelledby="pills-home-tab">
+    @if (policyDetails && !policyData.isPolicyObjAvailable) {
+    <div class="content">
+      <div class="date-box">
+        <div class="container">
+          <div class=" border-0">
+            <div class="d-flex justify-content-between align-items-start flex-wrap">
+              <div class="d-flex flex-column align-items-start gap-2 gap-md-2">
+                <div class="badge bg-warning text-dark d-flex align-items-center gap-2 px-3 py-2 rounded-pill">
+                  {{personalDatails.policySubType}}
+                  <!-- Wealth Creation -->
+                </div>
+                <h5 class="mb-0" style="color:#2A2076">{{personalDatails.productName}}</h5>
+                <div class="d-flex align-items-center gap-3 mt-md-0">
+                  <span class="text-muted small">POLICY NUMBER:
+                    <strong>{{personalDatails.policyNumber}}</strong></span>
+                </div>
+              </div>
+              <span class="badge pill-active px-3 py-2 rounded-pill">{{personalDatails.status}}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="container d-flex align-items-baseline gap-2 p-2 justify-content-center mb-3"
+        style="background-color: #E6F7FD; font-size: 12px; border-radius: 10px;">
+        <p class="font-blue mb-0 ">
+          Premium redirection lets you select a new combination of funds into which your future premiums will be
+          allocated,
+          based on the allocation percentage.
+        </p>
+      </div>
+      <div class="card p-4 shadow-sm premium-card mb-2">
+        <div class="mb-4 d-flex justify-content-between align-items-center">
+          <div class="">
+            <p class="label-title">TOTAL FUND VALUE</p>
+            <p class="mb-0 fw-semibold card-font-w">
+              <!-- {{ policyDetails?.FUNDVALUE | number:'1.2-2' }} -->
+              {{ policyDetails?.FUNDVALUE | currency:'INR'}}
+            </p>
+          </div>
+          <div class="text-end">
+            <p class="label-title">Policy Type</p>
+            <p class="mb-0 fw-semibold card-font-w text-start"> {{policyDetails?.POLICYTYPE}}
+            </p>
+          </div>
+        </div>
+        <div class="mb-4">
+          <p class="label-title">NEXT DUE DATE</p>
+          <div class="d-flex justify-content-between align-items-center">
+            <p class="mb-0 fw-semibold card-font-w">{{policyDetails?.FUP || '-' }}</p>
+            <!-- <span class="day-tag" *ngIf="daysRemaining !== null">
+                {{ daysRemaining }} DAY
+              </span> -->
+          </div>
+        </div>
+        <div class="container p-3 border-box text-center">
+          <p class="" style="font-size: 15px;">
+            Do you wish to do fund redirection?
+          </p>
+          <div class="btn-group gap-3" role="group">
+            <button type="button" class="btn container-border px-4 form-btn-small" (click)="onFundRedirect()">
+              Yes
+            </button>
+            <button type="button" class="btn container-border px-4 form-btn-small" (click)="onnofundRedirection()">
+              No
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    }
+  </div>
+</div>
+@if (policyData.isPolicyObjAvailable) {
+<share-fund-redirection [policyData]="policyData" [personalDatails]="personalData"
+  (noPolicyFalse)="redirectToFalse($event)"></share-fund-redirection>
+}

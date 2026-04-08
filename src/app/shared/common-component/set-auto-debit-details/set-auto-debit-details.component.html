@@ -1,0 +1,197 @@
+<app-double-action-popup (nextAction2)="getPolicyDetailsForEMandate()"></app-double-action-popup>
+<app-display-pop-up></app-display-pop-up>
+
+<div class="tab-content mt-3">
+  <div class="tab-pane fade show active" id="pills-one" role="tabpanel" aria-labelledby="pills-one-tab">
+    @if (customerDetail && inputData.otherData.status &&
+    ![
+    'Cancellation Dishonour',
+    'Cancellation',
+    'Withdrawal',
+    'Withdrawal Surrender',
+    'Maturity Nothing Payable',
+    ].includes(inputData.otherData.status)) {
+    <div class="content">
+      <div class="tab-pane fade show active" id="pills-home" role="tabpanel" aria-labelledby="pills-home-tab">
+        <div class="date-box">
+          <div class="container">
+            <div class="border-0">
+              <div class="d-flex justify-content-between align-items-start flex-wrap">
+                <div class="d-flex flex-column align-items-start gap-3">
+                  <div class="badge bg-warning text-dark d-flex align-items-center gap-2 px-3 py-2 rounded-pill">
+                    <i class="bi bi-award-fill"></i> {{inputData?.otherData?.policyType}}
+                  </div>
+                  <h5 class="mb-0" style="color: #2a2076">
+                    {{customerDetail?.PRODUCT}}
+                  </h5>
+                  <div style="margin-top: -14px;" class="d-flex align-items-center">
+                    <span class="text-muted small">POLICY NUMBER:
+                      <strong>{{customerDetail?.POLICYNUMBER}}</strong></span>
+                  </div>
+                </div>
+                <span class="badge bg-success px-3 py-2 rounded-pill">{{inputData?.otherData?.status}}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card p-4 shadow-sm">
+          <div class="d-flex justify-content-between mb-3">
+            <div>
+              <small class="text-muted">POLICY HOLDER NAME</small>
+              <div class="fw-bold">{{customerDetail?.POLICYHOLDER}}</div>
+            </div>
+            <div class="text-end">
+              <small class="text-muted">PROPOSAL NUMBER</small>
+              <div class="fw-bold">{{customerDetail?.PROPOSAL_NO}}</div>
+            </div>
+          </div>
+          <div class="d-flex justify-content-between mb-3">
+            <div>
+              <small class="text-muted">POLICY NO</small>
+              <div class="fw-bold">{{customerDetail?.POLICYNUMBER}}</div>
+            </div>
+            <div class="text-end">
+              <small class="text-muted">DATE OF COMMENCEMENT</small>
+              <div class="fw-bold">{{customerDetail?.DOC}}</div>
+            </div>
+          </div>
+          <div class="d-flex justify-content-between mb-3">
+            <div>
+              <small class="text-muted">PREMIUM PAYMENT TERM</small>
+              <div class="fw-bold">{{customerDetail?.PAYMENT_TERM}}</div>
+            </div>
+            <div class="text-end">
+              <small class="text-muted">NEXT DUE DATE</small>
+              <div class="fw-bold">{{ customerDetail?.FUP_DATE }}</div>
+            </div>
+          </div>
+          <div class="d-flex justify-content-between mb-3">
+            <div>
+              <small class="text-muted">PREMIUM PAYMENT TERM END DATE</small>
+              <div class="fw-bold">{{pptEndDate}}</div>
+            </div>
+            <div class="text-end">
+              <small class="text-muted">INSTALLMENT PREMIUM</small>
+              <div class="fw-bold">{{customerDetail?.INST_PREM | currency: "INR" : "symbol" : "1.2-2" :
+                "en-IN"}}</div>
+            </div>
+          </div>
+          <div class="d-flex justify-content-between mb-3">
+            <div>
+              <small class="text-muted">AUTO PAY MAXIMUM AMOUNT</small>
+              <div class="fw-bold">{{customerDetail?.INST_PREM | currency: "INR" : "symbol" : "1.2-2" :
+                "en-IN"}}</div>
+            </div>
+          </div>
+          <div class="alert alert-info py-2 px-3 small mb-3 font-blue d-flex align-items-start gap-2"
+            style="font-size: 11px">
+            <div><img src="assets/images/exclaim.svg" /></div>
+            AUTO PAY IS SET FOR MAXIMUM AMOUNT TO ACCOMODATE ANY REGULATORY CHANGE IN TAX. DEBIT WILL HAPPEN
+            AS PER
+            POLICY PREMIUM.
+          </div>
+          <div class="icon-divider">
+            <span class="divider-icon"> </span>
+          </div>
+          <div class="form-check mb-3" style="font-size: 13px">
+            <input class="form-check-input checkbox" type="checkbox" name="tncAccepted" [(ngModel)]="tncAccepted" />
+            <label class="form-check-label text-muted" for="agreeTerms">
+              I agree to the
+              <a class="text-decoration-underline font-blue" (click)="showInstructions = !showInstructions">terms
+                and conditions</a>
+            </label>
+          </div>
+          @if (showInstructions) {
+          <app-auto-debit-instruction></app-auto-debit-instruction>
+          }
+          <!-- <a class="text-center fw-semibold text-decoration-none font-blue">Show More <img
+        src="assets/images/CaretDown.svg" /></a> -->
+        </div>
+        <div class="card border-2 p-3 bg-white mb-3">
+          <h4 class="pb-2">Select mode for auto-pay set up</h4>
+          <div class="d-flex flex-row justify-content-between mb-4">
+            <div>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input custom-radio" type="radio" name="mandateType" [(ngModel)]="mandateType"
+                  value="upi" />
+                <label class="form-check-label font-blue" for="UPI">UPI</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input custom-radio" type="radio" name="mandateType" [(ngModel)]="mandateType"
+                  value="card" />
+                <label class="form-check-label font-blue" for="Card">Card</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input custom-radio" type="radio" name="mandateType" [(ngModel)]="mandateType"
+                  value="nach" checked />
+                <label class="form-check-label font-blue" for="Bank-account">Bank Account</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input custom-radio" type="radio" name="mandateType" [(ngModel)]="mandateType"
+                  value="aadhar" checked />
+                <label class="form-check-label font-blue" for="Bank-account">Aadhar</label>
+              </div>
+            </div>
+          </div>
+          @if (mandateType == 'nach') {
+          <div class="container-border">
+            <div style="background-color: #E6F7FD;" class="text-center p-2 mb-3">
+              <h6 style="color: #2A2076; font-size: 12px; font-weight: 400;" class="mb-0">Bank details
+              </h6>
+            </div>
+            <div class="tab-content" id="pills-tabContent">
+              <div class="tab-pane fade show active px-0 pt-2 " role="tabpanel">
+                <div class="row g-3">
+                  <div class="col-md-12">
+                    <div class="mobile-input-wrapper mb-2">
+                      <div class="mobile-input-container">
+                        <div class="input-block">
+                          <input id="bankAccountNumberInputId" name="bankAccountNumber" [(ngModel)]="bankAccountNumber"
+                            type="password" class="mobile-input" maxlength="18"
+                            (keyup)="bankAccountNumber=validationService.numberOnly($event)" placeholder="" value="">
+                          <label for="account" class="form-label">Bank Account
+                            Number</label>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-12">
+                    <div class="mobile-input-wrapper mb-2">
+                      <div class="mobile-input-container">
+                        <div class="input-block">
+                          <input id="reBankAccountNumberInputId" name="reBankAccountNumber"
+                            [(ngModel)]="reBankAccountNumber" type="text" class="mobile-input" placeholder="" value=""
+                            maxlength="18" (keyup)="reBankAccountNumber=validationService.numberOnly($event)">
+                          <label for="account2" class="form-label">Re-enter Bank
+                            Account
+                            Number</label>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-12">
+                    <div class="mobile-input-wrapper mb-2">
+                      <div class="mobile-input-container">
+                        <div class="input-block">
+                          <input id="ifscCodeId" (keyup)="ifscCode=ifscService.validateIFSCCode($event)" name="ifscCode"
+                            [(ngModel)]="ifscCode" (change)="onChangeIFSCCode()" type="text" class="mobile-input"
+                            placeholder="" value="">
+                          <label for="ifsc" class="form-label">IFSC Code</label>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          }
+          <button type="button" class="sbi-btn btn-lg w-100 mb-2" (click)="onClickSubmit()">
+            Continue
+          </button>
+        </div>
+      </div>
+    </div>
+    }
+  </div>
+</div>

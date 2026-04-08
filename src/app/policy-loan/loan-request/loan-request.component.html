@@ -1,0 +1,237 @@
+<app-display-pop-up></app-display-pop-up>
+<div class="loan-content" *ngIf="loanEligiblePolicyList ">
+
+   
+
+<div [hidden]="!firstScreenPartA" class="policy-main-container">
+
+  <div class="policy-box">
+
+    <table class="policy-table">
+
+      <thead>
+        <tr>
+          <th class="col-policy" style="color: black;">Policy No</th>
+          <th class="col-amount" *ngIf="splno" style="color: black;">Eligible Loan Amount</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <!-- Campaign Policy -->
+        <tr *ngIf="CampaignCall"
+            [class.selected-row]="selectedloanPolicyObj === CampPolicyNumber">
+
+          <td class="policy-col">
+            <div class="policy-radio-row">
+              <input class="form-check-input custom-radio"
+                     type="radio"
+                     [value]="CampPolicyNumber"
+                     [(ngModel)]="selectedloanPolicyObj"
+                     (change)="onApplyButton()" />
+
+              <div>
+                <div class="policy-number">{{ CampPolicyNumber }}</div>
+                <!-- <div class="policy-subtext">Select Policy</div> -->
+              </div>
+            </div>
+          </td>
+
+          <td class="amount-col" *ngIf="splno">
+            <span class="amount-badge"
+                  *ngIf="selectedloanPolicyObj === CampPolicyNumber">
+              {{ splno | currency : "INR" : "symbol" : "1.2-2" : "en-IN" }}
+            </span>
+          </td>
+        </tr>
+
+        <!-- Normal Policy List -->
+        <tr *ngFor="let item of loanEligiblePolicyList"
+            [hidden]="CampaignCall"
+            [class.selected-row]="selectedloanPolicyObj?.policyNumber === item?.policyNumber">
+
+          <td class="policy-col">
+            <div class="policy-radio-row">
+              <input class="form-check-input custom-radio"
+                     type="radio"
+                     [value]="item"
+                     [(ngModel)]="selectedloanPolicyObj"
+                     (change)="onApplyButton()" />
+
+              <div>
+                <div class="policy-number">{{ item?.policyNumber }}</div>
+               
+              </div>
+            </div>
+          </td>
+
+          <td class="amount-col" *ngIf="splno">
+            <span class="amount-badge"
+                  *ngIf="selectedloanPolicyObj?.policyNumber === item?.policyNumber">
+              {{ splno | currency : "INR" : "symbol" : "1.2-2" : "en-IN" }}
+            </span>
+          </td>
+
+        </tr>
+
+      </tbody>
+    </table>
+    <small style="margin-left: 1rem;">Please select a Policy from above list to Avail Policy Loan</small>
+
+    <button type="button" class="proceed-btn" (click)="onClickSubmit()" [disabled]="!splno || splno === 0">
+      Proceed
+    </button>
+
+  </div>
+
+</div>
+
+
+
+    <div class="tab-content" [hidden]="!firstScreenPartb">
+        <div class="tab-pane fade show active" id="pills-home" role="tabpanel" aria-labelledby="pills-home-tab">
+            <!-- Content -->
+            <div class="date-box">
+                <div class="container">
+                    <div class=" border-0">
+                        <div class="d-flex justify-content-between align-items-start flex-wrap">
+                            <div class="d-flex flex-column align-items-start gap-2 gap-md-2">
+                                <div
+                                    class="badge bg-warning text-dark d-flex align-items-center gap-2 px-3 py-2 rounded-pill">
+                                    <i class="bi bi-award-fill"></i>   {{ loanObj.policy?.policyType | policyCategory: loanObj.policy?.policySubType }}
+                                </div>
+                                <h5 class="mb-0" style="color:#2A2076">{{ loanObj.policy?.productName}}</h5>
+                                <div class="d-flex align-items-center gap-3 mt-md-0">
+                                    <span class="text-muted small">POLICY NUMBER:
+                                        <strong>{{ selectedloanPolicyObj?.policyNumber ?? selectedpolicyNumber
+                                            }}</strong></span>
+                                </div>
+                            </div>
+                            <span class="badge pill-active px-3 py-2 rounded-pill">{{ loanObj.policy?.status}}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card p-4 shadow-sm premium-card">
+
+                <!-- <div class="container d-flex align-items-baseline gap-2 p-2 justify-content-start mb-3"
+                                    style="background-color: #E6F7FD; font-size: 12px; border-radius: 10px;">
+                                    <img src="../../assets/images/exclaim.svg" class="w-10" />
+                                    <p class="font-blue mb-0 text-uppercase">
+                                        You are eligible to avail a loan worth:
+                                    </p>
+                                </div> -->
+
+                <h6 class="font-blue fw-semibold">You are eligible to avail a loan worth:</h6>
+
+                <div class="table-scroll">
+                    <table class="table table-borderless align-middle mb-0">
+                        <tbody>
+                            <tr>
+                                <td class="text-muted">Maximum Eligible Loan</td>
+                                <td class="text-end fw-semibold">
+                                    <div class="num-scroll" tabindex="0" [(ngModel)]='maxLoanAmount'
+                                        (ngModelChange)="maxLoanAmount=$event" disabled>
+                                        {{maxLoanAmount}}
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr style="border-top: 1px solid lightgray; border-bottom: 1px solid lightgray;">
+                                <td class="text-muted">Interest Rate</td>
+                                <td class="text-end fw-semibold">
+                                    <div class="num-scroll" tabindex="0" [(ngModel)]="interestRate" disabled>
+                                        {{interestRate}}
+                                    </div>
+                                </td>
+                            </tr>
+
+                           
+
+
+                            <tr>
+                                <td class="text-dark small py-3">Enter required loan amount</td>
+                                <td class="text-end loan-amount-input-w py-3">
+                                    <div class="input-group input-group-sm justify-content-end">
+                                        <span class="input-group-text">₹</span>
+                                        <input type="text" class="form-control form-control-sm text-end"
+                                            [(ngModel)]='loanAmount' [disabled]="maxLoanAmountCheckBox"
+                                            (blur)="loanAmount = $event;onChangeLoanAmount($event)"
+                                            (keyup)="loanAmount = validationService.numberwithDotOnly($event) == ''? '':parseInt(validationService.numberwithDotOnly($event))"
+                                            type="text" #loanAmountInput />
+
+                                    </div>
+                                    <div class="errColor">
+                                        {{loanAmountError}}
+                                    </div>
+
+                                </td>
+                            </tr>
+
+
+                        </tbody>
+                    </table>
+                </div>
+                <div class="captcha position-relative">
+                    <div class="text-end fw-semibold" style="margin-left: 20rem;margin-top: -0.4rem;">
+                        <label class="form-check-label text-muted-custom" for="loanCheck">
+                            Avail Full Amount
+                        </label>
+                        <input class="form-check-input ms-2" type="checkbox" id="loanCheck" style="border: 1px solid;"
+                            [(ngModel)]="maxLoanAmountCheckBox"
+                            (ngModelChange)='maxLoanAmountCheckBox?onChangeLoanAmount(maxLoanAmount, true):onChangeLoanAmount("",false)'>
+                    </div>
+                </div>
+
+
+                <!-- <div class="container d-flex align-items-baseline gap-2 p-2 justify-content-start mb-3"
+                    style="background-color: #E6F7FD; font-size: 12px; border-radius: 10px;">
+                    <img src="../../assets/images/exclaim.svg" class="w-10" />
+                    <p class="font-blue mb-0 text-uppercase">
+                        Your rate of Interest will be 8.5%
+                    </p>
+                </div> -->
+
+                <div
+                    style="background-color: #E6F7FD; font-size: 12px; border-radius: 10px; padding-bottom: 1rem; margin-bottom: 1rem;margin-top: 10px;">
+                    <div class="container d-flex align-items-baseline gap-2 p-2 justify-content-start">
+                        <img src="assets/images/exclaim.svg" class="w-10" />
+                        <p class="font-blue mb-0 text-uppercase">
+                            Pre-requisites to Loan Application:
+                        </p>
+                    </div>
+
+                    <ul class="font-blue mb-0 text m-3">
+                        <li>Your Valid Bank Account Details. Incase of Joint account, you should be the
+                            primary account holder</li>
+                        <li>Copy of Bank Statement / Pass book with recent transaction OR pre-printed,
+                            cancelled cheque leaf.
+                            <span class="text-info">Any other document will not qualify as bank
+                                proof.</span>
+                        </li>
+                        <li>
+                            Your Aadhar Card and Linked Mobile number for E-signing
+                        </li>
+                        <li>
+                            Mobile and Email for person witnessing
+                        </li>
+                        <li>
+                            Request initiated will be valid for 24 hours afterwards it will be
+                            auto-cancelled
+                        </li>
+                        <li>
+                            Policy loan through Smart Care is allowed only for DEMAT policies. For other
+                            you may apporach SBI LIfe office.
+                        </li>
+                    </ul>
+                </div>
+
+                <button type="button" class="btn sbi-btn btn-lg w-100"
+                   (click)="onClickOfLoanDetails()">Proceed</button>
+            </div>
+
+        </div>
+
+    </div>
+</div>

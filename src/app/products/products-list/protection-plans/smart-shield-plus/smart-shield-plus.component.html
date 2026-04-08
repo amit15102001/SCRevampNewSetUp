@@ -1,0 +1,522 @@
+<form class="PremiumCalculatorWrapper mt-3" [formGroup]="smartShiledPlusForm">
+    <div class="animate__animated animate__zoomIn" id="divStaffDiscount">
+        <div class="Box White-shadowBox1 mb-3">
+            <div class="he">Staff Discount</div>
+            <div class="form-group radiogrup w-75">
+                <label class="radiolabel ex">
+                    <input type="radio" id="yes1" formControlName="staffDiscount" value="true" />
+                    <span class="checkmark shadow"></span>Yes</label>
+                <label class="radiolabel ex float-end">
+                    <input type="radio" id="no1" formControlName="staffDiscount" value="false" />
+                    <span class="checkmark shadow"></span>No</label>
+            </div>
+        </div>
+    </div>
+
+    <div class="animate__animated animate__zoomIn">
+        <div class="Box White-shadowBox1 mb-3">
+            <div class="he">Gender</div>
+            <div class="form-group radiogrup">
+                <label class="radiolabel">
+                    <input type="radio" id="male" formControlName="gender" value="Male" />
+                    <span class="checkmark shadow"></span>Male</label>
+
+                <label class="radiolabel">
+                    <input type="radio" id="female" formControlName="gender" value="Female" />
+                    <span class="checkmark shadow"></span>Female</label>
+
+                <label class="radiolabel">
+                    <input type="radio" id="transgender" formControlName="gender" value="Third Gender" />
+                    <span class="checkmark shadow"></span>Third Gender</label>
+            </div>
+
+            <div class="errColor" id="genderErrId"></div>
+        </div>
+    </div>
+
+    <div class="animate__animated animate__zoomIn">
+        <div class="Box White-shadowBox1 mb-3">
+            <div class="he">Date of Birth</div>
+            <div class="form-group">
+                <app-date-input [label]="''" [name]="'dob'" [isFormControl]="true" [formGroup]="smartShiledPlusForm"
+                    [control]="smartShiledPlusForm.controls.dob" [datePlaceHolder]="'DD/MM/YYYY'"
+                    [blurdatePlaceHolder]="'DD/MM/YYYY'" [maxDate]="moment()"></app-date-input>
+            </div>
+            <div class="errColor" *ngIf="smartShiledPlusForm.controls.dob.touched">
+                <div class="errColor" *ngIf="
+                smartShiledPlusForm.controls.dob.hasError('required') ||
+                smartShiledPlusForm.controls.dob.hasError('dobErr')
+              ">
+                    Age should be between
+                    {{ minAgeLimit }} and
+                    {{ maxAgeLimit }}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="animate__animated animate__zoomIn">
+        <div class="Box White-shadowBox1 mb-3">
+            <div class="he">Age</div>
+            <div class="form-group">
+                <input [type]="'text'" placeholder="Age" id="age" class="form-control input" [disabled]="true"
+                    value="{{ age }}" />
+            </div>
+        </div>
+    </div>
+    <div class="animate__animated animate__zoomIn">
+        <div class="justify-content-center d-inline-block w-100">
+            <div class="col6 exmar">
+                <div class="Box White-shadowBox1 mb-3">
+                    <div class="he">Smoker Status</div>
+                    <div class="form-group radiogrup w-75">
+                        <label class="radiolabel ex">
+                            <input type="radio" id="true" formControlName="isSmoker" value="Smoker" />
+                            <span class="checkmark shadow"></span>
+                            Yes</label>
+                        <label class="radiolabel ex float-end">
+                            <input type="radio" id="false" formControlName="isSmoker" value="Non-Smoker" />
+                            <span class="checkmark shadow"></span>No</label>
+                    </div>
+                    <div class="errColor" id="smokerErrId"></div>
+                </div>
+            </div>
+
+            <div class="col6">
+                <div class="Box White-shadowBox1 mb-3">
+                    <div class="he">Better Half Benefits</div>
+                    <div class="form-group radiogrup w-75">
+                        <label class="radiolabel ex">
+                            <input type="radio" id="yes1" formControlName="BHB" value="true" />
+                            <span class="checkmark shadow"></span>
+                            Yes</label>
+                        <label class="radiolabel ex float-end">
+                            <input type="radio" id="no1" formControlName="BHB" value="false" />
+                            <span class="checkmark shadow"></span>No</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="betterHalfFields" *ngIf="smartShiledPlusForm.value.BHB == 'true'">
+        <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+                <div class="he">Spouse Gender</div>
+                <div class="form-group radiogrup">
+                    <label class="radiolabel">
+                        <input type="radio" id="spouse_male" formControlName="spouseGender" value="Male" />
+
+                        <span class="checkmark shadow"></span>Male</label>
+                    <label class="radiolabel">
+                        <input type="radio" id="spouse_female" formControlName="spouseGender" value="Female" />
+                        <span class="checkmark shadow"></span>Female</label>
+
+                    <label class="radiolabel">
+                        <input type="radio" id="spouse_transgender" formControlName="spouseGender"
+                            value="Third Gender" />
+                        <span class="checkmark shadow"></span>Third Gender</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+                <div class="he">Spouse DOB</div>
+                <div class="form-group">
+                    <app-date-input [label]="''" [name]="'spouseDOB'" [isFormControl]="true"
+                        [formGroup]="smartShiledPlusForm" [control]="smartShiledPlusForm.controls.spouseDOB"
+                        [datePlaceHolder]="'DD/MM/YYYY'" [blurdatePlaceHolder]="'DD/MM/YYYY'"
+                        [maxDate]="moment()"></app-date-input>
+                </div>
+                <div *ngIf="smartShiledPlusForm.controls.spouseDOB.dirty">
+                    <div class="errColor" *ngIf="smartShiledPlusForm.controls.spouseDOB.hasError('ageDiffErr')">
+                        The age difference between life assured and spouse should be less
+                        than or equal to 10 years
+                    </div>
+                    <div class="errColor" *ngIf="
+                smartShiledPlusForm.controls.spouseDOB.hasError('required') ||
+                smartShiledPlusForm.controls.spouseDOB.hasError('spouseDOBErr')
+              ">
+                        Minimum Age should be 18 yrs and Maximum Age should be
+                        {{ maxSpouseAge }}
+                        yrs For Spouse
+                    </div>
+                    <!-- <div class="errColor" *ngIf="
+                    smartShiledPlusForm.controls.spouseDOB.hasError('required') ||
+                    smartShiledPlusForm.controls.spouseDOB.hasError('spouseagereduce')
+                  ">
+                        Reduce Policy Term to avail Better Half Benefit
+                    </div> -->
+                </div>
+            </div>
+        </div>
+
+        <!-- <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+                <div class="he">Spouse Smoker Status</div>
+                <div class="form-group radiogrup w-75">
+                    <label class="radiolabel ex">
+                        <input type="radio" id="spouse_yes2" formControlName="isSpouseSmoker" value="Smoker" />
+                        <span class="checkmark shadow"></span>
+                        Yes</label>
+                    <label class="radiolabel ex float-end">
+                        <input type="radio" id="spouse_no2" formControlName="isSpouseSmoker" value="Non-Smoker" />
+                        <span class="checkmark shadow"></span>No</label>
+                </div>
+                <div class="errColor" id="smokerErrId"></div>
+            </div>
+        </div> -->
+    </div>
+
+    <div class="animate__animated animate__zoomIn">
+        <div class="Box White-shadowBox1 mb-3">
+            <div class="he">Plan</div>
+            <div class="form-group">
+                <select class="form-control select defult" formControlName="plan" required>
+                    <option value="">Select</option>
+                    <option value="{{ item }}" *ngFor="let item of planList">
+                        {{ item }}
+                    </option>
+                </select>
+            </div>
+            <div class="errColor" *ngIf="
+            smartShiledPlusForm.controls.plan.touched &&
+            smartShiledPlusForm.controls.plan.hasError('required')
+          ">
+                Please select plan
+            </div>
+        </div>
+    </div>
+
+    <div class="animate__animated animate__zoomIn">
+        <div class="Box White-shadowBox1 mb-3">
+            <div style="width: 100%; display: inline-block">
+                <div class="he">Whole life/Other than whole life</div>
+                <div class="form-group">
+                    <select class="form-control select defult" formControlName="wholeLifeOption" required>
+                        <option value="">Select</option>
+                        <option value="{{ item }}" *ngFor="let item of wholeLifeOptionList">
+                            {{ item }}
+                        </option>
+                    </select>
+                </div>
+                <div class="errColor" *ngIf="
+              smartShiledPlusForm.controls.wholeLifeOption.touched &&
+              smartShiledPlusForm.controls.wholeLifeOption.hasError('required')
+            ">
+                    Please select whole life option
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="animate__animated animate__zoomIn">
+        <div class="Box White-shadowBox1 mb-3">
+            <div style="width: 100%; display: inline-block">
+                <div class="he">Premium Payment Option</div>
+                <div class="form-group">
+                    <select class="form-control select defult" formControlName="PPO" required>
+                        <option value="">Select</option>
+                        <option value="{{ item }}" *ngFor="let item of PPOList">
+                            {{ item }}
+                        </option>
+                    </select>
+                </div>
+                <div class="errColor" *ngIf="
+              smartShiledPlusForm.controls.PPO.touched &&
+              smartShiledPlusForm.controls.PPO.hasError('required')
+            ">
+                    Please select Premium Payment Option
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="animate__animated animate__zoomIn" id="premium_frequency_div" *ngIf="
+        smartShiledPlusForm.value.PPO == 'Regular' ||
+        smartShiledPlusForm.value.PPO == 'LPPT'
+      ">
+        <div class="Box White-shadowBox1 mb-3">
+            <div style="width: 100%; display: inline-block">
+                <div class="he">Premium Frequency</div>
+                <div class="form-group">
+                    <select class="form-control select defult" formControlName="premiumFrequency">
+                        <option value="">Select</option>
+                        <option value="{{ item }}" *ngFor="let item of premiumFrequencyList">
+                            {{ item }}
+                        </option>
+                    </select>
+                </div>
+                <div class="errColor" *ngIf="
+              smartShiledPlusForm.controls.premiumFrequency.touched &&
+              smartShiledPlusForm.controls.premiumFrequency.hasError('required')
+            ">
+                    Please select Premium Frequency
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="animate__animated animate__zoomIn">
+        <div class="Box White-shadowBox1 mb-3">
+            <div style="width: 100%; display: inline-block">
+                <div class="he">Policy Term</div>
+                <div class="form-group">
+                    <select class="form-control select defult" formControlName="policyTerm" required>
+                        <option value="">Select</option>
+                        <option *ngFor="let item of policyTermList">
+                            {{ item }}
+                        </option>
+                    </select>
+                </div>
+                <div class="errColor" *ngIf="smartShiledPlusForm.errors?.['policyTermErr']">
+                    Please enter Policy Term between {{ minPTLimit }} and
+                    {{ maxPTLimit }}
+                </div>
+                <div class="errColor" *ngIf="smartShiledPlusForm.errors?.['maturityErr']">
+                    Maturity age should not be greater than {{ maxMaturity }}
+                </div>
+                <!-- <div class="errColor" *ngIf="
+                    smartShiledPlusForm.controls.spouseDOB.hasError('required') ||
+                    smartShiledPlusForm.controls.spouseDOB.hasError('spouseagereduce')
+                  ">
+                    Reduce Policy Term to avail Better Half Benefit
+                </div> -->
+                <!-- <div class="errColor" *ngIf="smartShiledPlusForm.errors?.['spouseagereduceerre']">
+                    Reduce Policy Term to avail Better Half Benefit
+                </div> -->
+            </div>
+        </div>
+    </div>
+
+    <div class="animate__animated animate__zoomIn" id="premiumPaymentTermDiv"
+        *ngIf="smartShiledPlusForm.value.PPO == 'LPPT'">
+        <div class="Box White-shadowBox1 mb-3">
+            <div class="he">Premium Payment Term</div>
+            <div class="form-group">
+                <select class="form-control select defult" formControlName="PPT">
+                    <option value="">Select</option>
+                    <option value="{{ item }}" *ngFor="let item of premiumPaymentTermList">
+                        {{ item }}
+                    </option>
+                </select>
+            </div>
+            <div class="errColor" *ngIf="
+            smartShiledPlusForm.controls.PPT.touched &&
+            smartShiledPlusForm.controls.PPT.hasError('required')
+          ">
+                Please select Premium Payment Term
+            </div>
+        </div>
+    </div>
+
+    <div class="animate__animated animate__zoomIn">
+        <div class="Box White-shadowBox1 mb-3">
+            <div class="he">Sum Assured*</div>
+            <div class="Term sumas">
+                <input type="text" class="input SumAssuredAmount ComaSep NumberOnly" formControlName="sumAssuredText"
+                    #val (blur)="minmax(val.value)" style="width: 137px" value="{{ OnlyNumber }}" />
+            </div>
+            <div class="Slider annPremiumSlider">
+                <!-- Slider annPremiumSlider ui-slider ui-corner-all ui-slider-horizontal ui-widget ui-widget-content ui-slider-pips ui-slider-float -->
+                <input
+                    class="Slider annPremiumSlider ui-slider ui-corner-all ui-slider-horizontal ui-widget ui-widget-content ui-slider-pips ui-slider-float"
+                    formControlName="sumAssured" value="{{ sum }}" style="width: 100%" type="range"
+                    min="{{ minSALimit }}" step="100000" max="{{ maxSALimit }}" #val1 (input)="showText(val1.value)" />
+
+                <app-slider-range [minSALimit]="minSALimit" [maxSALimit]="maxSALimit"></app-slider-range>
+            </div>
+            <div class="errColor" id="sumAssuredErrId" *ngIf="
+            smartShiledPlusForm.controls.sumAssuredText?.hasError('multipleErr') &&
+            (smartShiledPlusForm.controls.sumAssuredText?.dirty ||
+              smartShiledPlusForm.controls.sumAssured.dirty)
+          ">
+                Sum Assured should be multiple of 1,00,000
+            </div>
+            <!-- <div class="errColor" id="sumAssuredErrId" *ngIf="
+            maxSmokerSALimit &&
+            (smartShiledPlusForm.controls.sumAssuredText?.dirty ||
+              smartShiledPlusForm.controls.sumAssured.dirty)
+          ">
+                Sum Assured should not be greater thannn {{ smokerMaxSumAssured }}
+            </div> -->
+            <div class="errColor" id="sumAssuredErrId" *ngIf="
+            smartShiledPlusForm.controls.sumAssuredText?.hasError('invalidInput') &&
+            (smartShiledPlusForm.controls.sumAssuredText?.dirty ||
+              smartShiledPlusForm.controls.sumAssured.dirty)
+          ">
+                Please enter valid Sum Assured.
+            </div>
+
+            <div class="errColor" id="sumAssuredErrId" *ngIf="
+                        smartShiledPlusForm.controls.sumAssuredText?.hasError('minSAErr') &&
+                        (smartShiledPlusForm.controls.sumAssuredText?.dirty ||
+                          smartShiledPlusForm.controls.sumAssured.dirty)
+                      ">
+                Sum assured should be greater than or equal to
+                {{ minSALimit }}
+            </div>
+
+            <!-- <div class="errColor" id="sumAssuredErrId" *ngIf="
+            smartShiledPlusForm?.errors?.['maxSAErr'] &&
+            (smartShiledPlusForm.controls.sumAssuredText?.dirty ||
+              smartShiledPlusForm.controls.sumAssured.dirty)
+          ">
+                Sum assured should not be greater thann
+                {{ smokerMaxSumAssured }}
+            </div> -->
+            <div class="errColor" id="sumAssuredErrId"
+                *ngIf="maxSmokerSALimit && smartShiledPlusForm.controls.sumAssuredText?.hasError('maxSAErr') &&
+                               (smartShiledPlusForm.controls.sumAssuredText?.dirty || smartShiledPlusForm.controls.sumAssured?.dirty)">
+                Sum Assured should not be greater than {{ smokerMaxSumAssured }}
+            </div>
+        </div>
+    </div>
+    <!-- <div class="animate__animated animate__zoomIn">
+        <div class="Box White-shadowBox1 mb-3">
+            <div class="he">Death Benefits Payment Mode</div>
+            <div class="form-group">
+                <select class="form-control select defult" formControlName="deathBenPayMode" style="width: 100%">
+                    <option value="">Select</option>
+                    <option value="{{ item }}" *ngFor="let item of deathBenifitPaymentList">
+                        {{ item }}
+                    </option>
+                </select>
+            </div>
+            <div class="errColor" *ngIf="
+            smartShiledPlusForm.controls.deathBenPayMode.touched &&
+            smartShiledPlusForm.controls.deathBenPayMode.hasError('required')
+          ">
+                Please select Death Benefit Payment Mode
+            </div>
+        </div>
+    </div> -->
+
+    <h4 style="padding-bottom: 10px">
+        SBI Life – Accident Benefit Rider (UIN : 111B041V01)
+    </h4>
+    <div class="animate__animated animate__zoomIn" id="isToADBShowRider">
+        <div class="Box White-shadowBox1 mb-3">
+            <div class="form-group-checkbox">
+                <div class="checkboxWrap">
+                    <input type="checkbox" class="checkbox" formControlName="isADB" id="isADB" />
+                    <label for="isADB">
+                        <div class="check"></div>
+                        SBI Life - Accidental Death Benefit
+                    </label>
+                </div>
+            </div>
+            <br />
+            <div class="col6 exmar adbRiderChecked" style="width: 40%" *ngIf="smartShiledPlusForm.value.isADB">
+                <div class="he">Term For ADB</div>
+                <div class="form-group">
+                    <select class="form-control select defult" formControlName="adbRiderTerm" style="width: 100%">
+                        <option value="">Select</option>
+                        <option value="{{ item }}" *ngFor="let item of riderTermList">
+                            {{ item }}
+                        </option>
+                    </select>
+                    <div class="errColor" *ngIf="
+                smartShiledPlusForm.controls.adbRiderTerm?.hasError(
+                  'riderMaturityError'
+                ) && smartShiledPlusForm.controls.adbRiderTerm?.touched
+              ">
+                        ADB not allowed. May reduce base policy term as max ADB is 75 years.
+                    </div>
+                </div>
+            </div>
+            <div class="col6 adbRiderChecked" style="width: 56%" *ngIf="smartShiledPlusForm.value.isADB">
+                <div class="form-group">
+                    <div class="he">ADB Sum Assured</div>
+                    <input type="number" formControlName="adbSumAssured" class="form-control input"
+                        title="Only numbers allowed" />
+                    <div *ngIf="smartShiledPlusForm.controls.adbSumAssured.touched">
+                        <div class="errColor" *ngIf="
+                  smartShiledPlusForm.controls.adbSumAssured.hasError('ADBSAErr')
+                ">
+                            Enter Sum assured for Accidental Death Benefit between
+                            {{ minRiderSALimit }}
+                            and
+                            {{ maxADBRiderSALimit }}
+                        </div>
+                        <div class="errColor" *ngIf="
+                  smartShiledPlusForm.controls.adbSumAssured.hasError(
+                    'ADBSAMultipleErr'
+                  )
+                ">
+                            Sum assured should be multiple of 1000
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="animate__animated animate__zoomIn" id="isToShowATPDBRider">
+        <div class="Box White-shadowBox1 mb-3">
+            <div class="form-group-checkbox">
+                <div class="checkboxWrap">
+                    <input type="checkbox" class="checkbox" formControlName="isATPDB" id="isATPDB" />
+                    <label for="isATPDB">
+                        <div class="check"></div>
+                        SBI Life - Accidental Partial Permanent Disability Benefit
+                    </label>
+                </div>
+            </div>
+            <br />
+            <div class="col6 exmar atpdbRiderChecked" style="width: 40%" *ngIf="smartShiledPlusForm.value.isATPDB">
+                <div class="he">Term For APPD</div>
+                <div class="form-group">
+                    <select class="form-control select defult" formControlName="atpdbRiderTerm" style="width: 100%">
+                        <option value="">Select</option>
+                        <option value="{{ item }}" *ngFor="let item of riderTermList">
+                            {{ item }}
+                        </option>
+                    </select>
+                    <div class="errColor" *ngIf="
+                smartShiledPlusForm.controls.atpdbRiderTerm?.hasError(
+                  'riderMaturityError'
+                ) && smartShiledPlusForm.controls.atpdbRiderTerm?.touched
+              ">
+                        APPD not allowed. May reduce base policy term as max APPD is 75
+                        years.
+                    </div>
+                </div>
+            </div>
+            <div class="col6 atpdbRiderChecked" style="width: 56%" *ngIf="smartShiledPlusForm.value.isATPDB">
+                <div class="form-group">
+                    <div class="he">APPD Sum Assured</div>
+                    <input type="number" formControlName="atpdbSumAssured" class="form-control input"
+                        title="Only numbers allowed" />
+                    <div *ngIf="smartShiledPlusForm.controls.atpdbSumAssured.touched">
+                        <div class="errColor" *ngIf="
+                  smartShiledPlusForm.controls.atpdbSumAssured.hasError('ATPDBSAErr')
+                ">
+                            Enter Sum assured for Accidental Partial Permenent Disability
+                            Benefit between
+                            {{ minRiderSALimit }}
+                            and
+                            {{ maxAPPDRiderSALimit }}
+                        </div>
+                        <div class="errColor" *ngIf="
+                  smartShiledPlusForm.controls.atpdbSumAssured.hasError('APPDErr')
+                ">
+                            Sum assured for Accidental Partial Permenent Disability Benefit
+                            Rider should not be greater than Basic sumAssured
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row errColor" id="maturityAgeErrId"></div>
+    <div class="errColor" *ngIf="
+        smartShiledPlusForm.errors?.['ATPDBSAMultipleErr'] &&
+        smartShiledPlusForm.controls.atpdbSumAssured.dirty
+      ">
+        Sum assured should be multiple of 1000
+    </div>
+    <div class="row" style="justify-content: center">
+        <a class="btn-default-w arrow" onclick="window.history.go(-1); return false;">Back</a>
+        <a class="btn-default arrow" value="Submit" (click)="validateForm()">Proceed</a>
+    </div>
+</form>

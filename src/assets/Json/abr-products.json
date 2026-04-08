@@ -1,0 +1,36 @@
+{
+    "Product_Code": [
+        "2X-04",
+        "2K-06",
+        "3D-02",
+        "3F-02",
+        "2Z-02",
+        "2N-02",
+        "3K-01",
+        "3N-01",
+        "3G-01",
+        "3W-01",
+        "3M-01"
+    ],
+    "Date_Diff":{
+        "minDate":0,
+        "maxDate":60,
+        "DueDate":90
+    },
+    
+    "TRAD_Product": [
+        "Smart Platina Assure - V06",
+        "Smart Platina Plus - V04",
+        "Smart Shield Premier - V01",
+        "eShield Next - V02",
+        "Smart swadhan Neo - V01",
+        "Smart Swadhan Supreme - V02",
+        "Saral Swadhan Supreme - V02",
+        "Smart Platina Supreme - V01",
+        "Smart Lifetime Saver - V02"
+    ],
+    "ULIP_Product": [
+        "Smart Fortune Builder- V01",
+        "Smart Privilege Plus - V01"
+    ]
+}

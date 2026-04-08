@@ -1,0 +1,124 @@
+<div class="he">{{ label }}</div>
+@if (isFormControl) {
+  <form [formGroup]="formGroup">
+    <div class="date-input-container">
+      <img class="calendar-icon" src="assets/images/Calender-01.svg" (click)="showDatePicker()" />
+      <input id="dob" inputmode="numeric" [formControl]="control" formControlName="{{ name }}" name="{{ name }}"
+        class="date-input " [class.no-border]="noBorder == true" placeholder="{{ datePlaceHolder }}"
+        (blur)="onBlurPlaceHolderData()" (focus)="this.datePlaceHolder = 'DD/MM/YYYY'" (keyup)="formatDates($event)"
+        [max]="maxDate" maxlength="10" autocomplete="off" [type]="type" (keypress)="onDateKeyPress($event)"
+        (paste)="onDatePaste($event)" [readOnly]="isDisabled" />
+        <!-- <input
+        class="date-input"
+        [formControl]="control"
+        [placeholder]="datePlaceHolder"
+        (focus)="datePlaceHolder='DD/MM/YYYY'"
+        (blur)="onBlurPlaceHolderData()"
+        (keyup)="formatDates($event)"
+        maxlength="10"
+        autocomplete="off"
+        type="text"
+        /> -->
+      </div>
+      <!-- <div class="form-group">
+      <i class="icon" (click)="showDatePicker()">
+        <img src="../../../assets/images/Calender-01.svg" alt="" />
+      </i>
+      <input
+        id="dob"
+        inputmode="numeric"
+        [formControl]="control"
+        formControlName="{{ name }}"
+        name="{{ name }}"
+        class="form-control input date"
+        style="line-height: 2.5; font-size: 14px !important"
+        placeholder="{{ datePlaceHolder }}"
+        (blur)="onBlurPlaceHolderData()"
+        (focus)="this.datePlaceHolder = 'DD/MM/YYYY'"
+        (keyup)="formatDates($event)"
+        max="{{ moment().format('YYYY-MM-DD') }}"
+        maxlength="10"
+        autocomplete="off"
+        [type]="type"
+        [readOnly]="isDisabled"
+        />
+        <div class="errColor">{{ dobErrMsg }}</div>
+      </div> -->
+    </form>
+  } @else {
+    <div class="date-input-container">
+      <img class="calendar-icon" src="../../../assets/images/Calender-01.svg" (click)="showDatePicker()" />
+      <input id="dob" inputmode="numeric" [(ngModel)]="dob" name="dob" class="date-input"
+        [class.no-border]="name == 'loginDOB'" placeholder="{{ datePlaceHolder }}" (blur)="onBlurPlaceHolderData()"
+        (focus)="this.datePlaceHolder = 'DD/MM/YYYY'" (keyup)="formatDates($event)" [max]="maxDate" maxlength="10"
+        autocomplete="off" [type]="type" (keypress)="onDateKeyPress($event)" (paste)="onDatePaste($event)"
+        [readOnly]="isDisabled" />
+        <!-- <input
+        id="dob"
+        name="dob"
+        inputmode="numeric"
+        [(ngModel)]="dob"
+        class="date-input"
+        [class.no-border]="name == 'loginDOB'"
+        placeholder="DD/MM/YYYY"
+        (keyup)="formatDates($event)"
+        maxlength="10"
+        autocomplete="off"
+        /> -->
+        <!-- <input
+        class="date-input"
+        [formControl]="control"
+        [placeholder]="datePlaceHolder"
+        (focus)="datePlaceHolder='DD/MM/YYYY'"
+        (blur)="onBlurPlaceHolderData()"
+        (keyup)="formatDates($event)"
+        maxlength="10"
+        autocomplete="off"
+        type="text"
+        /> -->
+      </div>
+      @if (control?.touched && control?.invalid) {
+        <div class="text-danger small mt-1">
+          @if (control?.hasError('required')) {
+            <div>Date of birth is required.</div>
+          }
+          @if (control?.hasError('invalidFormat')) {
+            <div>Please enter a valid date (dd/mm/yyyy).</div>
+          }
+          <!-- <div *ngIf="control?.hasError('invalidRange')">
+          Year must be between 1940 and {{ today | date:'yyyy' }}.
+        </div> -->
+      </div>
+    }
+    <!-- <div class="form-group">
+    <i class="icon" (click)="showDatePicker()">
+      <img src="assets/Images/Calender-01.svg" alt="" />
+    </i>
+    <input
+      id="dob"
+      name="dob"
+      inputmode="numeric"
+      [(ngModel)]="dob"
+      class="form-control input date"
+      style="line-height: 2.5; font-size: 14px !important"
+      placeholder="DD/MM/YYYY"
+      (keyup)="formatDates($event)"
+      maxlength="10"
+      autocomplete="off"
+      />
+      <div class="errColor">{{ dobErrMsg }}</div>
+    </div> -->
+  }
+
+
+  <div class="form-group" id="pinDivId" hidden>
+    <mat-datepicker-toggle color="primary" matPrefix class="icon" [for]="picker"><mat-icon matDatepickerToggleIcon><img
+      src="assets/images/Calender-01.svg" style="width: 30px; height: 30px" alt="" />
+    </mat-icon>
+  </mat-datepicker-toggle>
+  <mat-datepicker touchUi #picker startView="multi-year" [startAt]="startDate"></mat-datepicker>
+  <input matInput matTooltip="Enter Date of Birth" matTooltipPosition="above" matTooltipShowOn="touch hover"
+    [matDatepicker]="picker" [max]="maxDate" id="datepicker1" name="dobcalender" [(ngModel)]="dobcalender" size="10"
+    maxlength="10" (keyup)="formatDates($event)" (ngModelChange)="assignDate()" class="form-control input date"
+    placeholder="Date of Birth" max="{{ moment().format('YYYY-MM-DD') }}" readonly />
+  </div>

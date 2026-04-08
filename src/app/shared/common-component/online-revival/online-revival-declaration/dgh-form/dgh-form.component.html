@@ -1,0 +1,2317 @@
+<app-display-pop-up></app-display-pop-up>
+<form [formGroup]="dghForm" (ngSubmit)="onSubmit()" class="premium_calculator">
+  <div class="desktop-box">
+    <div class="mobile-container">
+      <div class="container d-flex align-items-baseline justify-content-md-center gap-2 px-2 py-1 mt-3"
+        style="background-color: #E6F7FD; font-size: 12px;">
+        <img src="assets/images/exclaim.svg" class="w-10" />
+        <p class="font-blue mb-0 text-uppercase">
+          Revive your policy by paying the outstanding premium & continue to avail your policy benefits
+        </p>
+      </div>
+      <div class="tab-content mt-3">
+        <div class="tab-pane fade show active" id="pills-home" role="tabpanel" aria-labelledby="pills-home-tab">
+          <div class="date-box">
+            <div class="container">
+              <div class=" border-0">
+                <div class="d-flex justify-content-between align-items-start policy-header">
+                  <div class="d-flex flex-column align-items-start gap-2">
+                    <div class="badge bg-warning text-dark d-flex align-items-center gap-2 px-3 py-2 rounded-pill">
+                      <i class="bi bi-award-fill"></i> {{ selectedPolicy.policyType }}
+                    </div>
+                    <h5 class="mb-0" style="color:#2A2076"> {{ selectedPolicy.productName }}</h5>
+                    <div class="d-flex align-items-center gap-3 mt-md-0">
+                      <span class="text-muted small">POLICY NUMBER:
+                        <strong>{{ selectedPolicy.policyNumber }}</strong></span>
+                    </div>
+                  </div>
+                
+                  <span class="badge pill-bg px-3 py-2 rounded-pill">
+                    {{ selectedPolicy.status }}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="content mb-3">
+            <div class="container-border">
+              <div style="background-color: #E6F7FD;" class="text-center p-2 w-100 radius-top-lg">
+                <h6 style="color: #2A2076; font-size: 12px; font-weight: 400;" class="mb-0">
+                  PERSONAL DETAILS
+                </h6>
+              </div>
+              <div class="container pt-4 bg-white radius-bottom-lg pb-3">
+                <div class="row g-3">
+                  <!-- <div class="col-md-12 mb-2">
+                    <div class="mobile-input-wrapper mb-2">
+                      <div class="mobile-input-container position-relative">
+                        <div>
+                          <input type="text" class="mobile-input" formControlName="name" [readonly]="true"
+                            placeholder=" ">
+                          <label for="name" class="form-label">
+                            Name of the Life Assured<span class="text-danger">*</span>
+                          </label>
+
+                        </div>
+                      </div>
+                      <small class="text-danger" style="font-size: 12px;"
+                        *ngIf="dghFormControl.name.touched && dghFormControl.name.invalid">Please
+                        Enter Name of
+                        the
+                        Life Assured</small>
+                    </div>
+                  </div> -->
+
+                  <div class="mobile-input-wrapper mb-2">
+                    <div class="input-block">
+                      <div class="mobile-input-container position-relative">
+                        <small class="form-label-dob text-grey">
+                          Name of the Life Assured<span class="text-danger">*</span>
+                        </small>
+
+                        <input
+                          type="text"
+                          class="form-control form-control-md input-style"
+                          formControlName="name"
+                          readonly
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+
+                  <div class="col-md-12">
+                    <div class="mobile-input-wrapper mb-2">
+                      <div class="input-block">
+                        <div class="mobile-input-container position-relative">
+                          <small for="dob" class="form-label-dob text-grey">Date of
+                            Birth<span class="text-danger">*</span></small>
+                          <input class="form-control form-control-md input-style " type="date" id="dob"
+                            formControlName="dob">
+                        </div>
+                        <small class="text-danger" style="font-size: 12px;"
+                          *ngIf="dghFormControl.dob.touched && dghFormControl.dob.invalid">
+                          Please Enter
+                          Life
+                          Assured DOB</small>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-12">
+  <div class="mobile-input-wrapper mb-2">
+    <div class="input-block">
+      <div class="mobile-input-container position-relative">
+        <small class="form-label-dob text-grey">
+          Age <span class="text-danger">*</span>
+        </small>
+
+        <input
+          class="form-control form-control-md input-style"
+          formControlName="age"
+          readonly
+        />
+      </div>
+    </div>
+  </div>
+</div>
+
+
+                  <!-- <div class="d-flex flex-column align-items-start justify-content-start">
+
+                    <label class="form-label-gender small text-muted mb-2" style="font-size: 13px;">Gender<span
+                        class="text-danger">*</span></label>
+
+                    <div class="btn-group gap-2 w-100" role="group">
+                      <select readonly id="gender_{{ isLifeAssured }}" name="gender" formControlName="gender"
+                        class="form-control select defult">
+                        <option value="">Select Gender</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                      </select>
+                    </div>
+                  </div> -->
+
+                  <div class="mobile-input-wrapper mb-2">
+  <div class="input-block">
+    <div class="mobile-input-container position-relative ">
+      <small class="form-label-dob text-grey">
+        Gender<span class="text-danger">*</span>
+      </small>
+
+     <input
+  type="text"
+  class="form-control form-control-md input-style disabledClass"
+  [value]="dghFormControl.gender.value | titlecase"
+  readonly
+/>
+    </div>
+  </div>
+</div>
+
+
+                  <div class="col-md-12 select-box">
+                    <div class="mobile-input-wrapper mb-2">
+
+                      <div class="input-block">
+
+                        <div class="mobile-input-container">
+
+                          <select id="select-one" class="mobile-input form-select" required
+                            formControlName="occupation">
+
+                            <option *ngFor="let occupation of dghData.occupationList" value="{{ occupation.value }}">
+                              {{ occupation.title }}
+                            </option>
+                          </select>
+                          <label for="select-one" class="form-label-select">Occupation<span
+                              class="text-danger">*</span></label>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-md-12 select-box">
+                    <div class="mobile-input-wrapper mb-2">
+
+                      <div class="input-block">
+
+                        <div class="mobile-input-container">
+                          <select id="select-two" class="mobile-input form-select" required
+                            formControlName="residenceStatus">
+
+                            <option *ngFor="let residence of dghData.residenceList" value="{{ residence.value }}">
+                              {{ residence.title }}
+                            </option>
+                          </select>
+                          <label for="select-two" class="form-label-select">Residence
+                            Status<span class="text-danger">*</span></label>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-md-12 select-box">
+                    <div class="mobile-input-wrapper mb-2">
+
+                      <div class="input-block">
+                        <div class="mobile-input-container">
+                          <select id="select-three" class="mobile-input form-select" required
+                            formControlName="residenceCountry">
+
+                            <option value="">Select Country of Residence</option>
+                            <option *ngFor="let country of residenceCountryList" value="{{ country.value }}">
+                              {{ country.title }}
+                            </option>
+                          </select>
+                          <label for="select-three" class="form-label-select">Country of
+                            Residence<span class="text-danger">*</span></label>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="content mb-3">
+            <div class="container-border">
+              <div style="background-color: #E6F7FD;" class="text-center p-2 w-100 radius-top-lg">
+                <h6 style="color: #2A2076; font-size: 12px; font-weight: 400; text-transform: uppercase;" class="mb-0">
+                  communication details
+                </h6>
+              </div>
+              <div class="container pt-4 bg-white radius-bottom-lg mb-3">
+                <div class="row g-3">
+                  <!-- <div class="col-md-12 mb-2">
+                    <div class="mobile-input-wrapper mb-2">
+
+                      <div class="mobile-input-container">
+                        <div class="input-block">
+                          <input readonly type="number" id="mobileNo_{{ isLifeAssured }}" name="mobileNo"
+                            formControlName="mobileNo" class="form-control input" pattern="^[0-9]{10}$" minlength="10"
+                            maxlength="10" title="Only numeric characters are allowed"
+                            placeholder="Enter Mobile Number" />
+                          <label for="phone" class="form-label">
+                            Mobile<span class="text-danger">*</span>
+                          </label>
+                        </div>
+                      </div>
+                      <div
+                        *ngIf="dghFormControl.mobileNo.invalid && (dghFormControl.mobileNo.dirty || dghFormControl.mobileNo.touched)">
+                        <small class="text-danger" style="font-size: 12px;">Please enter valid
+                          phone number</small>
+                      </div>
+
+                    </div>
+                  </div> -->
+                  <div class="col-md-12 mb-2">
+                    <div class="mobile-input-wrapper mb-2">
+                      <div class="input-block">
+                        <div class="mobile-input-container position-relative">
+                          <small class="form-label-dob text-grey">
+                            Mobile<span class="text-danger">*</span>
+                          </small>
+
+                          <input
+                            type="number"
+                            formControlName="mobileNo"
+                            class="form-control form-control-md input-style disabledClass"
+                            readonly
+                          />
+                        </div>
+                      </div>
+
+                      <small
+                        class="text-danger"
+                        style="font-size: 12px;"
+                        *ngIf="dghFormControl.mobileNo.invalid && (dghFormControl.mobileNo.dirty || dghFormControl.mobileNo.touched)"
+                      >
+                        Please enter valid phone number
+                      </small>
+                    </div>
+                  </div>
+
+                  <!-- <div class="col-md-12 mb-2">
+                    <div class="mobile-input-wrapper mb-2">
+
+                      <div class="mobile-input-container">
+                        <div class="input-block">
+                          <input readonly type="text" id="emailId_{{ isLifeAssured }}" name="emailId"
+                            formControlName="emailId" class="form-control input disabledClass" />
+                          <label for="email" class="form-label">
+                            Email ID<span class="text-danger">*</span>
+                          </label>
+                        </div>
+                      </div>
+                    
+                    </div>
+                  </div> -->
+                                  <div class="col-md-12 mb-2">
+                  <div class="mobile-input-wrapper mb-2">
+                    <div class="input-block">
+                      <div class="mobile-input-container position-relative">
+                        <small class="form-label-dob text-grey">
+                          Email ID<span class="text-danger">*</span>
+                        </small>
+
+                        <input
+                          type="text"
+                          formControlName="emailId"
+                          class="form-control form-control-md input-style disabledClass"
+                          readonly
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:center;" class="content mb-3">
+            <div style="width:100%; max-width:640px; box-sizing:border-box;" class="container-border">
+              <div style="background-color: #E6F7FD;" class="text-center p-2 w-100 radius-top-lg">
+                <h6 style="color: #2A2076; font-size: 12px; font-weight: 400; text-transform: uppercase;" class="mb-0">
+                  Bank account details
+                </h6>
+              </div>
+
+              <div  class="container pt-4 bg-white radius-bottom-lg mb-3"
+     style="max-width:100%; padding-left:24px; padding-right:24px;">
+                <div class="row g-3">
+
+                
+                  <!-- <div class="col-md-12 mb-2">
+                    <div class="mobile-input-wrapper mb-2">
+                      <div class="mobile-input-container">
+                        <div class="input-block">
+                          <input type="text" class="mobile-input" id="bank" formControlName="bankAccountNo"
+                            placeholder=" " maxlength="12" (keyup)="
+                    dghFormControl.bankAccountNo.patchValue(
+                      validationService.numberOnly($event)
+                    )
+                  " />
+                          <label style="color:#6c757d;" for="bank" class="form-label">
+                            Bank account number<span class="text-danger">*</span>
+                          </label>
+                        </div>
+                      </div>
+
+                    
+                      <small class="text-danger" style="font-size: 12px;" *ngIf="dghFormControl.bankAccountNo.touched">
+                        <span *ngIf="dghFormControl.bankAccountNo.hasError('required')">
+                          Bank account number is required
+                        </span>
+                        <span *ngIf="dghFormControl.bankAccountNo.hasError('minlength')">
+                          Bank account number is too short
+                        </span>
+                        <span *ngIf="dghFormControl.bankAccountNo.hasError('maxlength')">
+                          Bank account number cannot exceed 18 digits
+                        </span>
+                        <span *ngIf="dghFormControl.bankAccountNo.hasError('accErr')">
+                          Please enter a valid bank account number
+                        </span>
+                      </small>
+
+                    </div>
+                  </div> -->
+                    <div class="col-md-12 mb-2">
+                    <div class="mobile-input-wrapper mb-2">
+                      <div class="input-block">
+                        <div class="mobile-input-container position-relative">
+                          <small class="form-label-dob text-grey">
+                            Bank account number<span class="text-danger">*</span>
+                          </small>
+
+                          <input
+                            type="text"
+                            class="form-control form-control-md input-style"
+                            formControlName="bankAccountNo"
+                            maxlength="18"
+                            (keyup)="
+                              dghFormControl.bankAccountNo.patchValue(
+                                validationService.numberOnly($event)
+                              )
+                            "
+                          />
+                        </div>
+                      </div>
+
+                      <small class="text-danger" style="font-size: 12px;"
+                        *ngIf="dghFormControl.bankAccountNo.touched">
+                        <span *ngIf="dghFormControl.bankAccountNo.hasError('required')">
+                          Bank account number is required
+                        </span>
+                        <span *ngIf="dghFormControl.bankAccountNo.hasError('minlength')">
+                          Bank account number is too short
+                        </span>
+                        <span *ngIf="dghFormControl.bankAccountNo.hasError('maxlength')">
+                          Bank account number cannot exceed 18 digits
+                        </span>
+                        <span *ngIf="dghFormControl.bankAccountNo.hasError('accErr')">
+                          Please enter a valid bank account number
+                        </span>
+                      </small>
+                    </div>
+                  </div>
+
+             
+                  <!-- <div class="col-md-12 mb-2">
+                    <div class="mobile-input-wrapper mb-2">
+                      <div class="mobile-input-container">
+                        <div class="input-block">
+                        
+                          <input type="text" class="mobile-input" formControlName="ifscCode" placeholder=" "
+                            maxlength="11" (keyup)="
+                        dghFormControl.ifscCode.patchValue(
+                        ifscService.validateIFSCCode($event)
+                        );
+                        dghFormControl.ifscCode.value?.length === 11 && validateIfsc()
+                    " />
+
+                          <label style="color:#6c757d;" class="form-label">
+                            IFSC<span class="text-danger">*</span>
+                          </label>
+                        </div>
+                      </div>
+
+                   
+                      <small class="text-danger" style="font-size: 12px;" *ngIf="
+                dghFormControl.ifscCode.touched &&
+                dghFormControl.ifscCode.hasError('invalidIfsc')
+              ">
+                        Please enter valid IFSC
+                      </small>
+                    </div>
+                  </div> -->
+                    <div class="col-md-12 mb-2">
+                <div class="mobile-input-wrapper mb-2">
+                  <div class="input-block">
+                    <div class="mobile-input-container position-relative">
+                      <small class="form-label-dob text-grey">
+                        IFSC<span class="text-danger">*</span>
+                      </small>
+
+                      <input
+                        type="text"
+                        class="form-control form-control-md input-style text-uppercase"
+                        formControlName="ifscCode"
+                        maxlength="11"
+                        (keyup)="
+                          dghFormControl.ifscCode.patchValue(
+                            ifscService.validateIFSCCode($event)
+                          );
+                          dghFormControl.ifscCode.value?.length === 11 && validateIfsc()
+                        "
+                      />
+                    </div>
+                  </div>
+
+                  <small class="text-danger" style="font-size: 12px;"
+                    *ngIf="
+                      dghFormControl.ifscCode.touched &&
+                      dghFormControl.ifscCode.hasError('invalidIfsc')
+                    ">
+                    Please enter valid IFSC
+                  </small>
+                </div>
+              </div>
+
+                 
+                  <div class="col-md-12" *ngIf="branchDetails?.isIFSCValid">
+                    <div class="mb-1">
+                      Bank Name -
+                      <b class="branchDetails">{{ branchDetails?.bn_NAME }}</b>
+                    </div>
+                    <div>
+                      Branch Name -
+                      <b class="branchDetails">{{ branchDetails?.br_NAME }}</b>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+          <div style="display:flex; justify-content:center;"  class="content mb-3">
+            <div  style="width:100%; max-width:640px; box-sizing:border-box;" class="container-border">
+
+              <!-- HEADER -->
+              <div style="background-color: #E6F7FD" class="text-center p-2 w-100 radius-top-lg">
+                <h6 style="
+          color: #2A2076;
+          font-size: 12px;
+          font-weight: 400;
+          text-transform: uppercase;
+        " class="mb-0">
+                  PHYSICAL DETAILS
+                </h6>
+              </div>
+
+              <!-- BODY -->
+              <div class="container pt-4 bg-white radius-bottom-lg mb-3"
+     style="max-width:100%; padding-left:24px; padding-right:24px;">
+                <div class="row g-3">
+
+                 
+                  <!-- <div class="col-md-12 mb-2">
+                    <div class="mobile-input-wrapper mb-2">
+                      <div class="mobile-input-container">
+                        <div class="input-block">
+                          <input type="text" id="height_{{ isLifeAssured }}" class="mobile-input"
+                            formControlName="height" placeholder=" " />
+                          <label style="color:#6c757d;" for="height_{{ isLifeAssured }}" class="form-label">
+                            Height (in cms)<span class="text-danger">*</span>
+                          </label>
+                        </div>
+                      </div>
+
+                 
+                      <small class="text-danger" *ngIf="
+                dghFormControl.height.invalid &&
+                (dghFormControl.height.dirty ||
+                  dghFormControl.height.touched)
+              ">
+                        <span *ngIf="dghFormControl.height.errors?.['required']">
+                          Please enter Height (in Cms)
+                        </span>
+                        <span *ngIf="dghFormControl.height.errors?.['min']">
+                          Minimum height is 132 (in Cms)
+                        </span>
+                      </small>
+                    </div>
+                  </div> -->
+                                      <div class="col-md-12 mb-2">
+                      <div class="mobile-input-wrapper mb-2">
+                        <div class="input-block">
+                          <div class="mobile-input-container position-relative">
+                            <small class="form-label-dob text-grey">
+                              Height (in cms)<span class="text-danger">*</span>
+                            </small>
+
+                            <input
+                              type="text"
+                              class="form-control form-control-md input-style"
+                              formControlName="height"
+                            />
+                          </div>
+                        </div>
+
+                        <!-- HEIGHT ERRORS -->
+                        <small class="text-danger" *ngIf="
+                          dghFormControl.height.invalid &&
+                          (dghFormControl.height.dirty || dghFormControl.height.touched)
+                        ">
+                          <span *ngIf="dghFormControl.height.errors?.['required']">
+                            Please enter Height (in Cms)
+                          </span>
+                          <!-- <span *ngIf="dghFormControl.height.errors?.['min']">
+                            Minimum height is 132 (in Cms)
+                          </span> -->
+                        </small>
+                        <small class="text-danger"
+                        *ngIf="dghFormControl.height.errors?.['pattern'] &&
+                              (dghFormControl.height.dirty || dghFormControl.height.touched)">
+                        Only numeric values are allowed
+                      </small>
+                      </div>
+                    </div>
+
+                  <!-- WEIGHT -->
+                  <!-- <div class="col-md-12 mb-2">
+                    <div class="mobile-input-wrapper mb-2">
+                      <div class="mobile-input-container">
+                        <div class="input-block">
+                          <input type="text" id="weight_{{ isLifeAssured }}" class="mobile-input"
+                            formControlName="weight" placeholder=" " />
+                          <label style="color:#6c757d;" for="weight_{{ isLifeAssured }}" class="form-label">
+                            Weight (in kgs)<span class="text-danger">*</span>
+                          </label>
+                        </div>
+                      </div>
+
+                      <small class="text-danger" *ngIf="
+                dghFormControl.weight.invalid &&
+                (dghFormControl.weight.dirty ||
+                  dghFormControl.weight.touched)
+              ">
+                        Please enter Weight (in Kgs)
+                      </small>
+                    </div>
+                  </div> -->
+                    <div class="col-md-12 mb-2">
+                  <div class="mobile-input-wrapper mb-2">
+                    <div class="input-block">
+                      <div class="mobile-input-container position-relative">
+                        <small class="form-label-dob text-grey">
+                          Weight (in kgs)<span class="text-danger">*</span>
+                        </small>
+
+                        <input
+                          type="text"
+                          class="form-control form-control-md input-style"
+                          formControlName="weight"
+                        />
+                      </div>
+                    </div>
+
+                    <!-- WEIGHT ERROR -->
+                    <small class="text-danger" *ngIf="
+                      dghFormControl.weight.invalid &&
+                      (dghFormControl.weight.dirty || dghFormControl.weight.touched)
+                    ">
+                      Please enter Weight (in Kgs)
+                    </small>
+
+                    <small class="text-danger"
+                      *ngIf="dghFormControl.weight.errors?.['pattern'] &&
+                            (dghFormControl.weight.dirty || dghFormControl.weight.touched)">
+                      Only numeric values are allowed
+                    </small>
+
+                  </div>
+                </div>
+
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- hidden -->
+
+          <div *ngIf="showNriSection" class="content mb-3">
+            <div class="container-border">
+
+              <div style="background-color: #E6F7FD;" class="text-center p-2 w-100 radius-top-lg">
+                <h6 style="color: #2A2076; font-size: 12px; font-weight: 400; text-transform: uppercase;" class="mb-0">
+                  NRI details
+                </h6>
+              </div>
+
+              <div class="container pt-4 bg-white radius-bottom-lg mb-3">
+                <div class="row g-3">
+
+                  <!-- 1 -->
+                  <div class="col-md-12 mb-2">
+                    <p class="fw-medium mb-2" style="font-size: 15px;">
+                      Please state your Nationality
+                    </p>
+                    <div class="mobile-input-wrapper mb-2">
+                      <div class="mobile-input-container">
+                        <div class="input-block">
+                          <input type="text" class="mobile-input" formControlName="nri_nationality"
+                            placeholder="Enter Nationality">
+                            
+                        </div>
+                       
+                      </div>
+                      <small class="text-danger"
+                            *ngIf="showGenericError('nri_nationality')">
+                            Please enter nationality
+                          </small>
+                    </div>
+                  </div>
+
+                  <!-- 2 -->
+                  <div class="col-md-12 mb-2">
+                    <p class="fw-medium mb-2" style="font-size: 15px;">
+                      Please state the country of your current residence
+                    </p>
+                    <div class="mobile-input-wrapper mb-2">
+                      <div class="mobile-input-container">
+                        <div class="input-block">
+                          <input type="text" class="mobile-input" formControlName="nri_currentResidence"
+                            placeholder="Enter country of current residence">
+                        </div>
+                      </div>
+                      <small class="text-danger"
+                            *ngIf="showGenericError('nri_currentResidence')">
+                            Please enter the name of the country for your current residence
+                          </small>
+                    </div>
+                  </div>
+
+                  <!-- 3 -->
+                  <div class="container p-3 border-box mb-2">
+                    <p style="font-size: 15px;">
+                      Date from which you have become the permanent resident of the country mentioned above (Point 2)
+                    </p>
+
+                    <div class="btn-group gap-3 mb-3" role="group">
+                      <input type="radio" class="btn-check" value="Yes" formControlName="nri_residence_country_duration"
+                        id="nriResYes">
+                      <label class="btn container-border px-4 form-btn-small" for="nriResYes">Yes</label>
+
+                      <input type="radio" class="btn-check" value="No" formControlName="nri_residence_country_duration"
+                        id="nriResNo">
+                      <label class="btn container-border px-4 form-btn-small" for="nriResNo">No</label>
+                    </div>
+
+                    <div class="col-12 col-md-6" *ngIf="dghFormControl.nri_residence_country_duration.value === 'Yes'">
+                      <div class="input-block">
+                        <div class="mt-2 col-sm-my-4 w-100">
+                          <div class="mobile-input-container col-md-12">
+                            <small class="form-label-date text-grey mt-2">
+                              Enter permanent residence date <span class="text-danger">*</span>
+                            </small>
+                            <input type="date" class="form-control form-control-md input-style" formControlName="dob1">
+                            
+                          </div>
+                        </div>
+                        <small class="text-danger"
+                            *ngIf="showGenericError('dob1')">
+                            Please enter permanent residence details
+                          </small>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 4 -->
+                  <div class="col-md-12 mb-4">
+                    <p class="fw-medium mb-2" style="font-size: 15px;">
+                      Please provide the residential address of your current residence located abroad
+                    </p>
+                    <div class="mobile-input-wrapper mb-2">
+                      <div class="mobile-input-container">
+                        <div class="input-block">
+                          <input type="text" class="mobile-input" formControlName="nri_currentResidence_addrss"
+                            placeholder="Enter address of current residence">
+                        </div>
+                      </div>
+                      <small class="text-danger"
+                            *ngIf="showGenericError('nri_currentResidence_addrss')">
+                            Please enter current residence details
+                          </small>
+                    </div>
+                  </div>
+
+                  <!-- 5 -->
+                  <div class="row mb-3">
+                    <p class="fw-medium mb-2" style="font-size: 15px;">
+                      Please provide the duration of your stay abroad
+                    </p>
+
+                    <div class="col-12 col-md-6 mb-3 mb-md-0">
+                      <div class="input-block">
+                        <div class="mt-2 col-sm-my-4 w-100">
+                          <div class="mobile-input-container col-md-12">
+                            <small class="form-label-date text-grey mt-2">
+                              From Date<span class="text-danger">*</span>
+                            </small>
+                            <input type="date" class="form-control form-control-md input-style" formControlName="dob1">
+                          </div>
+                          <small class="text-danger"
+                            *ngIf="showGenericError('dob1')">
+                            Please enter  date
+                          </small>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                      <div class="input-block">
+                        <div class="mt-2 col-sm-my-4 w-100">
+                          <div class="mobile-input-container col-md-12">
+                            <small class="form-label-date text-grey mt-2">
+                              To Date<span class="text-danger">*</span>
+                            </small>
+                            <input type="date" class="form-control form-control-md input-style" formControlName="dob4">
+                          </div>
+                          <small class="text-danger"
+                            *ngIf="showGenericError('dob4')">
+                            Please enter  date
+                          </small>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 6 -->
+                  <div class="col-md-12 mb-3">
+                    <p class="fw-medium mb-2" style="font-size: 15px;">
+                      Please provide the purpose of your stay abroad
+                    </p>
+                    <div class="mobile-input-wrapper mb-2">
+                      <div class="mobile-input-container">
+                        <div class="input-block">
+                          <input type="text" class="mobile-input" formControlName="nri_abroad_purpose"
+                            placeholder="Enter purpose">
+                        </div>
+                      </div>
+                      <small class="text-danger"
+                            *ngIf="showGenericError('nri_abroad_purpose')">
+                            Please enter purpose of your stay abroad
+                          </small>
+                    </div>
+                  </div>
+
+                  <!-- 7 -->
+                  <div class="container p-3 border-box mb-3">
+                    <p style="font-size: 15px;">
+                      Are you gainfully employed abroad
+                    </p>
+
+                    <div class="btn-group gap-3 mb-3" role="group">
+                      <input type="radio" class="btn-check" value="Yes" formControlName="nri_Question7" id="empYes">
+                      <label class="btn container-border px-4 form-btn-small" for="empYes">Yes</label>
+
+                      <input type="radio" class="btn-check" value="No" formControlName="nri_Question7" id="empNo">
+                      <label class="btn container-border px-4 form-btn-small" for="empNo">No</label>
+                    </div>
+                  </div>
+
+                  <!-- 8 -->
+                  <div class="col-md-12 mb-3">
+                    <p class="fw-medium mb-2" style="font-size: 15px;">
+                      Full postal address of your employer in the country of residence abroad
+                    </p>
+                    <div class="mobile-input-wrapper mb-2">
+                      <div class="mobile-input-container">
+                        <div class="input-block">
+                          <input type="text" class="mobile-input" formControlName="nri_employer_addrss"
+                            placeholder="Employer Address">
+                        </div>
+                      </div>
+                      <small class="text-danger"
+                            *ngIf="showGenericError('nri_employer_addrss')">
+                            Please enter the details
+                          </small>
+                    </div>
+                  </div>
+
+                  <!-- 9 -->
+                  <div class="col-md-12 mb-3">
+                    <p class="fw-medium mb-2" style="font-size: 15px;">
+                      Your employment details including your designation and exact nature of duties
+                    </p>
+                    <div class="mobile-input-wrapper mb-2">
+                      <div class="mobile-input-container">
+                        <div class="input-block">
+                          <input type="text" class="mobile-input" formControlName="nri_employment_details"
+                            placeholder="Employment Details">
+                        </div>
+                      </div>
+                       <small class="text-danger"
+                            *ngIf="showGenericError('nri_employment_details')">
+                            Please enter the details
+                          </small>
+                    </div>
+                  </div>
+
+                  <!-- 10 -->
+                  <div class="container p-3 border-box mb-4">
+                    <p style="font-size: 15px;">
+                      Are/have you have been entrusted with prominent public function in a foreign country?
+                    </p>
+
+                    <div class="btn-group gap-3 mb-3" role="group">
+                      <input type="radio" class="btn-check" value="Yes" formControlName="nri_Question10" id="ppfYes">
+                      <label class="btn container-border px-4 form-btn-small" for="ppfYes">Yes</label>
+
+                      <input type="radio" class="btn-check" value="No" formControlName="nri_Question10" id="ppfNo">
+                      <label class="btn container-border px-4 form-btn-small" for="ppfNo">No</label>
+                    </div>
+
+                    <div class="row" *ngIf="dghFormControl.nri_Question10.value === 'Yes'">
+                      <div class="col-12">
+                        <div class="mobile-input-wrapper mb-2">
+                          <div class="mobile-input-container">
+                            <div class="input-block">
+                              <input type="text" formControlName="prominentPublicFunctions" class="mobile-input" placeholder="Details">
+                            </div>
+                          </div>
+                           <small class="text-danger"
+                            *ngIf="showGenericError('prominentPublicFunctions')">
+                            Please enter the details
+                          </small>
+                          
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 11 -->
+                  <div class="col-md-12 mb-3">
+                    <p class="fw-medium mb-2" style="font-size: 15px;">
+                      If engaged in business, kindly provide details of the same with supporting documents
+                    </p>
+                    <div class="mobile-input-wrapper mb-2">
+                      <div class="mobile-input-container">
+                        <div class="input-block">
+                          <input type="text" class="mobile-input" formControlName="nri_business_details"
+                            placeholder="Business Details">
+                        </div>
+                      </div>
+                       <small class="text-danger"
+                            *ngIf="showGenericError('nri_business_details')">
+                            Please enter the details
+                          </small>
+                    </div>
+                  </div>
+
+                  <!-- 12 -->
+                  <div class="col-md-12 mb-3">
+                    <p class="fw-medium mb-2" style="font-size: 15px;">
+                      Your monthly income from employment in foreign country
+                    </p>
+                    <div class="mobile-input-wrapper mb-2">
+                      <div class="mobile-input-container">
+                        <div class="input-block">
+                          <input type="text" class="mobile-input" formControlName="nri_mmonthly_income"
+                            placeholder="Monthly Income">
+                        </div>
+                      </div>
+                       <small class="text-danger"
+                            *ngIf="showGenericError('nri_mmonthly_income')">
+                            Please enter the details
+                          </small>
+                    </div>
+                  </div>
+
+                  <!-- 13 -->
+                  <div class="container p-3 border-box mb-4">
+                    <p style="font-size: 15px;">
+                      If you are a student, state the nature and full details of studies
+                    </p>
+
+                    <div class="btn-group gap-3 mb-3" role="group">
+                      <input type="radio" class="btn-check" value="Yes" formControlName="nri_Question13" id="studYes">
+                      <label class="btn container-border px-4 form-btn-small" for="studYes">Yes</label>
+
+                      <input type="radio" class="btn-check" value="No" formControlName="nri_Question13" id="studNo">
+                      <label class="btn container-border px-4 form-btn-small" for="studNo">No</label>
+                    </div>
+
+                    <div class="row" *ngIf="dghFormControl.nri_Question13.value === 'Yes'">
+                      <div class="col-12">
+                        <div class="mobile-input-wrapper mb-2">
+                          <div class="mobile-input-container">
+                            <div class="input-block">
+                              <input type="text" class="mobile-input" formControlName="nri_studyDetails">
+                            </div>
+                          </div>
+                           <small class="text-danger"
+                            *ngIf="showGenericError('nri_studyDetails')">
+                            Please enter the details
+                          </small>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 14 -->
+                  <div class="container p-3 border-box mb-4">
+                    <p style="font-size: 15px;">
+                      When did you arrive in India?
+                    </p>
+
+                    <div class="btn-group gap-3 mb-3" role="group">
+                      <input type="radio" class="btn-check" value="Yes" formControlName="nri_Question14" id="arrYes">
+                      <label class="btn container-border px-4 form-btn-small" for="arrYes">Yes</label>
+
+                      <input type="radio" class="btn-check" value="No" formControlName="nri_Question14" id="arrNo">
+                      <label class="btn container-border px-4 form-btn-small" for="arrNo">No</label>
+                    </div>
+
+                    <div class="row" *ngIf="dghFormControl.nri_Question14.value === 'Yes'">
+                      <div class="col-12">
+                        <div class="mobile-input-wrapper mb-2">
+                          <div class="mobile-input-container">
+                            <div class="input-block">
+                              <input type="date" class="form-control form-control-md input-style"
+                                formControlName="dob2">
+                            </div>
+                          </div>
+                          <small class="text-danger"
+                            *ngIf="showGenericError('dob2')">
+                            Please enter when did you arrived in India
+                          </small>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 15 -->
+                  <div class="container p-3 border-box mb-4">
+                    <p style="font-size: 15px;">
+                      How long do you intend to stay in India?
+                    </p>
+
+                    <div class="btn-group gap-3 mb-3" role="group">
+                      <input type="radio" class="btn-check" value="Yes" formControlName="nri_Question15" id="stayYes">
+                      <label class="btn container-border px-4 form-btn-small" for="stayYes">Yes</label>
+
+                      <input type="radio" class="btn-check" value="No" formControlName="nri_Question15" id="stayNo">
+                      <label class="btn container-border px-4 form-btn-small" for="stayNo">No</label>
+                    </div>
+
+                    <div class="row" *ngIf="dghFormControl.nri_Question15.value === 'Yes'">
+                      <div class="col-12">
+                        <div class="mobile-input-wrapper mb-2">
+                          <div class="mobile-input-container">
+                            <div class="input-block">
+                              <input type="date" class="form-control form-control-md input-style"
+                                formControlName="dob3">
+                            </div>
+                          </div>
+                          <small class="text-danger"
+                            *ngIf="showGenericError('dob3')">
+                            Please enter how long do you intend to stay in India
+                          </small>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 16 -->
+                  <div class="container p-3 border-box mb-4">
+                    <p style="font-size: 15px;">
+                      When are you leaving India?
+                    </p>
+
+                    <div class="btn-group gap-3 mb-3" role="group">
+                      <input type="radio" class="btn-check" value="Yes" formControlName="nri_Question16" id="leaveYes">
+                      <label class="btn container-border px-4 form-btn-small" for="leaveYes">Yes</label>
+
+                      <input type="radio" class="btn-check" value="No" formControlName="nri_Question16" id="leaveNo">
+                      <label class="btn container-border px-4 form-btn-small" for="leaveNo">No</label>
+                    </div>
+
+                    <div class="row" *ngIf="dghFormControl.nri_Question16.value === 'Yes'">
+                      <div class="col-12">
+                        <div class="mobile-input-wrapper mb-2">
+                          <div class="mobile-input-container">
+                            <div class="input-block">
+                              <input type="date" class="form-control form-control-md input-style"
+                                formControlName="proposer_dob">
+                            </div>
+                          </div>
+                          <small class="text-danger"
+                            *ngIf="showGenericError('proposer_dob')">
+                            Please enter when you are leaving date
+                          </small>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 17 -->
+                  <div class="border rounded p-3 bg-white mb-3">
+                    <p class="fw-medium mb-3" style="font-size: 15px;">
+                      Please provide passport details
+                    </p><br>
+
+                    <div class="row g-3 align-items-end">
+                      <div class="col-md-6 col-12 mb-3 mb-md-0">
+                        <div class="mobile-input-wrapper mb-2">
+                          <div class="mobile-input-container">
+                            <div class="input-block">
+                              <input type="text" class="mobile-input" formControlName="nri_passport_no">
+                              <label class="form-label">
+                                Passport Number<span class="text-danger">*</span>
+                              </label>
+                            </div>
+                          </div>
+                          <small class="text-danger"
+                            *ngIf="showGenericError('nri_passport_no')">
+                            Please enter Passport No.
+                          </small>
+                        </div>
+                      </div>
+
+                      <div class="col-12 col-md-6 mt-0 mb-2">
+                        <div class="input-block">
+                          <div class="col-sm-my-4 w-100">
+                            <div class="mobile-input-container col-md-12">
+                              <small class="form-label-date text-grey mt-2">
+                                Date of Issue<span class="text-danger">*</span>
+                              </small>
+                              <input type="date" class="form-control form-control-md input-style"
+                                formControlName="txtdateDDMMYY">
+                            </div>
+                            <small class="text-danger"
+                            *ngIf="showGenericError('txtdateDDMMYY')">
+                              Please enter issue date of passport
+                          </small>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="col-md-6 col-12 mb-3 mb-md-0">
+                        <div class="mobile-input-wrapper mb-2">
+                          <div class="mobile-input-container">
+                            <div class="input-block">
+                              <input type="text" class="mobile-input" formControlName="nri_placeOfIssue">
+                              <label class="form-label">
+                                Place of issue<span class="text-danger">*</span>
+                              </label>
+                            </div>
+                            
+                          </div>
+                          <small class="text-danger"
+                            *ngIf="showGenericError('nri_placeOfIssue')">
+                              Please enter place of issue of passport
+                          </small>
+                        </div>
+                      </div>
+
+                      <div class="col-12 col-md-6 mt-0 mb-2">
+                        <div class="input-block">
+                          <div class="col-sm-my-4 w-100">
+                            <div class="mobile-input-container col-md-12">
+                              <small class="form-label-date text-grey mt-2">
+                                Date of expiry<span class="text-danger">*</span>
+                              </small>
+                              <input type="date" class="form-control form-control-md input-style"
+                                formControlName="propDOBId">
+                            </div>
+                            <small class="text-danger"
+                            *ngIf="showGenericError('propDOBId')">
+                              Please enter expiry date of passport
+                          </small>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 18 -->
+                  <div class="container p-3 border-box mb-3">
+                    <p style="font-size: 15px;">
+                      Do you hold bank account in India?
+                    </p>
+
+                    <div class="btn-group gap-3 mb-3" role="group">
+                      <input type="radio" class="btn-check" value="Yes" formControlName="nri_Question18" id="bankYes">
+                      <label class="btn container-border px-4 form-btn-small" for="bankYes">Yes</label>
+
+                      <input type="radio" class="btn-check" value="No" formControlName="nri_Question18" id="bankNo">
+                      <label class="btn container-border px-4 form-btn-small" for="bankNo">No</label>
+                    </div>
+                  </div>
+
+                  <!-- 19 -->
+                  <div class="container p-3 border-box mb-3">
+                    <p style="font-size: 15px;">
+                      Please indicate the manner in which you propose to remit premium
+                    </p>
+
+                    <div class="form-check qa-form mb-2">
+                      <input class="form-check-input" type="radio" formControlName="premiumPayingType" value="Yes">
+                      <label class="form-check-label">
+                        By Direct Remittance
+                      </label>
+                    </div>
+
+                    <div class="form-check qa-form">
+                      <input class="form-check-input" type="radio" formControlName="premiumPayingType" value="No">
+                      <label class="form-check-label">
+                        By cheque
+                      </label>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+
+
+        </div>
+
+        <div  class="content mb-3">
+          <div class="container-border">
+            <div style="background-color: #E6F7FD;" class="text-center p-2 w-100 radius-top-lg">
+              <h6 style="color: #2A2076; font-size: 12px; font-weight: 400; text-transform: uppercase;" class="mb-0">
+                ADDITIONAL details
+              </h6>
+            </div>
+            <div class="container p-0 pt-1 bg-white radius-bottom-lg mb-3">
+              <div class="p-2">
+                <div class="container p-3 border-box mb-4">
+                  <p style="font-size: 15px;">
+                    1 ) Are you at present in GOOD health? If No, please provide details below
+                  </p>
+
+                  <div class="btn-group gap-3" role="group">
+                    <input type="radio" class="btn-check" id="healthYes_{{ isLifeAssured }}" name="cb_Good_health"
+                      formControlName="cb_Good_health" value="Yes" />
+                    <label class="btn container-border px-4 form-btn-small"
+                      for="healthYes_{{ isLifeAssured }}">Yes</label>
+
+                    <input type="radio" class="btn-check" id="healthNo_{{ isLifeAssured }}" name="cb_Good_health"
+                      formControlName="cb_Good_health" value="No" />
+                    <label class="btn container-border px-4 form-btn-small"
+                      for="healthNo_{{ isLifeAssured }}">No</label>
+                  </div>
+
+                  <!-- CONDITIONAL INPUT -->
+                  <div class="row mt-3" *ngIf="dghFormControl.cb_Good_health.value === 'No'">
+
+                    <div class="col-12">
+                      <div class="mobile-input-wrapper">
+                        <div class="input-block">
+                        
+                          <input type="text" class="mobile-input" placeholder="Enter Health Status"
+                            formControlName="healthStatus" />
+                        </div>
+                      </div>
+
+                      <!-- ERROR -->
+                      <small class="text-danger" *ngIf="
+                                    dghFormControl.healthStatus.invalid &&
+                                    (dghFormControl.healthStatus.dirty ||
+                                    dghFormControl.healthStatus.touched)
+                                    ">
+                        Please enter Health Status  
+                      </small>
+                      <!-- <small class="text-danger"
+                      *ngIf="showGenericError('healthStatus')">
+                      Please enter the details
+                    </small> -->
+
+                    </div>
+                  </div>
+                </div>
+
+
+                <div class="container p-3 border-box mb-4">
+                  <p style="font-size: 15px;">
+                    2 ) During the last one year, has there been any increase/decrease in your
+                    weight over 5 Kilograms? If yes, please provide full details
+                  </p>
+
+                  <!-- RADIO BUTTONS -->
+                  <div class="btn-group gap-3 mb-3" role="group">
+                    <input type="radio" class="btn-check" id="cb_Weight_Increase_y_{{ isLifeAssured }}"
+                      name="cb_Weight_Increase" formControlName="cb_Weight_Increase" value="Yes" />
+                    <label class="btn container-border px-4 form-btn-small"
+                      for="cb_Weight_Increase_y_{{ isLifeAssured }}">
+                      Yes
+                    </label>
+
+                    <input type="radio" class="btn-check" id="cb_Weight_Increase_n_{{ isLifeAssured }}"
+                      name="cb_Weight_Increase" formControlName="cb_Weight_Increase" value="No" />
+                    <label class="btn container-border px-4 form-btn-small"
+                      for="cb_Weight_Increase_n_{{ isLifeAssured }}">
+                      No
+                    </label>
+                  </div>
+
+                  <!-- CONDITIONAL INPUT -->
+                  <div class="row" *ngIf="dghFormControl.cb_Weight_Increase.value === 'Yes'">
+                    <div class="col-12">
+                      <div class="mobile-input-wrapper mb-2">
+                        <div class="mobile-input-container">
+                          <div class="input-block">
+                            <input type="text" class="mobile-input" placeholder="Enter Details"
+                              formControlName="weightLossDetails" maxlength="500" />
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- ERROR MESSAGE -->
+                      <small class="text-danger" *ngIf="
+                                    dghFormControl.weightLossDetails.invalid &&
+                                    (dghFormControl.weightLossDetails.dirty ||
+                                    dghFormControl.weightLossDetails.touched)
+                                    ">
+                        Please enter Weight Loss Details
+                      </small>
+                    </div>
+                  </div>
+                </div>
+
+
+                <hr>
+
+                <div class="font-blue my-3">
+                  <span style="font-weight: 500;">
+                    3 ) Since the Date of Proposal of this policy
+                  </span>
+                </div>
+
+                <div class="container p-3 border-box mb-4">
+                  <p style="font-size: 15px;">
+                    a ) Have you suffered from any illness / disease requiring treatment for
+                    3 or more days? If yes, give full details
+                  </p>
+
+                  <!-- RADIO BUTTONS -->
+                  <div class="btn-group gap-3 mb-3" role="group">
+                    <input type="radio" class="btn-check" id="cb_Suffer_Illness_y_{{ isLifeAssured }}"
+                      name="cb_Suffer_Illness" formControlName="cb_Suffer_Illness" value="Yes" />
+                    <label class="btn container-border px-4 form-btn-small"
+                      for="cb_Suffer_Illness_y_{{ isLifeAssured }}">
+                      Yes
+                    </label>
+
+                    <input type="radio" class="btn-check" id="cb_Suffer_Illness_n_{{ isLifeAssured }}"
+                      name="cb_Suffer_Illness" formControlName="cb_Suffer_Illness" value="No" />
+                    <label class="btn container-border px-4 form-btn-small"
+                      for="cb_Suffer_Illness_n_{{ isLifeAssured }}">
+                      No
+                    </label>
+                  </div>
+
+                  <!-- CONDITIONAL INPUT -->
+                  <div class="row" *ngIf="dghFormControl.cb_Suffer_Illness.value === 'Yes'">
+                    <div class="col-12">
+                      <div class="mobile-input-wrapper mb-2">
+                        <div class="mobile-input-container">
+                          <div class="input-block">
+                            <input type="text" class="mobile-input" placeholder="Enter Details"
+                              formControlName="illnessDetails" maxlength="500" />
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- ERROR MESSAGE -->
+                      <small class="text-danger" *ngIf="
+                                    dghFormControl.illnessDetails.invalid &&
+                                    (dghFormControl.illnessDetails.dirty ||
+                                    dghFormControl.illnessDetails.touched)
+                                    ">
+                        Please enter Illness / Disease Details
+                      </small>
+                    </div>
+                  </div>
+                </div>
+
+
+                <div class="container p-3 border-box mb-4">
+                  <p style="font-size: 15px;">
+                    b ) Do you plan or have been advised to undergo any surgery or hospitalization
+                    or visit to doctor or practitioner for any physical, mental or emotional
+                    condition, injury, or sickness in near future. If yes, please provide details
+                  </p>
+
+                  <div class="btn-group gap-3 mb-3" role="group">
+                    <input type="radio" class="btn-check" id="cb_Undergo_Surgery_y_{{ isLifeAssured }}"
+                      name="cb_Undergo_Surgery" formControlName="cb_Undergo_Surgery" value="Yes" />
+                    <label class="btn container-border px-4 form-btn-small"
+                      for="cb_Undergo_Surgery_y_{{ isLifeAssured }}">Yes</label>
+
+                    <input type="radio" class="btn-check" id="cb_Undergo_Surgery_n_{{ isLifeAssured }}"
+                      name="cb_Undergo_Surgery" formControlName="cb_Undergo_Surgery" value="No" />
+                    <label class="btn container-border px-4 form-btn-small"
+                      for="cb_Undergo_Surgery_n_{{ isLifeAssured }}">No</label>
+                  </div>
+
+                  <div class="row" *ngIf="dghFormControl.cb_Undergo_Surgery.value === 'Yes'">
+                    <div class="col-12">
+                      <input type="text" class="mobile-input" placeholder="Enter  details"
+                        formControlName="undergoSurgeryDetails" maxlength="500" />
+                      <small class="text-danger" *ngIf="
+          dghFormControl.undergoSurgeryDetails.invalid &&
+          (dghFormControl.undergoSurgeryDetails.dirty ||
+           dghFormControl.undergoSurgeryDetails.touched)
+        ">
+                        Please enter Operation, Accident or Injury Details
+                      </small>
+                    </div>
+                  </div>
+                </div>
+
+
+                <div class="container p-3 border-box mb-4">
+                  <p style="font-size: 15px;">
+                    c ) In the last 5 year, apart from minor ailments like cough/cold etc,
+                    have you received any treatment under doctor’s consultation and/or
+                    undergone major investigations?
+                  </p>
+
+                  <div class="btn-group gap-3 mb-3" role="group">
+                    <input type="radio" class="btn-check" id="cb_Major_Investigation_y_{{ isLifeAssured }}"
+                      name="cb_Major_Investigation" formControlName="cb_Major_Investigation" value="Yes" />
+                    <label class="btn container-border px-4 form-btn-small"
+                      for="cb_Major_Investigation_y_{{ isLifeAssured }}">Yes</label>
+
+                    <input type="radio" class="btn-check" id="cb_Major_Investigation_n_{{ isLifeAssured }}"
+                      name="cb_Major_Investigation" formControlName="cb_Major_Investigation" value="No" />
+                    <label class="btn container-border px-4 form-btn-small"
+                      for="cb_Major_Investigation_n_{{ isLifeAssured }}">No</label>
+                  </div>
+
+                  <div class="row" *ngIf="dghFormControl.cb_Major_Investigation.value === 'Yes'">
+                    <div class="col-12">
+                      <input type="text" class="mobile-input" placeholder="Enter details"
+                        formControlName="examinationDetails" />
+                      <small class="text-danger" *ngIf="
+          dghFormControl.examinationDetails.invalid &&
+          (dghFormControl.examinationDetails.dirty ||
+           dghFormControl.examinationDetails.touched)
+        ">
+                        Please enter Examinations Details
+                      </small>
+                    </div>
+                  </div>
+                </div>
+
+
+                <div class="container p-3 border-box mb-4">
+                  <p style="font-size: 15px;">
+                    4 ) Do you suffer from or have ever suffered from multiple diseases?
+                    If yes, please provide full details
+                  </p>
+
+                  <div class="btn-group gap-3 mb-3" role="group">
+                    <input type="radio" class="btn-check" id="cb_Multiple_Disease_y_{{ isLifeAssured }}"
+                      name="cb_Multiple_Disease" formControlName="cb_Multiple_Disease" value="Yes" />
+                    <label class="btn container-border px-4 form-btn-small"
+                      for="cb_Multiple_Disease_y_{{ isLifeAssured }}">Yes</label>
+
+                    <input type="radio" class="btn-check" id="cb_Multiple_Disease_n_{{ isLifeAssured }}"
+                      name="cb_Multiple_Disease" formControlName="cb_Multiple_Disease" value="No" />
+                    <label class="btn container-border px-4 form-btn-small"
+                      for="cb_Multiple_Disease_n_{{ isLifeAssured }}">No</label>
+                  </div>
+
+                  <div class="row" *ngIf="dghFormControl.cb_Multiple_Disease.value === 'Yes'">
+                    <input type="text" class="mobile-input" placeholder="Enter Details"
+                      formControlName="multipleDiseaseDetails" />
+                      <small class="text-danger" *ngIf="
+          dghFormControl.multipleDiseaseDetails.invalid &&
+          (dghFormControl.multipleDiseaseDetails.dirty ||
+           dghFormControl.multipleDiseaseDetails.touched)
+        ">
+                        Please enter disease Details
+                      </small>
+                  </div>
+                </div>
+
+
+                <div class="container p-3 border-box mb-4">
+                  <p style="font-size: 15px;">
+                    5 ) Has any of your proposals for insurance been denied or accepted with
+                    extra premium? If yes, provide details
+                  </p>
+
+                  <div class="btn-group gap-3 mb-3" role="group">
+                    <input type="radio" class="btn-check" id="cb_Question5_y_{{ isLifeAssured }}" name="cb_Question5"
+                      formControlName="cb_Question5" value="Yes" />
+                    <label class="btn container-border px-4 form-btn-small"
+                      for="cb_Question5_y_{{ isLifeAssured }}">Yes</label>
+
+                    <input type="radio" class="btn-check" id="cb_Question5_n_{{ isLifeAssured }}" name="cb_Question5"
+                      formControlName="cb_Question5" value="No" />
+                    <label class="btn container-border px-4 form-btn-small"
+                      for="cb_Question5_n_{{ isLifeAssured }}">No</label>
+                  </div>
+
+                  <div class="row" *ngIf="dghFormControl.cb_Question5.value === 'Yes'">
+                    <input type="text" class="mobile-input" placeholder="Enter Details"
+                      formControlName="question5Details" />
+                      <small class="text-danger"
+                      *ngIf="showGenericError('question5Details')">
+                      Please enter the details
+                    </small>
+                  </div>
+                </div>
+
+
+
+
+                <div class="container p-3 border-box mb-4">
+                  <p style="font-size: 15px;">
+                    6 ) Are you exposed to any special hazard associated with your occupation?(e.g. chemical factory,
+                    mines, explosives,
+                    corrosives, combative duties, oil exploration, high sea voyage etc.)
+                    which may render you susceptible to injuries or
+                    illnesses? If Yes, please provide details.
+                  </p>
+
+                  <div class="btn-group gap-3 mb-3">
+                    <input type="radio" class="btn-check" id="cb_Question6_y_{{ isLifeAssured }}" name="cb_Question6"
+                      formControlName="cb_Question6" value="Yes" />
+                    <label class="btn container-border px-4 form-btn-small"
+                      for="cb_Question6_y_{{ isLifeAssured }}">Yes</label>
+
+                    <input type="radio" class="btn-check" id="cb_Question6_n_{{ isLifeAssured }}" name="cb_Question6"
+                      formControlName="cb_Question6" value="No" />
+                    <label class="btn container-border px-4 form-btn-small"
+                      for="cb_Question6_n_{{ isLifeAssured }}">No</label>
+                  </div>
+
+                  <div class="row" *ngIf="dghFormControl.cb_Question6.value === 'Yes'">
+                    <input type="text" class="mobile-input" placeholder="Enter Details"
+                      formControlName="question6Details" />
+                      <small class="text-danger"
+                      *ngIf="showGenericError('question6Details')">
+                      Please enter the details
+                    </small>
+                  </div>
+                </div>
+
+
+
+                <div class="container p-3 border-box mb-4">
+                  <p style="font-size: 15px;">
+                    7 ) Are you a “Politically Exposed Person” (PEP) or a close relative of
+                    PEP? <br>
+                    PEPs are individuals who are or have been entrusted with prominent
+                    public functions, i.e. heads /
+                    ministers of central / state govt., senior politicians, senior govt,
+                    judicial or military officials, senior
+                    executives of govt. companies, important political party officials,
+                    immediate family member of
+                    above persons (would include spouse, parents, siblings, children,
+                    spouses parents or siblings
+                    and close associates of PEPs). <br>
+                    If yes, give full details.
+                  </p>
+
+                  <div class="btn-group gap-3 mb-3">
+                    <input type="radio" class="btn-check" id="cb_Question7_y_{{ isLifeAssured }}" name="cb_Question7"
+                      formControlName="cb_Question7" value="Yes" />
+                    <label class="btn container-border px-4 form-btn-small"
+                      for="cb_Question7_y_{{ isLifeAssured }}">Yes</label>
+
+                    <input type="radio" class="btn-check" id="cb_Question7_n_{{ isLifeAssured }}" name="cb_Question7"
+                      formControlName="cb_Question7" value="No" />
+                    <label class="btn container-border px-4 form-btn-small"
+                      for="cb_Question7_n_{{ isLifeAssured }}">No</label>
+                  </div>
+
+                  <div class="row" *ngIf="dghFormControl.cb_Question7.value === 'Yes'">
+                    <input type="text" class="mobile-input" placeholder="Enter Details"
+                      formControlName="question7Details" />
+                      <small class="text-danger"
+                      *ngIf="showGenericError('question7Details')">
+                      Please enter the details
+                    </small>
+                  </div>
+                </div>
+
+
+                <hr>
+
+                <div class="font-blue my-3">
+                  <span style="font-weight: 500;">
+                    8) History of criminal proceedings, FIR or conviction
+                  </span>
+                </div>
+
+
+                <div class="container p-3 border-box mb-4">
+                  <p style="font-size:15px;">
+                    a) Has any FIR or Criminal Complaint ever been registered or lodged against you?
+                    If yes, give full details
+                  </p>
+
+                  <div class="btn-group gap-3 mb-3" role="group">
+                    <input type="radio" class="btn-check" id="cb_Question8A_y_{{ isLifeAssured }}"
+                      formControlName="cb_Question8A" value="Yes" />
+                    <label class="btn container-border px-4 form-btn-small"
+                      for="cb_Question8A_y_{{ isLifeAssured }}">Yes</label>
+
+                    <input type="radio" class="btn-check" id="cb_Question8A_n_{{ isLifeAssured }}"
+                      formControlName="cb_Question8A" value="No" />
+                    <label class="btn container-border px-4 form-btn-small"
+                      for="cb_Question8A_n_{{ isLifeAssured }}">No</label>
+                  </div>
+
+                  <div *ngIf="dghFormControl.cb_Question8A.value === 'Yes'">
+                    <small class="text-muted d-block mb-1">
+                      Enter crime details (case, FIR number, authority, year etc.)
+                    </small>
+
+                    <div class="mobile-input-wrapper">
+                      <div class="mobile-input-container">
+                        <div class="input-block">
+                          <input type="text" class="mobile-input" formControlName="question8ADetails"
+                            placeholder="Enter  Details" maxlength="500" />
+                        </div>
+                      </div>
+                    </div>
+
+                    <small class="text-danger" *ngIf="dghFormControl.question8ADetails.touched &&
+             dghFormControl.question8ADetails.errors?.['required']">
+                      Please enter Crime Details
+                    </small>
+                  </div>
+                </div>
+
+
+                <div class="container p-3 border-box mb-4">
+                  <p style="font-size:15px;">
+                    b) Have there been any Criminal proceedings initiated against you
+                    either in the past or in the present?
+                  </p>
+
+                  <div class="btn-group gap-3 mb-3" role="group">
+                    <input type="radio" class="btn-check" id="cb_Question8B_y_{{ isLifeAssured }}"
+                      formControlName="cb_Question8B" value="Yes" />
+                    <label class="btn container-border px-4 form-btn-small"
+                      for="cb_Question8B_y_{{ isLifeAssured }}">Yes</label>
+
+                    <input type="radio" class="btn-check" id="cb_Question8B_n_{{ isLifeAssured }}"
+                      formControlName="cb_Question8B" value="No" />
+                    <label class="btn container-border px-4 form-btn-small"
+                      for="cb_Question8B_n_{{ isLifeAssured }}">No</label>
+                  </div>
+
+                  <div *ngIf="dghFormControl.cb_Question8B.value === 'Yes'">
+                    <small class="text-muted d-block mb-1">
+                      Provide details of criminal proceedings
+                    </small>
+
+                    <div class="mobile-input-wrapper">
+                      <div class="mobile-input-container">
+                        <div class="input-block">
+                          <input type="text" class="mobile-input" formControlName="question8BDetails"
+                            placeholder="Enter Details" maxlength="500" />
+                        </div>
+                      </div>
+                    </div>
+
+                    <small class="text-danger" *ngIf="dghFormControl.question8BDetails.touched &&
+             dghFormControl.question8BDetails.errors?.['required']">
+                      Please enter Criminal Proceedings Details
+                    </small>
+                  </div>
+                </div>
+
+
+                <div class="container p-3 border-box mb-4">
+                  <p style="font-size:15px;">
+                    c) Do you have any history of conviction under any criminal proceedings
+                    in India or abroad?
+                  </p>
+
+                  <div class="btn-group gap-3 mb-3" role="group">
+                    <input type="radio" class="btn-check" id="cb_Question8C_y_{{ isLifeAssured }}"
+                      formControlName="cb_Question8C" value="Yes" />
+                    <label class="btn container-border px-4 form-btn-small"
+                      for="cb_Question8C_y_{{ isLifeAssured }}">Yes</label>
+
+                    <input type="radio" class="btn-check" id="cb_Question8C_n_{{ isLifeAssured }}"
+                      formControlName="cb_Question8C" value="No" />
+                    <label class="btn container-border px-4 form-btn-small"
+                      for="cb_Question8C_n_{{ isLifeAssured }}">No</label>
+                  </div>
+
+                  <div *ngIf="dghFormControl.cb_Question8C.value === 'Yes'">
+                    <small class="text-muted d-block mb-1">
+                      Provide conviction details (court, offence, year, status)
+                    </small>
+
+                    <div class="mobile-input-wrapper">
+                      <div class="mobile-input-container">
+                        <div class="input-block">
+                          <input type="text" class="mobile-input" formControlName="question8CDetails"
+                            placeholder="Enter  Details" maxlength="500" />
+                        </div>
+                      </div>
+                    </div>
+
+                    <small class="text-danger" *ngIf="dghFormControl.question8CDetails.touched &&
+             dghFormControl.question8CDetails.errors?.['required']">
+                      Please enter Criminal Conviction Details
+                    </small>
+                  </div>
+                </div>
+
+                <hr />
+
+
+                <div class="container p-3 border-box mb-4">
+                  <p style="font-size:15px;">
+                    9) Do you take part in or have you any intention of taking part in any
+                    hazardous sports, hobbies, activities or pursuits, for example
+                    mountaineering, diving, racing or aviation other than as a fare-paying
+                    passenger, that could be dangerous in any way? If yes, give full details.
+                  </p>
+
+                  <!-- YES / NO -->
+                  <div class="btn-group gap-3 mb-3" role="group">
+                    <input type="radio" class="btn-check" id="cb_Question9_y_{{ isLifeAssured }}"
+                      formControlName="cb_Question9" value="Yes" />
+                    <label class="btn container-border px-4 form-btn-small" for="cb_Question9_y_{{ isLifeAssured }}">
+                      Yes
+                    </label>
+
+                    <input type="radio" class="btn-check" id="cb_Question9_n_{{ isLifeAssured }}"
+                      formControlName="cb_Question9" value="No" />
+                    <label class="btn container-border px-4 form-btn-small" for="cb_Question9_n_{{ isLifeAssured }}">
+                      No
+                    </label>
+                  </div>
+
+                  <!-- DETAILS SHOWN ONLY IF YES -->
+                  <div *ngIf="dghFormControl.cb_Question9.value === 'Yes'">
+                    <small class="text-muted d-block mb-1">
+                      Provide details such as type of sport/activity, frequency, and duration
+                    </small>
+
+                    <div class="mobile-input-wrapper mb-2">
+                      <div class="mobile-input-container">
+                        <div class="input-block">
+                          <input type="text" class="mobile-input" formControlName="question9Details"
+                            placeholder="Enter Hazardous Sports Details" maxlength="500" />
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- VALIDATION ERROR -->
+                    <small class="text-danger" *ngIf="
+        dghFormControl.question9Details.invalid &&
+        (dghFormControl.question9Details.dirty ||
+          dghFormControl.question9Details.touched)
+      ">
+                      Please enter Hazardous Sports Details
+                    </small>
+                  </div>
+                </div>
+
+
+                <hr />
+
+                <div class="font-blue my-3">
+                  <span style="font-weight: 500;">10) a) Do you consume any of the following?</span>
+                </div>
+
+                <!-- ================= TOBACCO ================= -->
+                <div class="container p-3 border-box mb-4">
+                  <p style="font-size:15px;">Tobacco (cigs, cigar, gutkha, etc)</p>
+
+                  <div class="btn-group gap-3 mb-3">
+                    <input type="radio" class="btn-check" id="cb_Tobacco_y_{{ isLifeAssured }}"
+                      formControlName="cb_Tobacco" value="Yes" />
+                    <label class="btn container-border px-4 form-btn-small"
+                      for="cb_Tobacco_y_{{ isLifeAssured }}">Yes</label>
+
+                    <input type="radio" class="btn-check" id="cb_Tobacco_n_{{ isLifeAssured }}"
+                      formControlName="cb_Tobacco" value="No" />
+                    <label class="btn container-border px-4 form-btn-small"
+                      for="cb_Tobacco_n_{{ isLifeAssured }}">No</label>
+                  </div>
+
+                  <div *ngIf="dghFormControl.cb_Tobacco.value === 'Yes'">
+                    <small class="text-muted">Sticks / packets per day</small><br />
+                    <input type="text" class="mobile-input" formControlName="tobaccoPerDay"
+                      placeholder="Enter the details" />
+                      <small class="text-danger"
+                      *ngIf="showGenericError('tobaccoPerDay')">
+                      Please enter the Sticks / packets per day
+                    </small>
+                    <br /><br />
+
+                    <small class="text-muted">Number of years used</small><br />
+                    <input type="text" class="mobile-input" formControlName="tobaccoYearsUsed"
+                      placeholder="Enter the details" />
+                      <small class="text-danger"
+                      *ngIf="showGenericError('tobaccoYearsUsed')">
+                      Please enter the Number of years used
+                    </small>
+                  </div>
+                </div>
+
+                <!-- ================= ALCOHOL ================= -->
+                <div class="container p-3 border-box mb-4">
+                  <p style="font-size:15px;">Alcohol</p>
+
+                  <div class="btn-group gap-3 mb-3">
+                    <input type="radio" class="btn-check" id="cb_Alcohol_y_{{ isLifeAssured }}"
+                      formControlName="cb_Alcohol" value="Yes" />
+                    <label class="btn container-border px-4 form-btn-small"
+                      for="cb_Alcohol_y_{{ isLifeAssured }}">Yes</label>
+
+                    <input type="radio" class="btn-check" id="cb_Alcohol_n_{{ isLifeAssured }}"
+                      formControlName="cb_Alcohol" value="No" />
+                    <label class="btn container-border px-4 form-btn-small"
+                      for="cb_Alcohol_n_{{ isLifeAssured }}">No</label>
+                  </div>
+
+                  <div *ngIf="dghFormControl.cb_Alcohol.value === 'Yes'">
+                    <small class="text-muted">Kind of alcohol</small><br />
+                    <input (keypress)="allowLettersOnly($event)" type="text" class="mobile-input" formControlName="alcoholKind"
+                      placeholder="Whisky / Beer etc" />
+                      <small class="text-danger"
+                      *ngIf="showGenericError('alcoholKind')">
+                      Please enter the kind of alcohol used
+                    </small>
+                    
+                    
+                    <br /><br />
+
+                    <small class="text-muted">Number of years used</small><br />
+                    <input type="number" class="mobile-input" formControlName="alcoholYearsUsed"
+                      placeholder="Enter number of years used" />
+                      <small class="text-danger"
+                      *ngIf="showGenericError('alcoholYearsUsed')">
+                      Please enter the number of years used
+                    </small>
+                    <br /><br />
+
+                    <small class="text-muted">Quantity per week (ml)</small><br />
+                    <input type="number" class="mobile-input" formControlName="alcoholQuantity"
+                      placeholder="Enter the details" />
+                      <small class="text-danger"
+                      *ngIf="showGenericError('alcoholQuantity')">
+                      Please enter the details
+                    </small>
+                  </div>
+                </div>
+
+                <!-- ================= NARCOTIC ================= -->
+                <div class="container p-3 border-box mb-4">
+                  <p style="font-size:15px;">Any Narcotic</p>
+
+                  <div class="btn-group gap-3 mb-3">
+                    <input type="radio" class="btn-check" id="cb_Narcotics_y_{{ isLifeAssured }}"
+                      formControlName="cb_Narcotics" value="Yes" />
+                    <label class="btn container-border px-4 form-btn-small"
+                      for="cb_Narcotics_y_{{ isLifeAssured }}">Yes</label>
+
+                    <input type="radio" class="btn-check" id="cb_Narcotics_n_{{ isLifeAssured }}"
+                      formControlName="cb_Narcotics" value="No" />
+                    <label class="btn container-border px-4 form-btn-small"
+                      for="cb_Narcotics_n_{{ isLifeAssured }}">No</label>
+                  </div>
+
+                  <div *ngIf="dghFormControl.cb_Narcotics.value === 'Yes'">
+                    <small class="text-muted">Type of drug</small><br />
+                    <input type="text" class="mobile-input" formControlName="drugType"
+                      placeholder="Enter the details" />
+                      <small class="text-danger"
+                      *ngIf="showGenericError('drugType')">
+                      Please enter the type of drug used
+                    </small>
+                    <br /><br />
+
+                    <small class="text-muted">Number of years used</small><br />
+                    <input type="text" class="mobile-input" formControlName="drugsUsedYears"
+                      placeholder="Enter the details" />
+                      <small class="text-danger"
+                      *ngIf="showGenericError('drugsUsedYears')">
+                      Please enter the number of year used
+                    </small>
+                  </div>
+                </div>
+
+                <!-- ================= QUIT CONSUMPTION ================= -->
+                <div class="container p-3 border-box mb-4">
+                  <p style="font-size:15px;">
+                    b ) If you have quit any of the above in the last 1 year, kindly provide details
+                  </p>
+
+                  <div class="btn-group gap-3 mb-3">
+                    <input type="radio" class="btn-check" id="cb_Quit_Consumption_y_{{ isLifeAssured }}"
+                      formControlName="cb_Quit_Consumption" value="Yes" />
+                    <label class="btn container-border px-4 form-btn-small"
+                      for="cb_Quit_Consumption_y_{{ isLifeAssured }}">Yes</label>
+
+                    <input type="radio" class="btn-check" id="cb_Quit_Consumption_n_{{ isLifeAssured }}"
+                      formControlName="cb_Quit_Consumption" value="No" />
+                    <label class="btn container-border px-4 form-btn-small"
+                      for="cb_Quit_Consumption_n_{{ isLifeAssured }}">No</label>
+                  </div>
+
+                  <div *ngIf="dghFormControl.cb_Quit_Consumption.value === 'Yes'">
+                    <small class="text-muted">Quit consumption details</small><br />
+                    <input type="text" class="mobile-input" formControlName="consumptionQuitDetails"
+                      placeholder="Enter the details" />
+                      <small class="text-danger"
+                      *ngIf="showGenericError('consumptionQuitDetails')">
+                      Please enter the details
+                    </small>
+                  </div>
+                </div>
+
+                <div id="femaleSectionDiv_{{ isLifeAssured }}" class="container p-3 border-box mb-4">
+                  <div *ngIf="dghFormControl.gender.value !== 'male' && dghFormControl.gender.value">
+
+                    <!-- HEADER -->
+                    <div class="text-center p-2 w-100 radius-top-lg" style="background-color:#E6F7FD;">
+                      <h6 class="mb-0" style="color:#2A2076;font-size:12px;font-weight:500;text-transform:uppercase;">
+                        FOR FEMALE LIVES ONLY
+                      </h6>
+                    </div>
+
+                    <div class="container bg-white radius-bottom-lg p-3">
+
+                      <!-- a) Pregnant -->
+                      <div class="border-box p-3 mb-3">
+                        <p class="mb-2" style="font-size:14px;font-weight:500;">
+                          a) Are you presently pregnant?
+                        </p>
+
+                        <div class="btn-group gap-2 mb-2">
+                          <input type="radio" class="btn-check" id="cb_pregnant_y_{{ isLifeAssured }}"
+                            formControlName="cb_pregnant" value="Yes" />
+                          <label class="btn form-btn-small container-border px-4"
+                            for="cb_pregnant_y_{{ isLifeAssured }}">Yes</label>
+
+                          <input type="radio" class="btn-check" id="cb_pregnant_n_{{ isLifeAssured }}"
+                            formControlName="cb_pregnant" value="No" />
+                          <label class="btn form-btn-small container-border px-4"
+                            for="cb_pregnant_n_{{ isLifeAssured }}">No</label>
+                        </div>
+
+                        <!-- Pregnancy Month -->
+                        <div *ngIf="dghFormControl.cb_pregnant.value === 'Yes'" class="mt-2">
+                          <div class="mobile-input-wrapper">
+                            <div class="mobile-input-container">
+                              <div class="input-block">
+                                <input type="text" class="mobile-input" formControlName="pregnancyMonth"
+                                  placeholder=" Please enter Pregnancy Month" />
+                                <!-- <label class="form-label"></label> -->
+                              </div>
+                            </div>
+                          </div>
+
+                          <small class="text-danger"
+                      *ngIf="showGenericError('pregnancyMonth')">
+                      Please enter the details
+                    </small>
+                        </div>
+                      </div>
+
+                      <!-- b) Gynac -->
+                      <div class="border-box p-3">
+                        <p class="mb-2" style="font-size:14px;font-weight:500;">
+                          b) Have you ever suffered from or undergone any investigations or
+                          treatment for any gynecological problems  related to cervix, uterus, ovaries, breast, breast lump/cyst etc or undergone surgical procedure like hysterectomy
+                        </p>
+
+                        <div class="btn-group gap-2 mb-2">
+                          <input type="radio" class="btn-check" id="cb_GynacProblem_y_{{ isLifeAssured }}"
+                            formControlName="cb_GynacProblem" value="Yes" />
+                          <label class="btn form-btn-small container-border px-4"
+                            for="cb_GynacProblem_y_{{ isLifeAssured }}">Yes</label>
+
+                          <input type="radio" class="btn-check" id="cb_GynacProblem_n_{{ isLifeAssured }}"
+                            formControlName="cb_GynacProblem" value="No" />
+                          <label class="btn form-btn-small container-border px-4"
+                            for="cb_GynacProblem_n_{{ isLifeAssured }}">No</label>
+                        </div>
+
+                        <!-- Details -->
+                        <div *ngIf="dghFormControl.cb_GynacProblem.value === 'Yes'" class="mt-2">
+                          <div class="mobile-input-wrapper">
+                            <div class="mobile-input-container">
+                              <div class="input-block">
+                                <input type="text" class="mobile-input" formControlName="gynacProblemDetails"
+                                  placeholder="Please enter Gynecological Problem Details " />
+                                <!-- <label class="form-label">
+                                  Gynecological Problem Details
+                                </label> -->
+                              </div>
+                            </div>
+                          </div>
+
+                          <small class="text-danger"
+                      *ngIf="showGenericError('gynacProblemDetails')">
+                      Please enter the details
+                    </small>
+                        </div>
+                      </div>
+
+                    </div>
+                  </div>
+                </div>
+
+
+                <div id="newCovidQuestionnaire_{{ isLifeAssured }}">
+
+                  <!-- ================= QUESTION 11 ================= -->
+                  <div class="font-blue my-3">
+                    <span style="font-weight:600;">
+                      11) Have you ever tested positive for novel coronavirus (SARS-CoV-2 / COVID-19)?
+                    </span>
+                  </div>
+
+                  <div class="container p-3 border-box mb-4">
+                    <div class="btn-group gap-3">
+                      <input type="radio" class="btn-check" id="tested_positive_y_{{ isLifeAssured }}"
+                        formControlName="tested_positive" value="Yes" />
+                      <label class="btn container-border px-4 form-btn-small"
+                        for="tested_positive_y_{{ isLifeAssured }}">Yes</label>
+
+                      <input type="radio" class="btn-check" id="tested_positive_n_{{ isLifeAssured }}"
+                        formControlName="tested_positive" value="No" />
+                      <label class="btn container-border px-4 form-btn-small"
+                        for="tested_positive_n_{{ isLifeAssured }}">No</label>
+                    </div>
+                  </div>
+
+                  <!-- ================= SUB QUESTIONS ================= -->
+                  <div id="covidSubQuestionsDiv_{{ isLifeAssured }}"
+                    *ngIf="dghFormControl.tested_positive.value === 'Yes'">
+
+                    <!-- ---------- 11 a ---------- -->
+                    <div class="container p-3 border-box mb-4">
+                      <p style="font-size:15px;">
+                        <b>a)</b> Please provide the details of subsequent tests
+                      </p>
+
+                      <small class="text-muted">Test details</small><br />
+                      <input type="text" class="mobile-input" formControlName="test_details"
+                        id="test_details_{{ isLifeAssured }}" placeholder="Enter test details" />
+
+                      <div *ngIf="
+          dghFormControl.test_details.invalid &&
+          (dghFormControl.test_details.dirty ||
+            dghFormControl.test_details.touched)
+        ">
+                        <small class="text-danger">
+                          Please enter the test details
+                        </small>
+                      </div>
+                    </div>
+
+                    <!-- ---------- 11 b ---------- -->
+                    <div class="container p-3 border-box mb-4">
+                      <p style="font-size:15px;">
+                        <b>b)</b> Were you hospitalised?
+                      </p>
+
+                      <div class="btn-group gap-3">
+                        <input type="radio" class="btn-check" id="is_hospitalised_y_{{ isLifeAssured }}"
+                          formControlName="is_hospitalised" value="Yes" />
+                        <label class="btn container-border px-4 form-btn-small"
+                          for="is_hospitalised_y_{{ isLifeAssured }}">Yes</label>
+
+                        <input type="radio" class="btn-check" id="is_hospitalised_n_{{ isLifeAssured }}"
+                          formControlName="is_hospitalised" value="No" />
+                        <label class="btn container-border px-4 form-btn-small"
+                          for="is_hospitalised_n_{{ isLifeAssured }}">No</label>
+                      </div>
+                    </div>
+
+                    <!-- ---------- 11 c ---------- -->
+                    <div class="container p-3 border-box mb-4">
+                      <p style="font-size:15px;">
+                        <b>c)</b> Did you suffer from any COVID-19 related complications?
+                      </p>
+
+                      <div class="btn-group gap-3">
+                        <input type="radio" class="btn-check" id="did_suffered_y_{{ isLifeAssured }}"
+                          formControlName="did_suffered" value="Yes" />
+                        <label class="btn container-border px-4 form-btn-small"
+                          for="did_suffered_y_{{ isLifeAssured }}">Yes</label>
+
+                        <input type="radio" class="btn-check" id="did_suffered_n_{{ isLifeAssured }}"
+                          formControlName="did_suffered" value="No" />
+                        <label class="btn container-border px-4 form-btn-small"
+                          for="did_suffered_n_{{ isLifeAssured }}">No</label>
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+
+
+
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="content mb-3">
+          <div class="card custom-card p-3">
+            <h6 class="font-blue">Please capture live image of your face facing towards camera with
+              clear
+              background</h6>
+
+
+            <!-- CTA BUTTON -->
+            <div class="d-grid gap-2 mb-2 mt-4 blue-btn">
+              <button type="button" class="btn sbi-btn" (click)="startCamera()">
+                Start Camera
+              </button>
+            </div>
+
+            <!-- CAMERA PREVIEW -->
+            <div class="text-center mt-3">
+
+              <!-- LIVE CAMERA -->
+              <video #video class="videoLifeAssured" muted playsinline autoplay [hidden]="!startCamer" height="240"
+                width="320" style="border-radius:10px; background:black;"></video>
+
+
+
+              <!-- CAPTURED IMAGE -->
+              <canvas #canvas class="canvasLifeAssured" [hidden]="!photoCaptured" height="240" width="320"></canvas>
+
+
+            </div>
+            <div *ngIf="isPhotoUploaded" class="photo-success-msg mt-2">
+              Photo captured successfully
+            </div>
+
+
+            <div class="d-grid gap-2 mb-2 mt-4 blue-btn">
+
+
+              <button type="button" class="btn sbi-btn" (click)="capturePhoto()" *ngIf="startCamer"
+                [disabled]="isDisabled">
+                Capture Photo
+              </button>
+            </div>
+
+            <!-- <div class="d-grid gap-2 mb-2 mt-4 blue-btn">
+
+              <button class="btn sbi-btn" type="button" (click)="uploadPhoto()" *ngIf="photoCaptured">
+                Upload Photo
+              </button>
+            </div> -->
+
+            <div class="d-grid gap-2 mb-2 mt-4 blue-btn">
+
+              <button class="btn sbi-btn" type="button" (click)="deletePhoto()" *ngIf="lifeAssuredPhoto">
+                Delete Photo
+              </button>
+            </div>
+
+
+
+            <div class="container d-flex align-items-baseline gap-2 px-2 py-1 mt-3 justify-content-center"
+              style="background-color: #E6F7FD; font-size: 12px;">
+              <img src="assets/images/exclaim.svg" class="w-10" />
+
+              <ul class="font-blue my-1 text-uppercase" style="padding-left: 20px">
+                <li>
+                  Click "Start Camera" to capture your live image.
+                </li>
+                <li>
+                  Click "Upload Photo" to upload the photo you've taken.
+                </li>
+                <li>
+                  Generate an OTP.
+                </li>
+                <li>
+                  Validate the generated OTP
+                </li>
+              </ul>
+            </div>
+            <!-- Bank Proof Upload (IMPS Failed) -->
+              <!-- <div *ngIf="showDocumentUpload" class="mt-4"> -->
+                <div *ngIf="showDocumentUpload"  style="width:100%" class="mt-4">
+<!--  -->
+                <h6 class="mb-3">Bank Proof Details</h6>
+
+                <div class="row align-items-center">
+
+                  <!-- Document -->
+                  <div style=" width:100%" class="col-md-4">
+                    <select style="width: 100%;" class="form-select" formControlName="bankDocType">
+                      <option value="">Select Document</option>
+                      <option>Copy of Bank Statement</option>
+                      <option>Copy of Bank Passbook</option>
+                      <option>Cancelled Cheque</option>
+                      <option>Annexure III</option>
+                    </select>
+                  </div>
+
+                  <!-- Browse -->
+                       
+                   <br><br>
+                  <div style=" width:100%" class="col-md-5">
+                    <input
+                    #fileInput
+                      type="file"
+                      class="form-control"
+                      accept=".jpg,.jpeg,.png,.pdf"
+                      style="display:none"
+                      (change)="onBrowseDocument($event)"
+                    />
+                  </div>
+                <div class="d-flex align-items-center gap-3 mt-3">
+
+                  <!-- Upload Button -->
+                  <button
+                    type="button"
+                    class="btn upload-btn d-flex align-items-center gap-2"
+                    (click)="triggerFileInput()"
+                    [disabled]="!dghFormControl.bankDocType.value || isBankDocumentUploaded"
+                  >
+                    <img src="assets/images/upload.svg" alt="upload" />
+                    Upload
+                  </button>
+
+                  <!-- File name -->
+                  <span *ngIf="uploadedDocuments.length > 0" class="file-name">
+                    {{ uploadedDocuments[0]?.fileName }}
+                  </span>
+
+                  <!-- Delete icon -->
+                  <span
+                    *ngIf="uploadedDocuments.length > 0"
+                    class="delete-icon"
+                    (click)="deleteDocument(0)"
+                    title="Remove"
+                  >
+                    ✕
+                  </span>
+
+                </div>
+                 
+
+
+
+                </div>
+              </div>
+              
+
+            <app-shared-verify-otp-popup #otpPopup (otpResult)="onOtpResult($event)">
+            </app-shared-verify-otp-popup>
+            <!-- <div *ngIf="showgenerateOTPbutton" class="d-grid gap-2 mb-2 mt-4 blue-btn">
+              <button type="button" (click)="generateOTP()" data-bs-toggle="modal" data-bs-target="#otpModal"
+                class="btn sbi-btn">Generate OTP </button>
+            </div> -->
+
+          </div>
+
+        </div>
+
+        <div class="content mb-3" #declarationSection>
+          <div class="container-border p-3">
+            <div class="font-blue my-2">
+              <span style="font-weight: 500;">For Office Use</span>
+            </div>
+            <div class="container p-0 pt-1 bg-white">
+              <div class="container d-flex align-items-baseline gap-2 p-2 justify-content-center mb-3"
+                style="background-color: #E6F7FD; font-size: 12px; border-radius: 10px;">
+                <img src="assets/images/exclaim.svg" class="w-10" />
+                <p class="font-blue mb-0 text-uppercase">
+                  DECLARATION WHEN THE DGH IS FILLED BY A PERSON OTHER THAN THE PROPOSER
+                  /POLICYHOLDER / MEMBER INSURED IN VERNACULAR
+                  LANGUAGE/ PROPOSER /POLICYHOLDER / MEMBER INSURED IS ILLITERATE
+                </p>
+              </div>
+
+              <div class="d-flex justify-content-between">
+                <div class="me-2">
+                  <!-- <input class="form-check-input" type="checkbox" id="robotCheck"> -->
+                  <input class="form-check-input" type="checkbox" id="robotCheck" formControlName="cb_Disclaimer" />
+
+                </div>
+                <div class="ms-2 " style="font-size: 13px; ">
+                  <p class="mtmargin">
+                    I hereby declare that the above statements, answers and/or
+                    particulars
+                    given by me are true and complete in all respects to the best of my
+                    knowledge.
+                  </p>
+
+                  
+
+
+                  <!-- Collapsible content -->
+                  <div class="" *ngIf="isExpanded">
+                    <p class="" style="font-size: 13px;color:#000">
+                      I understand that the information provided by me will form the
+                      basis
+                      for the revival of the
+                      insurance policy and that the statements in this declaration
+                      constitute warranties. If there is any mis-statement or
+                      suppression of material information or if any untrue statements
+                      are
+                      contained therein or in case of fraud, the said
+                      contract shall be treated as per the provisions of section 45 of
+                      the
+                      Insurance Act, 1938, as amended from time to time.
+                      For complete details of the section and the definition of ‘date
+                      of
+                      policy’, please refer to section 45 of the Insurance
+                      Act, 1938, as amended from time to time. I understand that, the
+                      REVIVAL WILL NOT BE CONSIDERED UNTIL THE FULL PREMIUM
+                      INCLUDING TAXES AND LATE FEE, IFANY, IS PAID BY ME. I agree that
+                      the
+                      amount held in policy deposit shall not earn any
+                      interest except as may be provided in the relevant regulations.
+                      I
+                      understand and agree that risk cover and other
+                      benefits will not recommence until a written acceptance of this
+                      revival request is issued by the company and that THE
+                      BENEFITS UNDER THE POLICY shall be strictly as per the terms and
+                      conditions of the policy. I understand that the
+                      insurance contract will be governed by the provisions of all the
+                      applicable Statutes, as amended from time to time. I
+                      undertake to undergo all medical tests as may be required by the
+                      Company for the revival of the policy at my cost. I
+                      agree that by submitting this application , I will be bound by
+                      all
+                      the statements/disclosures of material facts made
+                      through the electronic process in the same manner and to the
+                      same
+                      extent, as if I have signed and submitted the written
+                      proposal for insurance to the Company. I accept and agree to
+                      affix
+                      my signature (in electronic mode/tablet/mobile) here.
+                    </p>
+                  </div>
+                  <a style="cursor: pointer;" class="see-more text-center fw-semibold text-decoration-none font-blue"
+                    (click)="toggleContent()">
+                    {{ isExpanded ? 'See Less' : 'See More' }}
+                  </a>
+                  
+                </div>
+
+              </div>
+            </div>
+          </div>
+           <div *ngIf="showgenerateOTPbutton && !isOtpValidated" class="mb-2 w-100 bottom-btn">
+              <button type="button" (click)="generateOTP()" data-bs-toggle="modal" data-bs-target="#otpModal"
+                class="btn sbi-btn btn-lg w-100">Generate OTP </button>
+            </div>
+          <!-- <div  *ngIf="isOtpValidated" class="mb-2 w-100 bottom-btn">
+            <button [disabled]="!canEnableSubmit" type="submit" class="btn sbi-btn btn-lg w-100">Continue</button>
+          </div> -->
+        </div>
+      </div>
+    </div>
+  </div>

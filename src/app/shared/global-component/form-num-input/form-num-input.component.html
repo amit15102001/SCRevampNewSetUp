@@ -1,0 +1,33 @@
+<div class="mobile-input-wrapper mb-3 w-100">
+    <div class="mobile-input-container">
+        <div class="country-code-block">
+            <img src="../../assets/images/policy.svg" class="flag-icon" />
+        </div>
+        <div class="divider"></div>
+        <div class="input-block">
+            <input class="mobile-input-policy" type="text" id="inputFormNumber" name="inputFormNumber" placeholder=" "
+                [(ngModel)]="inputFormNumber" [disabled]="isDisabled" maxlength="10" autocomplete="off" (keyup)="
+          inputFormNumber = validationService.validateFormNo($event);
+          onInputFormNumber()" />
+            <label class="form-label">Form Number</label>
+        </div>
+    </div>
+    <div class="text-danger mt-1">{{ formErrMsg }}</div>
+</div>
+<div class="icon-divider mb-4">
+    <span class="divider-icon">
+        and
+    </span>
+</div>
+<div class="mobile-container position-relative">
+    <div class="tab-content px-0" id="pills-tabContent">
+        <div class="date-input-container">
+            <small for="formFile" class="form-label-dob text-grey ">Date of Birth</small>
+            <app-date-input [label]="''" [maxDate]="today" [startDate]="startDate" [name]="'dob'"
+                [isFormControl]="true" [formGroup]="dateForm" [control]="dateForm.controls['dob']"
+                [datePlaceHolder]="'DD/MM/YYYY'" [blurdatePlaceHolder]="'DD/MM/YYYY'" [noBorder]="true">
+            </app-date-input>
+        </div>
+        <div class="errColor text-danger">{{ dobErrMsg }}</div>
+    </div>
+</div>

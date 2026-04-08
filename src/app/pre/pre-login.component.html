@@ -1,0 +1,5 @@
+<app-feedback-form *ngIf="apiService.isFeedBackShow"
+    [customerMobile]="apiService.loggedoutCustomerMobile"></app-feedback-form>
+<main class="page-content">
+    <router-outlet></router-outlet>
+</main>

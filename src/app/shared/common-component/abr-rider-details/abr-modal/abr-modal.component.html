@@ -1,0 +1,655 @@
+<!-- Backdrop -->
+<div class="modal-backdrop fade show"></div>
+
+<!-- Modal -->
+<div class="modal fade show d-block" tabindex="-1" role="dialog">
+  <div
+    class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable"
+  >
+    <div class="modal-content">
+      <!-- Header -->
+      <div class="modal-header">
+        <h5 class="modal-title fw-semibold font-blue">
+          ABR User Details Preview
+        </h5>
+        <button type="button" class="btn-close" (click)="closeModal()"></button>
+      </div>
+
+      <!-- Body -->
+      <!-- <div class="modal-body">
+
+        <h6 class="mb-3">Premium & Policy Details</h6>
+
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label>ADB Premium</label>
+            <input
+              class="form-control"
+              [value]="formatIndianNumberWithZero(calciPremData?.adbPremium)"
+              readonly>
+          </div>
+
+          <div class="col-md-6">
+            <label>Total Premium</label>
+            <input
+              class="form-control"
+              [value]="formatIndianNumberWithZero(calciPremData?.totalPremium)"
+              readonly>
+          </div>
+        </div>
+
+      </div> -->
+
+      <div class="modal-body position-relative">
+        <h6 class="section-title mb-3">Premium & Policy Details</h6>
+
+        <div class="row g-4">
+          <!-- LEFT COLUMN -->
+          <div class="col-md-6">
+            <div class="summary-field">
+              <label>Sum Assured (ADB)</label>
+              <input
+                type="text"
+                class="form-control"
+                [value]="formatIndianNumber(calciPremData?.AdbSumassured)"
+                readonly
+              />
+            </div>
+
+            <div class="summary-field">
+              <label>ADB Premium Amount</label>
+              <input
+                type="text"
+                class="form-control"
+                [value]="formatIndianNumberWithZero(calciPremData?.AdbPremium)"
+                readonly
+              />
+            </div>
+
+            <div class="summary-field">
+              <label>ADB Policy Term</label>
+              <input
+                type="text"
+                class="form-control"
+                [value]="calciPremData?.AdbTerm"
+                readonly
+              />
+            </div>
+
+            <div class="summary-field">
+              <label>Premium Frequency</label>
+              <input
+                type="text"
+                class="form-control"
+                [value]="calciPremData?.PremiumFreq"
+                readonly
+              />
+            </div>
+
+            <div class="summary-field">
+              <label>Occupation Category</label>
+              <input
+                type="text"
+                class="form-control"
+                value="{{ policyFormData?.occupationCategory }}"
+                readonly
+              />
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN -->
+          <div class="col-md-6">
+            <div class="summary-field">
+              <label>Sum Assured (APPD)</label>
+              <input
+                type="text"
+                class="form-control"
+                [value]="formatIndianNumber(calciPremData?.AppdSumassured)"
+                readonly
+              />
+            </div>
+
+            <div class="summary-field">
+              <label>APPD Premium Amount</label>
+              <input
+                type="text"
+                class="form-control"
+                [value]="formatIndianNumberWithZero(calciPremData?.AppdPremium)"
+                readonly
+              />
+            </div>
+
+            <div class="summary-field">
+              <label>APPD Policy Term</label>
+              <input
+                type="text"
+                class="form-control"
+                [value]="calciPremData?.AppdTerm"
+                readonly
+              />
+            </div>
+
+            <div class="summary-field">
+              <label>Revised Total Premium Amount</label>
+              <input
+                type="text"
+                class="form-control"
+                [value]="
+                  formatIndianNumberWithZero(
+                    calciPremData?.data?.premiumAmountPayale
+                  )
+                "
+                readonly
+              />
+            </div>
+
+            <div class="summary-field">
+              <label>Nationality</label>
+              <input
+                type="text"
+                class="form-control"
+                [value]="
+                  policyFormData?.nationality == '01'
+                    ? 'Indian'
+                    : policyFormData?.nationality == '02'
+                      ? 'NRI'
+                      : '-'
+                "
+                readonly
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="q-sec mb-3">
+          <div class="container p-3 border-box mb-4">
+            <p class="" style="font-size: 15px">
+              Have any of your applications or reinstatements for life,
+              accident, health, critical illness, or disability insurance ever
+              been declined, postponed, accepted with extra premium, or issued
+              with modified terms?
+            </p>
+
+            <div class="btn-group gap-3 mb-3" role="group">
+              <input
+                type="radio"
+                class="btn-check"
+                name="p-q1"
+                id="p-q1Yes"
+                autocomplete="off"
+                disabled
+                [checked]="policyFormData?.insuranceHistory == true"
+              />
+              <label
+                class="btn container-border px-4 form-btn-small"
+                for="p-q1Yes"
+                >Yes</label
+              >
+
+              <input
+                type="radio"
+                class="btn-check"
+                name="p-q1"
+                id="p-q1No"
+                autocomplete="off"
+                disabled
+                [checked]="policyFormData?.insuranceHistory == false"
+              />
+              <label
+                class="btn container-border px-4 form-btn-small"
+                for="p-q1No"
+                >No</label
+              >
+            </div>
+            <div
+              class="col-md-12"
+              *ngIf="policyFormData?.insuranceHistory == true"
+            >
+              <label class="form-label">Insurance History Details</label>
+              <input
+                type="text"
+                class="form-control"
+                disabled
+                [value]="policyFormData?.insuranceHistoryDetails || '-'"
+              />
+            </div>
+          </div>
+
+          <div class="container p-3 border-box mb-4">
+            <p class="" style="font-size: 15px">
+              Are you exposed to any special hazard associated with your
+              occupation (e.g., mines, chemical factory, explosives, corrosives,
+              etc.) which may render you susceptible to injuries or illnesses?
+            </p>
+
+            <div class="btn-group gap-3 mb-3" role="group">
+              <input
+                type="radio"
+                class="btn-check"
+                name="p-q2"
+                id="p-q2Yes"
+                autocomplete="off"
+                disabled
+                [checked]="policyFormData.occupationalHazard == true"
+              />
+              <label
+                class="btn container-border px-4 form-btn-small"
+                for="p-q2Yes"
+                >Yes</label
+              >
+
+              <input
+                type="radio"
+                class="btn-check"
+                name="p-q2"
+                id="p-q2No"
+                autocomplete="off"
+                disabled
+                [checked]="policyFormData.occupationalHazard == false"
+              />
+              <label
+                class="btn container-border px-4 form-btn-small"
+                for="p-q2No"
+                >No</label
+              >
+            </div>
+            <div
+              class="col-md-12"
+              *ngIf="policyFormData?.occupationalHazard == true"
+            >
+              <label class="form-label">Occupational Hazard Details</label>
+              <input
+                type="text"
+                class="form-control"
+                disabled
+                [value]="policyFormData?.occupationalHazardDetails || '-'"
+              />
+            </div>
+          </div>
+
+          <div class="container p-3 border-box mb-4">
+            <p class="" style="font-size: 15px">
+              Do you take part in or do you have any intention of taking part in
+              any hazardous sports, hobbies, activities or pursuits (e.g.,
+              mountaineering, diving, racing or aviation other than as a
+              fare-paying passenger) that could be dangerous in any way?
+            </p>
+
+            <div class="btn-group gap-3 mb-3" role="group">
+              <input
+                type="radio"
+                class="btn-check"
+                name="p-q3"
+                id="p-q3Yes"
+                autocomplete="off"
+                disabled
+                [checked]="policyFormData?.hazardousActivity == true"
+              />
+              <label
+                class="btn container-border px-4 form-btn-small"
+                for="p-q3Yes"
+                >Yes</label
+              >
+
+              <input
+                type="radio"
+                class="btn-check"
+                name="p-q3"
+                id="p-q3No"
+                autocomplete="off"
+                disabled
+                [checked]="policyFormData?.hazardousActivity == false"
+              />
+              <label
+                class="btn container-border px-4 form-btn-small"
+                for="p-q3No"
+                >No</label
+              >
+            </div>
+
+            <div
+              class="col-md-12"
+              *ngIf="policyFormData?.hazardousActivity == true"
+            >
+              <label class="form-label">Hazardous Activity Details</label>
+              <input
+                type="text"
+                class="form-control"
+                disabled
+                [value]="policyFormData?.hazardousActivityDetails || '-'"
+              />
+            </div>
+          </div>
+
+          <div class="container p-3 border-box">
+            <p class="" style="font-size: 15px">
+              Do you have, or have you ever had, any condition affecting
+              mobility, vision, or mental/physical health - including congenital
+              issues, stroke, epilepsy, paralysis, psychiatric disorders, or any
+              condition requiring ongoing medical care?
+            </p>
+
+            <div class="btn-group gap-3 mb-3" role="group">
+              <input
+                type="radio"
+                class="btn-check"
+                name="p-q4"
+                id="p-q4Yes"
+                autocomplete="off"
+                disabled
+                [checked]="policyFormData?.healthCondition == true"
+              />
+              <label
+                class="btn container-border px-4 form-btn-small"
+                for="p-q4Yes"
+                >Yes</label
+              >
+              <input
+                type="radio"
+                class="btn-check"
+                name="p-q4"
+                id="p-q4No"
+                autocomplete="off"
+                disabled
+                [checked]="policyFormData?.healthCondition == false"
+              />
+              <label
+                class="btn container-border px-4 form-btn-small"
+                for="p-q4No"
+                >No</label
+              >
+            </div>
+
+            <div
+              class="col-md-12"
+              *ngIf="policyFormData?.healthCondition == true"
+            >
+              <label class="form-label">Health Condition Details</label>
+              <input
+                type="text"
+                class="form-control"
+                disabled
+                [value]="policyFormData?.healthConditionDetails || '-'"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="container d-flex align-items-baseline gap-2 p-2 justify-content-center mb-3"
+          style="
+            background-color: #e6f7fd;
+            font-size: 12px;
+            border-radius: 10px;
+          "
+        >
+          <img src="assets/images/exclaim.svg" class="w-10" />
+          <div>
+            <!-- <p class="font-blue mb-2 text-uppercase">Terms and Conditions:</p>
+            <ul class="font-blue mb-0 text-uppercase ps-3">
+              <li class="mb-2">
+                Post acceptance of rider please ensure payment is completed
+                through successful mandate registration or online payment. Rider
+                request will be cancelled if premium is not paid or new mandate
+                is registered
+              </li>
+              <li class="mb-2">
+                Once rider is accepted, partial payment of rider premium or
+                renewal premium is not allowed. Policyholder has to ensure total
+                premium including rider premium is paid.
+              </li>
+              <li class="mb-2">
+                Rider acceptance offer will terminate if premium is not paid
+                within policy due date.
+              </li>
+            </ul> -->
+            <div class="row">
+              <div
+                style="text-align: justify; padding: 0rem 1rem"
+                class="declaration-text"
+                [class.expanded]="isExpanded"
+              >
+                <b
+                  >Acknowledgement of consent notice by the Proposer / Life
+                  Assured:</b
+                ><br />
+                <br />I acknowledge that the Company needs my explicit consent
+                to process my personal information/data as necessary to
+                conduct/continue business with me, in the manner given
+                hereunder. I confirm to have read and understood the same.<br /><br /><b
+                  >Declarations and Authorisations by the Proposer / Life
+                  Assured:</b
+                ><br /><br />
+                1. I hereby agree and declare that:<br />(a) I am aware that
+                <b
+                  >{{
+                    this.policyFormData?.showADB == true
+                      ? "Accidental Death Benefit (ADB), "
+                      : ""
+                  }},{{
+                    this.policyFormData?.showATPD == true
+                      ? "Accidental Partial Permanent Disability Benefit (APPD)"
+                      : ""
+                  }}
+                </b>
+                is a
+                <b>{{
+                  this.calciPremData?.data?.policyDetails?.BENEFIT_TERM ==
+                  this.calciPremData?.data?.policyDetails?.PAYMENT_TERM
+                    ? "Regular"
+                    : this.calciPremData?.data?.policyDetails?.PAYMENT_TERM ==
+                        "1"
+                      ? "Single"
+                      : "Limited"
+                }}</b>
+                Premium Rider and I would need to pay Rider Premium for
+                <b>{{
+                  this.calciPremData?.data?.policyDetails?.OutstandingPPT
+                }}</b>
+                years (Premium Payment Term) and have selected the Rider and the
+                options applicable/available for me. <br />
+                (b) I have received and fully understood the terms and benefits
+                of the Rider which I have applied for. <br />
+                (c) I have answered the questions in the Rider Request Form
+                after having fully understood the nature of the questions and
+                the importance of disclosing all requested information in true,
+                accurate and complete manner. I understand that the information
+                provided by me will form the basis of the Rider cover, to be
+                issued upon acceptance of this proposal/Rider Request Form.
+                <br />
+                (d) To the best of my knowledge, the statements, answers,
+                particulars and/or any supporting documents given by me are true
+                and complete in all respects, and I have not concealed any
+                material information which may affect the decision of SBI Life
+                Insurance Company Ltd.to assess the risk to be underwritten
+                under this proposal/ Rider Request Form.<br />
+                (e) Documents (if any) submitted by me along with this Rider
+                Request Form are the relevant true copies of the originals which
+                are authentic and valid.<br />
+                (f) I understand that the statements in this Rider Request Form
+                constitute warranties. If there is any mis-statement or
+                suppression of material information or if any untrue statements
+                are contained therein or in case of fraud, the Rider cover
+                issued, basis this Rider Request Form shall be treated as void
+                subject to the provisions of Section 45 of the Insurance Act,
+                1938, as amended from time to time. <br />
+                (g) After submission of this Rider Request Form, but before the
+                acceptance of risk or issuance of the rider policy document by
+                the Company, (i) if there are any adverse circumstances
+                connected with my / our occupation, financial condition, health
+                condition, or(ii) if a proposal for assurance on my life or on
+                the life to be assured or any other insurance company has been
+                withdrawn or dropped, oraccepted at an increased Premium or on
+                terms other than as proposed by me or Life to be Assured, I
+                shall forthwith intimate the same to the Company, in writing to
+                reconsider the terms of acceptance of this Proposal / Rider
+                Request Form.Any omission on my / our part to do so shall render
+                the Rider cover invalid and void.The Company reserves the right
+                to accept, decline or offer alternate terms on my / our proposal
+                for life / health insurance.<br />
+                (h) I undertake to inform the Company of any changes in KYC
+                related data therein, immediately. In case any of the
+                information is found to be false or untrue or misleading or
+                misrepresenting, I am aware that I may be held liable for it.<br />
+                2. Further, I understand and agree that: <br />
+                (a) coverage of risks by the Company, pursuant to this Rider
+                Request Form, shall only commence after (i) acceptance of the
+                proposal/Rider Request Form by the Company and such acceptance
+                is communicated to me in writing; and (ii) payment of Rider
+                Premium including applicable taxes, for the resulting policy, in
+                full to the Company in accordance with applicable law.<br />
+                (b) all Rider Premiums under resultant Rider policy/ies to be
+                issued, pursuant to this Rider Request Form, shall be paid from
+                bonafide sources and in accordance with the provisions of the
+                Prevention of Money Laundering Act, 2002 (as amended from time
+                to time) or any other applicable laws. <br />
+                (c) the payer of Rider Premium is liable to pay all the
+                applicable taxes and/or any other statutory levy/duty/
+                surcharge, at the rate notified by the State Government or
+                Central Government of India, from time to time, as per the
+                applicable tax laws on Rider Premium and/or other charges (if
+                any) as per the product features.<br />
+                (d) any resulting Rider policy, issued basis this Rider Request
+                form, will be governed by the provisions of the Insurance Act,
+                1938 and the Indian Contract Act, 1872, as amended from time to
+                time, and all other applicable statutes and prevailing laws in
+                India.<br />(e) the information pertaining to my proposal or
+                policy will be sent to the mobile number given in the Rider
+                Request Form or to the number subsequently changed by me.<br />
+                3. I hereby voluntarily give my specific, informed,
+                unconditional and unambiguous consent and authorization:<br />(a)
+                to my past and present employers / business associates, any
+                doctor/medical examiner / hospital / laboratory / clinic /
+                insurance company (notwithstanding any usage or custom or rules/
+                regulations of such hospital or laboratory or clinic) to
+                disclose and furnish such documents regarding my
+                employment/business, my health and habits or health and habits
+                of the life to be assured (without taking the prior consent of
+                my family or of any member thereof) to the Company, as it may
+                require either for the purpose of processing my proposal for
+                insurance/Rider cover or at any time thereafter, for any other
+                purpose in relation to the Rider cover/cover that may be issued
+                in pursuance of this proposal/Rider Request Form.<br />
+                (b) to the Company to furnish, without any reference to me or my
+                family or any member thereof, any details/ information furnished
+                in this Rider Request Form to any judicial or statutory or other
+                authority, or to any insurer or reinsurer in connection with the
+                processing of this proposal for insurance/Rider Cover, or to use
+                for the purpose of servicing (including renewals) and settlement
+                of claims under the resultant Rider cover/policy, as well as for
+                profiling purposes.<br />
+                (c) to the Company to assess the health status and conduct
+                screening / confirmation / telephonic
+                verification/reconfirmation of the life/ lives to be assured,
+                including the health status through medical examinations which
+                may include laboratory tests, cardiology, radiological
+                investigations and other medical tests, including blood tests to
+                detect bacterial/viral/fungal infections, if required by the
+                Company, including without limitation to undergo HIV1/2 tests -
+                I understand that this test is only for screening purpose and
+                not confirmatory for HIV/AIDS or any other sickness or
+                ailment.<br />
+                (d) to the Company to provide and receive my data to/from banks,
+                financial institutions, credit bureaus, insurance repository,
+                third party service providers that the Company may have tie-ups
+                with and insurance agent/ insurance intermediary (if any) for
+                this proposal/ resulting policy for verification of the details
+                of this proposal/Rider Request Form, servicing my Rider
+                cover/policy or settlement of claims.<br />
+                (e) to the bank, financial institution, insurance agent or
+                insurance intermediary concerned to provide a copy of my/ our
+                KYC documents available with them to the Company.<br />
+                (f) the Company to consider data furnished above in the Rider
+                Request Form and in this declaration for the purpose of
+                retrieving KYC identifier (if the KYC identifier has not been
+                provided by me) from the Central KYC Registry (CKYCR) and to
+                provide/update my KYC details to the CKYCR (i.e. the Central
+                Registry of Securitisation Asset Reconstruction and Security
+                Interest) and vice versa (in case CKYCR informs the Company
+                about an update in data) in the prescribed KYC templates. Such
+                information shall include (a) personal information such as name,
+                parent’s name, date of birth, gender, PAN details, etc.; (b)
+                proof of address; (c) proof of identification; (d) contact
+                details; and (e) documents such as certificates to verify the
+                above information<br />
+                (g) to receiving information from CKYCR through sms / email on
+                the above registered) number/ email address. Further, I hereby
+                provide my consent to the Company to download and retrieve my
+                KYC details and records from CKYCR, for the purpose of
+                verification of my identity and address from the database of
+                CKYCR. <br />
+                (h) to the Company to receive, collect, process, use, store,
+                disclose, transfer, share, or handle my/ our sensitive personal
+                data or information, as defined in the Information Technology
+                (Reasonable security practices and procedures and sensitive
+                personal data or information) Rules 2011 and ‘personal data’ as
+                defined under the Digital Personal Data Protection Act, 2023 (as
+                amended from time to time), solely for the purpose of evaluation
+                of the proposal/ issuance and servicing of Rider cover/policy,
+                including sharing it with contracted third parties, reinsurers,
+                appointed representatives, or vendors associated with the
+                Company for various purposes and outsourced activities
+                exclusively related to the evaluation of the proposal, issuance
+                and servicing of the policy, investigation/ settlement of
+                claims, fraud prevention, and monitoring. I understand that,
+                following the conclusion of the business relationship with the
+                Company, my data (including my sensitive personal data or
+                information) shall be retained for the requisite period as
+                prescribed under the applicable laws for the time being in
+                force<br />
+                4. Notwithstanding the provision of any law, usage, custom or
+                convention for the time being inforce prohibiting any doctor,
+                hospital and/or employer from divulging any knowledge or
+                information about me/Life Assured concerning my health or
+                employment, I, my heirs, executors, administrator or any other
+                person or persons having interest of any kind whatsoever in the
+                life insurance cover provided to me, hereby agree that such
+                authority, having such knowledge or information, shall be at any
+                time at liberty to divulge any such knowledge or information to
+                the Company.<br />
+                5. I understand that I am voluntarily giving my authorization
+                for sharing of the above data to the specified third parties and
+                for the specified purposes only, as described herein. This
+                consent shall hold good even if I register my number with the
+                National Customer Preference Register (NCPR). I understand that
+                I have the right to: (a) withdraw my consent at any time where
+                my personal data is processed by the Company with my consent;
+                and (b) file a complaint with the Company and/or the relevant
+                data protection authority in respect of performance of the
+                Company’s obligations in relation to my personal data. <br />
+                6. I have read and understood in detail, SBI Life Insurance
+                Company's Privacy Policy available at
+                https://www.sbilife.co.in/en/privacy-policy <br /><br />
+                ✓ I hereby authorize SBI LIFE to send any
+                information/communication relating to this proposal/or the
+                resulting policy through SMS /Email /Phone /Letter /WhatsApp
+                /any other electronic mode of communication to my registered
+                email id/mobile number.<br /><br />
+                I agree that by submitting this application, I will be bound by
+                all the statements / disclosures of material facts made through
+                the electronic process in the same manner and to the same
+                extent, as if I have signed and submitted the written proposal
+                for insurance to the Company.I accept and agree to affix my
+                signature(in electronic mode / tablet / mobile) here. <br />
+                <br />I agree to the above declaration.
+              </div>
+              <span class="read-toggle" (click)="toggleText()">
+                {{ isExpanded ? "Read Less" : "Read More" }}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sticky-consent">
+          <button
+            type="button"
+            class="btn sbi-btn btn-lg w-100"
+            (click)="confirmbtn()"
+          >
+            I Confirm
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,73 @@
+<div
+  class="animate__animated animate__fadeInUp animate__delay-1s"
+  id="addressDivId"
+>
+  <input
+    type="checkbox"
+    checked="checked"
+    
+    [(ngModel)]="cb_delaration"
+    (change)="onConsentChange()"
+  />
+  <span class="checkmark"></span>
+  <!-- randeep -->
+  @if(isMobile){
+  <div id="Concent Mobile">
+    <textarea class="mobileDeclaration" rows="5" cols="41" disabled>
+               {{ declarationTxt }}
+               </textarea
+    >
+  </div>
+  }@else{
+  <div id="Concent">
+    <div class="disclaimer pointerCursor mb-3" style="margin-top: -2.75rem; cursor: pointer;">
+      {{ declarationTxt1 }}@if(!isShowDeclaration){<span>...</span>} @if(isShowDeclaration){<span> {{ declarationTxt2 }}</span>}
+      <a style="float: right" (click)="isShowDeclaration = !isShowDeclaration">
+        @if(!isShowDeclaration){<span class="">Read More</span>}@else{<span>Read Less</span>}</a
+      >
+    </div>
+    <!-- @if(isShowDeclaration){
+    <div style="font-size: 16px">
+      <a style="float: right" (click)="isShowDeclaration = !isShowDeclaration"
+        ><span>Read Less</span></a
+      >
+    </div>
+    } -->
+  </div>
+  }
+  <div class="form-group mb-3">
+    <label for="languageSelect">Select Language</label>
+    <select
+      id="languageSelect"
+      class="form-control"
+      [(ngModel)]="selectedLanguage"
+      (change)="onLanguageChange()"
+    >
+      @for(lang of languages;track lang.label){
+      <option [value]="lang.code">
+        {{ lang.label }}
+      </option>
+      }
+    </select>
+  </div>
+
+  <div class="audio-header mb-2">
+    <button style="border: none; background: none" class="play-icon">▶</button>
+
+    <span class="header-text">
+      Please click the Play button to hear the audio narration of the
+      declaration.
+    </span>
+  </div>
+  @if(audioSrc){<audio
+    #audioPlayer
+    [attr.key]="selectedLanguage"
+    controls
+    controlsList="nodownload"
+    (play)="onAudioPlay()"
+    preload="auto"
+  >
+    <source [src]="audioSrc" type="audio/wav" />
+    Your browser does not support audio</audio
+  >}
+</div>

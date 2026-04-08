@@ -1,0 +1,200 @@
+// .modal-backdrop {
+//   position: fixed;
+//   top:0; left:0;
+//   width:100%; height:100%;
+//   background: rgba(0,0,0,0.5);
+//   display:flex;
+//   justify-content:center;
+//   align-items:center;
+//   z-index:1000;
+// }
+
+// .modal-content {
+//   background:white;
+//   padding: 20px 25px;
+//   border-radius:12px;
+//   max-width:400px;
+//   width:90%;
+//   text-align:center;
+//   box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+// }
+
+// .buttons {
+//   display:flex;
+//   justify-content:space-around;
+//   margin-top:20px;
+// }
+
+// button {
+//   padding:10px 20px;
+//   border:none;
+//   border-radius:8px;
+//   cursor:pointer;
+//   font-size:16px;
+//   transition:0.2s;
+// }
+
+// .btn-no { background:#ccc; color:#333; }
+// .btn-no:hover { background:#bbb; }
+
+// .btn-yes { background:#4caf50; color:white; }
+// .btn-yes:hover { background:#45a049; }
+/* biometric-modal.component.scss */
+// .biometric-backdrop {
+//   position: fixed;
+//   top: 0;
+//   left: 0;
+//   width: 100%;
+//   height: 100%;
+//   background: rgba(0,0,0,0.4);
+//   z-index: 99;
+// }
+
+// .biometric-modal {
+//   position: fixed;
+//   bottom: 0;
+//   left: 0;
+//   width: 100%;
+//   background: #fff;
+//   border-top-left-radius: 16px;
+//   border-top-right-radius: 16px;
+//   padding: 20px;
+//   box-shadow: 0 -4px 12px rgba(0,0,0,0.2);
+//   z-index: 100;
+//   transition: transform 0.3s ease-in-out;
+//   display: flex;
+//   flex-direction: column;
+//   gap: 30px;
+//     height: 30%; /* Set modal height as needed, e.g., 40% of screen */
+//   max-height: 50%; /* Optional max height */
+
+//   h2 {
+//     margin: 0;
+//     font-size: 18px;
+//     font-weight: 600;
+//     text-align: center;
+//   }
+
+//   p {
+//     font-size: 14px;
+//     text-align: center;
+//     margin: 0;
+//   }
+
+//   .buttons {
+//     display: flex;
+//     justify-content: space-around;
+//     margin-top: 12px;
+
+//     button {
+//       flex: 1;
+//       margin: 0 5px;
+//       padding: 12px 0;
+//       border: none;
+//       border-radius: 8px;
+//       font-weight: 600;
+//       font-size: 14px;
+//       cursor: pointer;
+//     }
+
+//     .btn-no {
+//       background-color: #ccc;
+//       color: #333;
+//     }
+
+//     .btn-yes {
+//      background: linear-gradient(
+//         135deg,
+//         var(--primary-pink) 0%,
+//         var(--primary-purple) 100%
+//       );
+//       color: #fff;
+//       color: #fff;
+//     }
+//   }
+
+
+// }
+.biometric-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 99;
+}
+
+.biometric-modal {
+  position: fixed;
+  bottom: 80px;
+  left: 0;
+  width: 100%;
+  background: #fff;
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.2);
+  z-index: 100;
+  transition: transform 0.3s ease-in-out;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  //   height: 30%; /* Set modal height as needed, e.g., 40% of screen */
+  max-height: 50%;
+  /* Optional max height */
+  //min-height: 220px;
+  max-height: 50%;
+
+
+  h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  p {
+    font-size: 14px;
+    text-align: center;
+    margin: 0;
+  }
+
+  .buttons {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 12px;
+
+    button {
+      flex: 1;
+      margin: 0 5px;
+      padding: 12px 0;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .btn-no {
+      background-color: #ccc;
+      color: #333;
+    }
+
+    .btn-yes {
+      background: linear-gradient(135deg,
+          var(--primary-pink) 0%,
+          var(--primary-purple) 100%);
+      color: #fff;
+      color: #fff;
+    }
+  }
+
+
+}
+
+@media (min-width: 768px) {
+  .biometric-modal {
+    bottom: 0px;
+  }
+}

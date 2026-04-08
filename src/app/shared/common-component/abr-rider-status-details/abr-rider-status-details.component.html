@@ -1,0 +1,205 @@
+<app-display-pop-up></app-display-pop-up>
+<app-double-action-popup (nextAction1)="cancelledProcess()"
+  (nextAction2)="UpdateAbrStatusProcessFlag()"></app-double-action-popup>
+<div class="tab-content mt-3">
+  <!-- ========== MAIN TAB 1 ========== -->
+  <div class="tab-pane fade show active" id="pills-one" role="tabpanel" aria-labelledby="pills-one-tab">
+    <div class="content" *ngIf="abrData">
+      <div class="table-box mb-3" style="margin-bottom: 0px !important" *ngIf="abrData && isSTP">
+        <div class="table-row">
+          <div class="label table-data">Appilcation Date</div>
+          <div class="value table-data">
+            {{ abrData.APPLICATION_DATE | date: "dd-MM-yyyy" }}
+          </div>
+        </div>
+
+        <div class="table-row">
+          <div class="label table-data">Base Sum assured</div>
+          <div class="divider-line"></div>
+          <div class="value table-data">
+            ₹ {{ formatIndianNumber(abrData.BASE_SUM_ASSURED) }}
+          </div>
+        </div>
+        <div class="table-row">
+          <div class="label table-data">Base Premium</div>
+          <div class="divider-line"></div>
+          <div class="value table-data">
+            ₹ {{ formatIndianNumber(abrData.BASE_PREMIUM) }}
+          </div>
+        </div>
+
+        <div class="table-row">
+          <div class="label table-data">Total Premium</div>
+          <div class="divider-line"></div>
+          <div class="value table-data">
+            ₹ {{ formatIndianNumber(abrData.TOTAL_PREMIUM) }}
+          </div>
+        </div>
+
+        <div class="table-row">
+          <div class="label table-data">ADB Sum Assured</div>
+          <div class="divider-line"></div>
+          <div class="value table-data">
+            ₹ {{ formatIndianNumber(abrData.RIDER1_SUM_ASSURED) }}
+          </div>
+        </div>
+
+        <div class="table-row">
+          <div class="label table-data">APPD Sum Assured</div>
+          <div class="divider-line"></div>
+          <div class="value table-data">
+            ₹ {{ formatIndianNumber(abrData.RIDER2_SUM_ASSURED) }}
+          </div>
+        </div>
+
+        <div class="table-row">
+          <div class="label table-data">ADB Premium</div>
+          <div class="divider-line"></div>
+          <div class="value table-data">
+            ₹ {{ formatIndianNumber(abrData.RIDER_PREMIUM1) }}
+          </div>
+        </div>
+
+        <div class="table-row">
+          <div class="label table-data">APPD Premium</div>
+          <div class="divider-line"></div>
+          <div class="value table-data">
+            ₹ {{ formatIndianNumber(abrData.RIDER_PREMIUM2) }}
+          </div>
+        </div>
+
+        <div class="table-row">
+          <div class="label table-data">Total Sum Assured</div>
+          <div class="divider-line"></div>
+          <div class="value table-data">
+            ₹ {{ formatIndianNumber(abrData.TOTAL_SUMASSURED) }}
+          </div>
+        </div>
+
+        <div class="table-row">
+          <div class="label table-data">Status</div>
+          <div class="divider-line"></div>
+          <div class="value table-data">
+            {{ abrData?.REMARKS || "-" }}
+          </div>
+        </div>
+      </div>
+      <div class="table-box mb-3" style="border: none !important" *ngIf="wfData?.length > 0">
+        <div class="table-row">
+          <div class="label table-data">Appilcation Date</div>
+          <div class="value table-data">
+            {{ abrData.APPLICATION_DATE | date: "dd-MM-yyyy" }}
+          </div>
+        </div>
+
+        <div class="table-row">
+          <div class="label table-data">Base Sum assured</div>
+          <div class="divider-line"></div>
+          <div class="value table-data">
+            ₹ {{ formatIndianNumber(abrData.BASE_SUM_ASSURED) }}
+          </div>
+        </div>
+        <div class="table-row">
+          <div class="label table-data">Base Premium</div>
+          <div class="divider-line"></div>
+          <div class="value table-data">
+            ₹ {{ formatIndianNumber(abrData.BASE_PREMIUM) }}
+          </div>
+        </div>
+
+        <div class="table-row">
+          <div class="label table-data">Total Premium</div>
+          <div class="divider-line"></div>
+          <div class="value table-data">
+            ₹ {{ formatIndianNumber(abrData.TOTAL_PREMIUM) }}
+          </div>
+        </div>
+        <ng-container *ngFor="let rider of adbRiders">
+          <div class="table-row">
+            <div class="label table-data">ADB Rider</div>
+            <div class="divider-line"></div>
+            <div class="value table-data">
+              {{ rider.riderCd }}
+            </div>
+          </div>
+          <div class="table-row">
+            <div class="label table-data">ADB Premium</div>
+            <div class="divider-line"></div>
+            <div class="value table-data">
+              ₹ {{ formatIndianNumber(rider.totalPremium) }}
+            </div>
+          </div>
+          <div class="table-row">
+            <div class="label table-data">ADB Sum Assured</div>
+            <div class="divider-line"></div>
+            <div class="value table-data">
+             ₹ {{ formatIndianNumber(rider.rdrCvgSaRdr) }}
+            </div>
+          </div>
+          <div class="table-row">
+            <div class="label table-data">ADB Status</div>
+            <div class="divider-line"></div>
+            <div class="value table-data">
+              {{ rider.riderStatus }}
+            </div>
+          </div>
+        </ng-container>
+        <ng-container *ngFor="let rider2 of appbRiders">
+          <div class="table-row">
+            <div class="label table-data">APPD Rider</div>
+            <div class="divider-line"></div>
+            <div class="value table-data">
+              {{ rider2.riderCd }}
+            </div>
+          </div>
+          <div class="table-row">
+            <div class="label table-data">APPD Premium</div>
+            <div class="divider-line"></div>
+            <div class="value table-data">
+              ₹ {{ formatIndianNumber(rider2.totalPremium) }}
+            </div>
+          </div>
+          <div class="table-row">
+            <div class="label table-data">APPD Sum Assured</div>
+            <div class="divider-line"></div>
+            <div class="value table-data">
+              ₹ {{ formatIndianNumber(rider2.rdrCvgSaRdr) }}
+            </div>
+          </div>
+          <div class="table-row">
+            <div class="label table-data">APPD Status</div>
+            <div class="divider-line"></div>
+            <div class="value table-data">
+              ₹{{ rider2.riderStatus }}
+            </div>
+          </div>
+        </ng-container>
+        <div class="table-row" *ngIf="Cancelled">
+          <div class="label table-data">Rider Status</div>
+          <div class="divider-line"></div>
+          <div class="value table-data">
+            Cancelled
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== MAIN TAB 2 ========== -->
+  <div class="tab-pane fade" id="pills-two" role="tabpanel" aria-labelledby="pills-two-tab"></div>
+
+  <!-- ========== MAIN TAB 3 ========== -->
+  <div class="tab-pane fade" id="pills-three" role="tabpanel" aria-labelledby="pills-three-tab"></div>
+</div>
+<div>
+  <button type="submit" *ngIf="isPayNow" class="btn-default" (click)="callPaymentGateway()">
+    Pay Now
+  </button>
+</div>
+<div *ngIf="isShowMandate && payableDataReady" #mandateSection>
+  <p>
+    Your existing auto-debit has been deactivated and now set up a new auto
+    debit facility
+  </p>
+  <app-mandate-configuration (refreshParent)="getABRdata()"></app-mandate-configuration>
+</div>

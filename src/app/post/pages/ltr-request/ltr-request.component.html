@@ -1,0 +1,10 @@
+<app-policy-tab-headers
+  (policyNumber)="onPolicySelect($event)"
+  pageName="ltr"
+></app-policy-tab-headers>
+<app-display-pop-up></app-display-pop-up>
+
+@if (policyData) {
+  <app-lapsed-terminated-request
+  [policyData]="policyData"></app-lapsed-terminated-request>
+}

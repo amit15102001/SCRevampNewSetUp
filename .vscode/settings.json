@@ -1,0 +1,10 @@
+{
+      
+        "files.autoSave": "off",
+        "files.showDirtyDecorations": true,
+        "explorer.decorations.badges": true,
+        "explorer.decorations.colors": true,
+        "workbench.editor.enablePreview": false,
+        "workbench.editor.enablePreviewFromQuickOpen": false,
+        "workbench.editor.closeOnFileDelete": false
+}

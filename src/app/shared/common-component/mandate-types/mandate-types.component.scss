@@ -1,0 +1,138 @@
+.radiolabel .checkmark {
+    top: 0px !important;
+}
+
+/* mandate-type.component.css */
+.radiolabel {
+    width: auto !important;
+    /* pre */
+    padding-top: 0 !important;
+
+    /* post remove all padding except left*/
+    padding-bottom: 0 !important;
+    padding-right: 0 !important;
+    color: rgb(80, 78, 78)
+}
+
+.mandateMode .radiolabel {
+    float: left;
+    font-weight: 600;
+}
+
+.form-control {
+    border-radius: 0;
+    margin-bottom: 10px !important;
+    height: calc(1.5em + .75rem + 2px) !important;
+}
+
+.t2 {
+    width: 100% !important;
+    float: left !important;
+    text-align: center !important;
+    font-weight: bold !important;
+    color: var(--darkBlue2) !important;
+    font-size: 13px !important;
+    padding: 1px 10px !important;
+    margin: 0;
+    padding: 6px 10px !important;
+}
+
+.mandateModeTip {
+    text-align: center;
+    margin: 20px;
+}
+
+.mandateMode {
+    /* text-align: center; */
+    float: unset !important;
+}
+
+.form-group {
+    min-height: 41px;
+    box-sizing: border-box;
+    /* width: 100%; */
+    position: relative;
+    /* margin: 0px 0 0px 0; */
+    /* float: left; */
+    width: unset;
+    max-width: 400px;
+    display: table;
+    margin: 10px auto;
+}
+/* ===============================
+   FORCE RADIO STYLE (ONLY)
+   =============================== */
+
+/* Radio group alignment */
+.mandateMode {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 24px !important;
+  margin-top: 12px;
+}
+
+/* Target ONLY radio labels */
+.mandateMode .radiolabel {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  padding-left: 24px !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: #1f1f1f !important;
+  line-height: 1 !important;
+  margin: 0 !important;
+}
+
+/* Hide native radio */
+.mandateMode .radiolabel input[type="radio"] {
+  position: absolute !important;
+  opacity: 0 !important;
+}
+
+/* Radio circle */
+.mandateMode .radiolabel .checkmark {
+  position: absolute !important;
+  left: 0 !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: 16px !important;
+  height: 16px !important;
+  border-radius: 50% !important;
+  border: 2px solid #777 !important;
+  background: #fff !important;
+}
+
+/* Checked border */
+.mandateMode
+  .radiolabel
+  input[type="radio"]:checked
+  ~ .checkmark {
+  border-color: #5b4db7 !important;
+}
+
+/* Inner dot */
+.mandateMode .radiolabel .checkmark::after {
+  content: "" !important;
+  position: absolute !important;
+  display: none !important;
+}
+
+/* Show dot only when checked */
+.mandateMode
+  .radiolabel
+  input[type="radio"]:checked
+  ~ .checkmark::after {
+  display: block !important;
+}
+
+/* Dot style */
+.mandateMode .radiolabel .checkmark::after {
+  top: 3px !important;
+  left: 3px !important;
+  width: 6px !important;
+  height: 6px !important;
+  border-radius: 50% !important;
+  background: #5b4db7 !important;
+}

@@ -1,0 +1,22 @@
+.modal-fullscreen-sm-down .modal-content{
+    height: auto;
+}
+
+@media screen and (max-width: 992px) {
+.modal-fullscreen-sm-down .modal-content{
+margin: 0px 1rem;
+    height: auto;
+}
+}
+
+.custom-modal-body {
+  padding: 1.5rem;   /* similar to p-4 */
+  margin: 0;         /* prevent unwanted shift */
+}
+
+/* Mobile fix */
+@media (max-width: 576px) {
+  .custom-modal-body {
+    padding: 1rem;   /* slightly reduced for small screens */
+  }
+}

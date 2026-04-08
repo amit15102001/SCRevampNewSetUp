@@ -1,0 +1,58 @@
+.scroll-to-top {
+  position: fixed;
+  bottom: 160px;
+  right: -28px;
+  z-index: 1000;
+  background-color: #fbfbfb;
+  color: white;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.mainpagewrapper {
+  gap: 10px;
+  overflow: hidden;
+}
+
+/* .animate__animated {
+    flex: 1;
+    min-width: 300px;
+    padding: 10px;
+  } */
+
+@media (max-width: 968px) {
+  .mainpagewrapper {
+    flex-direction: row;
+    overflow-x: auto;
+    gap: 10px;
+  }
+
+  /* .animate__animated {
+      flex: none;
+      width: 80%;
+      margin-right: 10px; 
+    } */
+}
+
+@media screen and (min-width: 991px) {
+  .container {
+    width: auto !important;
+    position: static !important;
+  }
+
+  .mainpagewrapper {
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    gap: 10px;
+  }
+}
+
+.scrollableContent {
+  overflow: visible !important;
+}

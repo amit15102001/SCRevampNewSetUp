@@ -1,0 +1,55 @@
+.icon-divider {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin: 15px 0;
+}
+
+.icon-divider::before,
+.icon-divider::after {
+  content: "";
+  flex: 1;
+  border-bottom: 1px solid #e1e1e1;
+}
+
+.divider-icon {
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #696969;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.date-input-container {
+  display: flex;
+  align-items: center;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background-color: #fff;
+  position: relative;
+  width: 100%;
+}
+
+.form-label-dob {
+  position: absolute;
+  left: 0.5rem;
+  top: -0.7rem;
+  font-size: small;
+  color: #6c757d;
+  background-color: #fff;
+  padding: 0 0.25rem;
+  transition: all 0.3s ease;
+  pointer-events: none;
+}
+
+//
+.mobile-container {
+  max-width: 100%;
+  // /* min-height: 100vh; */
+  // // min-height: calc(100dvh - 100px); //new
+  height: 100%;
+  padding: 0px !important; //new
+  position: relative;
+}

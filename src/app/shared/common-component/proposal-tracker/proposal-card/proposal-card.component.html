@@ -1,0 +1,166 @@
+<app-display-pop-up></app-display-pop-up>
+<!-- <div class="content">
+  <div class="w-100 mb-2"> -->
+
+    <!-- <div class="tab-content mt-3">
+      <div class="tab-pane fade show active" id="policy-pane" role="tabpanel"> -->
+
+        <!-- <div class="row cards-row">
+          <div class="col-12 col-md-6 mb-4"> -->
+            <div class="card premium-card py-3 px-2 p-md-3" style="min-height: 100%;">
+              <div class="date-box pb-4 mb-3">
+                <div class="container">
+                  <div class=" border-0">
+                    <div class="d-flex justify-content-between align-items-start flex-wrap mb-3">
+                      <div class="d-flex flex-column align-items-start gap-2 gap-md-2">
+                        <h6 class="mb-0 text-uppercase" style="color:#2A2076">
+                        {{ proposalData?.PRODUCTNAME }}</h6>
+                        <div class="d-flex align-items-center gap-3 mt-md-0">
+                          <span class="font-blue small">Proposal Number:
+                            <strong>{{ proposalData?.POLICYPROPOSALNUMBER }}</strong></span>
+                          </div>
+                          <div class="d-flex align-items-center gap-3 mt-md-0">
+                            <span class="font-blue small">Life Assured Name:
+                              <strong>{{ proposalData?.PR_LIFEASSURED_NM }}</strong></span>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="sr-details-card p-3 rounded-4">
+
+                          <div class="detail-row d-flex justify-content-between py-2">
+                            <span class="label">Premium</span>
+                            <span class="value">{{
+                              proposalData?.PREMIUMGROSSAMOUNT
+                              | currency: "INR" : "symbol" : "1.2-2" : "en-IN"
+                            }}</span>
+                          </div>
+
+                          <div class="detail-row d-flex justify-content-between py-2">
+                            <span class="label">Sum Assured</span>
+                            <span class="value">{{
+                              proposalData?.POLICYSUMASSURED
+                              | currency: "INR" : "symbol" : "1.2-2" : "en-IN"
+                            }}</span>
+                          </div>
+
+                          <div class="detail-row d-flex justify-content-between py-2">
+                            <span class="label">Status</span>
+                            <span class="value">{{
+                              getDisplayStatus(proposalData?.PROPSTATUS)
+                            }}</span>
+                          </div>
+
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="row w-100 text-center">
+                    @if (proposalData.isActive || isInforceProposal(proposalData.PROPSTATUS)) {
+                      <div class="col-6 small-screen-full mb-3"  style="display:none">
+                        <div ><span>40</span>% complete</div>
+                      </div>
+                    }
+
+                    @if (proposalData.REASON) {
+                    <div class="col-6 small-screen-full mb-3" style="display: contents;">
+                        <span class="label">Reason :</span>
+                        <p class="value"> {{ proposalData?.REASON }}</p>
+                      </div>
+                    }
+
+                    @if (proposalData.isActive || proposalData.isIssuedWithinMonth) {
+                      <div class="col-6 small-screen-full mb-3" >
+                        <button class="btn sbi-btn w-100" style="font-size: 14px;"
+                          (click)="onClickViewDetails()">View
+                        Details</button>
+                      </div>
+                    }
+
+                    @if (isInforceProposal(proposalData.PROPSTATUS)) {
+                      <div class="col-6 small-screen-full mb-3">
+                        <button class="btn sbi-btn w-100" style="font-size: 14px;"
+                          data-bs-toggle="modal"
+                          data-bs-target="#dispatch" (click)="redirectToPropDispatchStatus()">Policy
+                          Dispatch
+                        Status</button>
+                      </div>
+                    }
+                    @if (isInforceProposal(proposalData.PROPSTATUS)) {
+                      <div class="col-6 small-screen-full mb-3" [ngClass]="(proposalData.isActive || proposalData.isIssuedWithinMonth) ? 'col-12' : 'col-md-6'">
+                        <button class="btn sbi-btn w-100" style="font-size: 14px;" (click)="onDownloadPolicyDoc.emit(proposalData)">Policy
+                          Document
+                        Download</button>
+                      </div>
+                    }
+
+
+
+                    <!-- <div class="col-12 small-screen-full">
+
+                  </div> -->
+                </div>
+
+              </div>
+            <!-- </div>
+          </div> -->
+        <!-- </div>
+      </div> -->
+    <!-- </div>
+  </div> -->
+
+  @if (showPolicyDisptachDet) {
+    <div class="modal fade" id="dispatch" tabindex="-1" aria-hidden="true" >
+      <div class="modal-dialog modal-dialog-centered modal-fullscreen-sm-down modal-dialog-bottom"  >
+        @if (listPolicyDispatch) {
+          <div class="modal-content" >
+            <div class="modal-body position-relative p-4" >
+              <!-- Close Button -->
+              <button type="button" class="btn-close position-absolute top-0 end-0 m-3"
+              data-bs-dismiss="modal" aria-label="Close"></button>
+              <!-- Content -->
+              @for (policy of listPolicyDispatch; track policy) {
+                <div class="mt-4 p-3" style="background-color: #fcecff; border-radius: 10px;"  >
+                  <h4 class="mb-3 font-blue">Document Dispatch Status</h4>
+                  <div class="row mb-2">
+                    <div class="col-6 d-key">Policy Number</div>
+                    <div class="col-6 fw-semibold">{{ policy?.proposalNumber }}</div>
+                  </div>
+                  <div class="row mb-2">
+                    <div class="col-6 d-key">Report Type:</div>
+                    <div class="col-6 fw-semibold">{{ policy?.reportType }}</div>
+                  </div>
+                  <div class="row mb-2">
+                    <div class="col-6 d-key">Doc Type:</div>
+                    <div class="col-6 fw-semibold">P{{ policy?.docType }}</div>
+                  </div>
+                  <div class="row mb-2">
+                    <div class="col-6 d-key">Proposal Number:</div>
+                    <div class="col-6 fw-semibold">{{ policy?.proposalNumber }}</div>
+                  </div>
+                  <div class="row mb-2">
+                    <div class="col-6 d-key">Dispatch to:</div>
+                    <div class="col-6 fw-semibold">{{ policy?.dispatchTo }}</div>
+                  </div>
+                  <div class="row mb-2">
+                    <div class="col-6 d-key">Dispatch through:</div>
+                    <div class="col-6 fw-semibold">{{ policy?.dispatchThrough }}</div>
+                  </div>
+                  <div class="row mb-2">
+                    <div class="col-6 d-key">AWB Number:</div>
+                    <div class="col-6 fw-semibold">{{ policy?.awbno }}</div>
+                  </div>
+                  <div class="row">
+                    <div class="col-6 d-key">Dispatch date:</div>
+                    <div class="col-6 fw-semibold">{{ policy?.despDate }}</div>
+                  </div>
+                </div>
+              }
+              <button class="sbi-btn mt-3 w-100" >Track Consignment</button>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  }

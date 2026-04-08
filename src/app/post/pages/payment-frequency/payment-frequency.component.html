@@ -1,0 +1,23 @@
+
+
+<!-- Hide header on success -->
+@if (!showSuccess) {
+  <app-policy-tab-headers
+    (policyNumber)="onPolicySelect($event)">
+  </app-policy-tab-headers>
+}
+
+<!-- Main screen -->
+@if (!showSuccess) {
+  <app-frequnecy-changes-s
+    [policyData]="personalDatails"
+    (showSuccessPage)="onShowSuccess($event)">
+  </app-frequnecy-changes-s>
+}
+
+<!-- Success screen -->
+@if (showSuccess) {
+  <app-frequnecy-changes-success
+    >
+  </app-frequnecy-changes-success>
+}

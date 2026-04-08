@@ -1,0 +1,60 @@
+<app-display-pop-up></app-display-pop-up>
+<div class="desktop-box">
+  <div class="mobile-container position-relative">
+    <div class="content">
+      <h4 class="mb-3 lh-base container-head"> <span class="gradient-text ">Quick & Secure login </span><br />
+      Set
+    up MPIN</h4>
+
+    <div class="container py-2 px-0">
+      <!-- OTP Input Boxes -->
+      <form>
+        <div>
+          <h6 class="mb-3">Set Mpin</h6>
+          <div class="d-flex justify-content-center gap-2 mb-4">
+            <!-- @for (item of otpArray; track item; let i = $index) {
+              <input #otpInput type="text" maxlength="1" class="form-control otp-input text-center"
+                (input)="moveToNext($event, i)" />
+            } -->
+            @for (item of otpArray; track $index; let i = $index) {
+              <input #otpInput type="tel"  inputmode="numeric" maxlength="1" class="form-control otp-input text-center"
+                (input)="onOtpInput($event, i)" (keydown)="onOtpKeyDown($event, i)" />
+            }
+          </div>
+          @if (mpinError) {
+            <p class="text-danger small">
+              Please enter a valid MPIN ({{otpArray.length}} digits)
+            </p>
+          }
+        </div>
+        <div>
+          <h6 class="confirm mb-3">Confirm Mpin</h6>
+          <div class="d-flex justify-content-center gap-2 mb-4">
+            <!-- @for (item of otpArraynew; track item; let i = $index) {
+              <input #otpInputnew type="text" maxlength="1" class="form-control otp-input text-center"
+                (input)="moveToNextnew($event, i)" />
+            } -->
+             @for (item of otpArraynew; track $index; let i = $index) {
+              <input #otpInputnew type="tel" inputmode="numeric" maxlength="1" class="form-control otp-input text-center"
+                (input)="onOtpInputNew($event, i)" (keydown)="onOtpKeyDownNew($event, i)" />
+            }
+          </div>
+          @if (confirmError) {
+            <p class="text-danger small">
+              MPIN does not match!
+            </p>
+          }
+        </div>
+
+        <div class="d-grid gap-2 mb-2 col-md-12 blue-btn">
+          <a class="btn sbi-btn" (click)="validateMPIN()">{{loading ? 'Confirming MPIN...' : 'Confirm MPIN'}}</a>
+        </div>
+      </form>
+    </div>
+
+    <div class="d-flex w-100 justify-content-center align-items-center logo my-3">
+      <img src="assets/images/logo.svg" />
+    </div>
+  </div>
+</div>
+</div>

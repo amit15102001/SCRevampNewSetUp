@@ -1,0 +1,399 @@
+<app-display-pop-up></app-display-pop-up>
+<div class="animate__animated animate__zoomIn">
+  <div class="content-wrapper">
+    <section class="content fixedContent">
+      <div
+        class="container scrollableContent element"
+        style="width: unset; padding: 0px"
+      >
+        <form
+          class="PremiumCalculatorWrapper mt-3"
+          name="saralPensionForm"
+          id="saralPensionForm"
+          [formGroup]="saralPensionForm"
+        >
+          <div class="animate__animated animate__zoomIn" id="divStaffDiscount">
+            <div class="Box White-shadowBox1 mb-3">
+              <div class="he">Staff Discount</div>
+              <div class="form-group radiogrup w-75">
+                <label class="radiolabel ex">
+                  <input
+                    type="radio"
+                    id="yes1"
+                    name="staff_discount"
+                    formControlName="staff_discount"
+                    value="true"
+                  />
+                  <span class="checkmark shadow"></span>
+                  Yes</label
+                >
+                <label class="radiolabel ex float-end">
+                  <input
+                    type="radio"
+                    id="no1"
+                    name="staff_discount"
+                    formControlName="staff_discount"
+                    value="false"
+                    checked
+                  />
+                  <span class="checkmark shadow"></span>No</label
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+              <div class="he">Gender</div>
+              <div class="form-group radiogrup">
+                <label class="radiolabel">
+                  <input
+                    type="radio"
+                    id="male"
+                    name="gender"
+                    value="Male"
+                    formControlName="gender"
+                  />
+                  <span class="checkmark shadow"></span>Male</label
+                >
+                <label class="radiolabel">
+                  <input
+                    type="radio"
+                    id="female"
+                    name="gender"
+                    value="Female"
+                    formControlName="gender"
+                  />
+                  <span class="checkmark shadow"></span>Female</label
+                >
+                <label class="radiolabel">
+                  <input
+                    type="radio"
+                    id="transgender"
+                    name="gender"
+                    formControlName="gender"
+                    value="Third Gender"
+                  />
+                  <span class="checkmark shadow"></span>Third Gender</label
+                >
+              </div>
+              <div class="errColor" id="genderErrId"></div>
+            </div>
+          </div>
+
+          <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+              <div class="he">Date of Birth</div>
+              <div class="form-group">
+                <app-date-input
+                  [label]="''"
+                  [name]="'dob'"
+                  [isFormControl]="true"
+                  [formGroup]="saralPensionForm"
+                  [control]="saralPensionForm.controls.dob"
+                  [datePlaceHolder]="'DD/MM/YYYY'"
+                  [blurdatePlaceHolder]="'DD/MM/YYYY'"
+                  [maxDate]="moment()"
+                ></app-date-input>
+              </div>
+              <div
+                class="errColor"
+                *ngIf="
+                  (saralPensionForm.get('dob')?.hasError('required') ||
+                    saralPensionForm.get('dob')?.hasError('dobErr')) &&
+                  saralPensionForm.get('dob')?.touched
+                "
+              >
+                Age should be between
+                {{ this.minAgeLimit }} and
+                {{ this.maxAgeLimit }}
+              </div>
+            </div>
+          </div>
+
+          <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+              <div style="width: 100%; display: inline-block">
+                <div class="he">Policy Term*</div>
+                <div class="form-group">
+                  <select
+                    class="form-control select defult"
+                    id="policyTerm"
+                    name="policyTerm"
+                    formControlName="policyTerm"
+                  >
+                    <option *ngFor="let item of policyTermList">
+                      {{ item }}
+                    </option>
+                  </select>
+                </div>
+                <div
+                  class="errColor"
+                  *ngIf="
+                    !saralPensionForm.get('dob')?.hasError('dobErr') &&
+                    saralPensionForm.get('dob')?.touched &&
+                    saralPensionForm.errors?.['policyTermErr']
+                  "
+                >
+                  <div
+                    class="errColor"
+                    *ngIf="!(this.minTerm == this.maxTerm); else elseblock"
+                  >
+                    Enter Policy Term between
+                    {{ this.minTerm }} and
+                    {{ this.maxTerm }}
+                  </div>
+
+                  <ng-template #elseblock class="errColor">
+                    Enter Policy Term as {{ this.minTerm }}
+                  </ng-template>
+                </div>
+                <!-- <div class="errColor" *ngIf="(saralPensionForm.errors?.['policyTermErr'])">
+                  Enter Policy Term between
+                  {{ this.minTerm }} and
+                  {{ this.maxTerm }}
+                </div> -->
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="animate__animated animate__zoomIn"
+            id="premiumFrequencyDiv"
+          >
+            <div class="Box White-shadowBox1 mb-3">
+              <div>Premium Frequency*</div>
+              <div class="form-group">
+                <select
+                  class="form-control select defult"
+                  id="premiumFrequency"
+                  name="premiumFrequency"
+                  formControlName="premiumFrequency"
+                  style="width: 100%"
+                  onchange=""
+                >
+                  <option
+                    *ngFor="
+                      let item of saralRetirementSaverProp.premiumFrequencyList
+                    "
+                  >
+                    {{ item }}
+                  </option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+              <div class="he">Sum Assured*</div>
+              <div class="Term sumas">
+                <input
+                  type="text"
+                  class="input SumAssuredAmount ComaSep NumberOnly"
+                  name="sumAssured"
+                  formControlName="sumAssuredText"
+                  #val
+                  (blur)="minmax(val.value, 100000, 500000000)"
+                  style="width: 137px"
+                  style="width: 137px"
+                  required
+                />
+              </div>
+
+              <div class="Slider annPremiumSlider">
+                <input
+                  class="Slider annPremiumSlider ui-slider ui-corner-all ui-slider-horizontal ui-widget ui-widget-content ui-slider-pips ui-slider-float"
+                  formControlName="sumAssured"
+                  value=""
+                  style="width: 100%"
+                  type="range"
+                  min="100000"
+                  step="1000"
+                  max="500000000"
+                  #val1
+                  (input)="showText(val1.value)"
+                />
+                <app-slider-range
+                  [minSALimit]="100000"
+                  [maxSALimit]="500000000"
+                ></app-slider-range>
+                <div
+                  class="errColor"
+                  id="sumAssuredErrId"
+                  *ngIf="
+                    saralPensionForm
+                      .get('sumAssuredText')
+                      ?.hasError('multipleErr') &&
+                    saralPensionForm.get('sumAssuredText')?.touched
+                  "
+                >
+                  Sum Assured should be multiple of 1000
+                </div>
+              </div>
+              <div class="errColor" id="sumAssuredErrKeyId"></div>
+            </div>
+          </div>
+
+          <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+              <div class="he">Maturity/Annuity/Any Other Option</div>
+              <div class="form-group">
+                <select
+                  class="form-control select defult"
+                  id="spnr_bi_Matuirty_option"
+                  name="spnr_bi_Matuirty_option"
+                  formControlName="spnr_bi_Matuirty_option"
+                  style="width: 100%"
+                  required
+                >
+                  <option value="">Select Maturity Option</option>
+                  <option
+                    *ngFor="
+                      let item of saralRetirementSaverProp.MaturityOption_list
+                    "
+                  >
+                    {{ item }}
+                  </option>
+                </select>
+              </div>
+              <div
+                class="errColor"
+                *ngIf="
+                  (saralPensionForm
+                    .get('spnr_bi_Matuirty_option')
+                    ?.hasError('required') ||
+                    saralPensionForm.errors?.['spnr_bi_Matuirty_optionErr']) &&
+                  saralPensionForm.get('spnr_bi_Matuirty_option')?.touched
+                "
+              >
+                Please Select Maturity Option
+              </div>
+            </div>
+          </div>
+
+          <div class="animate__animated animate__zoomIn" id="riderDetails">
+            <div class="Box White-shadowBox1 mb-3">
+              <div class="form-group-checkbox">
+                <div class="checkboxWrap">
+                  <input
+                    type="checkbox"
+                    class="checkbox"
+                    name="is_pta_rider"
+                    formControlName="is_pta_rider"
+                    value=""
+                    id="is_pta_rider"
+                    equired=""
+                  />
+                  <label for="is_pta_rider">
+                    <div class="check"></div>
+                    SBI Life - Preferred Term Rider
+                  </label>
+                </div>
+              </div>
+              <br />
+              <div
+                *ngIf="saralPensionForm.get('is_pta_rider')?.value"
+                class="col6 exmar ptaRiderChecked"
+                id="termPTABlock"
+                style="width: 40%"
+              >
+                <!-- <p class="fw-bold">Term For Preferred Term Rider*</p> -->
+                <p>Term For Preferred Term Rider*</p>
+                <div class="form-group">
+                  <select
+                    class="form-control select defult"
+                    id="ptaRiderTerm"
+                    name="ptaRiderTerm"
+                    formControlName="ptaRiderTerm"
+                    style="width: 100%"
+                  >
+                    <option *ngFor="let item of ptaRiderTermList">
+                      {{ item }}
+                    </option>
+                  </select>
+                  <div class="errColor" id="ptaRiderTermErrId">
+                    <div
+                      *ngIf="
+                        saralPensionForm.errors?.['ptaRiderTermErrId'] &&
+                        saralPensionForm.get('ptaRiderTerm')?.touched
+                      "
+                    >
+                      <p>
+                        Maximum maturity age for Preferred Term Rider is 60
+                        years
+                      </p>
+                    </div>
+                  </div>
+                  <div
+                    class="errColor"
+                    *ngIf="
+                      (saralPensionForm
+                        .get('ptaRiderTerm')
+                        ?.hasError('required') ||
+                        saralPensionForm.errors?.['ptaRiderTermErr']) &&
+                      saralPensionForm.get('ptaRiderTerm')?.touched
+                    "
+                  >
+                    Enter Rider Term between
+                    {{ this.minRiderTerm }}
+                    to
+                    {{ this.maxRiderTerm }}
+                  </div>
+                </div>
+              </div>
+              <!-- </div> -->
+              <div
+                *ngIf="saralPensionForm.get('is_pta_rider')?.value"
+                class="col6 ptaRiderChecked"
+                id="termPTASumAssured"
+                style="width: 56%"
+              >
+                <div class="form-group">
+                  <!-- <p class="fw-bold">Pref. Term Rider Sum Assured*</p> -->
+                  <p>Pref. Term Rider Sum Assured*</p>
+                  <input
+                    type="number"
+                    name="ptaSumAssured"
+                    formControlName="ptaSumAssured"
+                    class="form-control input"
+                    title="Only numbers allowed"
+                  />
+
+                  <div
+                    class="errColor"
+                    id="ptaSumAssuredErrId"
+                    *ngIf="
+                      (saralPensionForm
+                        .get('ptaSumAssured')
+                        ?.hasError('required') ||
+                        saralPensionForm.errors?.['ptaSumAssuredErrId']) &&
+                      saralPensionForm.get('ptaSumAssured')?.touched
+                    "
+                  >
+                    Enter Sum assured for Preferred Term Rider between
+                    {{ this.minRiderLimit }}
+                    to
+                    {{ this.maxRiderLimit }}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="row" style="justify-content: center">
+              <a class="btn-default-w arrow" onclick="window.history.go(-1);"
+                >Back</a
+              >
+              <a
+                class="btn-default arrow"
+                value="Submit"
+                (click)="validateForm()"
+                >Proceed</a
+              >
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+  </div>
+</div>

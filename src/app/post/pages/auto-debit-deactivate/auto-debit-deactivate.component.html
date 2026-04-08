@@ -1,0 +1,6 @@
+<app-policy-tab-headers (policyNumber)="onPolicySelect($event)"></app-policy-tab-headers>
+<div>
+    @if(policyData){
+      <app-deactivate-auto-debit [policyData]="policyData" [loginType]="loginType"></app-deactivate-auto-debit>
+    }
+</div>

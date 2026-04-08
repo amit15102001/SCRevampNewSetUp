@@ -1,0 +1,43 @@
+<app-display-pop-up></app-display-pop-up>
+
+
+<app-double-action-popup
+  (nextAction1)="firstAction()"
+></app-double-action-popup>
+<div class="page-container">
+
+
+    <div class="desktop-box">
+        <div class="content">
+            <div class="mobile-box" *ngIf="!isShowAddressUpdate">
+                <div class="mb-4" *ngIf="IsCorrespondingAdd">
+                    <div class="address-card">
+                        <div class="address-title"><span class="pe-2"><img src="assets/images/location.png" />
+                            </span>Correspondence Address</div>
+                        <div class="address-text">
+                            {{ correspondenceAdd }}
+                        </div>
+                    </div>
+                    <button class="btn btn-primary w-100 update-btn"
+                        (click)="onEditAddress('correspondenceAddress')"><span class="pe-2"><img
+                                src="assets/images/pen.svg" /></span>Update Address</button>
+                </div>
+
+                <div class="mb-4" *ngIf="IsPermanentAdd">
+                    <div class="address-card">
+                        <div class="address-title"><span class="pe-2"><img
+                                    src="assets/images/home.png" /></span>Permanent
+                            Address</div>
+                        <div class="address-text">{{ permanentAdd }}</div>
+                    </div>
+                    <button class="btn btn-primary w-100 update-btn" type="button"
+                        (click)="onEditAddress('permanentAddress')"><span class="pe-2"><img
+                                src="assets/images/pen.svg" /></span>Update Address</button>
+                </div>
+            </div>
+
+            <app-address-update *ngIf="isShowAddressUpdate" [holderPersonalDetails]="holderPersonalDetails"
+                 [loginType]="loginType" [personalData]="personalData"></app-address-update>
+        </div>
+    </div>
+</div>

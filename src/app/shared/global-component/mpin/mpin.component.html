@@ -1,0 +1,46 @@
+<app-display-pop-up></app-display-pop-up>
+<form [formGroup]="mpinForm">
+
+  <div class="d-flex justify-content-center gap-2 mb-3">
+    <!-- <input type="text" maxlength="1" class="form-control otp-input text-center">
+    <input type="text" maxlength="1" class="form-control otp-input text-center">
+    <input type="text" maxlength="1" class="form-control otp-input text-center">
+    <input type="text" maxlength="1" class="form-control otp-input text-center">
+    <input type="text" maxlength="1" class="form-control otp-input text-center">
+    <input type="text" maxlength="1" class="form-control otp-input text-center"> -->
+    <!-- <ion-input-otp length="6" formControlName="otp" name="otp"></ion-input-otp> -->
+    @for (box of [0,1,2,3,4,5]; track box; let i = $index) {
+      <input type="password" inputmode="numeric" maxlength="1"
+        class="form-control otp-input text-center otp-box" (input)="mpinInput($event, i)"
+        (keydown)="onOtpKeyDown($event, i)" #mpinInputF />
+    }
+  </div>
+
+  <!-- Timer and Resend -->
+  <div class=" mb-4 mt-2 captcha position-relative col-md-6" style="display: flex; justify-content: center;">
+    <sc-captcha (captchaGenerated)="onCaptchaGenerated($event)"></sc-captcha>
+  </div>
+
+  <form [formGroup]="captchaForm">
+    <div class="mobile-input-wrapper mb-1">
+      <div class="mobile-input-container tele-input" style="margin-bottom: 0.5rem;">
+        <div class="input-block">
+          <input type="number" inputmode="numeric" id="captcha" class="mobile-input" formControlName="captcha"
+            (input)="onCaptchaInput($event)" placeholder=" " required scNoE>
+            <label for="captcha" class="form-label">Enter Your Captcha</label>
+          </div>
+        </div>
+        @if (captchaForm.controls['captcha'].invalid && captchaForm.controls['captcha'].touched) {
+          <small
+            class="text-danger" style="font-size: 12px;">
+            Please enter correct Captcha.
+          </small>
+        }
+      </div>
+    </form>
+    <!-- Continue Button -->
+    <div class="d-grid gap-2 col-md-12 blue-btn">
+      <button type="button" class="btn sbi-btn" [class.disabled]="loading" (click)="validateMPIN()">{{loading
+      ? 'Validating MPIN...' : 'Continue'}}</button>
+    </div>
+  </form>

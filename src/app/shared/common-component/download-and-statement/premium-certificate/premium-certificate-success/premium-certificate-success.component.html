@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Bootstrap CSS -->
+    <!-- <link rel="stylesheet" href="../../css/Bootstrap.min.css" />
+    <script rel="stylesheet" src="../../Bootstrap/bootstrap.bundle.min.js"></script> -->
+    <title>SBI Life smart care</title>
+
+    <!-- Your External CSS -->
+    <!-- <link rel="stylesheet" href="premium-certificate.css">
+    <link rel="stylesheet" href="../../css/global.css" /> -->
+</head>
+
+<body>
+
+    <!--Web NavBar -->
+    <div class="desktop-nav-box">
+        <nav class="navbar navbar-expand-lg navbar-light bg-white">
+            <div class="container d-flex flex-row align-items-center justify-content-between gap-3">
+
+                <!-- Logo -->
+                <div class="">
+                    <a href="../../screens/home/login-home.html" class="navbar-brand mb-2">
+                        <img class="logo" src="../../assets/images/logo2.svg" alt="Logo" />
+                    </a>
+                </div>
+
+
+                <!-- Centered nav links -->
+                <div class="d-flex align-items-center gap-2" id="navbarContent">
+                    <ul class="navbar-nav mb-2 mb-lg-0 gap-3">
+                        <li class="nav-item">
+                            <a class="nav-link active-nav" aria-current="page"
+                                href="../../screens/home/login-home.html">
+                                <img class="" src="../../assets/images/navHome.png" />
+                                <span style="font-size: smaller;" class="h6">Home</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">
+                                <img class="" src="../../assets/images/polici.png" />
+                                <span style="font-size: smaller;" class="h6">My Policy</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">
+                                <img class="" src="../../assets/images/pay.png" />
+                                <span style="font-size: smaller;" class="h6">Pay</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">
+                                <img class="" src="../../assets/images/user.png" />
+                                <span style="font-size: smaller;" class="h6">Profile</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#searchModal">
+                                <img class="" src="../../assets/images/search.svg" />
+                                <span style="font-size: smaller;" class="h6">Search</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        <div class="header-i py-2 d-flex align-items-center justify-content-center">
+            <!-- <i class="bi bi-chevron-left fs-1 "></i> -->
+            <a href="javascript:history.back()" class="back-icon ">
+                <!-- <i class="bi bi-chevron-left fs-2"></i> -->
+                <img src="../../assets/images/previous.svg" />
+            </a>
+            <span>Premium Paid Certificate</span>
+        </div>
+    </div>
+
+    <!-- desktop search modal -->
+    <div class="modal fade" id="searchModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered custom-search-modal">
+            <div class="modal-content p-3 rounded-5">
+
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h5 class="m-0">Search</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <input type="text" class="form-control mb-3" id="searchInput"
+                    placeholder="Search for policies, services, etc..." />
+
+                <!-- Optional: space for search suggestions -->
+                <div id="suggestions"></div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- =====[ Header ]==== -->
+    <div class="page-container">
+        <div class="head-container header">
+            <div class=" w-100 d-flex align-items-center px-3 pb-2 justify-content-between">
+
+                <img class="logo" src="../../assets/images/logo2.svg" />
+
+                <div class="d-flex gap-3">
+                    <!-- <i class="bi bi-search fs-4"></i>
+                                <i class="bi bi-bell fs-4"></i> -->
+                    <img src="../../assets/images/search.svg" />
+                    <img src="../../assets/images/notification.svg" />
+                </div>
+
+            </div>
+            <!-- Header -->
+            <div class="header-i py-2 d-flex align-items-center justify-content-center">
+                <!-- <i class="bi bi-chevron-left fs-1 "></i> -->
+                <a href="javascript:history.back()" class="back-icon ">
+                    <!-- <i class="bi bi-chevron-left fs-2"></i> -->
+                    <img src="../../assets/images/previous.svg" />
+                </a>
+                <span>Premium Paid Certificate</span>
+            </div>
+        </div>
+
+
+        <div class="desktop-box">
+            <div class="mobile-container mt-md-3">
+                <div class="content">
+
+
+                    <div class="alert-success-custom">
+                        <!-- <div class="icon">
+                            <i class="bi bi-check-circle fs-1 text-success"></i>
+                        </div> -->
+                        <img src="../../assets/images/greenCheck.png" />
+                        <p class="message">Your request has been submitted successfully.</p>
+                    </div>
+                </div>
+                <div class="d-flex w-100 justify-content-center align-items-center  py-5 logo ">
+                    <img src="../../assets/images/logo.svg" />
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+
+</html>

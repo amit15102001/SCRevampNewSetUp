@@ -1,0 +1,9 @@
+
+<app-policy-tab-headers (policyNumber)="onPolicySelect($event)" pageName="pwq" ></app-policy-tab-headers>
+@if (!showSuccess) {
+  <div class="">
+    <app-fund-switch-next [policyData]="policyData" [personalData]="personalData"
+    [loginType]="openLoginType"></app-fund-switch-next>
+  </div>
+}
+

@@ -1,0 +1,92 @@
+.modal {
+  display: block !important;
+}
+
+.modal-dialog {
+  height: 90vh;
+  margin: auto;
+}
+
+.modal-content {
+  height: 100%;
+  position: relative;
+}
+
+/* FIXED HEADER */
+.modal-header {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    padding: var(--bs-modal-header-padding);
+    border-bottom: var(--bs-modal-header-border-width) solid var(--bs-modal-header-border-color);
+    border-top-left-radius: var(--bs-modal-inner-border-radius);
+    border-top-right-radius: var(--bs-modal-inner-border-radius);
+}
+
+/* BODY SCROLLS */
+.modal-body {
+  max-height: calc(90vh - 70px); /* header height */
+  overflow-y: auto;
+
+  /* hide scrollbar */
+  scrollbar-width: thin;
+  -ms-overflow-style: none;
+}
+
+.modal-body::-webkit-scrollbar {
+  display: none;
+}
+
+* {
+    margin: 2px;
+    font-family: Lato,sans-serif;
+    font-size: 14px;
+    color: #2c2a67;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    user-select: none
+}
+
+.modal-header {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    padding: var(--bs-modal-header-padding);
+    border-bottom: var(--bs-modal-header-border-width) solid var(--bs-modal-header-border-color);
+    border-top-left-radius: var(--bs-modal-inner-border-radius);
+    border-top-right-radius: var(--bs-modal-inner-border-radius);
+}
+
+*,*:before,*:after {
+    box-sizing: border-box
+}
+
+.disclaimer_upper {
+    border: 1px solid rgb(184, 207, 233);
+    padding: 10px;
+}
+
+.modal-footer {
+    display: flex;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    padding: calc(var(--bs-modal-padding) - var(--bs-modal-footer-gap) * .5);
+    background-color: var(--bs-modal-footer-bg);
+    border-top: var(--bs-modal-footer-border-width) solid var(--bs-modal-footer-border-color);
+    border-bottom-right-radius: var(--bs-modal-inner-border-radius);
+    border-bottom-left-radius: var(--bs-modal-inner-border-radius);
+}
+
+.showMob{
+  display: none;
+}
+
+@media (max-width: 576px) {
+  .showMob {
+display:block;
+
+  }
+ 
+}

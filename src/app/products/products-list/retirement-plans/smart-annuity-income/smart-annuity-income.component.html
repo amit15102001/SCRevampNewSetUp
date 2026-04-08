@@ -1,0 +1,320 @@
+<form
+  class="PremiumCalculatorWrapper"
+  [formGroup]="smartAnnuityIncome"
+  (ngSubmit)="onSumit()"
+>
+  <!-- Staff Discount -->
+  <div class="animate__animated animate__zoomIn" id="divStaffDiscount">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Staff Discount</div>
+      <div class="form-group radiogrup w-75">
+        <label class="radiolabel ex">
+          <input
+            type="radio"
+            formControlName="staffDiscount"
+            name="staffDiscount"
+            value="yes"
+          />
+          <span class="checkmark shadow"></span>
+          Yes</label
+        >
+        <label class="radiolabel ex float-end">
+          <input
+            type="radio"
+            formControlName="staffDiscount"
+            name="staffDiscount"
+            value="no"
+            checked
+          />
+          <span class="checkmark shadow"></span>No</label
+        >
+      </div>
+    </div>
+  </div>
+
+  <!--Plan Type-->
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Annuity Plan Type</div>
+      <div class="form-group radiogrup w-75" id="annuityPlanTypeDiv">
+        <label class="radiolabel ex">
+          <input
+            type="radio"
+            id="immediateAnnuity"
+            formControlName="planType"
+            value="Immediate Annuity"
+          />
+          <span class="checkmark shadow"></span>Immediate Annuity</label
+        >
+      </div>
+      <div class="errColor" id="deferredErrId"></div>
+    </div>
+  </div>
+
+  <!-- Life Type -->
+  <div class="animate__animated animate__zoomIn" id="divStaffDiscount">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Life Type</div>
+      <div class="form-group radiogrup w-75">
+        <label class="radiolabel ex">
+          <input
+            type="radio"
+            formControlName="lifeType"
+            name="lifeType"
+            value="singleLife"
+            checked
+          />
+          <span class="checkmark shadow"></span>
+          Single Life</label
+        >
+        <label class="radiolabel ex float-end">
+          <input
+            type="radio"
+            formControlName="lifeType"
+            name="lifeType"
+            value="jointLife"
+          />
+          <span class="checkmark shadow"></span>Joint Life</label
+        >
+      </div>
+    </div>
+  </div>
+
+  <!---Channel Type-->
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Channel Type</div>
+      <div class="form-group">
+        <select
+          class="form-control select defult"
+          formControlName="channelDetails"
+          style="width: 100%"
+        >
+          <option value="Direct Marketing">Direct Marketing</option>
+        </select>
+      </div>
+    </div>
+  </div>
+  <!-- Annuitant Header -->
+  <div class="he" style="font-size: 20px; padding-bottom: 10px">
+    Annuitant Details
+  </div>
+  <!--FIrst Annuitant age-->
+  <div class="animate__animated animate__zoomIn" id="divStaffDiscount">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">First Annuitant Age</div>
+      <select
+        name="firstAnuAge"
+        formControlName="firstAnuAge"
+        class="form-control select defult"
+        style="width: 100%"
+      >
+        @for (age of firstAnuAge; track age) {
+          <option [value]="age">
+            {{ age }}
+          </option>
+        }
+      </select>
+    </div>
+  </div>
+
+  <!-- First Annuitant gender -->
+  <div class="Box White-shadowBox1 mb-3">
+    <div class="he">First Annuitant Gender</div>
+    <div class="form-group radiogrup">
+      <label class="radiolabel">
+        <input
+          type="radio"
+          formControlName="firstAnnuitantGender"
+          value="Male"
+        />
+        <span class="checkmark shadow"></span>Male</label
+      >
+      <label class="radiolabel">
+        <input
+          type="radio"
+          formControlName="firstAnnuitantGender"
+          value="Female"
+        />
+        <span class="checkmark shadow"></span>Female</label
+      >
+      <label class="radiolabel">
+        <input
+          type="radio"
+          formControlName="firstAnnuitantGender"
+          value="Third Gender"
+        />
+        <span class="checkmark shadow"></span>Third Gender</label
+      >
+    </div>
+  </div>
+
+  @if (this.smartAnnuityIncome.controls.lifeType.value == "jointLife") {
+    <!--Second Annuitant age-->
+    <div class="animate__animated animate__zoomIn" id="divStaffDiscount">
+      <div class="Box White-shadowBox1 mb-3">
+        <div class="he">Second Annuitant Age</div>
+        <select
+          name="secondAnuAge"
+          formControlName="secondAnuAge"
+          class="form-control select defult"
+          style="width: 100%"
+        >
+          @for (age of secondAnuAge; track age) {
+            <option [value]="age">
+              {{ age }}
+            </option>
+          }
+        </select>
+      </div>
+      <!-- Error for age difference should not be more than 30 -->
+      @if (
+        this.smartAnnuityIncome.hasError("ageDiffErr") &&
+        this.smartAnnuityIncome.touched
+      ) {
+        <div class="errColor">
+          {{ this.smartAnnuityIncome.errors?.["ageDiffErr"] }}
+        </div>
+      }
+    </div>
+    <!-- Second Annuitant gender -->
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Second Annuitant Gender</div>
+      <div class="form-group radiogrup">
+        <label class="radiolabel">
+          <input
+            type="radio"
+            formControlName="secondAnuGender"
+            value="Male"
+            checked
+          />
+          <span class="checkmark shadow"></span>Male</label
+        >
+        <label class="radiolabel">
+          <input
+            type="radio"
+            name="secondAnuGender"
+            formControlName="secondAnuGender"
+            value="Female"
+          />
+          <span class="checkmark shadow"></span>Female</label
+        >
+        <label class="radiolabel">
+          <input
+            type="radio"
+            name="secondAnuGender"
+            formControlName="secondAnuGender"
+            value="Third Gender"
+          />
+          <span class="checkmark shadow"></span>Third Gender</label
+        >
+      </div>
+    </div>
+  }
+
+  <!-- Mode of Annuity Payouts -->
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Mode of Annuity Payout</div>
+      <select
+        name="annuityPayoutMode"
+        formControlName="annuityPayoutMode"
+        class="form-control select defult"
+        style="width: 100%"
+      >
+        @for (anuity of annuityPayouts; track anuity) {
+          <option [value]="anuity">
+            {{ anuity }}
+          </option>
+        }
+      </select>
+    </div>
+  </div>
+
+  <!-- Annuity Options -->
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Annuity Options</div>
+      <select
+        name="annuityOption"
+        formControlName="annuityOption"
+        class="form-control select defult"
+      >
+        @for (option of annuityOptions; track option) {
+          <option [ngValue]="option">
+            {{ option }}
+          </option>
+        }
+      </select>
+    </div>
+  </div>
+
+  <!-- Opt for -->
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Opt For</div>
+      <select
+        name="optFor"
+        formControlName="optFor"
+        name="optFor"
+        class="form-control select defult"
+      >
+        <option value="Premium Amount">Premium Amount</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Annuity Amount -->
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Premium Amount</div>
+      <div class="Term sumas">
+        <input
+          type="number"
+          inputmode="numeric"
+          class="input annuityAmountClass ComaSep NumberOnly"
+          style="width: 137px"
+          formControlName="annuityAmountTxt"
+        />
+        @if (
+          smartAnnuityIncome.controls.annuityAmountTxt.hasError("annuityEmpty")
+        ) {
+          <div class="errColor">Please Enter Valid Value</div>
+        }
+      </div>
+      <div class="Slider annuityAmountSlider">
+        <input
+          class="Slider annPremiumSlider ui-slider ui-corner-all ui-slider-horizontal ui-widget ui-widget-content ui-slider-pips ui-slider-float"
+          formControlName="annuityAmountSldr"
+          style="width: 100%"
+          type="range"
+          step="1000"
+          max="100000000"
+        />
+        <app-slider-range [minSALimit]="minAnuAmt" [maxSALimit]="100000000">
+        </app-slider-range>
+        @if (
+          smartAnnuityIncome.controls.annuityAmountTxt.hasError(
+            "annuityMinMaxErr"
+          )
+        ) {
+          <div class="errColor">
+            Minimum premium is 1000 and maximum premium is 10cr.
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+
+  @if (this.smartAnnuityIncome.invalid && this.smartAnnuityIncome.touched) {
+    <div class="errColor">Please Enter Valid Values</div>
+  }
+
+  <!-- Back and Submit Button -->
+  <div class="row" style="justify-content: center">
+    <a class="btn-default-w arrow" onclick="window.history.go(-1);">Back</a>
+    <button class="btn-default arrow" value="Submit" type="Submit">
+      Proceed
+    </button>
+  </div>
+</form>

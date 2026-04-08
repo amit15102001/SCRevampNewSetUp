@@ -1,0 +1,116 @@
+<div class="upload-card" *ngIf="!ckycNo">
+  <h3 class="title">Upload Documents</h3>
+  <p class="note">Please upload image files only</p>
+
+  <!-- Proof type -->
+  <div class="row-box">
+    <div class="left">Proof of Identity and Address</div>
+    <div class="right">
+      <select class="form-control" [(ngModel)]="idProofSelected">
+        <option *ngFor="let item of idProofList" [value]="item.value">
+          {{ item.name }}
+        </option>
+      </select>
+    </div>
+  </div>
+
+  <!-- ID number -->
+  <div class="row-box">
+    <div class="left">
+      Enter ID No.
+      <small *ngIf="idProofSelected === 'Aadhar Card'">
+        (Enter Last 4 digit of your Aadhaar No.)
+      </small>
+    </div>
+    <div class="right">
+      <input type="text" id="idProodNumber" name="idProodNumber" [(ngModel)]="idProofNumber" value="{{ idProofNumber }}"
+        placeholder="{{ idProofSelected == 'Select Type' ? '' : 'Enter ' + idProofSelected + ' No.' }}" 
+        class="form-control" (keyup)="idProofNumber = checkIdNumber($event)" />
+    </div>
+  </div>
+
+  <!-- Upload identity -->
+  <div class="row-box" *ngFor="let docType of documentList; let i = index">
+    <div class="left">{{ docType.name }}</div>
+    <div class="right">
+      <div>
+        <label class="btn-outline">
+          Browse
+          <input id="fileInput_{{ docType.name }}" type="file" multiple accept="image/*" hidden (change)="onBrowseFile(docType.type, $event, false)" />
+        </label>
+        <br>
+        <!-- Uploaded files -->
+        <div class="file-row mt-2" *ngIf="docType.fileName">
+          <span class="file-name">{{ docType.fileName }}</span>
+          <img src="assets/Images/close.png" class="remove" (click)="removeDoc(docType.type)" />
+        </div>
+      </div>
+      <div class="flex-center w-100" *ngIf="showSecondUploads[i] && documentList2[i].fileName == ''">
+        <span style="font-size: 12px; color: grey">Please upload second image here:-</span>
+      </div>
+      <div *ngIf="showSecondUploads[i]">
+         <label class="btn-outline">
+          Browse
+          <input id="fileInput2_{{ docType.name }}" type="file" multiple accept="image/*" hidden (change)="onBrowseFile(docType.type, $event, true)" />
+        </label>
+        <br>
+        <!-- Uploaded files -->
+        <div class="file-row mt-2" *ngIf="documentList2[i].fileName">
+          <span class="file-name">{{ documentList2[i].fileName }}</span>
+          <img src="assets/Images/close.png" class="remove" (click)="removeDoc(docType.type)" />
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- <div class="row-box">
+    <div class="left">Upload Recent Passport Size Photo</div>
+    <div class="right">
+      <label class="btn-outline">
+        Browse
+        <input type="file" hidden accept="image/*" (change)="onBrowseFile('PHOTO', $event, false)" />
+      </label>
+    </div>
+  </div> -->
+  <button class="submit-btn" (click)="onSubmitClick()">
+    Submit
+  </button>
+</div>
+<div *ngIf="ckycNo">
+  <!-- <div class="page-container ">
+
+    <div class="desktop-box">
+        <div class="mobile-container"> -->
+
+            <app-display-pop-up></app-display-pop-up>
+
+<div class="tab-content mt-3">
+
+    <!-- ========== MAIN TAB 1 ========== -->
+    <div class="tab-pane fade show active" id="pills-one" role="tabpanel" aria-labelledby="pills-one-tab">
+        <div class="content">
+            <div class="date-box mb-3">
+                <div class="container">
+                    <div class=" border-0">
+                        <div class="d-flex justify-content-between align-items-start flex-wrap">
+                            <div class="d-flex flex-column align-items-start gap-2 gap-md-2">
+                                <h5 class="mb-0" style="color:#2A2076">CKYC Details</h5>
+                                <div class="d-flex align-items-center gap-3 mt-md-0">
+                                    <span class="text-muted medium">CKYC NUMBER:
+                                        <strong>{{ this.ckycNo }}</strong></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+  <!-- <div style="justify-content: center">
+    <p class="t1 orenge font">CKYC Details</p>
+  </div>
+  <p class="ckyc" style="font-weight: bold; text-align: center">
+    CKYC NO:
+    {{ this.ckycNo }}
+  </p> -->
+</div>

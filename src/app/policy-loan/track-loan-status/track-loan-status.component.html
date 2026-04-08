@@ -1,0 +1,2 @@
+ <app-policy-tab-headers (policyNumber)="onPolicySelect($event)"  pageName="instaloan"></app-policy-tab-headers>
+      <app-track-loan-details *ngIf="policyDetails" [policyObj]="policyDetails" [loginType]="'post'"></app-track-loan-details>

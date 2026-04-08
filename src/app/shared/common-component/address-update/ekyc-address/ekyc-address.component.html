@@ -1,0 +1,341 @@
+<app-display-pop-up></app-display-pop-up>
+<div class="tab-pane fade show active px-0 pt-2 " id="pills-EKYC" role="tabpanel" aria-labelledby="pills-E-KYC">
+    <!-- Mobile tab -->
+    <!-- <div class="mobile-input-wrapper mb-4">
+        <div class="mobile-input-container">
+            <div class="input-block">
+                <select id="idType" class="mobile-input form-select" required>
+                    <option value="aadhaar_card" selected>Aadhaar Card</option>
+                    <option value="driving_license">Driving License</option>
+                    <option value="pan_card">PAN Card</option>
+                    <option value="voter_id">Voter ID</option>
+                </select>
+                <label for="idType" class="form-label">Select Document Type</label>
+            </div>
+        </div>
+    </div> -->
+    <div class="mobile-input-wrapper mb-4">
+        <div class="mobile-input-container">
+            <div class="input-block">
+                <input class="mobile-input" placeholder="12 digit UID number" autocomplete="off" type="text"
+                    name="edtAadharNumber" id="edtAadharNumber" placeholder="Aadhar Number/VID Number"
+                    [(ngModel)]="edtAadharNumber" (keyup)="edtAadharNumber = regx()" maxlength="12"
+                    [disabled]="!isDataNotShow" required>
+                <label for="mobileNumber" class="form-label">UID Number</label>
+            </div>
+        </div>
+        <span class="helper-text">As per ID proof</span>
+        <small class="text-danger" style="font-size: 12px;">{{ errMsg }}</small>
+    </div>
+    <div class="mobile-input-wrapper mb-4 pointerCursor">
+        <u (click)="generateVID()">CLICK TO GENERATE AADHAAR VIRTULAL ID(VID)</u>
+    </div>
+    <!-- <u class="otpNote pointerCursor" (click)="generateVID()"
+    >CLICK TO GENERATE AADHAAR VIRTULAL ID(VID)</u> -->
+
+    <div class="mobile-input-wrapper mb-4">
+        <div class="disclaimer">
+            <h5 style="color: #464646; font-weight: 500;" class="mb-3">I, {{ holderName }}
+            </h5>
+            <aadhaar-consent (consentChange)="onAadhaarConsent($event)"></aadhaar-consent>
+            <!-- <div class="d-flex justify-content-between">
+                <input class="form-check-input" type="checkbox" checked="checked" value="Salary" [(ngModel)]="cb_delaration" id="robotCheck">
+                <div class="ms-2" style="font-size: 14px;"id="Concent Mobile" *ngIf="isMobile">
+                    <p>{{ declarationTxt }}</p>
+                   
+                </div>
+                <div class="ms-2" style="font-size: 14px;"  id="Concent" *ngIf="!isMobile">
+                    <p class="pointerCursor declaration-text">
+                        {{ declarationTxt1 }}
+                    
+                        <span *ngIf="isShowDeclaration">
+                          {{ declarationTxt2 }}
+                        </span>
+                    
+                        <a style="float: right" (click)="showDeclaration()">
+                          <span>
+                            {{ isShowDeclaration ? 'Read Less' : 'Read More' }}
+                          </span>
+                        </a>
+                      </p>
+                  </div>
+                 
+                 
+            </div> -->
+        </div>
+    </div>
+    <div *ngIf="isDataNotShow" class="d-grid gap-2 mb-2 mt-4 blue-btn">
+        <button type="button" (click)="getTokenAndGenerateOtp()" class="btn sbi-btn">Generate Aadhaar OTP</button>
+    </div>
+    <ng-container *ngIf="!isDataNotShow">
+        <!-- <ng-container  > -->
+        <form [formGroup]="addressUpdateForm">
+            <div class="row g-3">
+                <div class="col-md-12">
+                    <div class="mobile-input-wrapper mb-2">
+                        <div class="mobile-input-container">
+                            <div class="input-block">
+                                <input type="text" id="address" class="mobile-input" placeholder="" value=""
+                                    formControlName="addressOne" maxlength="50" readonly>
+                                <label for="address" class="form-label">
+                                    Address Line 1
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <div class="mobile-input-wrapper mb-2">
+                        <div class="mobile-input-container">
+                            <div class="input-block">
+                                <input type="text" id="address" class="mobile-input" placeholder="" value=""
+                                    formControlName="addressTwo" maxlength="50" readonly>
+                                <label for="address" class="form-label">
+                                    Address Line 2
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <div class="mobile-input-wrapper mb-2">
+                        <div class="mobile-input-container">
+                            <div class="input-block">
+                                <input type="text" id="address" class="mobile-input" placeholder="" value=""
+                                    formControlName="addressThree" maxlength="50" readonly>
+                                <label for="address" class="form-label">
+                                    Address Line 3
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- <div class="col-md-12">
+                  <div class="mobile-input-wrapper mb-2">
+                      <div class="mobile-input-container">
+                          <div class="input-block">
+                              <input type="text" id="area" class="mobile-input" placeholder=""
+                                  value="">
+                              <label for="area" class="form-label">Locality/Area<span
+                                      class="text-danger">*</span></label>
+                          </div>
+                      </div>
+                  </div>
+              </div> -->
+                <div class="col-md-12">
+                    <div class="mobile-input-wrapper mb-2">
+                        <div class="mobile-input-container">
+                            <div class="input-block">
+                                <input type="number" id="pincode" class="mobile-input" placeholder="" value=""
+                                    formControlName="PIN" minlength="6" maxlength="6" (change)="getStateCity()"
+                                    (keyup)="addressUpdateForm.controls.PIN.patchValue(validationService.numberOnly($event))"
+                                    readonly>
+                                <label for="pincode" class="form-label">Pincode</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row gap-3 p-1 w-100 mt-2">
+                    <div class="mobile-input-wrapper gap-4 mb-2 flex-row justify-content-between">
+                        <div class="col-6">
+                            <div class="mobile-input-container">
+                                <div class="input-block">
+                                    <input type="text" id="city" class="mobile-input" placeholder="" readonly value=""
+                                        formControlName="city">
+                                    <label for="city" class="form-label">City</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="mobile-input-container">
+                                <div class="input-block">
+                                    <input type="text" id="state" class="mobile-input" readonly formControlName="state"
+                                        placeholder="" value="">
+                                    <label for="state" class="form-label">State</label>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="d-grid gap-2 mb-2 mt-4 blue-btn">
+                <button class="btn sbi-btn" type="button" (click)="generateOtpRestApiValidation()">Get OTP</button>
+            </div>
+        </form>
+
+    </ng-container>
+    <!-- OTP for AAdhaar -->
+    <div class="modal fade" #otpModalekyc tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-fullscreen-sm-down modal-dialog-bottom">
+            <div class="modal-content">
+                <div class="modal-body position-relative p-4">
+
+                    <!-- Close Button -->
+                    <button type="button" class="btn-close position-absolute top-0 end-0 m-3" (click)="closeModalekyc()"
+                        aria-label="Close"></button>
+
+                    <!-- Content -->
+                    <div class=" d-flex flex-column">
+
+                        <h4 class="mb-3">
+                            <span class="gradient-text ">Verify</span> with OTP
+                        </h4>
+
+                        <div class="text-center mb-4 flex-shrink-0">
+                            <p class="text-muted text-start">
+
+                                <span class="otp-text">OTP sent to Aadhaar Register Mobile Number {{aadhaarMobHash}}
+                                </span>
+                            </p>
+                        </div>
+
+                        <div class="py-2 flex-grow-1 overflow-auto">
+
+                            <h5>Enter OTP</h5>
+
+                            <!-- OTP Input Boxes -->
+                            <form class="d-flex flex-column h-100">
+                                <div class="d-flex justify-content-center gap-2 mb-3">
+                                    <input #otpInputekyc type="text" maxlength="1"
+                                        class="form-control otp-input text-center"
+                                        *ngFor="let item of otpArray; let i = index" (input)="onOtpInput($event, i)"
+                                        (keydown)="onOtpKeyDown($event, i)" />
+                                </div>
+                                <div class="text-danger mt-2">{{ otpErrorMsg }}</div>
+                                <!-- Timer and Resend -->
+                                <div class="d-flex justify-content-between align-items-center mb-4">
+                                    <!-- <span class="text-danger fw-semibold me-3" id="otp-timer">00:10</span> -->
+                                    <span class="text-danger fw-semibold">
+                                        00:{{ time() < 10 ? '0' + time() : time() }} </span>
+                                            <button type="button" class="text-decoration-none btn btn-link p-0"
+                                                [class.text-muted]="isResendDisabled()"
+                                                [class.text-primary]="!isResendDisabled()"
+                                                [style.pointer-events]="isResendDisabled() ? 'none' : 'auto'"
+                                                [style.cursor]="isResendDisabled() ? 'not-allowed' : 'pointer'"
+                                                (click)="resendGetTokenAndGenerateOtp()">
+                                                Resend OTP
+                                            </button>
+                                </div>
+
+                                <!-- Continue Button fixed at bottom -->
+                                <div class="">
+                                    <button type="button" class="sbi-btn btn-lg w-100"
+                                        (click)="validateOTPAndProceedPost()">Continue</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- OTP for Mobile -->
+    <div class="modal fade" #otpModalMobile tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-fullscreen-sm-down modal-dialog-bottom">
+            <div class="modal-content">
+                <div class="modal-body position-relative p-4">
+
+                    <!-- Close Button -->
+                    <button type="button" class="btn-close position-absolute top-0 end-0 m-3"
+                        (click)="closeModalMobile()" aria-label="Close"></button>
+
+                    <!-- Content -->
+                    <div class=" d-flex flex-column">
+
+                        <h4 class="mb-3">
+                            <span class="gradient-text ">Verify</span> with OTP
+                        </h4>
+                        <!-- <div class="text-center flex-shrink-0" *ngIf="contactObj?.mobile && contactObj?.email">
+                        <p class="text-muted text-start">
+                          OTP has been sent to registered mobile number {{getMaskedMobile(contactObj.mobile)}} & Email Id
+                          {{getMaskedEmail(contactObj.email)}}. NRI Customers may please check the registered email ID for OTP sent.
+                        </p>
+                      </div> -->
+
+                        <div class="text-center mb-4 flex-shrink-0">
+                            <p class="text-muted text-start">
+                                <!-- <span class="otp-text">OTP has been sent to registered mobile number {{getMaskedMobile(customerMobileEmailObj.mobile)}} & Email Id
+                                {{getMaskedEmail(customerMobileEmailObj.email)}}. NRI Customers may please check the registered email ID for OTP sent.
+                              </span> -->
+                                <span class="otp-text">
+                                    <ng-container
+                                        *ngIf="customerMobileEmailObj?.mobile || customerMobileEmailObj?.email">
+                                        OTP has been sent to
+                                    </ng-container>
+
+                                    <!-- Mobile Part -->
+                                    <ng-container *ngIf="customerMobileEmailObj?.mobile">
+                                        registered mobile number
+                                        <span class="data">
+                                            {{ getMaskedMobile(customerMobileEmailObj.mobile) }}
+                                        </span>
+                                    </ng-container>
+
+                                    <!-- Separator -->
+                                    <ng-container
+                                        *ngIf="customerMobileEmailObj?.mobile && customerMobileEmailObj?.email">
+                                        &
+                                    </ng-container>
+
+                                    <!-- Email Part -->
+                                    <ng-container *ngIf="customerMobileEmailObj?.email">
+                                        Email Id
+                                        <span class="data">
+                                            {{ getMaskedEmail(customerMobileEmailObj.email) }}
+                                        </span>.
+                                    </ng-container>
+
+                                    <!-- NRI Note (only if email exists) -->
+                                    <ng-container *ngIf="customerMobileEmailObj?.email">
+                                        NRI Customers may please check the registered email ID for OTP sent.
+                                    </ng-container>
+                                </span>
+                            </p>
+                        </div>
+
+                        <div class="py-2 flex-grow-1 overflow-auto">
+
+                            <h5>Enter OTP</h5>
+
+                            <!-- OTP Input Boxes -->
+                            <form class="d-flex flex-column h-100">
+                                <div class="d-flex justify-content-center gap-2 mb-3">
+                                    <input #otpInputMobile type="text" maxlength="1" inputmode="numeric"
+                                        class="form-control otp-input text-center"
+                                        *ngFor="let item of otpArray; let i = index"
+                                        (input)="onOtpInputMobile($event, i)"
+                                        (keydown)="onOtpKeyDownMobile($event, i)" />
+                                </div>
+                                <div class="text-danger mt-2">{{ otpErrorMsg }}</div>
+                                <!-- Timer and Resend -->
+                                <div class="d-flex justify-content-between align-items-center mb-4">
+                                    <!-- <span class="text-danger fw-semibold me-3" id="otp-timer">00:10</span> -->
+                                    <span class="text-danger fw-semibold">
+                                        00:{{ time() < 10 ? '0' + time() : time() }} </span>
+                                            <button type="button" class="text-decoration-none btn btn-link p-0"
+                                                [class.text-muted]="isResendDisabled()"
+                                                [class.text-primary]="!isResendDisabled()"
+                                                [style.pointer-events]="isResendDisabled() ? 'none' : 'auto'"
+                                                [style.cursor]="isResendDisabled() ? 'not-allowed' : 'pointer'"
+                                                (click)="resendGenerateOtpRestApi()">
+                                                Resend OTP
+                                            </button>
+                                </div>
+
+                                <!-- Continue Button fixed at bottom -->
+                                <div class="">
+                                    <button type="button" class="sbi-btn btn-lg w-100"
+                                        (click)="validateOTPAndProceedPostMobile()">Continue</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

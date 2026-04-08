@@ -1,0 +1,61 @@
+<app-display-pop-up></app-display-pop-up>
+<div class="overflow-auto scroll-wrapper" >
+  @if (!isShow) {
+    <div class="mobile-container position-relative" >
+      <div class="content">
+        <!-- <h4 class="mb-3 col-md-mb-2 container-head gradient-text text-center">
+          Update Frequency
+        </h4> -->
+        <div class="mobile-input-wrapper mb-3 w-100">
+          <app-policy-input-with-dob
+            [ddob]="isOTPSent || isOTPVerified"
+            [dob]="DOB"
+          ></app-policy-input-with-dob>
+        </div>
+        <div class="mb-2 col-md-12 blue-btn">
+          <button class="sbi-btn w-100" (click)="onClickGenerateOTP()">
+            Generate OTP
+          </button>
+        </div>
+        <div
+          class="d-flex w-100 justify-content-center align-items-center mt-3 py-2 logo"
+          >
+          <img src="assets/images/logo.svg" />
+        </div>
+      </div>
+    </div>
+  }
+  <!-- {{inputData.mobileNumber }}{{isShow}} -->
+
+
+  <!-- Bottom Sheet Modal -->
+  <app-shared-verify-otp-popup #otpPopup (otpResult)="onOtpResult($event)">
+  </app-shared-verify-otp-popup>
+  @if (isShow && this.inputData.mobileNumber) {
+    <div>
+      <app-policy-tab-headers
+        (policyNumber)="onPolicySelect($event)"
+        [preLogin]="loginType"
+        [policyData]="inputData"
+      ></app-policy-tab-headers>
+    </div>
+  }
+  @if (isShow) {
+    <div>
+      @if (!showSuccess) {
+        <app-frequnecy-changes-s
+          [policyData]="personalDatails"
+          (showSuccessPage)="onShowSuccess($event)"
+          >
+        </app-frequnecy-changes-s>
+      }
+      <!-- Success screen -->
+      @if (showSuccess) {
+        <app-frequnecy-changes-success>
+        </app-frequnecy-changes-success>
+      }
+    </div>
+  }
+</div>
+
+<!-- Main screen -->

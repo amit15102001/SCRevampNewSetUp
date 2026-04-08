@@ -1,0 +1,18 @@
+<div class="mobile-input-container">
+    <div class="country-code-block">
+        <img src="assets/images/policy.svg" alt="IN" class="flag-icon">
+    </div>
+    <div class="divider"></div>
+    <div class="input-block">
+        <input
+            id="eInsuranceAcInputId"
+            [(ngModel)]="eInsuranceAcInputId"
+            type="number"
+            class="mobile-input-policy input hidden-arrows"
+            placeholder=""
+            (keyup)="eInsuranceAcInputId = validateEInsuranceAccNumber($event)"/>
+        <!-- <input type="number" id="policy" class="mobile-input-policy" placeholder="" required /> -->
+        <label for="policy" class="form-label">eInsurance Account Number<span class="text-danger">*</span></label>
+    </div>
+</div>
+<div class=" text-danger">{{ errMsg }}</div>

@@ -1,0 +1,52 @@
+.he {
+  font-size: 14px;
+  color: #8a6fb1;
+  margin-bottom: 6px;
+}
+
+.date-input-container {
+  position: relative;
+  width: 100%;
+}
+
+/* INPUT */
+.date-input {
+  width: 100%;
+  border: 1px solid #d7d7d7 !important;
+  border-radius: 7px;
+  outline: none;
+
+  /* Responsive padding so icon doesn't overlap */
+  // padding: 0.65rem 1rem 0.65rem 3rem;
+  padding: 0.45rem 1rem 0.45rem 3rem;
+
+  font-size: 14px;
+  transition: border 0.2s ease;
+}
+
+.date-input:focus {
+  border-color: #8a6fb1 !important;
+}
+
+/* ICON */
+.calendar-icon {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+}
+
+/* MOBILE FIX */
+@media (max-width: 480px) {
+  .date-input {
+    padding-left: 3.3rem;
+    /* Extra space for icon on small screen */
+  }
+}
+
+.no-border {
+  border: none !important;
+}

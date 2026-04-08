@@ -1,0 +1,88 @@
+<app-display-pop-up></app-display-pop-up>
+
+<button class="btn sbi-btn w-100 px-5 mb-4" [disabled]="isOTPVerified" (click)="generateOTPClicked()">
+    Generate OTP
+</button>
+
+<button type="button" class="btn outline-btn w-100 mb-3" (click)="onResetCliked()">
+    Reset
+</button>
+
+<!-- <app-shared-verify-otp-popup #otpPopup (otpResult)="onOtpResult($event)"></app-shared-verify-otp-popup> -->
+
+<div class="modal fade" #otpModal123 tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-fullscreen-sm-down modal-dialog-bottom">
+        <div class="modal-content">
+            <div class="modal-body position-relative p-4">
+
+                <!-- Close Button -->
+                <button type="button" class="btn-close position-absolute top-0 end-0 m-3" (click)="closeModal()"
+                    aria-label="Close"></button>
+
+                <!-- Content -->
+                <div class=" d-flex flex-column">
+
+                    <h4 class="mb-3">
+                        <span class="gradient-text ">Verify</span> with OTP
+                    </h4>
+                    <div class="text-center flex-shrink-0">
+                        <p class="text-muted text-start">OTP has been sent to registered
+                            @if (phoneNumber) {
+                            <span> mobile number {{getMaskedMobile(phoneNumber)}}</span>
+                            }
+                            @if (phoneNumber && emailID) {
+                            <span> & </span>
+                            }@if (emailID) {
+                            <span> Email Id
+                                {{getMaskedEmail(emailID)}}</span>
+                            }. NRI Customers may please check the registered email ID for OTP sent.
+                        </p>
+                    </div>
+
+                    <div class="py-2 flex-grow-1 overflow-auto">
+
+                        <h5>Enter OTP</h5>
+
+                        <!-- @for (item of otpArray; track item; let i = $index) { -->
+                        <!-- OTP Input Boxes -->
+                        <form class="d-flex flex-column h-100">
+                            <!-- <div class="d-flex justify-content-center gap-2 mb-3">
+                                @for (item of otpArray; track $index; let i = $index) {
+                                <input #otpInput type="text" maxlength="1" class="form-control otp-input text-center"
+                                    (input)="onOtpInput($event, i)" (keydown)="onOtpKeyDown($event, i)" />
+                                }
+                            </div> -->
+                            <div class="d-flex justify-content-center gap-2 mb-3">
+                                <input *ngFor="let item of otpArray; let i = index" #otpInput type="text" maxlength="1"
+                                    class="form-control otp-input text-center" (input)="onOtpInput($event, i)"
+                                    (keydown)="onOtpKeyDown($event, i)" [attr.autofocus]="i === 0 ? true : null" />
+                            </div>
+                            <div class="text-danger mt-2">{{ otpErrorMsg }}</div>
+                            <!-- Timer and Resend -->
+                            <div class="d-flex justify-content-between align-items-center mb-4">
+                                <!-- <span class="text-danger fw-semibold me-3" id="otp-timer">00:10</span> -->
+                                <span class="text-danger fw-semibold">
+                                    00:{{ timer() < 10 ? '0' + timer() : timer() }} </span>
+                                        <button type="button" class="text-decoration-none btn btn-link p-0"
+                                            [class.text-muted]="isResendDisabled()"
+                                            [class.text-primary]="!isResendDisabled()"
+                                            [style.pointer-events]="isResendDisabled() ? 'none' : 'auto'"
+                                            [style.cursor]="isResendDisabled() ? 'not-allowed' : 'pointer'"
+                                            (click)="sendOTP()">
+                                            Resend OTP
+                                        </button>
+                                        <!-- <a class="text-primary text-decoration-none">Resend OTP</a> -->
+                            </div>
+
+                            <!-- Continue Button fixed at bottom -->
+                            <div class="">
+                                <button type="button" class="sbi-btn btn-lg w-100"
+                                    (click)="validateCOE()">Continue</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

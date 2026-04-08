@@ -1,0 +1,13 @@
+<!-- <div class="captcha-wrapper" oncontextmenu="return false;">
+    <canvas #captchaCanvas width="150" height="50"></canvas>
+  
+    <button type="button" class="refresh-btn" (click)="generateCaptcha()">↻</button>
+  </div> -->
+
+  <div class="captcha-row">
+    <img id="captchaImage" src="" alt="Captcha Image" class="captcha-image form-control captcha captcha-newimg" />
+    <img src="assets/updated-icons/mic.svg" class="captcha-icon" alt="voice" (click)="generateVoiceCaptcha()" />
+    <!-- <img src="assets/images/Voice-01.svg" class="captcha-icon" alt="voice" (click)="generateVoiceCaptcha()" /> -->
+    <img src="assets/updated-icons/Refresh.svg" class="captcha-icon" alt="refresh" (click)="generateCaptcha()" />
+    <!-- <img src="assets/images/Refresh-01.svg" class="captcha-icon" alt="refresh" (click)="generateCaptcha()" /> -->
+  </div>

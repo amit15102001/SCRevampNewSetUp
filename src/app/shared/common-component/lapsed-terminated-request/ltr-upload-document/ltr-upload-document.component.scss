@@ -1,0 +1,585 @@
+body {
+    /* background-color: #faf8ff; */
+    font-family: "Inter", sans-serif;
+    /* padding-bottom: 40px; */
+  }
+  
+  .logo {
+    bottom: 80px;
+    width: 200px;
+  }
+  
+  .logo img {
+    width: 550px;
+  }
+  
+  .page-container {
+    /* max-width: 420px; */
+    width: 100%;
+    margin: 0 auto;
+    background: #f7f6f9;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    // overflow: hidden;
+  }
+  
+  /* Header */
+  .header-i {
+    display: flex;
+    align-items: center;
+    padding: 2px;
+    background-color: #fcecff;
+  }
+  
+  .header-i i {
+    color: #4b2ea6;
+    font-size: 1.3rem;
+    cursor: pointer;
+  }
+  
+  .header-i span {
+    flex-grow: 1;
+    text-align: center;
+    color: #3b2170;
+    font-weight: 600;
+    font: 16px;
+    margin: 0;
+  }
+  
+  /* Tabs */
+  
+  .tab {
+    padding: 10px 16px;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    color: #6c63ff;
+    border: 1px solid rgba(228, 224, 235, 1);
+    cursor: pointer;
+    border-radius: 40px;
+    margin-right: 10px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    transition: all 0.3s;
+    font-size: small;
+  }
+  
+  .tab.active {
+    color: #3c21a8;
+    border: 1px solid #3c21a8;
+    font-weight: 600;
+    background-color: #ece9fc;
+    border-radius: 40px;
+  }
+  
+  .head-container {
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    width: 100%;
+  
+    height: 80px;
+    position: fixed;
+    flex-shrink: 0;
+    /* Prevents header from shrinking */
+    padding-top: 40px;
+  }
+  
+  /* new tab */
+  
+  /* Reset Bootstrap default bottom border for active tab */
+  .nav-pills .nav-link {
+    border: 1px solid #ddd;
+    border-radius: 100px;
+    margin-right: 10px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    background-color: #fff;
+    color: #3c21a8;
+    transition: all 0.3s ease;
+  }
+  
+  /* Active tab style */
+  .nav-pills .nav-link.active {
+    background-color: #ece9fc;
+    border-color: #3c21a8;
+    color: #3c21a8;
+    font-weight: 600;
+  }
+  
+  /* Optional: hover effect */
+  .nav-pills .nav-link:hover {
+    border-color: #bbb;
+    background-color: #f5f5f5;
+  }
+  
+  .custom-pills .nav-link {
+    border: 1px solid rgba(228, 224, 235, 1) !important;
+    border-radius: 40px !important;
+  }
+  
+  /* Wrapper to enable horizontal scroll */
+  .tabs-scroll-wrapper {
+    overflow-x: auto;
+    // overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    white-space: nowrap;
+    scrollbar-width: none;
+    /* Firefox */
+  }
+  
+  .tabs-scroll-wrapper::-webkit-scrollbar {
+    display: none;
+    /* Chrome, Safari */
+  }
+  
+  /* Ensure the list doesn't wrap */
+  .custom-pills {
+    flex-wrap: nowrap;
+    display: flex;
+  }
+  
+  /* Make each tab fit its content */
+//   .custom-pills .nav-item {
+//     /* flex: 0 0 auto; */
+//   }
+  
+  .custom-pills .nav-link.active {
+    color: #2a2076 !important;
+    border: 1px solid #2a2076 !important;
+    background-color: #ece9fc !important;
+    border-radius: 40px !important;
+  }
+  
+  /* Content */
+  .content {
+    padding: 10px;
+    /* background-color: #2e1880; */
+  
+    border: 1px solid rgba(228, 224, 235, 1);
+    border-radius: 10px;
+  }
+  
+  /* Payment Frequency */
+  
+  /* Select */
+  select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+  }
+  
+  .back-icon {
+    left: 10px;
+    position: absolute;
+  }
+  /* Button */
+  
+  /* Info box */
+  
+  /* modal */
+  
+  /* Full height content inside modal */
+  
+  /* Slide-up animation */
+  @keyframes slideUp {
+    from {
+      transform: translateY(100%);
+    }
+  
+    to {
+      transform: translateY(0);
+    }
+  }
+  
+  /* Slide from bottom animation */
+  @keyframes slideUp {
+    from {
+      transform: translateY(100%);
+    }
+  
+    to {
+      transform: translateY(0);
+    }
+  }
+  
+  .container {
+    /* margin-top: 100px; */
+    color: #000;
+    padding-inline: 15px;
+  }
+  
+  .custom-tab {
+    color: #918fa3;
+  }
+  
+  .custom-tab.active {
+    color: #2a2076 !important;
+    border-bottom: 1px solid #2a2076;
+  }
+  
+  /* Top tab headers */
+  
+  /* Table Styles */
+  .custom-table thead {
+    /* background: #f4f4f4; */
+    background: #fff;
+    /* border-bottom: 1px solid #ddd; */
+  }
+  
+  .custom-table thead th {
+    font-size: 12px;
+    font-weight: 400;
+    color: #918fa3;
+    text-align: center;
+    /* color: #6b6b6b; */
+    /* white-space: nowrap; */
+  }
+  
+  .custom-table tbody td {
+    font-size: 12px;
+    padding: 6px 6px;
+    border-color: #e5e5e5;
+    white-space: nowrap;
+    text-align: center;
+  }
+  
+  /* Wrapper */
+  
+  .table > thead {
+    vertical-align: middle;
+  }
+  
+  .mobile-container .content .custom-pills {
+    margin-bottom: 20px !important;
+  }
+  
+  .input-block .mobile-input-container {
+    padding: 0.5rem !important;
+  }
+  
+  .input-block .mobile-input {
+    color: #6c757d;
+    appearance: auto !important;
+    -webkit-appearance: auto !important;
+    margin-bottom: 0;
+  }
+  
+  .input-block .form-label-select {
+    position: absolute;
+    left: 0.5rem;
+    top: -0.8rem;
+    font-size: 12px;
+    color: #6c757d;
+    background-color: #fff;
+    padding: 0 0.25rem;
+    transition: all 0.3s ease;
+    pointer-events: none;
+    width: fit-content;
+  }
+  
+  .mobile-input-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  
+  .mobile-input-container {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    padding: 0.65rem;
+    background-color: #fff;
+    position: relative;
+  }
+  
+  .input-block {
+    position: relative;
+    flex: 1;
+  }
+  
+  .mobile-input:focus {
+    outline: none;
+  }
+  
+  .form-label {
+    left: 0rem;
+    width: 100%;
+  }
+  
+  .input-icon {
+    position: absolute;
+    right: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+  }
+  
+  /* docs-upload */
+  
+  .table-container {
+    background-color: #e9e7f8;
+    border: 1px solid #dcd0e6;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    // overflow: hidden;
+    width: 100%;
+  }
+  
+  .table-container .table {
+    margin-bottom: 0;
+  }
+  
+  .table-container .table td {
+    padding: 3px 20px;
+    vertical-align: middle;
+    border-color: #f0eaf5;
+    color: #2a2076;
+    font-weight: 500;
+    border: 1px solid #d6d2da;
+  }
+  
+  .upload-btn-docs {
+    border: 1px solid #2a2076;
+    color: #2a2076;
+    width: 100%;
+  }
+
+  
+  /* Responsive */
+  @media (min-width: 600px) {
+   
+    .custom-table thead th {
+      font-size: 14px;
+    }
+  
+    .custom-table tbody td {
+      font-size: 14px;
+    }
+  
+    .content .custom-pills {
+      margin-bottom: 20px;
+    }
+  
+    /* .desktop-box {
+      margin-top: 120px !important;
+      min-height: calc(100vh - 120px) !important;
+    } */
+  }
+  
+  @media (max-width: 480px) {
+    .page-container {
+      border-radius: 0;
+      box-shadow: none;
+    }
+    .mobile-container {
+      margin-top: 70px;
+    }
+    .content {
+      background-color: #fff;
+    }
+  }
+  
+//   .activeLiveStream {
+//   position: fixed;
+//   inset: 0;
+//   background: rgba(0, 0, 0, 0.9);
+//   z-index: 9999;
+//   display: flex;
+//   justify-content: center;
+//   align-items: center;
+// }
+
+// .activeLiveStreamInternal {
+//   width: 100%;
+//   max-width: 420px;
+//   height: 520px;
+//   background: black;
+//   border-radius: 12px;
+//   position: relative;
+//   overflow: hidden;
+// }
+
+// webcam,
+// .webcamIg img {
+//   width: 100%;
+//   height: 100%;
+//   object-fit: cover;
+// }
+
+// .capture_btns_div {
+//   position: absolute;
+//   bottom: 20px;
+//   width: 100%;
+//   display: flex;
+//   justify-content: center;
+//   gap: 40px;
+//   align-items: center;
+// }
+
+// #take_photo_btn {
+//   width: 70px;
+//   height: 70px;
+//   border-radius: 50%;
+//   background: white;
+//   border: 6px solid #ccc;
+// }
+
+// .other_photo_btn {
+//   width: 45px;
+//   height: 45px;
+//   border-radius: 50%;
+//   background: white;
+//   display: flex;
+//   justify-content: center;
+//   align-items: center;
+//   font-size: 20px;
+//   cursor: pointer;
+// }
+// .other_photo_btn {
+//   width: 45px;
+//   height: 45px;
+//   border-radius: 50%;
+//   background: rgba(255, 255, 255, 0.9);
+//   color: #000; /* cross color */
+//   display: flex;
+//   justify-content: center;
+//   align-items: center;
+//   font-size: 22px; /* make icon bigger */
+//   font-weight: bold;
+//   cursor: pointer;
+//   user-select: none;
+// }
+
+// .capture_btns_div {
+//   position: absolute;
+//   bottom: 20px;
+//   width: 100%;
+//   display: flex;
+//   justify-content: center;
+//   align-items: center;
+//   gap: 30px;
+// }
+
+// /* Close / Done buttons */
+// .other_photo_btn {
+//   width: 45px;
+//   height: 45px;
+//   border-radius: 50%;
+//   background: rgba(255, 255, 255, 0.9);
+//   color: #000;   /* icon color */
+//   display: flex;
+//   justify-content: center;
+//   align-items: center;
+//   font-size: 20px;
+//   font-weight: bold;
+//   cursor: pointer;
+//   user-select: none;
+// }
+
+// /* Capture button */
+// #take_photo_btn {
+//   width: 70px;
+//   height: 70px;
+//   border-radius: 50%;
+//   background: #ccc;
+//   border: 6px solid #eee;
+//   cursor: pointer;
+// }
+
+/* Overlay container */
+// .activeLiveStream {
+//   position: fixed;
+//   inset: 0;
+//   background: rgba(0, 0, 0, 0.9);
+//   z-index: 9999;
+//   display: flex;
+//   justify-content: center;
+//   align-items: center;
+// }
+
+// /* Internal modal for webcam */
+// .activeLiveStreamInternal {
+//   width: 100%;
+//   max-width: 420px;
+//   height: 520px;
+//   background: black;
+//   border-radius: 12px;
+//   position: relative;
+//   // overflow: hidden;
+// }
+/* Overlay container */
+.activeLiveStream {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.9);
+  z-index: 9999;
+
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;   /*  allow top alignment */
+
+  overflow-y: auto;          /* enable scroll */
+  padding: 30px 15px;        /* prevent clipping */
+}
+
+/* Internal modal */
+.activeLiveStreamInternal {
+  width: 100%;
+  max-width: 420px;
+
+  min-height: 520px;   /*  use min-height instead of height */
+  background: black;
+  border-radius: 12px;
+  position: relative;
+}
+/* Webcam video / captured image */
+webcam,
+.webcamIg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Button container at bottom */
+.capture_btns_div {
+  position: absolute;
+  bottom: 20px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+}
+
+/* Generic icon button style (cross / done) */
+.icon-btn {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  color: #000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 22px;
+  font-weight: bold;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Capture button (bigger, circular) */
+#take_photo_btn {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: #fff;
+  border: 6px solid #ccc;
+  cursor: pointer;
+}
+

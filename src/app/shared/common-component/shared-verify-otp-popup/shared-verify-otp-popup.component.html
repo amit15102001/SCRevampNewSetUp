@@ -1,0 +1,115 @@
+<app-display-pop-up></app-display-pop-up>
+
+<div class="modal fade" #otpModal tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-fullscreen-sm-down modal-dialog-bottom">
+    <div class="modal-content">
+      <div class="modal-body position-relative custom-modal-body">
+        <!-- Close Button -->
+        <button type="button" class="btn-close position-absolute top-0 end-0 m-3" aria-label="Close"
+        (click)="closeModal(true)"></button>
+
+        <!-- Content -->
+        <div class="d-flex flex-column">
+          <h4 class="mb-3">
+            <span class="gradient-text">Verify</span> with OTP
+          </h4>
+
+          <div class="text-center flex-shrink-0" >
+            <p class="text-muted text-start">OTP has been sent to registered@if (contactObj.mobile) {
+              <span> mobile number {{getMaskedMobile(contactObj.mobile)}}</span>
+            }
+            @if (contactObj.mobile && contactObj.email) {
+              <span> & </span>
+              }@if (contactObj.email) {
+              <span> Email Id
+              {{getMaskedEmail(contactObj.email)}}</span>
+              }. NRI Customers may please check the registered email ID for OTP sent.
+            </p>
+          </div>
+          <!-- <div class="text-center mb-4 container-head"> -->
+          <!-- <p class="text-muted text-start container-head">We’ve sent an <span class="otp-text">OTP on your registered
+          {{ isEmail(data.loginBy) ? 'Email' : 'mobile number'}}:
+        {{data.loginBy | maskContact}},</span> Please enter it here to continue.</p> -->
+      <!-- </div> -->
+
+      <div class="py-2 flex-grow-1 overflow-auto">
+        <h5>Enter OTP</h5>
+
+        <!-- OTP Input Boxes -->
+        <form [formGroup]="otpForm">
+          <div class="d-flex justify-content-center gap-2 mb-3">
+            <!-- <input type="text" maxlength="1" class="form-control otp-input text-center">
+            <input type="text" maxlength="1" class="form-control otp-input text-center">
+            <input type="text" maxlength="1" class="form-control otp-input text-center">
+            <input type="text" maxlength="1" class="form-control otp-input text-center">
+            <input type="text" maxlength="1" class="form-control otp-input text-center">
+            <input type="text" maxlength="1" class="form-control otp-input text-center"> -->
+            <!-- <ion-input-otp length="6" formControlName="otp" name="otp"></ion-input-otp> -->
+            @for (box of [0, 1, 2, 3, 4, 5]; track box; let i = $index) {
+              <input type="tel" maxlength="1"
+                class="form-control otp-input text-center otp-box" (input)="onOtpInput($event, i)"
+                (keydown)="onOtpKeyDown($event, i)" #otpInput />
+            }
+          </div>
+          <div class="text-danger mt-2 text-center">{{ otpErrorMsg }}</div>
+
+          <!-- Timer and Resend -->
+          <!-- <div
+          class="d-flex justify-content-between align-items-center mb-4 col-md-6 timer"
+          >
+          <span
+            class="text-danger fw-semibold me-3"
+            id="otp-timer"
+            [attr.aria-disabled]="countdown === 0"
+            [style.pointer-events]="countdown === 0 ? 'none' : 'auto'"
+            [style.opacity]="countdown === 0 ? 0.5 : 1"
+            >{{ formattedCountdown }}</span
+            >
+            <a
+              href="javascript:void(0)"
+              (click)="sendOTP()"
+              class="text-primary text-decoration-none"
+              [class.disabled]="countdown > 0"
+              [attr.aria-disabled]="countdown > 0"
+              [style.pointer-events]="countdown > 0 ? 'none' : 'auto'"
+              [style.opacity]="countdown > 0 ? 0.6 : 1"
+              >Resend OTP</a
+              >
+            </div> -->
+
+            <div class="d-flex justify-content-center align-items-center mb-4 col-md-6 timer">
+              @if (countdown > 0) {
+                <span class="text-danger fw-semibold me-3" id="otp-timer">
+                  Resend OTP in {{ formattedCountdown }}
+                </span>
+              }
+
+              @if (countdown === 0) {
+                <a href="javascript:void(0)" (click)="sendOTP()"
+                  class="text-primary text-decoration-underline">
+                  Resend OTP
+                </a>
+              }
+            </div>
+
+            <!-- Continue Button -->
+            <div class="text-center w-100">
+              <button type="button" class="cta-btn cta-btn-otp" (click)="validateOTPLogin()">
+                Validate & Proceed
+              </button>
+              <!-- <button
+              type="button"
+              class="cta-btn cta-btn-otp"
+              [class.disabled]="loading"
+              (click)="validateOTPLogin()"
+              >
+              {{ loading ? "Validating OTP..." : "Continue" }}
+            </button> -->
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+</div>

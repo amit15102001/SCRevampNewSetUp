@@ -1,0 +1,249 @@
+/* Reset Bootstrap default bottom border for active tab */
+.nav-pills .nav-link {
+    border: 1px solid #ddd;
+    border-radius: 100px;
+    margin-right: 10px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    background-color: #fff;
+    color: #3c21a8;
+    transition: all 0.3s ease;
+}
+
+/* Active tab style */
+.nav-pills .nav-link.active {
+    background-color: #ece9fc;
+    border-color: #3c21a8;
+    color: #3c21a8;
+    font-weight: 600;
+}
+
+/* Optional: hover effect */
+.nav-pills .nav-link:hover {
+    border-color: #bbb;
+    background-color: #f5f5f5;
+}
+
+.custom-pills .nav-link {
+    border: 1px solid rgba(228, 224, 235, 1) !important;
+    border-radius: 40px !important;
+}
+
+/* Wrapper to enable horizontal scroll */
+.tabs-scroll-wrapper {
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    white-space: nowrap;
+    scrollbar-width: none;
+    /* Firefox */
+}
+
+.tabs-scroll-wrapper::-webkit-scrollbar {
+    display: none;
+    /* Chrome, Safari */
+}
+
+/* Ensure the list doesn't wrap */
+.custom-pills {
+    flex-wrap: nowrap;
+    display: flex;
+}
+
+.custom-pills .nav-link.active {
+    color: #2a2076 !important;
+    border: 1px solid #2a2076 !important;
+    background-color: #ece9fc !important;
+    border-radius: 40px !important;
+}
+
+/* Content */
+.content {
+    padding: 10px;
+    /* background-color: #2e1880; */
+
+    border: 1px solid rgba(228, 224, 235, 1);
+    border-radius: 10px;
+}
+
+/* Payment Frequency */
+
+/* Select */
+select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+}
+
+.back-icon {
+    left: 10px;
+    position: absolute;
+}
+
+/* Button */
+
+/* Info box */
+
+/* modal */
+
+/* Full height content inside modal */
+
+/* Slide-up animation */
+@keyframes slideUp {
+    from {
+        transform: translateY(100%);
+    }
+
+    to {
+        transform: translateY(0);
+    }
+}
+
+/* Slide from bottom animation */
+@keyframes slideUp {
+    from {
+        transform: translateY(100%);
+    }
+
+    to {
+        transform: translateY(0);
+    }
+}
+
+.container {
+    /* margin-top: 100px; */
+    color: #000;
+    padding-inline: 15px;
+}
+
+.custom-tab {
+    color: #918fa3;
+}
+
+.custom-tab.active {
+    color: #2a2076 !important;
+    border-bottom: 1px solid #2a2076;
+}
+
+/* Top tab headers */
+
+/* Table Styles */
+.custom-table thead {
+    /* background: #f4f4f4; */
+    background: #fff;
+    /* border-bottom: 1px solid #ddd; */
+}
+
+.custom-table thead th {
+    font-size: 12px;
+    font-weight: 400;
+    color: #918fa3;
+    /* text-align: center; */
+    /* color: #6b6b6b; */
+    /* white-space: nowrap; */
+}
+
+.custom-table tbody td {
+    font-size: 12px;
+    padding: 6px 6px;
+    border-color: #e5e5e5;
+    white-space: nowrap;
+    /* text-align: center; */
+}
+
+/* Wrapper */
+
+.table>thead {
+    vertical-align: middle;
+}
+
+.mobile-container .content .custom-pills {
+    margin-bottom: 20px !important;
+}
+
+.input-block .mobile-input-container {
+    padding: 0.65rem !important;
+}
+
+.input-block .mobile-input {
+    color: #6c757d;
+    appearance: auto !important;
+    -webkit-appearance: auto !important;
+    margin-bottom: 0;
+}
+
+.input-block .form-label-select {
+    position: absolute;
+    left: 0.5rem;
+    top: -0.8rem;
+    font-size: 12px;
+    color: #6c757d;
+    background-color: #fff;
+    padding: 0 0.25rem;
+    transition: all 0.3s ease;
+    pointer-events: none;
+    width: fit-content;
+}
+
+.mobile-input-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.mobile-input-container {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    padding: 0.65rem;
+    background-color: #fff;
+    position: relative;
+}
+
+.input-block {
+    position: relative;
+    flex: 1;
+}
+
+.mobile-input:focus {
+    outline: none;
+}
+
+/* Responsive */
+@media (min-width: 600px) {
+    .custom-table thead th {
+        font-size: 14px;
+    }
+
+    .custom-table tbody td {
+        font-size: 14px;
+    }
+
+    .content .custom-pills {
+        margin-bottom: 20px;
+    }
+
+    /* .desktop-box {
+    margin-top: 120px !important;
+    min-height: calc(100vh - 120px) !important;
+  } */
+}
+
+@media (max-width: 480px) {
+    .page-container {
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .mobile-container {
+        margin-top: 70px;
+    }
+
+    .content {
+        background-color: #fff;
+    }
+}

@@ -1,0 +1,21 @@
+<app-policy-input [policyNumber]="policyNumber" [onKeyUp]="onKeyUp" [showMobileField]="showMobileField"></app-policy-input>
+<div class="icon-divider mb-4">
+    <span class="divider-icon">
+        and
+    </span>
+</div>
+<div class="mobile-container position-relative">
+    <div class="tab-content px-0" id="pills-tabContent">
+    <!-- <div class="tab-content mb-4 col-md-6" id="pills-tabContent"> -->
+        <div class="date-input-container">
+        <!-- <div class="mb-4 date-input-container col-md-6"> -->
+            <small for="formFile" class="form-label-dob text-grey ">Date of Birth</small>
+            <app-date-input [label]="''" [maxDate]="today" [startDate]="startDate" [name]="'dob'"
+                [isFormControl]="true" [formGroup]="dateForm" [control]="dateForm.controls['dob']"
+                [datePlaceHolder]="'DD/MM/YYYY'" [blurdatePlaceHolder]="'DD/MM/YYYY'" [noBorder]="true">
+            </app-date-input>
+            <!-- <input class="form-control form-control-md input-style " type="date" id="formFile" formControlName="dob"> -->
+        </div>
+        <div class="errColor text-danger">{{ dobErrMsg }}</div>
+    </div>
+</div>

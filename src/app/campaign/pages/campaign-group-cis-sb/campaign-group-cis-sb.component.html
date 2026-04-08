@@ -1,0 +1,182 @@
+<app-display-pop-up></app-display-pop-up>
+<div class="mobile-container position-relative p-2" >
+  <div class="content" style="display: block">
+    <!-- <h4 class="mb-3 col-md-mb-2 container-head gradient-text text-center w-100">
+      GROUP CIS SB
+    </h4> -->
+
+    <form
+      [formGroup]="groupCisForm"
+      id="groupCisForm"
+      (ngSubmit)="onclickDownloadButton()"
+    >
+      <!-- Policy -->
+      <div class="mobile-input-wrapper mb-3 w-100">
+        <div class="mobile-input-container">
+          <div class="country-code-block">
+            <img
+              src="assets/images/policy.svg"
+              alt="IN"
+              class="flag-icon"
+            />
+          </div>
+          <div class="divider"></div>
+
+          <div class="input-block">
+            <input
+              type="text"
+              id="masterPolicyNumber"
+              name="masterPolicyNumber"
+              class="mobile-input-policy"
+              placeholder="  Master Policy Number"
+              formControlName="masterPolicyNumber"
+              maxlength="15"
+              pattern="[a-zA-Z0-9]+"
+              (keyup)="
+                groupCisForm
+                  .get('masterPolicyNumber')
+                  ?.setValue(validateMasterPolicyNo($event, 15))
+              "
+            />
+            <label
+              class="form-label"
+              *ngIf="
+                groupCisForm.get('masterPolicyNumber')?.hasError('required') &&
+                groupCisForm.get('masterPolicyNumber')?.touched
+              "
+            >
+              Enter your valid policy number
+              <span class="text-danger">*</span>
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="mobile-input-wrapper mb-3 w-100">
+        <div class="mobile-input-container">
+          <div class="country-code-block">
+            <img
+              src="assets/images/policy.svg"
+              alt="IN"
+              class="flag-icon"
+            />
+          </div>
+          <div class="divider"></div>
+
+          <div class="input-block">
+            <input
+              type="text"
+              id="employeeCode"
+              name="employeeCode"
+              class="mobile-input-policy"
+              placeholder="  employeeCode"
+              formControlName="employeeCode"
+              maxlength="25"
+              (keyup)="
+                groupCisForm
+                  .get('employeeCode')
+                  ?.setValue(validateEmpolyeeCode($event))
+              "
+            />
+            <label
+              class="form-label"
+              *ngIf="
+                groupCisForm.get('employeeCode')?.hasError('required') &&
+                groupCisForm.get('employeeCode')?.touched
+              "
+            >
+              Enter your valid employee code
+              <span class="text-danger">*</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-2 mb-3 w-100">
+        <app-date-input
+          [label]="''"
+          [name]="'dob'"
+          [isFormControl]="true"
+          [formGroup]="groupCisForm"
+          [control]="groupCisForm.controls.dob"
+          [datePlaceHolder]="'DD/MM/YYYY'"
+          [blurdatePlaceHolder]="'DD/MM/YYYY'"
+        >
+        </app-date-input>
+      </div>
+
+      <div
+        class="text-danger"
+        style="text-align: left; position: relative"
+        *ngIf="
+          groupCisForm.get('dob')?.hasError('required') &&
+          groupCisForm.get('dob')?.touched
+        "
+      >
+        Please enter valid DOB
+      </div>
+
+      <div class="mb-2 col-md-12 blue-btn">
+        <button class="sbi-btn w-100" type="submit">Download</button>
+      </div>
+
+      <div *ngIf="consent">
+        <div class="animate__animated animate__zoomIn animate__delay-2s">
+          <div class="Notebox">
+            <p>
+              Please read the Customer Information Sheet that has been
+              downloaded.
+            </p>
+          </div>
+        </div>
+        <br />
+
+        <input
+          style="margin-right: 5px"
+          type="checkbox"
+          [(ngModel)]="isChecked"
+          (change)="onCheckboxChange()"
+        />
+        <span
+          >I have read the Customer Information Sheet (CIS) and confirm having
+          noted the details.</span
+        >
+        <br />
+
+        <input
+          style="margin-right: 5px"
+          type="checkbox"
+          [(ngModel)]="isLanguage"
+          (change)="onCheckOfLanguage($event)"
+        />
+        <span>I want the Customer Information Sheet in the below language</span>
+        <div class="form-group">
+          <select
+            class="form-control select defult"
+            *ngIf="showLanguageDrpdwn"
+            (change)="onSelectoflanguage($event)"
+          >
+            <option *ngFor="let item of listOfLanguages" [value]="item">
+              {{ item }}
+            </option>
+          </select>
+        </div>
+        <div>
+          <button
+            class="btn-default arrow"
+            [disabled]="buttonDisabled"
+            [ngClass]="{ disabled: buttonDisabled }"
+            (click)="submit()"
+          >
+            Submit
+          </button>
+        </div>
+      </div>
+
+      <div
+        class="d-flex w-100 justify-content-center align-items-center mt-3 py-2 logo"
+      >
+        <img src="assets/images/logo.svg" />
+      </div>
+    </form>
+  </div>
+</div>

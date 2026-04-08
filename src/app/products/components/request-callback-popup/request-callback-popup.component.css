@@ -1,0 +1,62 @@
+.he {
+  padding-bottom: 5px;
+}
+
+.margin_bottom {
+  margin-bottom: 10px;
+}
+
+.modal-title {
+  font-size: 20px;
+  color: var(--darkBlue5);
+  margin-top: -20px;
+}
+
+.popupWrapper .form-group .input {
+  z-index: 99;
+  position: absolute;
+  width: 100%;
+  width: 70%;
+  margin: 10px 0;
+  height: 39px;
+  padding: 20px 15px !important;
+  text-align: center;
+  border: 1px solid #dddeee;
+  box-shadow: none;
+  border-radius: 0px;
+  color: var(--darkBlue3);
+  font-weight: bold;
+}
+.PremiumCalculatorWrapper {
+  width: -webkit-fill-available;
+  margin: 0 auto;
+  /* max-width: 280px; */
+}
+
+.he {
+  padding-bottom: 5px;
+}
+
+.PremiumCalculatorWrapper .he,
+.PremiumCalculatorWrapper .form-group .input {
+  margin: unset !important;
+  text-align: left;
+  width: 100%;
+  color: var(--darkBlue1);
+}
+
+#popupButtonId {
+  margin-top: 50px;
+}
+
+/* *Hide the up and down arrows in number input type in all browsers */
+/* Chrome, Safari, Edge, Opera */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}

@@ -1,0 +1,218 @@
+/* Reset Bootstrap default bottom border for active tab */
+.nav-pills .nav-link {
+  border: 1px solid #ddd;
+  border-radius: 100px;
+  margin-right: 10px;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  background-color: #fff;
+  color: #3c21a8;
+  transition: all 0.3s ease;
+}
+
+/* Active tab style */
+.nav-pills .nav-link.active {
+  background-color: #ece9fc;
+  border-color: #3c21a8;
+  color: #3c21a8;
+  font-weight: 600;
+}
+
+/* Optional: hover effect */
+.nav-pills .nav-link:hover {
+  border-color: #bbb;
+  background-color: #f5f5f5;
+}
+
+.custom-pills .nav-link {
+  border: 1px solid rgba(228, 224, 235, 1) !important;
+  border-radius: 40px !important;
+}
+
+/* Wrapper to enable horizontal scroll */
+.tabs-scroll-wrapper {
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  white-space: nowrap;
+  scrollbar-width: none;
+  /* Firefox */
+}
+
+.tabs-scroll-wrapper::-webkit-scrollbar {
+  display: none;
+  /* Chrome, Safari */
+}
+
+/* Ensure the list doesn't wrap */
+.custom-pills {
+  flex-wrap: nowrap;
+  display: flex;
+}
+
+/* Make each tab fit its content */
+// .custom-pills .nav-item {
+//   /* flex: 0 0 auto; */
+//}
+
+.custom-pills .nav-link.active {
+  color: #2a2076 !important;
+  border: 1px solid #2a2076 !important;
+  background-color: #ece9fc !important;
+  border-radius: 40px !important;
+}
+
+/* Content */
+.content {
+  padding: 10px;
+  /* background-color: #2e1880; */
+
+  border: 1px solid rgba(228, 224, 235, 1);
+  border-radius: 10px;
+}
+
+.date-box {
+  display: flex;
+  justify-content: space-between;
+  background-color: #fceef2;
+  padding: 10px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+/* Payment Frequency */
+
+/* Select */
+
+.back-icon {
+  left: 10px;
+  position: absolute;
+}
+
+/* Button */
+
+/* Info box */
+
+/* modal */
+
+/* Full height content inside modal */
+
+/* Slide-up animation */
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* Slide from bottom animation */
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+.container {
+  /* margin-top: 100px; */
+  color: #000;
+  padding-inline: 15px;
+}
+
+.custom-tab {
+  color: #918fa3;
+}
+
+.custom-tab.active {
+  color: #2a2076 !important;
+  border-bottom: 1px solid #2a2076;
+}
+
+/* Top tab headers */
+
+/* Table Styles */
+
+/* Wrapper */
+
+.mobile-container .content .custom-pills {
+  margin-bottom: 20px !important;
+}
+
+.pill-active {
+  background-color: #fff;
+  color: #55b814;
+}
+
+.table-box {
+  border: 1px solid #e9ecef;
+  border-radius: 6px;
+  background: #f7f6f9;
+  overflow: hidden;
+  width: 100%;
+}
+
+.table-row {
+  background-color: #f7f6f9;
+  border: 1px solid #e9ecef;
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+}
+
+.table-data {
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  padding: 10px 15px;
+  font-size: 14px;
+}
+
+.label {
+  color: #1e1e1e;
+  font-weight: 600;
+  flex: 1;
+}
+
+.value {
+  font-size: 14px;
+  font-weight: 400;
+  text-align: left;
+  flex: 1;
+  color: #1e1e1e;
+  word-wrap: break-word;
+}
+
+.divider-line {
+  width: 1px;
+  background-color: #e9ecef !important;
+  height: auto !important;
+}
+
+/* Responsive */
+@media (min-width: 600px) {
+
+  .content .custom-pills {
+    margin-bottom: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-container {
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .mobile-container {
+    margin-top: 70px;
+  }
+
+  .content {
+    background-color: #fff;
+  }
+}

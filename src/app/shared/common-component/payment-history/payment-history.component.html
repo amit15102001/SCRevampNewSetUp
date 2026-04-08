@@ -1,0 +1,97 @@
+<div class="tab-pane fade show active" id="pills-one" role="tabpanel" aria-labelledby="pills-one-tab">
+  <div class="content">
+    <div class="container px-0">
+      <!-- Inner Tabs Group 1 -->
+      <ul class="nav nav-pills gap-2 custom-pills justify-content-around py-2" id="inner-tabs-one" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button class="custom-tab active fw-semibold" id="one-sec1-tab" data-bs-toggle="pill"
+            data-bs-target="#one-sec1" type="button" role="tab">
+            Payments Received<br>
+            <small class="fw-light sub-text">
+              TOTAL PAID : ₹ {{totalPremiumPaid | currency: "INR" : "" : "1.0-0" : "en-IN"}}
+            </small>
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="custom-tab fw-semibold" id="one-sec2-tab" data-bs-toggle="pill"
+            data-bs-target="#one-sec2" type="button" role="tab">
+            Benefits Paid<br>
+            <small class="fw-light sub-text">
+              TOTAL RECEIVED : ₹ {{totalBenifitPaid | currency: "INR" : "" : "1.0-0" :
+              "en-IN"}}
+            </small>
+          </button>
+        </li>
+      </ul>
+      <!-- Inner Tab Content 1 -->
+      <div class="tab-content p-0">
+        <div class="tab-pane fade show active" id="one-sec1" role="tabpanel" aria-labelledby="one-sec1-tab">
+          <div class="table-responsive">
+            <table class="table custom-table mb-0">
+              <thead>
+                <tr>
+                  <th class="text-center">Payment Date</th>
+                  <th class="text-center">Amount (₹)</th>
+                  <th class="text-center">Mode of Payment</th>
+                  <th class="text-center">Realised Date</th>
+                  <th class="text-center">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+              @for (data of visiblePayments; track $index) {
+                
+                  <tr>
+                    <td class="text-center">{{ data.PAYMENTENTRYDATE | date: "d-MMM-yyyy" }}</td>
+                    <td class="text-center">{{ data.PAYMENTAMOUNT | currency: "INR" : "" : "1.2-2" :
+                      "en-IN"
+                    }}</td>
+                    <td class="text-center">{{ data.PAY_TYPE }}</td>
+                    <td class="text-center">{{ data.BANKREALISEDDATE | date: "d-MMM-yyyy" }}</td>
+                    <td class="text-center">{{ data.CHQ_STATUS }}</td>
+                  </tr>
+                
+              }
+              </tbody>
+              
+            </table>
+           
+          </div>
+           
+        </div>
+        <div class="tab-pane fade" id="one-sec2" role="tabpanel" aria-labelledby="one-sec2-tab">
+          <div class="table-responsive">
+            <table class="table custom-table mb-0">
+              <thead>
+                <tr>
+                  <th class="text-center">Payment Date</th>
+                  <th class="text-center">Amount (₹)</th>
+                  <th class="text-center">Mode of Payment</th>
+                  <th class="text-center">Benefit Type</th>
+                  <th class="text-center">Status</th>
+                </tr>
+              </thead>
+              @for (data of benifitsPaid; track data) {
+                <tbody>
+                  <tr>
+                    <td class="text-center">{{ data.SAS_PAYMENT_DATE }}</td>
+                    <td class="text-center">{{ data.SAS_NET_PAYMENT | currency: "INR" : "" : "1.2-2" :
+                    "en-IN" }}</td>
+                    <td class="text-center">{{ data.mode }}</td>
+                    <td class="text-center">{{ data.displayValue }}</td>
+                    <td class="text-center">{{ data.SAS_PAYMENT_STATUS }}</td>
+                  </tr>
+                </tbody>
+              }
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+<div class="text-center mt-2" *ngIf="paymentsRecived.length > 7">
+  <button style="margin-top: 0px;" class="btn-sbi-theme btn-sm" (click)="toggleRows()">
+    {{ isExpanded ? 'Load Less' : 'Load More' }}
+  </button>
+</div>
+</div>

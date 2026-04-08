@@ -1,0 +1,209 @@
+<!-- <div class="page-container "> -->
+<app-display-pop-up></app-display-pop-up>
+
+<!-- 
+    <div class="desktop-box">
+        <div class="mobile-container"> -->
+<div class="content">
+    <!-- <h4 class="mb-3 text-center">Contact Info</h4> -->
+
+    <div class="contactus-box">
+        <!-- <div class="contactus-icon">
+                                                            <img src="assets/images/greenCheck.png" alt="Notification Icon">
+                                                        </div> -->
+        <div class="contactus-content">
+            <h4 class="contact-title font-blue">CORPORATE OFFICE</h4>
+            <p class="notification-message">Natraj M.V. Road & Western Express Highway Junction, Andheri
+                (East), Mumbai - 400 069
+            </p>
+        </div>
+    </div>
+
+    <div class="contactus-box">
+        <div class="contactus-content">
+            <h4 class="contact-title font-blue">Call us on Toll Free number</h4>
+            <p class="notification-message mb-0">
+                1800 267 9090
+            </p>
+            <span class="text-muted small">(Customer Service Timing: 24*7)</span>
+        </div>
+    </div>
+
+    <div class="contactus-box">
+        <div class="contactus-content">
+            <h4 class="contact-title font-blue">Email us at</h4>
+            <p class="notification-message mb-0">
+                info@sbilife.co.in
+            </p>
+        </div>
+    </div>
+
+    <div class="contactus-box">
+        <div class="contactus-content">
+            <h4 class="contact-title font-blue">SMS Liberate</h4>
+            <p class="notification-message mb-0">
+                56161
+            </p>
+        </div>
+    </div>
+
+    <div class="contactus-box">
+        <div class="contactus-content">
+            <h4 class="contact-title font-blue">Website</h4>
+            <p class="notification-message mb-0"><a href="https://www.sbilife.co.in">
+                    https://www.sbilife.co.in
+                </a>
+
+            </p>
+        </div>
+    </div>
+
+    <button type="submit" class="sbi-btn w-100" (click)="openModal()">
+        Connect with our Advisor
+    </button>
+
+</div>
+
+<!-- </div>
+    </div> -->
+
+<!-- Feedback Modal -->
+<div class="modal fade" #otpModalContactUS id="contactModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered custom-search-modal">
+        <div class="modal-content p-3 rounded-5">
+            <div class="d-flex justify-content-end">
+                <button type="button" class="btn-close mb-3" (click)="closeModal()" aria-label="Close"></button>
+            </div>
+            <form [formGroup]="contactForm" (ngSubmit)="onSubmit()">
+                <div class="contactForm px-md-3">
+                    <h4 class="mb-3 font-blue">Need a call back for</h4>
+                    <div>
+                        <div class="row g-3">
+
+                            <div class="col-md-12 mb-2">
+                                <div class="mobile-input-wrapper mb-2">
+                                    <div class="mobile-input-container">
+                                        <div class="input-block">
+                                            <input type="text" (input)="sanitizeName($event)" maxlength="70"
+                                                formControlName="name" id="name" class="mobile-input" placeholder=" ">
+                                            <label for="name" class="form-label">
+                                                Enter Name<span class="text-danger">*</span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <!-- <small *ngIf="submitted && contactForm.get('name')?.hasError('required')"
+                                        class="text-danger" style="font-size: 12px;">Please enter name </small> -->
+
+                                    <small class="text-danger" *ngIf="contactForm.get('name')?.errors?.['required'] &&
+                                            (contactForm.get('name')?.touched || submitted)">
+                                        Please enter name
+                                    </small>
+
+                                    <small class="text-danger" *ngIf="contactForm.get('name')?.errors?.['pattern'] &&
+                                         (contactForm.get('name')?.dirty || submitted)">
+                                        PPlease enter valid name
+                                    </small>
+                                </div>
+                            </div>
+
+                            <div class="col-md-12 mb-2">
+                                <div class="mobile-input-wrapper mb-2">
+                                    <div class="mobile-input-container">
+                                        <div class="input-block">
+                                            <input type="text" id="phone" class="mobile-input" formControlName="phone"
+                                                inputmode="numeric" (input)="sanitizeMobile($event)" maxlength="10"
+                                                placeholder=" ">
+                                            <label for="phone" class="form-label">
+                                                Mobile<span class="text-danger">*</span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <small class="text-danger" *ngIf="contactForm.get('phone')?.errors?.['required'] &&
+                                            (contactForm.get('phone')?.touched || submitted)">
+                                        Please enter valid mobile number.
+                                    </small>
+
+                                    <small class="text-danger" *ngIf="contactForm.get('phone')?.errors?.['pattern'] &&
+                                         (contactForm.get('phone')?.dirty || submitted)">
+                                        Please enter valid 10-digit mobile number
+                                    </small>
+                                    <!-- <small *ngIf="submitted && contactForm.get('phone')?.errors" class="text-danger" style="font-size: 12px;">Please enter valid
+                                            mobile number</small> -->
+                                </div>
+                            </div>
+
+                            <div class="col-md-12 mb-2">
+                                <div class="mobile-input-wrapper mb-2">
+                                    <div class="mobile-input-container">
+                                        <div class="input-block">
+                                            <input type="email" id="email" (input)="sanitizeEmail($event)"
+                                                maxlength="30" formControlName="email" class="mobile-input"
+                                                placeholder=" ">
+                                            <label for="email" class="form-label">
+                                                Email ID<span class="text-danger">*</span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <small class="text-danger" *ngIf="contactForm.get('email')?.errors?.['required'] &&
+                                            (contactForm.get('email')?.touched || submitted)">
+                                        Please enter a valid
+                                        Email ID
+                                    </small>
+
+                                    <small class="text-danger" *ngIf="contactForm.get('email')?.errors?.['pattern'] &&
+                                         (contactForm.get('email')?.dirty || submitted)">
+                                        Please enter a valid
+                                        Email ID
+                                    </small>
+                                    <!-- <small *ngIf="submitted && contactForm.get('email')?.errors" class="text-danger"
+                                        style="font-size: 12px;">Please enter a valid
+                                        Email ID</small> -->
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <textarea class="form-control" rows="3" formControlName="description"
+                                    (input)="sanitizeDescription($event)" maxlength='50'
+                                    placeholder="Enter Description..."></textarea>
+                            </div>
+                            <!-- <div class="col-md-12 mb-2">
+                                <sc-captcha (captchaGenerated)="onCaptchaGenerated($event)"></sc-captcha>
+
+                            </div> -->
+                            <div class="col-md-12 mb-2 d-flex justify-content-center">
+                                <sc-captcha (captchaGenerated)="onCaptchaGenerated($event)"></sc-captcha>
+                            </div>
+                            <div class="col-md-12 mb-2">
+                                <div class="mobile-input-wrapper mb-1">
+                                    <div class="mobile-input-container tele-input">
+                                        <div class="input-block">
+                                            <input type="number" id="mobileNumber" class="mobile-input"
+                                                (input)="onCaptchaInput($event)" formControlName="captcha"
+                                                placeholder=" " required scNoE>
+                                            <label for="mobileNumber" class="form-label">Enter Your Captcha</label>
+                                        </div>
+                                    </div>
+
+                                    <small class="text-danger"
+                                        *ngIf="
+                                         (contactForm.controls['captcha'].invalid && contactForm.controls['captcha'].touched)">
+                                        Please enter correct Captcha.
+
+                                    </small>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="sbi-btn">
+                                OK
+                            </button>
+
+                        </div>
+
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- </div> -->

@@ -1,0 +1,828 @@
+<!-- <body> -->
+<!-- =====[ Header ]==== -->
+<div>
+
+    <!-- <div class="page-container"> -->
+    <app-display-pop-up></app-display-pop-up>
+    <app-double-action-popup (nextAction1)="firstAction()" (nextAction2)="secondAction()"></app-double-action-popup>
+    <!-- <div class="head-container header">
+          
+            <div class="header-i py-2 d-flex align-items-center justify-content-center">
+                <a href="javascript:history.back()" class="back-icon ">
+                    <img src="assets/images/previous.svg" />
+                </a>
+            </div>
+        </div> -->
+    <!-- <div class="desktop-box"> -->
+    <!-- <div class="mobile-container"> -->
+    <form [formGroup]="addressUpdateForm">
+        <!-- <ul class="nav nav-pills custom-pills mb-3" id="pills-tab" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active" id="pills-E-KYC" data-bs-toggle="pill"
+                                    data-bs-target="#pills-EKYC" type="button" role="tab">
+                                    E-KYC</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="pills-C-KYC" data-bs-toggle="pill"
+                                    data-bs-target="#pills-CKYC" type="button" role="tab">CKYC</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="pills-kyc-manual" data-bs-toggle="pill"
+                                    data-bs-target="#pills-manual" type="button" role="tab">Manual</button>
+                            </li>
+                        </ul> -->
+        <ul class="nav nav-pills custom-pills mb-3" role="tablist">
+
+            <li class="nav-item">
+                <button type="button" class="nav-link" [disabled]="isNriUser"
+                    [class.active]="addressUpdateForm.get('kycMode')?.value === 'EKYC'" (click)="setKycMode('EKYC')">
+                    E-KYC
+                </button>
+            </li>
+
+            <!-- <li class="nav-item">
+                <button type="button" class="nav-link" [disabled]="isNriUser"
+                    [class.active]="addressUpdateForm.get('kycMode')?.value === 'CKYC'" (click)="setKycMode('CKYC')">
+                    CKYC
+                </button>
+            </li> -->
+
+            <li class="nav-item">
+                <button type="button" class="nav-link" [disabled]="isNriUser"
+                    [class.active]="addressUpdateForm.get('kycMode')?.value === 'Offline'"
+                    (click)="setKycMode('Offline')">
+                    Manual
+                </button>
+            </li>
+
+        </ul>
+
+        <!-- Required for Reactive Form binding -->
+        <input type="hidden" formControlName="kycMode" />
+        <div class="tab-content content" id="pills-tabContent">
+            <!-- EKYC -->
+            <div class="tab-pane fade show active px-0 pt-2 " role="tabpanel" aria-labelledby="pills-E-KYC"
+                [class.show]="addressUpdateForm.get('kycMode')?.value === 'EKYC'"
+                [class.active]="addressUpdateForm.get('kycMode')?.value === 'EKYC'">
+
+
+
+                <app-ekyc-address *ngIf="addressUpdateForm.get('kycMode')?.value === 'EKYC'"
+                    (ekycData)="displayAddress($event)" [holderPersonalDetails]="holderPersonalDetails"
+                    [loginType]="loginType" [personalData]="personalData">
+
+                </app-ekyc-address>
+                <!-- *ngIf="showEkycForm" -->
+                <ng-container *ngIf="showEkycForm">
+                    <div class="row g-3">
+                        <div class="col-md-12">
+                            <div class="mobile-input-wrapper mb-2">
+                                <div class="mobile-input-container">
+                                    <div class="input-block">
+                                        <input type="text" id="address" class="mobile-input" placeholder="" value=""
+                                            formControlName="addressOne" maxlength="50"
+                                            [readonly]="kycMode != 'Offline'">
+                                        <label for="address" class="form-label">
+                                            Address Line 1<span class="text-danger">*</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="mobile-input-wrapper mb-2">
+                                <div class="mobile-input-container">
+                                    <div class="input-block">
+                                        <input type="text" id="address" class="mobile-input" placeholder="" value=""
+                                            formControlName="addressTwo" maxlength="50"
+                                            [readonly]="kycMode != 'Offline'">
+                                        <label for="address" class="form-label">
+                                            Address Line 2<span class="text-danger">*</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="mobile-input-wrapper mb-2">
+                                <div class="mobile-input-container">
+                                    <div class="input-block">
+                                        <input type="text" id="address" class="mobile-input" placeholder="" value=""
+                                            formControlName="addressThree" maxlength="50"
+                                            [readonly]="kycMode != 'Offline'">
+                                        <label for="address" class="form-label">
+                                            Address Line 3<span class="text-danger">*</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- <div class="col-md-12">
+                                            <div class="mobile-input-wrapper mb-2">
+                                                <div class="mobile-input-container">
+                                                    <div class="input-block">
+                                                        <input type="text" id="area" class="mobile-input" placeholder=""
+                                                            value="">
+                                                        <label for="area" class="form-label">Locality/Area<span
+                                                                class="text-danger">*</span></label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div> -->
+                        <div class="col-md-12">
+                            <div class="mobile-input-wrapper mb-2">
+                                <div class="mobile-input-container">
+                                    <div class="input-block">
+                                        <input type="number" id="pincode" class="mobile-input" placeholder="" value=""
+                                            formControlName="PIN" minlength="6" maxlength="6" (change)="getStateCity()"
+                                            (keyup)="addressUpdateForm.controls.PIN.patchValue(validationService.numberOnly($event))"
+                                            [readonly]="kycMode != 'Offline'">
+                                        <label for="pincode" class="form-label">Pincode<span
+                                                class="text-danger">*</span></label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row gap-3 p-1 w-100 mt-2">
+                            <div class="mobile-input-wrapper gap-4 mb-2 flex-row justify-content-between">
+                                <div class="col-6">
+                                    <div class="mobile-input-container">
+                                        <div class="input-block">
+                                            <input type="text" id="city" class="mobile-input" placeholder="" value=""
+                                                formControlName="city">
+                                            <label for="city" class="form-label">City<span
+                                                    class="text-danger">*</span></label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="mobile-input-container">
+                                        <div class="input-block">
+                                            <input type="text" id="state" class="mobile-input" formControlName="state"
+                                                placeholder="" value="">
+                                            <label for="state" class="form-label">State<span
+                                                    class="text-danger">*</span></label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="d-grid gap-2 mb-2 mt-4 blue-btn">
+                        <button class="btn sbi-btn" (click)="generateOTPAdd()">Get OTP</button>
+                    </div>
+                </ng-container>
+            </div>
+
+            <!-- CKYC -->
+            <div class="tab-pane fade px-0 pt-2" role="tabpanel" aria-labelledby="pills-C-KYC"
+                [class.show]="addressUpdateForm.get('kycMode')?.value === 'CKYC'"
+                [class.active]="addressUpdateForm.get('kycMode')?.value === 'CKYC'">
+                <app-ckyc *ngIf="addressUpdateForm.get('kycMode')?.value === 'CKYC'" (ckycData)="displayAddress($event)"
+                    [holderPersonalDetails]="holderPersonalDetails" [loginType]="loginType" [addressObj]="addressObj"
+                    (errorMsg)="displayErrormsg($event)"></app-ckyc>
+                <ng-container *ngIf="showCkcycForm">
+                    <div class="row g-3">
+                        <div class="col-md-12">
+                            <div class="mobile-input-wrapper mb-2">
+                                <div class="mobile-input-container">
+                                    <div class="input-block">
+                                        <input type="text" id="address" class="mobile-input" placeholder="" value=""
+                                            formControlName="addressOne" [readonly]="kycMode != 'Offline'">
+                                        <label for="address" class="form-label">
+                                            Address Line 1<span class="text-danger">*</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="mobile-input-wrapper mb-2">
+                                <div class="mobile-input-container">
+                                    <div class="input-block">
+                                        <input type="text" id="address" class="mobile-input" placeholder="" value=""
+                                            formControlName="addressTwo" [readonly]="kycMode != 'Offline'">
+                                        <label for="address" class="form-label">
+                                            Address Line 2<span class="text-danger">*</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="mobile-input-wrapper mb-2">
+                                <div class="mobile-input-container">
+                                    <div class="input-block">
+                                        <input type="text" id="address" class="mobile-input" placeholder="" value=""
+                                            formControlName="addressThree" [readonly]="kycMode != 'Offline'">
+                                        <label for="address" class="form-label">
+                                            Address Line 3<span class="text-danger">*</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- <div class="col-md-12">
+                                                <div class="mobile-input-wrapper mb-2">
+                                                    <div class="mobile-input-container">
+                                                        <div class="input-block">
+                                                            <input type="text" id="area" class="mobile-input" placeholder=""
+                                                                value="">
+                                                            <label for="area" class="form-label">Locality/Area<span
+                                                                    class="text-danger">*</span></label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div> -->
+                        <div class="col-md-12">
+                            <div class="mobile-input-wrapper mb-2">
+                                <div class="mobile-input-container">
+                                    <div class="input-block">
+                                        <input type="number" id="pincode" class="mobile-input" placeholder="" value=""
+                                            formControlName="PIN" minlength="6" maxlength="6" (change)="getStateCity()"
+                                            (keyup)="addressUpdateForm.controls.PIN.patchValue(validationService.numberOnly($event))"
+                                            [readonly]="kycMode != 'Offline'">
+                                        <label for="pincode" class="form-label">Pincode<span
+                                                class="text-danger">*</span></label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row gap-3 p-1 w-100 mt-2">
+                            <div class="mobile-input-wrapper gap-4 mb-2 flex-row justify-content-between">
+                                <div class="col-6">
+                                    <div class="mobile-input-container">
+                                        <div class="input-block">
+                                            <input type="text" id="city" class="mobile-input" placeholder="" value=""
+                                                formControlName="city">
+                                            <label for="city" class="form-label">City<span
+                                                    class="text-danger">*</span></label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="mobile-input-container">
+                                        <div class="input-block">
+                                            <input type="text" id="state" class="mobile-input" formControlName="state"
+                                                placeholder="" value="">
+                                            <label for="state" class="form-label">State<span
+                                                    class="text-danger">*</span></label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="d-grid gap-2 mb-2 mt-4 blue-btn">
+                        <button class="btn sbi-btn" (click)="generateOTPAdd()">Generate OTP</button>
+                    </div>
+                </ng-container>
+
+            </div>
+
+            <!-- Manual -->
+            <div class="tab-pane fade px-0 pt-2" role="tabpanel"
+                [class.show]="addressUpdateForm.get('kycMode')?.value === 'Offline'"
+                [class.active]="addressUpdateForm.get('kycMode')?.value === 'Offline'">
+                <div aria-labelledby="pills-kyc-manual">
+                    <!-- <form class="container mt-1 px-0"> -->
+                    <div class="row g-3">
+                        <div class="col-md-12">
+                            <div class="mobile-input-wrapper mb-2">
+                                <div class="mobile-input-container">
+                                    <div class="input-block">
+                                        <input type="text" id="address" class="mobile-input" placeholder=""
+                                            formControlName="addressOne"
+                                            (input)="sanitizeAddressInput($event, 'addressOne')" maxlength="70">
+                                        <label for="address" class="form-label">
+                                            Address Line 1<span class="text-danger">*</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="mobile-input-wrapper mb-2">
+                                <div class="mobile-input-container">
+                                    <div class="input-block">
+                                        <input type="text" id="address" class="mobile-input" placeholder=""
+                                            formControlName="addressTwo"
+                                            (input)="sanitizeAddressInput($event, 'addressTwo')" maxlength="70"
+                                            [readonly]="kycMode != 'Offline'">
+                                        <label for="address" class="form-label">
+                                            Address Line 2<span class="text-danger">*</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="mobile-input-wrapper mb-2">
+                                <div class="mobile-input-container">
+                                    <div class="input-block">
+                                        <input type="text" id="address" class="mobile-input" placeholder=""
+                                            formControlName="addressThree"
+                                            (input)="sanitizeAddressInput($event, 'addressThree')" maxlength="70"
+                                            [readonly]="kycMode != 'Offline'">
+                                        <label for="address" class="form-label">
+                                            Address Line 3
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- <div class="col-md-12">
+                                            <div class="mobile-input-wrapper mb-2">
+                                                <div class="mobile-input-container">
+                                                    <div class="input-block">
+                                                        <input type="text" id="area" class="mobile-input" placeholder=""
+                                                            value="">
+                                                        <label for="area" class="form-label">Locality/Area<span
+                                                                class="text-danger">*</span></label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div> -->
+                        @if(!isNriUser){
+                        <div class="col-md-12">
+                            <div class="mobile-input-wrapper mb-2">
+                                <div class="mobile-input-container">
+                                    <div class="input-block">
+                                        <input type="number" id="pincode" class="mobile-input" placeholder="" value=""
+                                            formControlName="PIN" minlength="6" maxlength="6" (change)="getStateCity()"
+                                            (keyup)="addressUpdateForm.controls.PIN.patchValue(validationService.numberOnly($event))"
+                                            [readonly]="kycMode != 'Offline'">
+                                        <label for="pincode" class="form-label">Pincode<span
+                                                class="text-danger">*</span></label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row gap-3 p-1 w-100 mt-2">
+                            <div class="mobile-input-wrapper gap-4 mb-2 flex-row justify-content-between">
+                                <div class="col-6">
+                                    <div class="mobile-input-container">
+                                        <div class="input-block">
+                                            <input type="text" id="city" class="mobile-input" placeholder="" readonly
+                                                value="" formControlName="city">
+                                            <label for="city" class="form-label">City</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="mobile-input-container">
+                                        <div class="input-block">
+                                            <input type="text" id="state" class="mobile-input" readonly
+                                                formControlName="state" placeholder="" value="">
+                                            <label for="state" class="form-label">State</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                        } @else{
+                        <div class="col-md-12">
+                            <div class="mobile-input-wrapper mb-2">
+                                <div class="mobile-input-container">
+                                    <div class="input-block">
+                                        <input type="text" id="pincode" class="mobile-input" placeholder="" value=""
+                                            (input)="sanitizeZipInput($event, 'PIN')" formControlName="PIN"
+                                            minlength="1" maxlength="10" [readonly]="kycMode != 'Offline'">
+                                        <label for="pincode" class="form-label">PIN/ Zip Code<span
+                                                class="text-danger">*</span></label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="mobile-input-wrapper mb-2">
+                                <div class="mobile-input-container">
+                                    <div class="input-block">
+                                        <input type="text" id="pincode" class="mobile-input" placeholder="" value=""
+                                            maxlength="40" (input)="sanitizeCityStateInput($event, 'state')"
+                                            formControlName="state" [readonly]="kycMode != 'Offline'">
+                                        <label for="pincode" class="form-label">City/ State/ Province</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <mat-form-field appearance="outline" class="w-100">
+
+                                <mat-label>Country <span class="text-danger">*</span></mat-label>
+
+                                <input type="text" matInput formControlName="country" [matAutocomplete]="auto"
+                                    (input)="sanitizeCountryInput($event, 'country')" [readonly]="kycMode != 'Offline'"
+                                    maxlength="40" />
+
+                                <mat-autocomplete #auto="matAutocomplete">
+                                    <mat-option *ngFor="let country of filteredCountries | async"
+                                        [value]="country.Country_Name">
+                                        {{ country.Country_Name }}
+                                    </mat-option>
+                                </mat-autocomplete>
+
+                            </mat-form-field>
+                        </div>
+
+                        }
+                        <!-- <div class="col-md-12">
+                                            <div class="mobile-input-wrapper mb-4">
+                                                <div class="mobile-input-container">
+                                                    <div class="input-block">
+                                                        <select id="idType" class="mobile-input form-select" required>
+                                                            <option value="aadhaar_card" selected>Aadhaar Card</option>
+                                                            <option value="driving_license">Driving License</option>
+                                                            <option value="pan_card">PAN Card</option>
+                                                            <option value="voter_id">Voter ID</option>
+                                                        </select>
+                                                        <label for="idType" class="form-label">Select Document (Address
+                                                            Proof)</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div> -->
+                    </div>
+                    <div class="container-border">
+                        <div class="p-3 pb-0">
+                            <!-- <h5 class="mb-3">Upload Proof</h5> -->
+                            <!-- <p class="helper-text">Please upload file in JPEG, JPG, PNG, JFIF, PDF format only. File
+                                size
+                                should not exceed 1MB..</p> -->
+                            <h5 class="mb-3" *ngIf="!isNriUser">Upload Proof</h5>
+                            <h6 class="mb-3 not-bold" *ngIf="isNriUser">Upload Address Proof Document</h6>
+                            <!-- <p class="helper-text">Please upload file in JPEG, JPG, PNG, JFIF, PDF format only. File
+                                size
+                                should not exceed 1MB..</p> -->
+                            <div class="col-md-12" *ngIf="!isNriUser">
+                                <div class="mobile-input-wrapper mb-4" *ngIf="kycMode == 'Offline'">
+                                    <div class="mobile-input-container">
+                                        <div class="input-block">
+                                            <select id="idType" class="mobile-input form-select"
+                                                formControlName="addressProofType">
+                                                <option *ngFor="let item of addressProofList" value="{{ item }}">
+                                                    {{ item }}
+                                                </option>
+                                            </select>
+                                            <label for="idType" class="form-label">Select Document (Address
+                                                Proof)</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- <table>
+                                <ng-container *ngFor="let item of [0,1,2]; let i = index">
+                                    <tr *ngIf="displayDoc[i] || i === 0">
+
+                                        <td style="padding-right: 10px; text-align: center">
+                                            Browse Document:-
+                                        </td>
+                                        <td style="text-align: center">
+                                            <div class="upload-btn-wrapper">
+                                                <button class="btn">
+                                                 </button>
+                                                <input type="file" formControlName="addressDocument" #addressFileInput
+                                                    (change)="onBrowseAddressProof($event, i)"
+                                                    class="btn btn-warning btn-width" style="margin-bottom: 0.5rem;" />
+                                            </div>
+                                        </td>
+
+                                       
+                                        <td *ngIf="docFileName[i]" style="text-align: center">
+                                            <button *ngIf="docFileName[i]" (click)="removeDoc(i)"
+                                                style="margin-left: 0.2rem;">&#9932;</button>
+                                               </td>
+                                    </tr>
+                                </ng-container>
+                            </table> -->
+
+                            <!-- <div class="">
+                                                <button type="button"
+                                                    class="btn upload-btn d-flex align-items-center gap-2">
+                                                    <img src="assets/images/upload.svg" alt="upload" class="" />
+                                                    Upload
+                                                </button>
+                                                
+                                            </div> -->
+
+                            <ng-container
+                                *ngFor="let item of documentsList; let i = index;let last = last; trackBy: trackByIndex">
+                                <div class="row d-flex align-items-center justify-content-center mb-3">
+
+                                    <div class="col-md-4">
+                                        <span>Browse Document:-</span>
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        <button type="button"
+                                            class="btn upload-btn d-flex align-items-center justify-content-center gap-2 w-100 w-md-auto"
+                                            (click)="addressFileInput.click()">
+                                            <img src="assets/images/upload.svg" alt="upload" />
+                                            Upload
+                                        </button>
+
+                                        <input type="file" #addressFileInput formControlName="addressDocument"
+                                            (change)="onBrowseAddressProof($event, i)" class="hidden-input" />
+                                    </div>
+
+                                    <div class="col-md-5">
+                                        <!-- <div *ngIf="docFileName[i]" class="align-items-center row">
+                                            <span class="col-md-10">{{ docFileName[i] }}</span>
+                                            <button type="button" class="btn btn-sm col-md-2" (click)="removeDoc(i)">
+                                                &#9932;
+                                            </button>
+                                             <button *ngIf="docFileName[i] && last && documentsList.length < 3" type="button"
+                                            class="btn btn-primary btn-sm mt-2" (click)="addNewRow()">
+                                            Add More
+                                        </button>
+                                        </div> -->
+                                        <div *ngIf="docFileName[i]"
+                                            class="d-flex align-items-center justify-content-between">
+
+                                            <!-- File name -->
+                                            <span class="text-truncate flex-grow-1 me-2" title="{{docFileName[i]}}">
+                                                {{ docFileName[i] }}
+                                            </span>
+
+                                            <!-- Remove icon -->
+                                            <button type="button" class="btn btn-sm me-2" title="Remove"
+                                                (click)="removeDoc(i)">
+                                                &#9932;
+                                            </button>
+
+                                            <!-- Add More button -->
+                                            <button *ngIf="last && documentsList.length < 3" type="button"
+                                                title="Add more" class="btn btn-sm btn-outline-dark"
+                                                (click)="addNewRow()">
+                                                +
+                                            </button>
+
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </ng-container>
+                            <p class="helper-text">Please upload file in JPEG, JPG, PNG, JFIF, PDF format only. File
+                                size
+                                should not exceed 1MB..</p>
+                        </div>
+                        <!-- <div class="icon-divider">
+                                            <span class="divider-icon">
+                                                or
+                                            </span>
+                                        </div> -->
+                        <!-- <div class="verify p-2 m-2">
+                                            <div
+                                                class="d-flex mb-2 flex-align-start justify-content-between text-light h-100 w-100 gap-1">
+                                                <span class="h8 verify-text">
+                                                    Verify with Aadhaar
+                                                </span>
+                                                <button class="btn btn-sm w-50 bg-white rounded-5"
+                                                    style="font-size: 10px; background-image: linear-gradient(to right, #D60D47, #2A2076); color: #fff; border-radius: 5px;">FAST
+                                                    &
+                                                    CONVENIENT</button>
+                                            </div>
+                                            <small style="color: #918FA3;">Your Aadhaar should be linked to your Mobile
+                                                No.
+                                                7798102992</small>
+                                            <div class="mt-3">
+                                                <button class="btn btn-lg w-50 bg-transparent border-primary"
+                                                    style="font-size: 12px;"><img src="assets/images/verify.svg" />
+                                                    Verify
+                                                    &
+                                                    Fetch</button>
+                                            </div>
+                                        </div> -->
+                    </div>
+                    <div class="d-grid gap-2 mb-2 mt-4 blue-btn">
+                        <!-- <button class="btn sbi-btn" (click)="generateOTPAdd()">Generate OTP</button> -->
+                        <button class="btn sbi-btn" (click)="generateOtpRestApiValidation()">Generate OTP</button>
+                    </div>
+
+                    <!-- </form> -->
+                </div>
+
+                <!-- <div class="col-md-12" >
+                                <div class="mobile-input-wrapper mb-4" *ngIf="kycMode == 'Offline'">
+                                    <div class="mobile-input-container">
+                                        <div class="input-block">
+                                            <select id="idType" class="mobile-input form-select" formControlName="addressProofType">
+                                                <option *ngFor="let item of addressProofList" value="{{ item }}">
+                                                    {{ item }}
+                                                  </option>
+                                            </select>
+                                            <label for="idType" class="form-label">Select Document (Address
+                                                Proof)</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div> -->
+            </div>
+
+
+        </div>
+    </form>
+    <!-- <div class="d-grid gap-2 mb-2 mt-4 blue-btn">
+                        <button data-bs-toggle="modal" data-bs-target="#otpModal" class="btn sbi-btn">Get OTP </button>
+                    </div> -->
+    <!-- </div> -->
+    <!-- </div> -->
+    <!-- </div> -->
+    <!-- <div class="modal fade" id="otpModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-fullscreen-sm-down modal-dialog-bottom">
+                <div class="modal-content">
+                    <div class="modal-body position-relative p-4">
+                        <button type="button" class="btn-close position-absolute top-0 end-0 m-3"
+                            data-bs-dismiss="modal" aria-label="Close"></button>
+                        <div class=" d-flex flex-column justify-content-center mt-5">
+                            <h4 class="mb-3 text-center">
+                                Verify with OTP
+                            </h4>
+                            <div class="text-center mb-4 flex-shrink-0">
+                                <p class="text-muted text-center">
+                                    We’ve sent an <span class="otp-text">OTP on your registered mobile number:
+                                        ********88,</span>.
+                                </p>
+                            </div>
+                            <div class="container py-2 flex-grow-1 overflow-auto">
+                                <h5 class="text-center">Enter OTP</h5>
+                                <form class="d-flex flex-column h-100">
+                                    <div class="d-flex justify-content-center gap-2 mb-3">
+                                        <input type="text" maxlength="1" class="form-control otp-input text-center"
+                                            required>
+                                        <input type="text" maxlength="1" class="form-control otp-input text-center"
+                                            required>
+                                        <input type="text" maxlength="1" class="form-control otp-input text-center"
+                                            required>
+                                        <input type="text" maxlength="1" class="form-control otp-input text-center"
+                                            required>
+                                        <input type="text" maxlength="1" class="form-control otp-input text-center"
+                                            required>
+
+                                    </div>
+                                    <div class="d-flex justify-content-between align-items-center mb-4">
+                                        <span class="helper-text fw-semibold me-3" id="otp-timer">Didn’t receive the
+                                            OTP?</span>
+                                        <a style="color: #000; font-size: 12px;" class="text-decoration-none">Resend in
+                                            1:00</a>
+                                    </div>
+                                    <div class="mt-350">
+                                        <button type="button" class="btn sbi-btn btn-lg w-100"
+                                            data-bs-dismiss="modal">Continue</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div> -->
+
+    <!-- comman popup -->
+    <app-shared-verify-otp-popup #otpPopup (otpResult)="onOtpResult($event)">
+    </app-shared-verify-otp-popup>
+
+    <div class="modal fade" #otpModal123 tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-fullscreen-sm-down modal-dialog-bottom">
+            <div class="modal-content">
+                <div class="modal-body position-relative p-4">
+
+                    <!-- Close Button -->
+                    <button type="button" class="btn-close position-absolute top-0 end-0 m-3" (click)="closeModal()"
+                        aria-label="Close"></button>
+
+                    <!-- Content -->
+                    <div class=" d-flex flex-column">
+
+                        <h4 class="mb-3">
+                            <span class="gradient-text ">Verify</span> with OTP
+                        </h4>
+                        <div class="text-center mb-4 flex-shrink-0"
+                            *ngIf="customerMobileEmailObj?.mobile && customerMobileEmailObj?.email">
+                            <p class="text-muted text-start">
+                                <span class="otp-text">OTP has been sent to registered mobile number
+                                    {{getMaskedMobile(customerMobileEmailObj.mobile)}} & Email Id
+                                    {{getMaskedEmail(customerMobileEmailObj.email)}}. NRI Customers may please check the
+                                    registered email ID for OTP sent.
+                                </span>
+                            </p>
+                        </div>
+                        <!-- <div class="text-center mb-4 flex-shrink-0">
+                            <p class="text-muted text-start">
+                                We’ve sent an <span class="otp-text">OTP on your registered mobile
+                                    number,</span> Please enter it here to continue.
+                            </p>
+                        </div> -->
+
+                        <div class="py-2 flex-grow-1 overflow-auto">
+
+                            <h5>Enter OTP</h5>
+
+                            <!-- OTP Input Boxes -->
+                            <form class="d-flex flex-column h-100">
+                                <div class="d-flex justify-content-center gap-2 mb-3">
+                                    <input #otpInput type="text" maxlength="1"
+                                        class="form-control otp-input text-center"
+                                        *ngFor="let item of otpArray; let i = index" (input)="onOtpInput($event, i)"
+                                        (keydown)="onOtpKeyDown($event, i)" />
+                                </div>
+                                <div class="text-danger mt-2">{{ otpErrorMsg }}</div>
+                                <!-- Timer and Resend -->
+                                <div class="d-flex justify-content-between align-items-center mb-4">
+                                    <!-- <span class="text-danger fw-semibold me-3" id="otp-timer">00:10</span> -->
+                                    <span class="text-danger fw-semibold">
+                                        00:{{ timer() < 10 ? '0' + timer() : timer() }} </span>
+                                            <button type="button" class="text-decoration-none btn btn-link p-0"
+                                                [class.text-muted]="isResendDisabled()"
+                                                [class.text-primary]="!isResendDisabled()"
+                                                [style.pointer-events]="isResendDisabled() ? 'none' : 'auto'"
+                                                [style.cursor]="isResendDisabled() ? 'not-allowed' : 'pointer'"
+                                                (click)="resendGenerateOtpRestApi()">
+                                                Resend OTP
+                                            </button>
+                                            <!-- <a class="text-primary text-decoration-none">Resend OTP</a> -->
+                                </div>
+
+                                <!-- Continue Button fixed at bottom -->
+                                <div class="">
+                                    <button type="button" class="sbi-btn btn-lg w-100"
+                                        (click)="validateOTPAndProceedPost()">Continue</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- <div class="modal fade" #otpModal123 tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-fullscreen-sm-down modal-dialog-bottom">
+            <div class="modal-content">
+                <div class="modal-body position-relative p-4">
+
+                    
+                    <button type="button" class="btn-close position-absolute top-0 end-0 m-3" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+
+                   
+                    <div class=" d-flex flex-column">
+
+                        <h4 class="mb-3">
+                            <span class="gradient-text ">Verify</span> with OTP
+                        </h4>
+
+                        <div class="text-center mb-4 flex-shrink-0">
+                            <p class="text-muted text-start">
+                                We’ve sent an <span class="otp-text">OTP on your registered mobile
+                                    number:
+                                    ********88,</span> Please enter it here to continue.
+                            </p>
+                        </div>
+
+                        <div class="py-2 flex-grow-1 overflow-auto">
+
+                            <h5>Enter OTP</h5>
+
+                          
+                            <form class="d-flex flex-column h-100">
+                                <div class="d-flex justify-content-center gap-2 mb-3">
+                                    <input #otpInput type="text" maxlength="1"
+                                        class="form-control otp-input text-center"
+                                        *ngFor="let item of otpArray; let i = index" (input)="moveToNext($event, i)" />
+                                </div>
+                                <div class="text-danger mt-2">{{ otpErrorMsg }}</div>
+                                
+                                <div class="d-flex justify-content-between align-items-center mb-4">
+                                    <span class="text-danger fw-semibold me-3" id="otp-timer">00:10</span>
+                                    <a class="text-primary text-decoration-none">Resend OTP</a>
+                                </div>
+
+                                
+                                <div class="">
+                                    <button type="button" class="sbi-btn btn-lg w-100"
+                                        (click)="validateOTPAndProceed()">Continue</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div> -->
+<!-- </body> -->
+
+<!-- <script>
+    var firstTabEl = document.querySelector('#myTab li:last-child a')
+    if (firstTabEl) {
+        var firstTab = new bootstrap.Tab(firstTabEl);
+        firstTab.show();
+    }
+</script> -->

@@ -1,0 +1,65 @@
+<app-display-pop-up></app-display-pop-up>
+
+<div class="content mt-3">
+  <h6 class="fw-semibold mb-4 font-blue">Category</h6>
+
+  <!-- Category radio group -->
+  <div class="d-flex align-items-center gap-4 mb-4 category-group w-100">
+    <label class="category-option">
+      <input type="radio" name="category" [value]="'Queries from Smart Care'" [(ngModel)]="category">
+      <span>Query</span>
+    </label>
+
+    <label class="category-option">
+      <input type="radio" name="category" [value]="'Feedback'" [(ngModel)]="category">
+      <span>Feedback</span>
+    </label>
+  </div>
+
+  <!-- Policy Number select -->
+  <div class="col-md-12 w-100 mb-4">
+    <div class="mobile-input-wrapper mb-2">
+      <div class="input-block">
+        <div class="mobile-input-container">
+          <select id="select-one" class="mobile-input w-100" [(ngModel)]="policyNumberSelectId" required>
+            <option value="">Select Policy Number</option>
+            @for (policy of policies; track policy) {
+              <option [value]="policy.policyNumber">
+                {{ policy.policyNumber }}
+              </option>
+            }
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Description -->
+  <div class="w-100">
+    <textarea class="form-control description-input" rows="3" maxlength="250" placeholder="Description" [(ngModel)]="description"
+    (keyup)="onInputKeyup($event)"></textarea>
+  </div>
+
+  <!-- Agree checkbox -->
+  <div class="d-flex">
+    <div class="mt-2 p-2 bg-checkbox">
+      <label class="d-flex align-items-start gap-3 w-100">
+        <input class="form-check-input mt-1" type="checkbox" [(ngModel)]="isAgreed">
+        <span> I agree to receive calls/emails from SBI Life </span>
+      </label>
+    </div>
+  </div>
+
+  <!-- Buttons -->
+  <button class="btn btn-primary w-100 submit-btn mb-3" (click)="submitQuery()">
+    Submit
+  </button>
+  <button class="btn btn-primary w-100 reset-btn mb-3" (click)="resetForm()">
+    Reset
+  </button>
+
+</div>
+
+<!-- OTP Component -->
+<app-shared-verify-otp-popup #otpPopup (otpResult)="onOtpResult($event)">
+</app-shared-verify-otp-popup>

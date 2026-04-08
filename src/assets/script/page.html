@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encryption and Decryption</title>
+    <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+     -->
+     <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js" integrity="sha512-a+SUDuwNzXDvz4XrIcXHuCf089/iJAoN4lmrXJg18XnduKK6YlDHNRalv4yd1N40OKI80tFidF+rqTFKGPoWFQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+</head>
+<body>
+  <form id="myForm">
+    <input type="text" id="encryptedData" placeholder="Please enter encrypted data here">
+    
+    <button onclick="getInputValue()">Submit</button>
+    <h5 id="input1"></h5>
+
+</form>
+
+<form id="myForm2">
+  <input type="text" id="decryptionDatta" placeholder="Please enter data here">
+  
+  <button onclick="getInputValues()">Submit</button>
+  <h5 id="input1"></h5>
+
+</form>
+<p id="data"></p>
+<p id="data2"></p>
+    <script src="page.js"></script>
+</body>
+</html>

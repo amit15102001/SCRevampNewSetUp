@@ -1,0 +1,5 @@
+  <app-policy-tab-headers (policyNumber)="onPolicySelect($event)"
+   pageName="lapse" (noPolicyFound)="noPolicyFound($event)"  
+   [particularpolicy]="policynum"  ></app-policy-tab-headers>
+ <app-online-revival-details *ngIf="noPolicyFounddata && selectedPolicy" [loginType]="openLoginType" 
+  [policyDataSelected]="selectedPolicy"  ></app-online-revival-details>

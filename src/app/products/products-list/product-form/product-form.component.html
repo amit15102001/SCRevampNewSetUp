@@ -1,0 +1,325 @@
+<app-display-pop-up></app-display-pop-up>
+<div
+  id="popupDialogId"
+  class="popupWrapper text-center animate__animated animate__fadeIn"
+  [ngStyle]="{ display: showEmail === true ? 'block' : 'none' }"
+>
+  <div class="animate__animated animate__fadeIn">
+    <div class="popupbox">
+      <div class="animate__animated animate__zoomIn animate__delay-1s">
+        <form
+          [formGroup]="SendEmail"
+          (ngSubmit)="onSubmitEmail()"
+          *ngIf="showEmailForm"
+        >
+          <div class="otpadd">
+            <div class="form-group" *ngIf="isAdvisor">
+              <p id="alertLabel">Enter Full Name</p>
+              <input
+                style="float: unset !important"
+                type="text"
+                class="form-control input"
+                value=""
+                formControlName="fullName"
+              />
+            </div>
+            <div class="form-group" id="divEmailId">
+              <p id="alertLabel">Enter Email Id</p>
+              <input
+                style="float: unset !important"
+                id="emailIdToSendReport"
+                type="email"
+                class="form-control input"
+                value=""
+                formControlName="email"
+              />
+            </div>
+            <p id="alerttextParaId" class="errColor" style="color: red"></p>
+            <div class="form-group" id="popupOkButtonDivId">
+              <button class="btn-default arrow pulse submit" type="submit">
+                Send Quote
+              </button>
+            </div>
+          </div>
+        </form>
+        <div *ngIf="!showEmailForm">
+          <p id="alertLabel">{{ responseMsg }}</p>
+          <a class="btn-default arrow pulse submit" (click)="closePopUp()"
+            >Ok</a
+          >
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div
+  class="mainpagewrapper"
+  [ngClass]="isMobile ? '' : 'row justify-content-md-center'"
+>
+  <div class="product-header" style="text-align: center;">
+    <div class="product-title">
+      {{ productList?.productName }}
+    </div>
+    <div class="product-meta">
+      (UIN: {{ productList?.uinNumber }} | Product Code: {{ productList?.productCode }})
+    </div>
+  </div>
+  <div
+    class="animate__animated animate__zoomIn container"
+    [ngClass]="isMobile ? '' : 'row'"
+  >
+    <div
+      class="content-wrapper"
+      [ngClass]="
+        isMobile
+          ? ''
+          : showSuccess
+            ? 'col-6 col-md-6 pulse'
+            : 'col-12 col-md-12 pulse'
+      "
+    >
+      <app-smart-shield-premier
+        *ngIf="productName == 'smartShieldPremier'"
+        (errormsg)="displaypopup($event)"
+        (productObject)="displayPremiumQuote($event)"
+      ></app-smart-shield-premier>
+
+      <app-eshield-next
+        *ngIf="productName == 'eShieldNext'"
+        (errormsg)="displaypopup($event)"
+        (productObject)="displayPremiumQuote($event)"
+      ></app-eshield-next>
+
+      <app-smart-swadhan-supreme
+        *ngIf="productName == 'smartSwadhanSupreme'"
+        (errormsg)="displaypopup($event)"
+        (productObject)="displayPremiumQuote($event)"
+      ></app-smart-swadhan-supreme>
+
+      <app-saral-swadhan-supreme
+        *ngIf="productName == 'saralSwadhanSupreme'"
+        (errormsg)="displaypopup($event)"
+        (productObject)="displayPremiumQuote($event)"
+      ></app-saral-swadhan-supreme>
+
+      <app-saral-jeevan-bima
+        *ngIf="productName == 'saralJeevanBima'"
+        (errormsg)="displaypopup($event)"
+        (productObject)="displayPremiumQuote($event)"
+      ></app-saral-jeevan-bima>
+
+      <app-smart-shield
+        *ngIf="productName == 'smartShield'"
+        (errormsg)="displaypopup($event)"
+        (productObject)="displayPremiumQuote($event)"
+      ></app-smart-shield>
+
+      <app-smart-elite-plus
+        *ngIf="productName == 'smartElitePlus'"
+        (errormsg)="displaypopup($event)"
+        (productObject)="displayPremiumQuote($event)"
+      ></app-smart-elite-plus>
+
+      <app-smart-privilege-plus
+        *ngIf="productName == 'smartPrivilegePlus'"
+        (errormsg)="displaypopup($event)"
+        (productObject)="displayPremiumQuote($event)"
+      ></app-smart-privilege-plus>
+
+      <app-smart-fortune-builder
+        *ngIf="productName == 'smartFortuneBuilder'"
+        (errormsg)="displaypopup($event)"
+        (productObject)="displayPremiumQuote($event)"
+      ></app-smart-fortune-builder>
+
+      <app-smart-swadhan-plus
+        *ngIf="productName == 'smartSwadhanNeo'"
+        (errormsg)="displaypopup($event)"
+        (productObject)="displayPremiumQuote($event)"
+      ></app-smart-swadhan-plus>
+
+      <app-smart-lifetime-saver
+        *ngIf="productName == 'smartLifetimeSaver'"
+        (errormsg)="displaypopup($event)"
+        (productObject)="displayPremiumQuote($event)"
+      ></app-smart-lifetime-saver>
+
+      <app-smart-platina-assure
+        *ngIf="productName == 'smartPlatinaAssure'"
+        (errormsg)="displaypopup($event)"
+        (productObject)="displayPremiumQuote($event)"
+      ></app-smart-platina-assure>
+
+      <app-new-smart-samriddhi
+        *ngIf="productName == 'newSmartSamriddhi'"
+        (errormsg)="displaypopup($event)"
+        (productObject)="displayPremiumQuote($event)"
+      ></app-new-smart-samriddhi>
+
+      <app-smart-platina-plus
+        *ngIf="productName == 'smartPlatinaPlus'"
+        (errormsg)="displaypopup($event)"
+        (productObject)="displayPremiumQuote($event)"
+      ></app-smart-platina-plus>
+
+      <app-smart-scholar-plus
+        *ngIf="productName == 'smartScholarPlus'"
+        (errormsg)="displaypopup($event)"
+        (productObject)="displayPremiumQuote($event)"
+      ></app-smart-scholar-plus>
+
+      <smart-annuity-income
+        *ngIf="productName == 'smartAnnuityIncome'"
+        (errormsg)="displaypopup($event)"
+        (productObject)="displayPremiumQuote($event)"
+      ></smart-annuity-income>
+
+      <app-smart-annuity-plus
+        *ngIf="productName == 'smartAnnuityPlus'"
+        (errormsg)="displaypopup($event)"
+        (productObject)="displayPremiumQuote($event)"
+      ></app-smart-annuity-plus>
+
+      <app-retire-smart-plus
+        *ngIf="productName == 'retireSmartPlus'"
+        (errormsg)="displaypopup($event)"
+        (productObject)="displayPremiumQuote($event)"
+      ></app-retire-smart-plus>
+
+      <app-saral-pension
+        *ngIf="productName == 'saralPension'"
+        (errormsg)="displaypopup($event)"
+        (productObject)="displayPremiumQuote($event)"
+      ></app-saral-pension>
+
+      <app-rinn-raksha
+        *ngIf="productName == 'rinnRaksha'"
+        (errormsg)="displaypopup($event)"
+        (productObject)="displayPremiumQuote($event)"
+      ></app-rinn-raksha>
+
+      <app-smart-platina-supreme
+        *ngIf="productName == 'smartPlatinaSupreme'"
+        (errormsg)="displaypopup($event)"
+        (productObject)="displayPremiumQuote($event)"
+      ></app-smart-platina-supreme>
+      <app-smart-bachat-plus
+        *ngIf="productName == 'smartBachatPlus'"
+        (errormsg)="displaypopup($event)"
+        (productObject)="displayPremiumQuote($event)"
+      ></app-smart-bachat-plus>
+      <app-smart-platina-young-achiever
+        *ngIf="productName == 'smartPlatinaYoungAchiever'"
+        (errormsg)="displaypopup($event)"
+        (productObject)="displayPremiumQuote($event)"
+      ></app-smart-platina-young-achiever>
+      <app-smart-future-star
+        *ngIf="productName == 'smartFutureStar'"
+        (errormsg)="displaypopup($event)"
+        (productObject)="displayPremiumQuote($event)"
+      ></app-smart-future-star>
+
+      <app-smart-shield-plus
+        *ngIf="productName == 'smartShieldPlus'"
+        (errormsg)="displaypopup($event)"
+        (productObject)="displayPremiumQuote($event)"
+      ></app-smart-shield-plus>
+
+      <app-smart-dream-builder
+        *ngIf="productName == 'smartDreamBuilder'"
+        (errormsg)="displaypopup($event)"
+        (productObject)="displayPremiumQuote($event)"
+      ></app-smart-dream-builder>
+      
+      <app-smart-mony-back-plus
+        *ngIf="productName == 'smartMoneyBackPlus'"
+        (errormsg)="displaypopup($event)"
+        (productObject)="displayPremiumQuote($event)"
+      ></app-smart-mony-back-plus>
+
+      <app-smart-platina-adavantage
+        *ngIf="productName == 'smartPlatinaAdvantage'"
+        (errormsg)="displaypopup($event)"
+        (productObject)="displayPremiumQuote($event)"
+      ></app-smart-platina-adavantage>
+
+      <app-smart-money-back-saver
+        *ngIf="productName == 'smartMoneyBackSaver'"
+        (errormsg)="displaypopup($event)"
+        (productObject)="displayPremiumQuote($event)"
+      >
+      </app-smart-money-back-saver>
+    </div>
+
+    <div
+      class="premiumSuccess"
+      [ngClass]="isMobile ? '' : 'col-6 col-md-6 pulse'"
+      *ngIf="showSuccess"
+      id="premiumSuccess"
+    >
+      <app-premium-success
+        [productCode]="productCode"
+        [productDetails]="productDetails"
+        [successJson]="successJson"
+        [formInputsByUser]="formInputsByUser"
+        (onSendMail)="onEmailIdClick($event)"
+        (openDesclaimer)="openDisclaimersModal($event)"
+      ></app-premium-success>
+
+      <div
+        *ngIf="isMobile && showScrollToTop"
+        (click)="scrollToTop()"
+        class="scroll-to-top"
+      >
+        <img
+          src="assets/Images/arrowback.png"
+          width="20"
+          height="16"
+          alt=""
+          style="transform: rotate(90deg)"
+        />
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal-open">
+  <div
+    class="modal align-items-center justify-content-center"
+    id="disclaimer_modal"
+    role="dialog"
+    data-backdrop="true"
+    [ngStyle]="{
+      display: disclaimerShow ? 'flex' : 'none',
+    }"
+  >
+    <div class="modal-dialog">
+      <div class="modal-content" style="padding: 3%;">
+        <div class="modal-header text-center">
+          <h4 class="modal-title">
+            Disclaimers
+            <br />
+          </h4>
+          <button
+            type="button"
+            class="btn-close"
+            data-dismiss="modal"
+            (click)="onCloseHandled()"
+          ></button>
+        </div>
+        <div class="modal-body">
+          {{ disclaimer }}
+        </div>
+        <div class="modal-footer">
+          <button
+            type="button"
+            class="btn-default"
+            data-dismiss="modal"
+            (click)="onCloseHandled()"
+          >
+            OK
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

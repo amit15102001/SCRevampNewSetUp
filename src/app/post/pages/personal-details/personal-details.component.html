@@ -1,0 +1,153 @@
+<app-display-pop-up></app-display-pop-up>
+<app-double-action-popup (nextAction1)="firstAction()"></app-double-action-popup>
+<div class="content">
+
+  <!-- SECTION BOX -->
+  <div class="section-box w-100 mb-3">
+    <div class="section-header">
+      <div class="d-flex align-items-center gap-2">
+        <img src="assets/images/Pd.svg" width="18" />
+        <h6 class="mb-0 fw-semibold font-blue">Personal Information</h6>
+      </div>
+      <!-- <img src="assets/images/bluPen.svg" class="edit-btn" width="16"
+            /> -->
+    </div>
+    <div class="section-body">
+      <p><b>Name : </b> <span>{{
+          holderDetail.HOLDER_FIRSTNAME +
+          " " +
+          (holderDetail?.HOLDER_MIDDLENAME == undefined
+          ? holderDetail.HOLDER_MIDDLENAME
+          : holderDetail.HOLDER_MIDDLENAME) +
+          " " +
+          holderDetail.HOLDER_LASTNAME
+          }}</span></p>
+      <p><b>DOB : </b> <span>{{
+          moment(holderDetail.HOLDERPERSONDOB, "MM/DD/yyyy").format(
+          "DD-MM-yyyy"
+          )
+          }}</span></p>
+      <p><b>Mobile : </b> <span>{{
+          holderDetail.HOLDER_MOBILE
+          }}</span></p>
+      <p><b>Email : </b><span>{{
+          holderDetail.HOLDER_EMAILID
+          }}</span></p>
+      <p><b>Gender : </b> <span>{{
+          holderDetail.HOLDERPERSONGENDER
+          }}</span></p>
+    </div>
+  </div>
+
+  <!-- Correspondence Address -->
+  <div class="section-box mb-3">
+    <div class="section-header">
+      <div class="d-flex align-items-center gap-2">
+        <img src="assets/images/bluPin.svg" width="18" />
+        <h6 class="mb-0 fw-semibold font-blue">Correspondence Address</h6>
+      </div>
+      <img src="assets/images/bluPen.svg" class="edit-btn" width="16"
+        (click)="onEditAddress('correspondenceAddress')" />
+    </div>
+    <div class="section-body">
+      <p>{{ holderDetail.HOLDER_COMMUNICATION_ADDRESS1 }},
+        {{ holderDetail.HOLDER_COMMUNICATION_ADDRESS2 }},
+        {{ holderDetail.HOLDER_COMMUNICATION_ADDRESS3 }},
+        {{ holderDetail.HOLDER_COMMUNICATION_CITY }},
+        {{ holderDetail.HOLDER_COMMUNICATION_STATE }},
+        {{ holderDetail.HOLDER_COMMUNICATION_PINCODE }}
+      </p>
+    </div>
+  </div>
+
+  <!-- Permanent Address -->
+  <div class="section-box mb-3">
+    <div class="section-header">
+      <div class="d-flex align-items-center gap-2">
+        <img src="assets/images/bluPin.svg" width="18" />
+        <h6 class="mb-0 fw-bold font-blue">Permanent Address</h6>
+      </div>
+      <img src="assets/images/bluPen.svg" class="edit-btn" width="16" (click)="onEditAddress('permanentAddress')" />
+    </div>
+    <div class="section-body">
+      <p>{{ holderDetail.HOLDER_PERMANENT_ADDRESS1 }},
+        {{ holderDetail.HOLDER_PERMANENT_ADDRESS2 }},
+        {{ holderDetail.HOLDER_PERMANENT_ADDRESS3 }},
+        {{ holderDetail.HOLDER_PERMANENT_CITY }},
+        {{ holderDetail.HOLDER_PERMANENT_STATE }},
+        {{ holderDetail.HOLDER_PERMANENT_PINCODE }}
+      </p>
+    </div>
+  </div>
+
+  <!-- Family History -->
+  <!-- Family Details -->
+  <!-- <div class="section-box mb-3">
+          <div class="section-header">
+            <div class="d-flex align-items-center gap-2">
+              <img src="assets/images/famDetails.svg" width="18" />
+              <h6 class="mb-0 fw-semibold font-blue">Family History</h6>
+            </div>
+          </div>
+          <div class="section-body">
+            @for (member of familyMembers; track member; let i = $index) {
+            <ng-container>
+              @if(member.name || member.relation || member.dob){
+              <ng-container>
+                <h6 class="mb-2 mt-3 fw font-blue">
+                  Family Details {{ i + 1 }}
+                </h6>
+                <p><b>Name : </b> <span>{{member.name}}</span></p>
+                <p><b>Relation with Proposer : </b><span>{{member.relation}}</span></p>
+                <p><b>DOB : </b> <span>{{member.dob}}</span></p>
+              </ng-container>
+              }
+            </ng-container>
+            }
+
+          </div>
+        </div> -->
+  <!-- old working code -->
+  <!-- <div class="section-box mb-3" *ngIf="false">
+          <div class="section-header">
+            <div class="d-flex align-items-center gap-2">
+              <img src="assets/images/famDetails.svg" width="18" />
+              <h6 class="mb-0 fw-bold font-blue">Family History</h6>
+            </div>
+          </div>
+
+          <div class="section-body">
+            @for (member of familyMembers; track member; let i = $index) {
+            <h6 class="mb-0 fw font-blue">
+              Family Details {{ i + 1 }}
+            </h6>
+            <div class="mb-2">
+              <input disabled type="text" class="form-control" placeholder="Name" [(ngModel)]="member.name"
+                AlphabetsAndSpace (keyup)="member.name = validationService.alphaNumericWithSpace($event)" />
+            </div>
+            <div class="row mb-4">
+              <div class="col-6">
+                <select disabled class="form-select mb-0" [(ngModel)]="member.relation">
+                  <option [ngValue]="''">Select Relation</option>
+                  @for (data of relnWithProposerOptions; track data) {
+                  <option [ngValue]="data">
+                    {{ data }}
+                  </option>
+                  }
+                </select>
+                <small class="text-muted fs-12">Relation with Proposer</small>
+              </div>
+              <div class="col-6">
+                <input disabled type="date" class="form-control" placeholder="DD/MM/YYYY" [(ngModel)]="member.dob"
+                  [max]="today" />
+              </div>
+            </div>
+            }
+            <div class="d-flex gap-2">
+              <button class="btn btn-outline-secondary w-50" (click)="resetFamilyMembers()">Reset</button>
+            <button class="btn btn-primary w-50" (click)="saveFamilyHistory()">Save Family Details</button>
+            </div>
+
+          </div>
+        </div> -->
+</div>

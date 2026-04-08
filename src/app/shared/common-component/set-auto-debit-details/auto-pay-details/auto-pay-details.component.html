@@ -1,0 +1,299 @@
+<div class="page-container">
+    <div class="head-container header">
+        <!-- <div class=" w-100   d-flex align-items-center px-3 pb-3 justify-content-between">
+            <img class="logo" src="assets/images/logo2.svg" />
+            <div class="d-flex gap-3">
+                <img src="assets/images/search.svg" />
+                <img src="assets/images/notification.svg" />
+            </div>
+        </div> -->
+        <!-- Header -->
+        <div class="header-i py-2 d-flex align-items-center justify-content-center">
+            <!-- <i class="bi bi-chevron-left fs-1 "></i> -->
+            <a href="javascript:history.back()" class="back-icon ">
+                <!-- <i class="bi bi-chevron-left fs-2"></i> -->
+                <img src="assets/images/previous.svg" />
+            </a>
+            <span>Update Bank Account</span>
+        </div>
+    </div>
+    <div class="desktop-box">
+        <div class="content">
+            <div class="mobile-container">
+                <div class="date-box mb-3">
+                    <div class="container">
+                        <div class=" border-0">
+                            <div class="d-flex justify-content-between align-items-start flex-wrap">
+                                <div class="d-flex flex-column align-items-start gap-3">
+                                    <div
+                                        class="badge bg-warning text-dark d-flex align-items-center gap-2 px-3 py-2 rounded-pill">
+                                        <i class="bi bi-award-fill"></i> SAVINGS PLAN
+                                    </div>
+                                    <h5 class="mb-0" style="color:#2A2076">Smart Platina Plus</h5>
+                                    <div class="d-flex align-items-center gap-3 mt-3 mt-md-0">
+                                        <span class="text-muted small">POLICY NUMBER:
+                                            <strong>1223458922</strong></span>
+                                    </div>
+                                </div>
+                                <span class="badge bg-success px-3 py-2 rounded-pill">Active</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="container-border">
+                    <div style="background-color: #E6F7FD;" class="text-center p-2 mb-3">
+                        <h6 style="color: #2A2076; font-size: 12px; font-weight: 400;" class="mb-0">Bank details
+                        </h6>
+                    </div>
+                    <div class="p-2">
+                        <ul class="nav nav-pills custom-pills mb-2" id="pills-tab" role="tablist">
+                            <li>
+                                <small style="color: #918FA3;">Account Type:</small>
+                            </li>
+                            <li class="nav-item ps-2" role="presentation">
+                                <button class="nav-link active" id="pills-E-KYC" data-bs-toggle="pill"
+                                    data-bs-target="#pills-EKYC" type="button" role="tab" style="font-size: 11px;">
+                                    Savings Account
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="pills-C-KYC" data-bs-toggle="pill"
+                                    data-bs-target="#pills-CKYC" type="button" role="tab"
+                                    style="font-size: 11px;">Current Account</button>
+                            </li>
+                        </ul>
+                        <div class="tab-content" id="pills-tabContent">
+                            <!-- Savings account -->
+                            <div class="tab-pane fade show active px-0 pt-2 " id="pills-EKYC" role="tabpanel"
+                                aria-labelledby="pills-E-KYC">
+                                <form class="container mt-4 px-0">
+                                    <div class="row g-3">
+                                        <div class="col-md-12">
+                                            <div class="mobile-input-wrapper mb-2">
+                                                <div class="mobile-input-container">
+                                                    <div class="input-block">
+                                                        <input type="text"  id="holder" class="mobile-input"
+                                                            placeholder="" value="">
+                                                        <label for="holder" class="form-label">
+                                                            Bank Account Holder Name<span class="text-danger">*</span>
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                                <small class="text-danger" style="font-size: 12px;">Please enter
+                                                    Bank Account Holder Name</small>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div class="mobile-input-wrapper mb-2">
+                                                <div class="mobile-input-container">
+                                                    <div class="input-block">
+                                                        <input type="text" id="account" class="mobile-input"
+                                                            placeholder="" value="">
+                                                        <label for="account" class="form-label">Bank Account
+                                                            Number<span class="text-danger">*</span></label>
+                                                    </div>
+                                                </div>
+                                                <small class="text-danger" style="font-size: 12px;">Please enter
+                                                    Bank Account Number</small>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div class="mobile-input-wrapper mb-2">
+                                                <div class="mobile-input-container">
+                                                    <div class="input-block">
+                                                        <input type="text" id="account2" class="mobile-input"
+                                                            placeholder="" value="">
+                                                        <label for="account2" class="form-label">Re-enter Bank
+                                                            Account
+                                                            Number<span class="text-danger">*</span></label>
+                                                    </div>
+                                                </div>
+                                                <small class="text-danger" style="font-size: 12px;">Please re-enter
+                                                    Bank Account Number</small>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div class="mobile-input-wrapper mb-2">
+                                                <div class="mobile-input-container">
+                                                    <div class="input-block">
+                                                        <input type="text" id="ifsc" class="mobile-input" placeholder=""
+                                                            value="">
+                                                        <label for="ifsc" class="form-label">IFSC Code<span
+                                                                class="text-danger">*</span></label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <small class="text-danger" style="font-size: 12px;">Please enter IFSC
+                                                code</small>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div class="mobile-input-wrapper mb-2">
+                                                <div class="mobile-input-container">
+                                                    <div class="input-block">
+                                                        <input type="tel" id="mobile" class="mobile-input"
+                                                            placeholder="+91 XXXXXXXXXX" value="">
+                                                        <label for="mobile" class="form-label">Mobile<span
+                                                                class="text-danger">*</span></label>
+                                                    </div>
+                                                </div>
+                                                <small class="text-danger" style="font-size: 12px;">Please enter
+                                                    Mobile Number</small>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div class="mobile-input-wrapper mb-2">
+                                                <div class="mobile-input-container">
+                                                    <div class="input-block">
+                                                        <input type="email" id="email" class="mobile-input"
+                                                            placeholder="XXX@XXX.com" value="">
+                                                        <label for="email" class="form-label">Email ID<span
+                                                                class="text-danger">*</span></label>
+                                                    </div>
+                                                </div>
+                                                <small class="text-danger" style="font-size: 12px;">Please enter
+                                                    Email ID</small>
+                                            </div>
+                                        </div>
+                                        <div class="mobile-input-wrapper mb-2">
+                                            <div class="disclaimer">
+                                                <h5 style="color: #464646; font-weight: 500;" class="mb-3">Standing
+                                                    Declaration</h5>
+                                                <div class="d-flex justify-content-between">
+                                                    <input class="form-check-input" type="checkbox" id="robotCheck">
+                                                    <div class="ms-2" style="font-size: 14px;">
+                                                        <p>Set up a auto debit the above bank account for future
+                                                            premium
+                                                            payment.</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                            <!-- Current account -->
+                            <div class="tab-pane fade px-0 pt-2" id="pills-CKYC" role="tabpanel"
+                                aria-labelledby="pills-C-KYC">
+                                <form class="container mt-4 px-0">
+                                    <div class="row g-3">
+                                        <div class="col-md-12">
+                                            <div class="mobile-input-wrapper mb-2">
+                                                <div class="mobile-input-container">
+                                                    <div class="input-block">
+                                                        <input type="text" id="holder" class="mobile-input"
+                                                            placeholder="" value="">
+                                                        <label for="holder" class="form-label">
+                                                            Bank Account Holder Name<span class="text-danger">*</span>
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                                <small class="text-danger" style="font-size: 12px;">Please enter
+                                                    Bank Account Holder Name</small>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div class="mobile-input-wrapper mb-2">
+                                                <div class="mobile-input-container">
+                                                    <div class="input-block">
+                                                        <input type="number" id="account" class="mobile-input"
+                                                            placeholder="" value="">
+                                                        <label for="account" class="form-label">Bank Account
+                                                            Number<span class="text-danger">*</span></label>
+                                                    </div>
+                                                </div>
+                                                <small class="text-danger" style="font-size: 12px;">Please enter
+                                                    Bank Account Number</small>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div class="mobile-input-wrapper mb-2">
+                                                <div class="mobile-input-container">
+                                                    <div class="input-block">
+                                                        <input type="number" id="account2" class="mobile-input"
+                                                            placeholder="" value="">
+                                                        <label for="account2" class="form-label">Re-enter Bank
+                                                            Account
+                                                            Number<span class="text-danger">*</span></label>
+                                                    </div>
+                                                </div>
+                                                <small class="text-danger" style="font-size: 12px;">Please re-enter
+                                                    Bank Account Number</small>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div class="mobile-input-wrapper mb-2">
+                                                <div class="mobile-input-container">
+                                                    <div class="input-block">
+                                                        <input type="text" id="ifsc" class="mobile-input" placeholder=""
+                                                            value="">
+                                                        <label for="ifsc" class="form-label">IFSC Code<span
+                                                                class="text-danger">*</span></label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <small class="text-danger" style="font-size: 12px;">Please enter IFSC
+                                                code</small>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div class="mobile-input-wrapper mb-2">
+                                                <div class="mobile-input-container">
+                                                    <div class="input-block">
+                                                        <input type="tel" id="mobile" class="mobile-input"
+                                                            placeholder="+91 XXXXXXXXXX" value="">
+                                                        <label for="mobile" class="form-label">Mobile<span
+                                                                class="text-danger">*</span></label>
+                                                    </div>
+                                                </div>
+                                                <small class="text-danger" style="font-size: 12px;">Please enter
+                                                    Mobile Number</small>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div class="mobile-input-wrapper mb-2">
+                                                <div class="mobile-input-container">
+                                                    <div class="input-block">
+                                                        <input type="email" id="email" class="mobile-input"
+                                                            placeholder="XXX@XXX.com" value="">
+                                                        <label for="email" class="form-label">Email ID<span
+                                                                class="text-danger">*</span></label>
+                                                    </div>
+                                                </div>
+                                                <small class="text-danger" style="font-size: 12px;">Please enter
+                                                    Email ID</small>
+                                            </div>
+                                        </div>
+                                        <div class="mobile-input-wrapper mb-2">
+                                            <div class="disclaimer">
+                                                <h5 style="color: #464646; font-weight: 500;" class="mb-3">Standing
+                                                    Declaration</h5>
+                                                <div class="d-flex justify-content-between">
+                                                    <input class="form-check-input" type="checkbox" id="robotCheck">
+                                                    <div class="ms-2" style="font-size: 14px;">
+                                                        <p>Set up a auto debit the above bank account for future
+                                                            premium
+                                                            payment.</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                        <button type="button" class="sbi-btn w-100 my-2" (click)="onClickConfirmAutoPay()">Confirm
+                            Autopay &
+                            Continue</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- <script>
+    var firstTabEl = document.querySelector('#myTab li:last-child a')
+    if (firstTabEl) {
+        var firstTab = new bootstrap.Tab(firstTabEl);
+        firstTab.show();
+    }
+</script> -->

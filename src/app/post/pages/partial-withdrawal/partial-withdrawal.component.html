@@ -1,0 +1,15 @@
+<div class="header-i py-2 d-flex align-items-center justify-content-center mt-3 mt-sm-0">
+    <a (click)="goBack()" class="back-icon">
+        <img src="assets/images/previous.svg" />
+    </a>
+    <div class="d-flex flex-column gradient-text">
+        <span>Partial Withdrawal Quote</span>
+        <!-- <span style="font-size: 12px;">(Only for ULIP policies)</span> -->
+    </div>
+</div>
+
+<app-policy-tab-headers (policyNumber)="onPolicySelect($event)" pageName="pwq">
+</app-policy-tab-headers>
+
+<app-partial-withdrawal-details [inputData]="inputData" [loginType]="inputData?.loginType">
+</app-partial-withdrawal-details>

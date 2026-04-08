@@ -1,0 +1,540 @@
+<app-display-pop-up></app-display-pop-up>
+<!-- <app-product-header [productObj]="productDetails"></app-product-header> -->
+<div class="animate__animated animate__zoomIn mt-4">
+  <div class="content-wrapper">
+    <section class="content fixedContent">
+      <div
+        class="container scrollableContent element"
+        style="width: unset; padding: 0px"
+      >
+        <form
+          class="PremiumCalculatorWrapper mt-3"
+          onsubmit="return false"
+          id="smartIncomeProtectForm"
+          [formGroup]="smartIncomeProtect"
+        >
+          <div class="animate__animated animate__zoomIn" id="divStaffDiscount">
+            <div class="Box White-shadowBox1 mb-3">
+              <div class="he">Staff Discount</div>
+              <div class="form-group radiogrup w-75">
+                <label class="radiolabel ex">
+                  <input
+                    type="radio"
+                    id="yes1"
+                    value="true"
+                    formControlName="staffDiscount"
+                  />
+                  <span class="checkmark shadow"></span>Yes</label
+                >
+                <label class="radiolabel ex float-end">
+                  <input
+                    type="radio"
+                    id="no1"
+                    value="false"
+                    formControlName="staffDiscount"
+                    checked
+                  />
+                  <span class="checkmark shadow"></span>No</label
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+              <div class="he">Gender</div>
+              <div class="form-group radiogrup">
+                <label class="radiolabel">
+                  <input
+                    type="radio"
+                    id="male"
+                    value="Male"
+                    checked
+                    formControlName="gender"
+                  />
+                  <span class="checkmark shadow"></span>Male</label
+                >
+
+                <label class="radiolabel">
+                  <input
+                    type="radio"
+                    id="female"
+                    value="Female"
+                    formControlName="gender"
+                  />
+                  <span class="checkmark shadow"></span>Female</label
+                >
+
+                <label class="radiolabel">
+                  <input
+                    type="radio"
+                    id="transgender"
+                    formControlName="gender"
+                    value="Third Gender"
+                  />
+                  <span class="checkmark shadow"></span>Third Gender</label
+                >
+              </div>
+
+              <div class="errColor" id="genderErrId"></div>
+            </div>
+          </div>
+
+          <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+              <div class="he">Date of Birth</div>
+              <div class="form-group">
+                <app-date-input
+                  [label]="''"
+                  [name]="'dob'"
+                  [isFormControl]="true"
+                  [formGroup]="smartIncomeProtect"
+                  [control]="smartIncomeProtect.controls.dob"
+                  [datePlaceHolder]="'DD/MM/YYYY'"
+                  [blurdatePlaceHolder]="'DD/MM/YYYY'"
+                  [maxDate]="moment()"
+                ></app-date-input>
+              </div>
+              <div
+                class="errColor"
+                *ngIf="smartIncomeProtect.controls.dob.hasError('dobErr')"
+              >
+                Age should be between
+                {{ minAgeLimit }} and
+                {{ maxAgeLimit }}
+              </div>
+            </div>
+          </div>
+
+          <div *ngIf="showProposer">
+            <div class="animate__animated animate__zoomIn">
+              <div class="Box White-shadowBox1 mb-3">
+                <div class="he">Proposer Gender</div>
+                <div class="form-group radiogrup">
+                  <label class="radiolabel">
+                    <input
+                      type="radio"
+                      id="male"
+                      value="Male"
+                      checked
+                      formControlName="proposerGender"
+                    />
+                    <span class="checkmark shadow"></span>Male</label
+                  >
+
+                  <label class="radiolabel">
+                    <input
+                      type="radio"
+                      id="female"
+                      value="Female"
+                      formControlName="proposerGender"
+                    />
+                    <span class="checkmark shadow"></span>Female</label
+                  >
+
+                  <label class="radiolabel">
+                    <input
+                      type="radio"
+                      id="transgender"
+                      formControlName="proposerGender"
+                      value="Third Gender"
+                    />
+                    <span class="checkmark shadow"></span>Third Gender</label
+                  >
+                </div>
+
+                <div class="errColor" id="genderErrId"></div>
+              </div>
+            </div>
+
+            <div class="animate__animated animate__zoomIn">
+              <div class="Box White-shadowBox1 mb-3">
+                <div class="he">Proposer Date of Birth</div>
+                <div class="form-group">
+                  <app-date-input
+                    [label]="''"
+                    [name]="'dob'"
+                    [isFormControl]="true"
+                    [formGroup]="smartIncomeProtect"
+                    [control]="smartIncomeProtect.controls.proposerDOB"
+                    [datePlaceHolder]="'DD/MM/YYYY'"
+                    [blurdatePlaceHolder]="'DD/MM/YYYY'"
+                    [maxDate]="moment()"
+                  ></app-date-input>
+                </div>
+                <div
+                  class="errColor"
+                  *ngIf="
+                    (smartIncomeProtect.controls.proposerDOB.hasError(
+                      'required'
+                    ) ||
+                      smartIncomeProtect.controls.proposerDOB.hasError(
+                        'proposerDOBErr'
+                      )) &&
+                    smartIncomeProtect.controls.proposerDOB.dirty
+                  "
+                >
+                  Minimum age should be 18 years for proposer
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+              <div style="width: 100%; display: inline-block">
+                <div class="he">Policy Term*</div>
+                <div class="form-group">
+                  <select
+                    class="form-control select defult"
+                    id="policyTermListId"
+                    formControlName="policyTerm"
+                  >
+                    <option *ngFor="let item of policyTermList">
+                      {{ item }}
+                    </option>
+                  </select>
+                </div>
+
+                <div class="errColor" id="policyTermErrId"></div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="animate__animated animate__zoomIn"
+            id="premiumFrequencyDiv"
+          >
+            <div class="Box White-shadowBox1 mb-3">
+              <div class="he">Premium Frequency*</div>
+              <div class="form-group">
+                <select
+                  class="form-control select defult"
+                  id="ddlPremiumFrequencyMode"
+                  style="width: 100%"
+                  formControlName="premiumFrequency"
+                >
+                  <option *ngFor="let item of premiumFrequencyList">
+                    {{ item }}
+                  </option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+              <div class="he">Sum Assured*</div>
+              <div class="Term sumas">
+                <input
+                  type="text"
+                  class="input SumAssuredAmount ComaSep NumberOnly"
+                  formControlName="sumAssuredText"
+                  #val
+                  (blur)="minmax(val.value)"
+                  style="width: 137px"
+                  value="{{ OnlyNumber }}"
+                  style="width: 137px"
+                />
+              </div>
+              <div class="Slider annPremiumSlider">
+                <input
+                  class="Slider annPremiumSlider ui-slider ui-corner-all ui-slider-horizontal ui-widget ui-widget-content ui-slider-pips ui-slider-float"
+                  formControlName="sumAssured"
+                  value="{{ sum }}"
+                  style="width: 100%"
+                  type="range"
+                  min="100000"
+                  step="1000"
+                  max="9999000"
+                  #val1
+                  (input)="showText(val1.value)"
+                />
+                <app-slider-range
+                  [minSALimit]="minSALimit"
+                  [maxSALimit]="maxSALimit"
+                ></app-slider-range>
+              </div>
+              <div
+                class="errColor"
+                id="sumAssuredErrId"
+                *ngIf="
+                  smartIncomeProtect.controls.sumAssuredText.hasError(
+                    'multipleErr'
+                  ) && smartIncomeProtect.controls.sumAssuredText.dirty
+                "
+              >
+                Sum Assured should be multiple of 1000
+              </div>
+              <div
+                class="errColor"
+                id="sumAssuredErrId"
+                *ngIf="
+                  smartIncomeProtect.controls.sumAssuredText.hasError(
+                    'invalidInput'
+                  ) && smartIncomeProtect.controls.sumAssuredText.dirty
+                "
+              >
+                Please enter valid Sum Assured.
+              </div>
+            </div>
+          </div>
+
+          <!--? Rider Details  -->
+          <div
+            class="animate__animated animate__zoomIn"
+            id="riderDetails"
+            *ngIf="!showProposer && smartIncomeProtect.controls.dob.dirty"
+          >
+            <div class="animate__animated animate__zoomIn">
+              <div class="Box White-shadowBox1 mb-3">
+                <div class="form-group-checkbox">
+                  <div class="checkboxWrap">
+                    <input
+                      type="checkbox"
+                      class="checkbox"
+                      value=""
+                      id="PrfrdTrmRidr"
+                      formControlName="showPTR"
+                    />
+                    <label for="PrfrdTrmRidr">
+                      <div class="check"></div>
+                      SBI Life - Preferred Term Rider
+                    </label>
+                  </div>
+                </div>
+                <br />
+                <div
+                  class="col-md-12"
+                  id="TrmRidrDiv"
+                  *ngIf="smartIncomeProtect.value.showPTR"
+                >
+                  <div class="col6 exmar" style="width: 40%">
+                    <p class="fw-bold">Term For Preferred Term Rider*</p>
+                    <div class="form-group">
+                      <input
+                        type="text"
+                        class="input NumberOnly"
+                        value="{{ this.smartIncomeProtect.value.policyTerm }}"
+                        formControlName="PTRTerm"
+                      />
+                      <div
+                        class="errColor"
+                        id="smartIncomeProtectPTRTerm"
+                      ></div>
+                    </div>
+                  </div>
+                  <div class="col6" style="width: 56%">
+                    <div class="form-group">
+                      <p class="fw-bold">Pref. Term Rider Sum Assured*</p>
+                      <input
+                        type="text"
+                        class="form-control input"
+                        title="Only numbers allowed"
+                        formControlName="PTRSA"
+                      />
+                      <div
+                        class="errColor"
+                        *ngIf="
+                          (smartIncomeProtect.controls.PTRSA.hasError(
+                            'required'
+                          ) ||
+                            smartIncomeProtect.controls.PTRSA.hasError(
+                              'PTRSAErr'
+                            )) &&
+                          smartIncomeProtect.controls.PTRSA.dirty
+                        "
+                      >
+                        Sum Assured for PTR must be between
+                        {{ minRiderSA }}
+                        and
+                        {{ maxRiderSA }}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="animate__animated animate__zoomIn">
+              <div class="Box White-shadowBox1 mb-3">
+                <div class="form-group-checkbox">
+                  <div class="checkboxWrap">
+                    <input
+                      type="checkbox"
+                      class="checkbox"
+                      value=""
+                      id="adbRider"
+                      formControlName="showADB"
+                    />
+                    <label for="adbRider">
+                      <div class="check"></div>
+                      SBI Life - Accident Death Benefit (ADB) Rider
+                    </label>
+                  </div>
+                </div>
+                <br />
+                <div
+                  class="col-md-12"
+                  id="AbdRidrDiv"
+                  *ngIf="smartIncomeProtect.value.showADB"
+                >
+                  <div class="col6 exmar" style="width: 40%">
+                    <p class="fw-bold">Term For ADB Rider*</p>
+                    <div class="form-group">
+                      <input
+                        type="text"
+                        class="input NumberOnly"
+                        formControlName="ADBTerm"
+                        value="{{ this.smartIncomeProtect.value.policyTerm }}"
+                      />
+                      <div class="errColor" id="adbRiderTermId"></div>
+                    </div>
+                  </div>
+                  <div class="col6" style="width: 56%">
+                    <div class="form-group">
+                      <p class="fw-bold">ADB Sum Assured*</p>
+                      <input
+                        type="text"
+                        class="form-control input"
+                        title="Only numbers allowed"
+                        formControlName="ADBSA"
+                      />
+                      <div
+                        class="errColor"
+                        *ngIf="
+                          (smartIncomeProtect.controls.ADBSA.hasError(
+                            'required'
+                          ) ||
+                            smartIncomeProtect.controls.ADBSA.hasError(
+                              'ADBSAErr'
+                            )) &&
+                          smartIncomeProtect.controls.ADBSA.dirty
+                        "
+                      >
+                        Sum Assured for ADB must be between
+                        {{ minRiderSA }}
+                        and
+                        {{ maxRiderSA }}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="errColor" id="adbSumAssuredErrorId"></div>
+              </div>
+            </div>
+
+            <div class="animate__animated animate__zoomIn">
+              <div class="Box White-shadowBox1 mb-3">
+                <div class="form-group-checkbox">
+                  <div class="checkboxWrap">
+                    <input
+                      type="checkbox"
+                      class="checkbox"
+                      value=""
+                      id="atpdbRider"
+                      formControlName="showATPDB"
+                    />
+                    <label for="atpdbRider">
+                      <div class="check"></div>
+                      SBI Life - Accident Total and Permanent Disability(ATPDB)
+                      Benefit Rider
+                    </label>
+                  </div>
+                </div>
+                <br />
+                <div
+                  class="col-md-12"
+                  id="ATPDBRiderDiv"
+                  *ngIf="smartIncomeProtect.value.showATPDB"
+                >
+                  <div class="col6 exmar" style="width: 40%">
+                    <p class="fw-bold">Term For ATPDB Rider*</p>
+                    <div class="form-group">
+                      <input
+                        type="text"
+                        class="input NumberOnly"
+                        formControlName="ATPDBTerm"
+                        value="{{ this.smartIncomeProtect.value.policyTerm }}"
+                      />
+                      <div
+                        class="errColor"
+                        id="smartIncomeProtectPTRTerm"
+                      ></div>
+                    </div>
+                  </div>
+                  <div class="col6" style="width: 56%">
+                    <div class="form-group">
+                      <p class="fw-bold">ATPDB Rider Sum Assured*</p>
+                      <input
+                        type="text"
+                        class="form-control input"
+                        title="Only numbers allowed"
+                        formControlName="ATPDBSA"
+                      />
+                      <div
+                        class="errColor"
+                        *ngIf="
+                          (smartIncomeProtect.controls.ATPDBSA.hasError(
+                            'required'
+                          ) ||
+                            smartIncomeProtect.controls.ATPDBSA.hasError(
+                              'ATPDBSAErr'
+                            )) &&
+                          smartIncomeProtect.controls.ATPDBSA.dirty
+                        "
+                      >
+                        Sum Assured for ATPDB must be between
+                        {{ minRiderSA }}
+                        and
+                        {{ maxRiderSA }}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="animate__animated animate__zoomIn">
+              <div class="Box White-shadowBox1 mb-3">
+                <div class="he">
+                  Do you want to take maturity benefit in lump sum?
+                </div>
+                <div class="form-group radiogrup">
+                  <label class="radiolabel">
+                    <input
+                      type="radio"
+                      id="cbLumpSumpAmountYes"
+                      value="yes"
+                      formControlName="isLumpSum"
+                    />
+                    <span class="checkmark shadow"></span>Yes</label
+                  >
+                  <label class="radiolabel">
+                    <input
+                      type="radio"
+                      id="cbLumpSumpAmountNo"
+                      value="no"
+                      formControlName="isLumpSum"
+                      checked
+                    />
+                    <span class="checkmark shadow"></span>No</label
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row" style="justify-content: center">
+            <a class="btn-default-w arrow" routerLink="products">Back</a>
+            <a
+              class="btn-default arrow"
+              value="Submit"
+              (click)="submitIncomeProtectForm()"
+              >Proceed</a
+            >
+          </div>
+        </form>
+      </div>
+    </section>
+  </div>
+</div>

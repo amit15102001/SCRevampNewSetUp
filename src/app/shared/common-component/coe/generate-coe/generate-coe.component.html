@@ -1,0 +1,286 @@
+<app-display-pop-up></app-display-pop-up>
+
+<div class="content mb-3 mt-md-4">
+
+    <div class="container-border">
+
+        <div style="background-color: #E6F7FD;" class="text-center p-2 w-100 radius-top-lg">
+
+            <h6 style="color: #2A2076; font-size: 12px; font-weight: 400; text-transform: uppercase;" class="mb-0">
+                annuitant details
+            </h6>
+
+        </div>
+
+        <div class="container pt-4 bg-white radius-bottom-lg pb-3">
+
+            <div class="row g-3">
+
+                <div id="coeDetailsDiv" *ngIf="coeData?.isDataAvailable || isEnvDevelopment">
+                    <div class="col-md-12 mb-2">
+                        <div class="mobile-input-wrapper mb-2">
+                            <div class="mobile-input-container position-relative">
+                                <div class="input-block">
+                                    <label for="name" class="form-label text-grey">
+                                        Annuitant Name
+                                    </label>
+                                    <input type="text" class="form-control form-control-md input-style disabled"
+                                        placeholder="" id="coe_annuitant_name" [(ngModel)]="coe_annuitant_name" readonly
+                                        disabled>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-12">
+                        <div class="mobile-input-wrapper mb-2">
+                            <div class="input-block">
+                                <div class="mobile-input-container position-relative">
+                                    <small for="dob" class="form-label-dob text-grey">Date of
+                                        Birth</small>
+                                    <input class="form-control form-control-md input-style disabled" type="text"
+                                        id="coe_annuitant_dob" [(ngModel)]="coe_annuitant_dob" readonly disabled>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="col-md-12 select-box" *ngIf="coeData?.showPolicyDropdown">
+                    <div class="mobile-input-wrapper mb-2">
+                        <div class="mobile-input-container">
+                            <div class="input-block">
+                                <select id="policyNumberSelectId" name="policyNumberSelectId"
+                                    class="mobile-input form-select" [(ngModel)]="policyNumberSelectId"
+                                    (change)="onPolicySelection()">
+                                    <option [ngValue]="''">Select Policy Number</option>
+                                    <option *ngFor="let policy of coeData.policies" [ngValue]="policy.annuityNo">
+                                        {{ policy.policyNumber }}
+                                    </option>
+                                </select>
+                                <label for="policyNumberSelectId" class="form-label-select">
+                                    Select Policy Number<span class="text-danger">*</span>
+                                </label>
+                            </div>
+                            <div *ngIf="isPolicyInvalid" class="errColor">
+                                {{ stringService.inValidPolicyPostErr }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- image section start -->
+
+<div class="content mb-3" id="coeDetailsDiv" *ngIf="coeData?.isDataAvailable || isEnvDevelopment">
+    <div class="container-border">
+        <div style="background-color: #E6F7FD;" class="text-center p-2 w-100 radius-top-lg">
+            <h6 style="color: #2A2076; font-size: 12px; font-weight: 400; text-transform: uppercase;" class="mb-0">
+                ANNUITANT PHOTO
+            </h6>
+        </div>
+        <div class="card custom-card">
+            <h6 class="font-blue mb-3 text-md-center">
+                Please capture live image of your face facing towards camera with
+                clear
+                background
+            </h6>
+
+            <!-- <div class="alert-success-custom text-md-center">
+                <img src="../../assets/images/greenCheck.png" />
+                Photo updated successfully!
+            </div> -->
+
+            <!-- <div class="mb-4 image-box">
+                <video id="video" class="videoLifeAssured" muted playsInline autoplay #video style="display: none"
+                    height="240" width="320"></video>
+                <canvas #canvas id="canvas" class="canvasLifeAssured" style="display: none" height="240"
+                    width="320"></canvas>
+            </div>
+
+            <div class="d-grid gap-2 mb-2 mt-4 blue-btn">
+                <button id="start_camera_btn" *ngIf="!takeImage" (click)="startCamera()" class="btn sbi-btn">Start
+                    Camera</button>
+            </div>
+
+            <button class="btn w-100 revival-btn" id="take_photo_btn" *ngIf="takeImage" [disabled]="isDisabled"
+                [ngClass]="isDisabled ? 'disabled' : ''" (click)="capturePhoto()">
+                Take Your Photo
+            </button> -->
+            <div class="mb-4 image-box">
+                <video #video id="video" class="videoLifeAssured" muted playsinline autoplay
+                    [style.display]="startCamer ? 'block' : 'none'" height="240" width="320">
+                </video>
+
+                <canvas #canvas id="canvas" class="canvasLifeAssured"
+                    [style.display]="!startCamer && takeImage ? 'block' : 'none'" height="240" width="320">
+                </canvas>
+            </div>
+
+            <div class="d-grid gap-2 mb-2 mt-4 blue-btn">
+                <button id="start_camera_btn" *ngIf="!takeImage" (click)="startCamera()" class="btn sbi-btn">
+                    Start Camera
+                </button>
+            </div>
+
+            <div *ngIf="photoSuccess" class="alert-success-custom text-md-center">
+                <img src="assets/images/greenCheck.png" />
+                Photo Uploaded successfully!
+            </div>
+
+            <button class="btn w-100 revival-btn" id="take_photo_btn" *ngIf="takeImage" [disabled]="photoSuccess"
+                [class.disabled-btn]="photoSuccess" [ngClass]="photoSuccess ? 'disabled' : ''" (click)="capturePhoto()">
+                Take Your Photo
+            </button>
+
+            <button class="btn w-100 revival-btn secondary-btn mt-2" *ngIf="photoSuccess" (click)="retakePhoto()">
+                Retake Photo
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- image section end -->
+
+<!-- video section start -->
+<div class="content mb-3" *ngIf="coeData?.isDataAvailable || isEnvDevelopment">
+    <div class="container-border">
+        <div style="background-color: #E6F7FD;" class="text-center p-2 w-100 radius-top-lg">
+            <h6 style="color: #2A2076; font-size: 12px; font-weight: 400; text-transform: uppercase;" class="mb-0">
+                ANNUITANT video
+            </h6>
+        </div>
+        <div class="card custom-card">
+            <h6 class="font-blue mb-3 text-md-center">Please record a 15 seconds video of annuitant
+                facing towards camera
+                with clear background</h6>
+
+            <!-- <h6 class="text-danger text-center my-3">Recording in progress... 15s</h6> -->
+            <h6 *ngIf="isRecording" class="text-danger text-center my-3">
+                Recording in progress... {{ recordingTimeLeft }}s
+            </h6>
+
+            <!-- <div class="mb-4 image-box">
+                <video id="disclaimerVideo" style="width: 360 !important" class="video"
+                    [ngStyle]="{display: !isrecorded ? 'block' : 'none',}" #videoElementRef [muted]="true" autoplay
+                    controls></video>
+                <video style="width: 360 !important" width="300," height="150"
+                    [ngStyle]="{display: isrecorded ? 'block' : 'none',}" controls muted #recordedVideo></video>
+            </div> -->
+
+            <!-- <div class="mb-4 image-box">
+                <video #videoElementRef id="disclaimerVideo" style="width: 360 !important" class="video"
+                    [ngStyle]="{display: !isrecorded ? 'block' : 'none',}" muted autoplay playsinline></video>
+
+                <video style="width: 360 !important" width="300," height="150"
+                    [ngStyle]="{display: isrecorded ? 'block' : 'none',}" #recordedVideo class="video" muted>
+
+                </video>
+            </div> -->
+
+            <div class="mb-4 image-box video-wrapper">
+
+                <!-- LIVE CAMERA PREVIEW -->
+                <video #videoElementRef autoplay muted playsinline class="video live-video">
+                </video>
+
+                <!-- RECORDED VIDEO -->
+                <video #recordedVideoRef playsinline muted class="video recorded-video">
+                </video>
+
+            </div>
+
+            <div *ngIf="videoSuccess" class="alert-success-custom text-md-center">
+                <img src="assets/images/greenCheck.png" />
+                Video recorded successfully!
+            </div>
+
+            <!-- Buttons -->
+            <div class="button-wrapper mt-2">
+                <button class="btn w-100 revival-btn" (click)="startRecording()" [disabled]="isRecording">
+                    Start Recording
+                </button>
+
+                <button class="btn w-100 revival-btn mt-2" (click)="stopRecording()" [disabled]="!isRecording">
+                    Stop Recording
+                </button>
+
+                <button class="btn w-100 revival-btn mt-2" *ngIf="isrecorded" (click)="toggleRecordedPlayback()">
+                    <span *ngIf="!isRecordedPlaying">&#9654; Play</span>
+                    <span *ngIf="isRecordedPlaying">&#9208; Pause</span>
+                </button>
+            </div>
+
+
+            <div class="container d-flex align-items-baseline gap-2 px-2 py-1 mt-3 justify-content-center"
+                style="background-color: #E6F7FD; font-size: 12px;">
+                <img src="assets/images/exclaim.svg" class="w-10" />
+
+                <ul class="font-blue my-1 text-uppercase list-unstyled">
+                    <li>
+                        Please maintain silence while recording video.
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+</div>
+<!-- video section end -->
+
+<!-- language section start -->
+<div class="content mb-3" *ngIf="coeData?.isDataAvailable || isEnvDevelopment">
+    <div class="container-border p-3">
+        <div style="background-color: #E6F7FD;" class="text-center p-2 w-100 radius-top-lg">
+            <h6 style="color: #2A2076; font-size: 12px; font-weight: 400; text-transform: uppercase;" class="mb-0">
+                DECLARATION
+            </h6>
+        </div>
+        <div class="container p-0 pt-1 bg-white">
+            <div class="col-md-12 select-box">
+                <div class="mobile-input-wrapper mb-2">
+                    <div class="mobile-input-container">
+                        <div class="input-block">
+                            <select class="mobile-input p-2 border border-2" name="language_spinner"
+                                id="language_spinner" [(ngModel)]="language" (change)="change_language()">
+                                <option *ngFor="let lang of Object.keys(languagesData.languages)">
+                                    {{ lang }}
+                                </option>
+                            </select>
+                            <!-- <label for="language_spinner" class="form-label-select">
+                                    Select Language
+                                </label> -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex">
+                <div class="mt-3 p-2 bg-checkbox">
+                    <label class="d-flex align-items-start gap-3 w-100">
+                        <input class="form-check-input mt-1 border-2 p-2" id="robotCheck" type="checkbox"
+                            name="coecheckbox" [(ngModel)]="coecheckbox" style="width: 1.2rem;">
+                        <span> {{
+                            languagesData.languages[language]
+                            | ReplaceText: '%s' : coeData.data.NAMEOFANNUITANT
+                            }}
+                        </span>
+                    </label>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+<!-- language section end -->
+
+<div class="mb-2 w-100 bottom-btn" *ngIf="coeData?.isDataAvailable || isEnvDevelopment">
+    <button type="button" class="btn sbi-btn btn-lg w-100" id="btn_submit_coe" (click)="validate()"
+        [(ngModel)]="submitBtn">Submit</button>
+</div>

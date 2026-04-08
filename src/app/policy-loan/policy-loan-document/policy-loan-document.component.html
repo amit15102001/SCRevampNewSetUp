@@ -1,0 +1,151 @@
+<app-display-pop-up></app-display-pop-up>
+<div class="content mt-md-3">
+    <div class="date-box">
+        <div class="container">
+            <div class=" border-0">
+                <div class="d-flex justify-content-between align-items-start flex-wrap">
+                    <div class="d-flex flex-column align-items-start gap-2 gap-md-2">
+                        <div class="badge bg-warning text-dark d-flex align-items-center gap-2 px-3 py-2 rounded-pill">
+                             {{ loanObj.policy?.policyType | policyCategory: loanObj.policy?.policySubType }}
+                        </div>
+                        <h5 class="mb-0" style="color:#2A2076">{{ loanObj.policy?.productName}}</h5>
+                        <div class="d-flex align-items-center gap-3 mt-md-0">
+                            <span class="text-muted small">POLICY NUMBER:
+                                <strong>{{ loanObj.policy?.policyNumber}}</strong></span>
+                        </div>
+                    </div>
+                    <span class="badge pill-active px-3 py-2 rounded-pill">{{ loanObj.policy?.status}}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-signing">
+        <h4 class="font-blue mt-4 text-center">Policy Loan & Assignment Form</h4>
+        <hr>
+
+        <div class="form-content">
+
+<br />
+<div style="display: flex; justify-content: flex-end;">Date: {{this.formattedDate}}</div>
+<br />
+
+<b>Loan Application for SBI Life Policy No: {{ loanObj.policy?.policyNumber }}</b><br /><br />
+
+<p>
+  Please grant me an advance of
+  {{
+    loanObj.loanDetails?.loanAmount | currency: 'INR' : 'symbol' : '1.0-0'
+  }}/- (Rupees
+  {{
+    NumbersToWordService.numberToWordsIndian(
+      Number(loanObj.loanDetails?.loanAmount)
+    )
+  }}
+  Only) by way of loan against the above referred policy, on which I agree to pay
+  interest as declared by the Company from time to time.
+</p>
+
+<p>I further agree to place the following endorsement on the policy:</p>
+
+<b>"ADVANCE(S) BY WAY OF LOAN WHEN GRANTED AGAINST SECURITY OF THE POLICY SHALL BE MADE BY THE COMPANY ON THE FOLLOWING TERMS & CONDITIONS:"</b>
+
+<ol class="custom-gap">
+  <li>
+    The policy shall be assigned to and held by the ‘Company’, their successors and assignees as security for the repayment of the Loan together with applicable interest and all expenses which may be incurred in connection therewith.
+  </li>
+  <li>
+    In case the policy attains maturity or if a claim has become due on account of death or any other reason or if the policy is surrendered or any supplementary benefit has become payable during the period when the loan or any portion thereof is outstanding, the Company shall be entitled to deduct such outstanding amount together with applicable interest and expenses, from the policy moneys and pay the balance if any to the Nominee/Claimant.
+  </li>
+  <li>
+    Other than In-Force policy, in case outstanding loan amount including interest exceeds the surrender value, the policy would be foreclosed after giving intimation and reasonable opportunity to the Policyholder to continue the policy. On such foreclosure, the contract of insurance will stand terminated and all the benefits under the policy shall automatically cease.
+  </li>
+</ol>
+
+<br />
+
+
+<b style=" font-size: 16px; text-decoration: underline;">Bank Details for Direct Credit(# For NRE accounts, letter from bank is required for direct credit of the payment)</b>
+
+
+<ul>
+  <li>Bank Name: <span style="text-decoration: underline;">{{ loanObj.bankDetails?.bankName }}</span></li>
+  <li>Account Type:
+       <span *ngIf="loanObj.bankDetails?.formValues?.bankAccType === 'SAV'" style="text-decoration: underline;"> Savings </span>
+      <span *ngIf="loanObj.bankDetails?.formValues?.bankAccType === 'CUR'" style="text-decoration: underline;"> Current </span>  
+      <span *ngIf="loanObj.bankDetails?.formValues?.bankAccType === 'NRE'" style="text-decoration: underline;"> NRE</span>
+    </li>
+  <li>Account Number: <span style="text-decoration: underline;">{{ loanObj.bankDetails?.formValues?.bankAccNo }}</span> </li>
+  <li>IFS Code: <span style="text-decoration: underline;">{{ loanObj.bankDetails?.formValues?.bankIFSCCode }}</span></li>
+</ul>
+<b style="font-size: 14px;">Terms and Conditions</b>
+<ul>
+  <li>Rate of Interest on loan will be as decided by SBI Life Insurance Co Ltd from time to time in this regard.</li>
+  <li>Once the loan is sanctioned, the policy will be absolutely assigned in favour of SBI Life Insurance Co Ltd.</li>
+  <li>Credit of the loan amount in the given bank account will be construed as acknowledgement and proper receipt of the loan by the policyholder.</li>
+  <li>Interest will be calculated compounding half yearly from the date of disbursement of loan.</li>
+</ul>
+
+<br />
+<b style="font-size: 16px;">FORM OF ASSIGNMENT OF THE POLICY BY THE POLICYHOLDER IN FAVOUR OF SBI LIFE FOR THE PURPOSE OF LOAN AGAINST THE POLICY</b>
+
+<p>
+  I, {{loanObj.policy?.policyHolderName}} the holder of the {{loanObj.policy?.productName}} policy bearing No {{loanObj.policy?.policyNumber}} issued by SBI Life Insurance Company Ltd., do hereby transfer and assign all my rights and benefits under the policy in favour of the Company for a valuable consideration.
+</p>
+<p>
+  I hereby acknowledge that the assignment is complete and effectual upon the execution of this endorsement. I further acknowledge that any benefits payable under the policy while the assignment is valid and effective shall be utilized by the Company to offset the outstanding loan.
+</p>
+
+
+<b>{{ getFormattedDate() }}
+</b>
+<br>
+<br>
+<p>
+  Witness Name: {{ loanObj.witnessDetails?.formValues?.name }}<br />
+  Date: {{this.formattedDate  }} <br />
+  Place of Witness: ....................
+</p>
+        </div>
+    </div>
+
+    <div #tooltipDiv data-bs-toggle="tooltip" data-bs-placement="right" class="mb-3 d-flex align-items-start gap-2" (touchstart)="showTooltip(tooltipDiv, $event)" title="Please view terms and conditions first" style="font-size: 13px;">
+        <input class="form-check-input" style="border: 1px solid;" type="checkbox" id="agreeTerms"  [(ngModel)]="iAgreeFlag" (change)="onClickIAgree()"
+          [disabled]="!isTermsAndConditionViewed">
+        <label for="agreeTerms" class="text-muted mb-0">
+            I Agree to the
+            <a #targetInput  class="text-decoration-underline font-blue" (click)="onClickTermsAndCondition(); $event.stopPropagation()">
+                terms and conditions
+            </a>
+        </label>
+    </div>
+
+    <div class="row g-3 w-100 mb-4">
+        <div class="col-12 col-md-6">
+            <button class="action-btn w-100" (click)="onDownloadClick()">
+                Download
+            </button>
+        </div>
+        <div class="col-12 col-md-6">
+            <button class="action-btn w-100" (click)="cancelRequest()">
+                Cancel Request
+            </button>
+        </div>
+    </div>
+
+    <div class="row g-3 w-100">
+        <div class="col-12 col-md-12">
+            <button class="sbi-btn w-100" (click)="onAadharEsign()">
+                Proceed to Aadhaar E-Sign
+            </button>
+        </div>
+      
+    </div>
+
+</div>
+<div class="modal-backdrop show" *ngIf="isModalVisible"></div>
+<app-modal class="tncLinksContent" [header]="modalHeader" [mainContent]="modalContent" *ngIf="isModalVisible"
+    (onCloseModal)="onCloseModal($event)">
+</app-modal>
+
+<app-double-action-popup (nextAction1)="cancelAction()"></app-double-action-popup>

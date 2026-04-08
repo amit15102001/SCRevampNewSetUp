@@ -1,0 +1,127 @@
+  .main-card {
+      margin: 0;
+      background: linear-gradient(to bottom right, #f4f3fb, #e3e0ff);
+      border-radius: 16px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      background-color: #fff;
+      border: 1px solid #e0e0e0;
+  }
+
+  .success-header {
+      /* background-color: #fcae97; */
+      background: linear-gradient(to bottom right, #f4f3fb, #d7cce5);
+
+      padding: 20px;
+      text-align: center;
+  }
+
+  .success-header img {
+      width: 30px;
+      margin-bottom: 10px;
+  }
+
+  .success-header h4 {
+      margin: 0;
+      color: #3f2a94;
+  }
+
+  .transaction-details {
+      margin-top: 10px;
+      font-size: 14px;
+      margin: 10px 0 40 40px;
+  }
+
+  .transaction-details div {
+      text-align: left;
+      line-height: 25px;
+      
+  }
+
+  /* .download-button {
+      margin: 20px 0;
+  } */
+
+  /* .download-button button {
+      background-color: white;
+      border: 2px solid #3f2a94;
+      color: #3f2a94;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+  } */
+
+  .info-box {
+      /* background-color: #f26522; */
+      background: linear-gradient(to right, #e91d1d, #9b2b89, #3f2a94);
+
+      color: white;
+      padding: 20px;
+      font-size: 14px;
+      line-height: 1.5;
+  }
+
+  .info-box p {
+      color: #fdfdfd;
+      text-align: justify;
+  }
+
+  .info-box sup {
+      color: #fdfdfd;
+  }
+
+  .info-box span {
+      font-weight: bold;
+  }
+
+  @media (max-width: 480px) {
+
+      .info-box,
+      .success-header {
+          padding: 15px;
+      }
+
+      .download-button button {
+          width: 100%;
+      }
+  }
+  /* PAGE CENTER */
+.page-center {
+//   min-height: calc(100vh - 80px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* MAIN CARD */
+.main-card {
+  width: 100%;
+  min-width: 400px;   /* minimum width for desktop */
+  max-width: 560px;   /* maximum width */
+//   background: linear-gradient(to bottom right, #f4f3fb, #e3e0ff);
+//   border-radius: 16px;
+//   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+//   padding: 30px;
+  box-sizing: border-box;
+}
+@media (max-width: 576px) {
+
+  .main-card {
+    min-width: 100%;   /* allow shrinking */
+    max-width: 100%;
+    // padding: 20px;
+  }
+
+  .page-center {
+    align-items: flex-start;
+  }
+
+  .btn-default {
+    width: 100%;
+  }
+
+}
+
+

@@ -1,0 +1,12 @@
+<div class="content">
+    <div class="notification-item unread clickable" *ngFor="let item of toolsNcalList" (click)="onProductSupportLink(item)">
+        <div class="notification-icon">
+            <img [src]="item.icon" style="min-height: 2rem;" alt="Notification Icon">
+        </div>
+        <div class="notification-content" >
+            <p class="notification-message" >
+                {{ item.message }}
+            </p>
+        </div>
+    </div>
+</div>

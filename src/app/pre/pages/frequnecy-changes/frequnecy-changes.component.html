@@ -1,0 +1,92 @@
+<app-display-pop-up></app-display-pop-up>
+
+@if (!isShow && !showSuccess) {
+  <div class="mobile-container position-relative">
+    <div class="content">
+      <!-- <h4 class="mb-3 col-md-mb-2 container-head gradient-text text-center">
+        Payment Frequency
+      </h4> -->
+      <div class="mobile-input-wrapper mb-3 w-100">
+        <app-policy-input-with-dob></app-policy-input-with-dob>
+      </div>
+      <div class=" mb-2 col-md-12 blue-btn">
+        <button class="sbi-btn w-100" (click)="onClickGenerateOTP()">Generate OTP</button>
+      </div>
+      <div class="d-flex w-100 justify-content-center align-items-center mt-3  py-2 logo ">
+        <img src="assets/images/logo.svg" />
+      </div>
+    </div>
+    <!-- Bottom Sheet Modal -->
+    <div class="modal fade" #otpModal tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-fullscreen-sm-down modal-dialog-bottom">
+        <div class="modal-content">
+          <div class="modal-body position-relative p-4">
+            <!-- Close Button -->
+            <button type="button" class="btn-close position-absolute top-0 end-0 m-3" data-bs-dismiss="modal"
+            aria-label="Close"></button>
+            <!-- Content -->
+            <div class=" d-flex flex-column">
+              <h4 class="mb-3">
+                <span class="gradient-text ">Verify</span> with OTP
+              </h4>
+              <div class="text-center mb-4 flex-shrink-0">
+                <p class="text-muted text-start">
+                  We’ve sent an <span class="otp-text">OTP on your registered mobile
+                  number:
+                ********88,</span> Please enter it here to continue.
+              </p>
+            </div>
+            <div class="py-2 flex-grow-1 overflow-auto">
+              <h5>Enter OTP</h5>
+              <!-- OTP Input Boxes -->
+              <form class="d-flex flex-column h-100">
+                <div class="d-flex justify-content-center gap-2 mb-3">
+                  @for (item of otpArray; track item; let i = $index) {
+                    <input #otpInput type="text" maxlength="1"
+                      class="form-control otp-input text-center"
+                      (input)="moveToNext($event, i)" />
+                  }
+                </div>
+                <!-- <div class="d-flex justify-content-center gap-2 mb-3">
+                <input #otpInput type="text" maxlength="1"
+                  class="form-control otp-input text-center" required>
+                  <input #otpInput type="text" maxlength="1"
+                    class="form-control otp-input text-center" required>
+                    <input #otpInput type="text" maxlength="1"
+                      class="form-control otp-input text-center" required>
+                      <input #otpInput type="text" maxlength="1"
+                        class="form-control otp-input text-center" required>
+                        <input #otpInput type="text" maxlength="1"
+                          class="form-control otp-input text-center" required>
+                        </div> -->
+                        <div class="text-danger mt-2">{{ otpErrorMsg }}</div>
+                        <!-- Timer and Resend -->
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                          <span class="text-danger fw-semibold me-3" id="otp-timer">00:10</span>
+                          <a class="text-primary text-decoration-none">Resend OTP</a>
+                        </div>
+                        <!-- Continue Button fixed at bottom -->
+                        <div class="">
+                          <button type="button" class="sbi-btn btn-lg w-100"
+                          (click)="validateOTPAndProceed()">Continue</button>
+                        </div>
+                      </form>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+      @if (isShow && !showSuccess) {
+        <div>
+          <app-frequnecy-changes-s [policyData]="personalDatails"
+          (showSuccessPage)="onShowSuccess($event)"></app-frequnecy-changes-s>
+        </div>
+      }
+      @if (!isShow && showSuccess) {
+        <div>
+          <app-frequnecy-changes-success></app-frequnecy-changes-success>
+        </div>
+      }

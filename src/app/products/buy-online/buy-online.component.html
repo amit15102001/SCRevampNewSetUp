@@ -1,0 +1,67 @@
+<div class="container-fluid">
+  <div class="row">
+    <div class="container">
+      <div class="MainPageWrapper">
+        <div class="animate__animated animate__zoomIn">
+          <div class="Buyonlineproducts-wrapper">
+            <div class="row" id="productDataListId">
+              <ng-container
+                *ngFor="let category of products; let i = index"
+                class="col-12 col-md-6"
+              >
+                <ng-container *ngFor="let product of category.products">
+                  <ng-container
+                    *ngIf="category.productCategory == 'Online Plans'"
+                  >
+                    <div class="col-12 col-md-6">
+                      <!-- <div> -->
+                      <div class="productbox">
+                        <div class="headding">
+                          <div class="logo">
+                            <!-- <img
+                              src="{{ product.productImg }}"
+                              onerror="this.onerror=null;this.src='assets/Images/svgicons/logo-eshield.png';"
+                              alt=""
+                            /> -->
+                          </div>
+                          <h3>
+                            {{ product.productName }}
+                          </h3>
+                        </div>
+                        <p class="t2">
+                          {{ product.uinNumber }}
+                        </p>
+                        <p class="t1">
+                          {{ product.description }}
+                        </p>
+                        <ul>
+                          <li hidden>
+                            <a href="{{ product.productDetailPath }}"
+                              >Know More</a
+                            >
+                          </li>
+                          <li hidden>|</li>
+                          <li>
+                            <a href="{{ product.brochureDownloadLink }}"
+                              >Download Brochure</a
+                            >
+                          </li>
+                        </ul>
+
+                        <a
+                          class="btn-default green arrow"
+                          href="{{ product.buyNowLink }}"
+                          >BUY NOW</a
+                        >
+                      </div>
+                    </div>
+                  </ng-container>
+                </ng-container>
+              </ng-container>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,826 @@
+<form class="PremiumCalculatorWrapper mt-3" onsubmit="return false" [formGroup]="smartFortuneBuilderForm">
+  <div class="animate_animated animate_zoomIn" id="divStaffDiscount">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Staff Discount</div>
+      <div class="form-group radiogrup w-75">
+        <label class="radiolabel ex">
+          <input type="radio" id="yes1" value="true" formControlName="staffDiscount" />
+          <span class="checkmark shadow"></span>Yes</label>
+        <label class="radiolabel ex float-end">
+          <input type="radio" id="no1" value="false" formControlName="staffDiscount" checked />
+
+          <span class="checkmark shadow"></span>No</label>
+      </div>
+    </div>
+  </div>
+  <!-- State -->
+  <!-- <div class="animate_animated animate_zoomIn" id="divPremFreqMode"
+>
+    <div class="Box White-shadowBox1 mb-3">
+      <div style="width: 100%; display: inline-block">
+        <div class="he">Select State</div>
+        <div class="form-group">
+          <select class="form-control select defult" id="stateId" formControlName="state"
+            required>
+            <option *ngFor="let item of stateList" value="{{ item }}">
+              {{ item }}
+            </option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div> -->
+
+  <div class="animate_animated animate_zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Gender</div>
+      <div class="form-group radiogrup">
+        <label class="radiolabel">
+          <input type="radio" id="male" value="Male" checked formControlName="gender" />
+          <span class="checkmark shadow"></span>Male</label>
+
+        <label class="radiolabel">
+          <input type="radio" id="female" value="Female" formControlName="gender" />
+          <span class="checkmark shadow"></span>Female</label>
+
+        <label class="radiolabel">
+          <input type="radio" id="transgender" formControlName="gender" value="Third Gender" />
+          <span class="checkmark shadow"></span>Third Gender</label>
+      </div>
+
+      <div class="errColor" id="genderErrId"></div>
+    </div>
+  </div>
+
+  <div class="animate_animated animate_zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Date of Birth</div>
+      <div class="form-group">
+        <app-date-input [label]="''" [name]="'dob'" [isFormControl]="true" [formGroup]="smartFortuneBuilderForm"
+          [control]="smartFortuneBuilderForm.controls.dob" [datePlaceHolder]="'DD/MM/YYYY'"
+          [blurdatePlaceHolder]="'DD/MM/YYYY'" [maxDate]="moment()"></app-date-input>
+      </div>
+      <div class="errColor" *ngIf="
+          (smartFortuneBuilderForm.controls.dob?.hasError('required') ||
+            smartFortuneBuilderForm.controls.dob?.hasError('dobErr')) &&
+          smartFortuneBuilderForm.controls.dob?.touched
+        ">
+        Age should be between {{ minAgeAllowed }} and
+        {{ maxAgeAllowed }}
+      </div>
+    </div>
+  </div>
+
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Age</div>
+      <div class="form-group">
+        <input type="text" placeholder="" id="age" name="age" class="form-control input" formControlName="age" />
+      </div>
+    </div>
+  </div>
+
+
+  <div *ngIf="this.LAAge < 18">
+    <h4 style="padding-bottom: 10px">Personal Details of Proposer</h4>
+    <div class="animate_animated animate_zoomIn">
+      <div class="Box White-shadowBox1 mb-3">
+        <div class="he">Gender</div>
+        <div class="form-group radiogrup">
+          <label class="radiolabel">
+            <input type="radio" id="male_prop" value="Male" checked formControlName="proposerGender" />
+            <span class="checkmark shadow"></span>Male</label>
+          <label class="radiolabel">
+            <input type="radio" id="female_prop" value="Female" formControlName="proposerGender" />
+            <span class="checkmark shadow"></span>Female</label>
+          <label class="radiolabel">
+            <input type="radio" id="proposerThirdGender" value="Third Gender" formControlName="proposerGender" />
+            <span class="checkmark shadow"></span>Third Gender</label>
+        </div>
+        <div class="errColor" id="proposerGenderErrorId"></div>
+      </div>
+    </div>
+
+    <div class="animate_animated animate_zoomIn">
+      <div class="Box White-shadowBox1 mb-3">
+        <div class="he">Proposer Date of Birth</div>
+        <div class="form-group">
+          <input [type]="isMobile ? 'text' : 'date'" appDatepicker placeholder="dd-mm-yyyy"
+            max="{{ moment().format('YYYY-MM-DD') }}" id="dob" class="form-control input icondob"
+            [ngClass]="{ mobile: isMobile }" formControlName="proposerDOB" />
+        </div>
+        <div class="errColor" id="propAgeErrId" *ngIf="
+            smartFortuneBuilderForm.controls.proposerDOB?.hasError(
+              'proposerDOBErr'
+            )&& smartFortuneBuilderForm.controls.proposerDOB.touched
+          ">
+          Please enter age between 18 to 100
+        </div>
+      </div>
+    </div>
+    <!-- <div class="animate__animated animate__zoomIn">
+      <div class="Box White-shadowBox1 mb-3">
+        <div class="he">Proposal age</div>
+        <div class="form-group">
+          <input type="text" placeholder="" id="proposerAge" name="proposerAge" class="form-control input"
+            formControlName="proposerAge" />
+        </div>
+      </div>
+    </div> -->
+  </div>
+
+
+  <!-- proposal Date -->
+  <!-- <div class="animate__animated animate__zoomIn">
+      <div class="Box White-shadowBox1 mb-3">
+        <div class="he">Proposer Date </div>
+        <div class="form-group">
+          <input
+            [type]="isMobile ? 'text' : 'date'"
+            appDatepicker
+            placeholder="dd-mm-yyyy"
+            max="{{ moment().format('YYYY-MM-DD') }}"
+            class="form-control input icondob"
+            [ngClass]="{ mobile: isMobile }"
+            formControlName="proposalDate"
+          />
+        </div>
+
+              <div
+          class="errColor"
+          id="proposalDateErr"
+          *ngIf="
+            smartFortuneBuilderForm.controls.proposalDate?.hasError(
+              'proposalDateErr'
+            ) && smartFortuneBuilderForm.controls.proposalDate.touched
+          "
+        >
+          Please enter proposal Date.
+        </div>
+
+     
+      </div>
+    </div> -->
+  <!--  -->
+  <div class="animate_animated animate_zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div style="width: 100%; display: inline-block">
+        <div class="he">Plan Type*</div>
+        <div class="form-group">
+          <select class="form-control select defult" formControlName="planType">
+            <option *ngFor="let item of planTypeList">
+              {{ item }}
+            </option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="animate_animated animate_zoomIn" id="divPremFreqMode"
+    *ngIf="smartFortuneBuilderForm.value.planType != 'Single'">
+    <div class="Box White-shadowBox1 mb-3">
+      <div style="width: 100%; display: inline-block">
+        <div class="he">Premium Frequency Mode*</div>
+        <div class="form-group">
+          <select class="form-control select defult" id="ddlPremiumFrequencyMode" formControlName="premiumFrequency"
+            required>
+            <option *ngFor="let item of premFreqList" value="{{ item }}">
+              {{ item }}
+            </option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!--  -->
+  <div class="animate_animated animate_zoomIn" id="divPremPayingTerm"
+    *ngIf="smartFortuneBuilderForm.value.planType == 'Limited'">
+    <div class="Box White-shadowBox1 mb-3">
+      <div style="width: 100%; display: inline-block">
+        <div class="he">Premium Paying Term*</div>
+        <div class="form-group">
+          <select class="form-control select defult" id="ddlPremiumPayingTerm" formControlName="PPT" required>
+            <option *ngFor="let item of PPTList">
+              {{ item }}
+            </option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="animate_animated animate_zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div style="width: 100%; display: inline-block">
+        <div class="he">Policy Term*</div>
+        <div class="form-group">
+          <select class="form-control select defult" formControlName="policyTerm" required>
+            <option *ngFor="let item of policyTermList">
+              {{ item }}
+            </option>
+          </select>
+        </div>
+        <div class="errColor" *ngIf="
+            smartFortuneBuilderForm.errors?.['policyTermErr'] &&
+            smartFortuneBuilderForm.controls.policyTerm.touched
+          ">
+          Policy Term Should be in between
+          {{ minPolicyterm }} and
+          {{ maxPolicyterm }}
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="animate_animated animate_zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">
+        Premium Amount <br /><small>({{ minPremLimit }} to {{ maxPremLimit }})*</small>
+      </div>
+      <div class="Term sumas">
+        <input type="text" class="input SumAssuredAmount ComaSep NumberOnly" formControlName="premiumAmountText" #val
+          (change)="minmax(val.value)" style="width: 137px" />
+      </div>
+      <div class="Slider annPremiumSlider">
+        <input
+          class="Slider annPremiumSlider ui-slider ui-corner-all ui-slider-horizontal ui-widget ui-widget-content ui-slider-pips ui-slider-float"
+          formControlName="premiumAmount" style="width: 100%" type="range" min="0" step="100" max="{{ maxPremLimit }}"
+          #val1 (input)="showText(val1.value)" />
+        <app-slider-range [minSALimit]="0" [maxSALimit]="maxPremLimit"></app-slider-range>
+      </div>
+      <div class="errColor" id="sumAssuredErrId" *ngIf="
+          smartFortuneBuilderForm.controls.premiumAmountText?.hasError(
+            'multipleErr'
+          ) && smartFortuneBuilderForm.controls.premiumAmountText?.touched
+        ">
+        Premium Amount should be multiple of 100
+      </div>
+      <div class="errColor" id="sumAssuredErrId" *ngIf="
+          smartFortuneBuilderForm.controls.premiumAmountText?.hasError(
+            'invalidInput'
+          ) && smartFortuneBuilderForm.controls.premiumAmountText?.touched
+        ">
+        Please enter valid Premium Amount.
+      </div>
+      <div class="errColor" id="sumAssuredErrId" *ngIf="
+          smartFortuneBuilderForm.controls.premiumAmount?.hasError(
+            'premiumErr'
+          ) && smartFortuneBuilderForm.controls.premiumAmount?.touched
+        ">
+        Enter Premium Amount Rs. {{ minPremLimit }} and Rs.
+        {{ maxPremLimit }}
+      </div>
+    </div>
+  </div>
+
+  <div class="animate_animated animate_zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="col6 exmar">
+        <div class="form-group">
+          <div class="he">% to be invested for Equity Fund</div>
+          <input type="number" formControlName="equityFund" class="form-control input" />
+        </div>
+        <div class="errColor" *ngIf="
+            smartFortuneBuilderForm.controls.equityFund.hasError(
+              'decimelErr'
+            ) && smartFortuneBuilderForm.controls.equityFund?.touched
+          ">
+          Value must be a whole number!
+        </div>
+      </div>
+      <div class="col6">
+        <div class="form-group">
+          <div class="he">% to be invested for Equity Optimiser Fund</div>
+          <input type="number" formControlName="equityOptimiserFund" class="form-control input" />
+          <div class="errColor" *ngIf="
+              smartFortuneBuilderForm.controls.equityOptimiserFund.hasError(
+                'decimelErr'
+              ) && smartFortuneBuilderForm.controls.equityOptimiserFund?.touched
+            ">
+            Value must be a whole number!
+          </div>
+        </div>
+      </div>
+      <div class="col6 exmar">
+        <div class="form-group">
+          <div class="he">% to be invested for Growth Fund</div>
+          <input type="number" formControlName="growthFund" class="form-control input" />
+          <div class="errColor" *ngIf="
+              smartFortuneBuilderForm.controls.growthFund.hasError(
+                'decimelErr'
+              ) && smartFortuneBuilderForm.controls.growthFund?.touched
+            ">
+            Value must be a whole number!
+          </div>
+        </div>
+      </div>
+      <div class="col6">
+        <div class="form-group">
+          <div class="he">% to be invested for Balanced Fund</div>
+          <input type="number" formControlName="balancedFund" class="form-control input" />
+          <div class="errColor" *ngIf="
+              smartFortuneBuilderForm.controls.balancedFund.hasError(
+                'decimelErr'
+              ) && smartFortuneBuilderForm.controls.balancedFund?.touched
+            ">
+            Value must be a whole number!
+          </div>
+        </div>
+      </div>
+      <div class="col6 exmar">
+        <div class="form-group">
+          <div class="he">% to be invested for Bond Fund</div>
+          <input type="number" formControlName="bondFund" class="form-control input" />
+          <div class="errColor" *ngIf="
+              smartFortuneBuilderForm.controls.bondFund.hasError(
+                'decimelErr'
+              ) && smartFortuneBuilderForm.controls.bondFund?.touched
+            ">
+            Value must be a whole number!
+          </div>
+        </div>
+      </div>
+      <div class="col6">
+        <div class="form-group">
+          <div class="he">% to be invested for Money Market Fund</div>
+          <input type="number" formControlName="moneyMarketFund" class="form-control input" />
+          <div class="errColor" *ngIf="
+              smartFortuneBuilderForm.controls.moneyMarketFund.hasError(
+                'decimelErr'
+              ) && smartFortuneBuilderForm.controls.moneyMarketFund?.touched
+            ">
+            Value must be a whole number!
+          </div>
+        </div>
+      </div>
+      <div class="col6 exmar">
+        <div class="form-group">
+          <div class="he">% to be invested for Top 300 Fund</div>
+          <input type="number" formControlName="top300Fund" class="form-control input" />
+          <div class="errColor" *ngIf="
+              smartFortuneBuilderForm.controls.top300Fund.hasError(
+                'decimelErr'
+              ) && smartFortuneBuilderForm.controls.top300Fund?.touched
+            ">
+            Value must be a whole number!
+          </div>
+        </div>
+      </div>
+      <div class="col6">
+        <div class="form-group">
+          <div class="he">% to be invested for Bond Optimiser Fund</div>
+          <input type="number" formControlName="bondOptimiserFund" class="form-control input" />
+          <div class="errColor" *ngIf="
+              smartFortuneBuilderForm.controls.bondOptimiserFund.hasError(
+                'decimelErr'
+              ) && smartFortuneBuilderForm.controls.bondOptimiserFund?.touched
+            ">
+            Value must be a whole number!
+          </div>
+        </div>
+      </div>
+      <div class="col6 exmar">
+        <div class="form-group">
+          <div class="he">% to be invested for Corporate Bond Fund</div>
+          <input type="number" formControlName="corporateBondFund" class="form-control input" />
+          <div class="errColor" *ngIf="
+              smartFortuneBuilderForm.controls.corporateBondFund.hasError(
+                'decimelErr'
+              ) && smartFortuneBuilderForm.controls.corporateBondFund?.touched
+            ">
+            Value must be a whole number!
+          </div>
+        </div>
+      </div>
+      <div class="col6">
+        <div class="form-group">
+          <div class="he">% to be invested for Midcap Fund</div>
+          <input type="number" formControlName="midcapFund" class="form-control input" />
+          <div class="errColor" *ngIf="
+              smartFortuneBuilderForm.controls.midcapFund.hasError(
+                'decimelErr'
+              ) && smartFortuneBuilderForm.controls.midcapFund?.touched
+            ">
+            Value must be a whole number!
+          </div>
+        </div>
+      </div>
+      <div class="col6 exmar">
+        <div class="form-group">
+          <div class="he">% to be invested for Pure Fund</div>
+          <input type="number" formControlName="pureFund" class="form-control input" />
+          <div class="errColor" *ngIf="
+              smartFortuneBuilderForm.controls.pureFund.hasError(
+                'decimelErr'
+              ) && smartFortuneBuilderForm.controls.pureFund?.touched
+            ">
+            Value must be a whole number!
+          </div>
+        </div>
+      </div>
+
+      <div class="col6">
+        <div class="form-group">
+          <div class="he">% to be invested for Bluechip Fund</div>
+          <input type="number" formControlName="BluechipFund" class="form-control input" />
+          <div class="errColor" *ngIf="
+              smartFortuneBuilderForm.controls.BluechipFund.hasError(
+                'decimelErr'
+              ) && smartFortuneBuilderForm.controls.BluechipFund?.touched
+            ">
+            Value must be a whole number!
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="errColor" *ngIf="
+      smartFortuneBuilderForm.errors?.['totalAllocationError'] &&
+      (smartFortuneBuilderForm.get('equityFund')!.touched ||
+        smartFortuneBuilderForm.get('equityOptimiserFund')!.touched ||
+        smartFortuneBuilderForm.get('growthFund')!.touched ||
+        smartFortuneBuilderForm.get('balancedFund')!.touched ||
+        smartFortuneBuilderForm.get('bondFund')!.touched ||
+        smartFortuneBuilderForm.get('moneyMarketFund')!.touched ||
+        smartFortuneBuilderForm.get('top300Fund')!.touched ||
+        smartFortuneBuilderForm.get('bondOptimiserFund')!.touched ||
+        smartFortuneBuilderForm.get('corporateBondFund')!.touched ||
+        smartFortuneBuilderForm.get('midcapFund')!.touched ||
+        smartFortuneBuilderForm.get('BluechipFund')!.touched ||
+        smartFortuneBuilderForm.get('pureFund')!.touched)
+    ">
+    Total sum of % to be invested for all fund should be equal to 100%"
+  </div>
+
+  <div class="errColor" *ngIf="smartFortuneBuilderForm.errors?.['maturityErr']">
+    Maturity age should be between 18 and 70 Years.
+  </div>
+
+  <div class="animate_animated animate_zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <!-- <div class="he">View SFIN of Funds</div> -->
+      <div class="form-group radiogrup w-75" style="margin-bottom: 10px">
+        <label class="radiolabel">
+          <input type="checkbox" formControlName="viewSFINFunds" id="viewSFINFUnds" />
+          <span class="checkmark shadow"></span><span>View SFIN of Funds</span>
+        </label>
+      </div>
+      <div class="form-group" *ngIf="smartFortuneBuilderForm.value.viewSFINFunds">
+        <table class="table table-striped table-hover table-bordered">
+          <tr>
+            <td>
+              <p>Equity Fund</p>
+            </td>
+            <td>
+              <p>ULIF001100105EQUITYFND111</p>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <p>Equity Optimiser Fund</p>
+            </td>
+            <td>
+              <p>ULIF010210108EQTYOPTFND111</p>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <p>Growth Fund</p>
+            </td>
+            <td>
+              <p>ULIF003241105GROWTHFND111</p>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <p>Balanced Fund</p>
+            </td>
+            <td>
+              <p>ULIF004051205BALANCDFND111</p>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <p>Bond Fund</p>
+            </td>
+            <td>
+              <p>ULIF002100105BONDULPFND111</p>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <p>Money Market Fund</p>
+            </td>
+            <td>
+              <p>ULIF005010206MONYMKTFND111</p>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <p>Top 300 Fund</p>
+            </td>
+            <td>
+              <p>ULIF016070110TOP300FND111</p>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <p>Bond Optimiser Fund</p>
+            </td>
+            <td>
+              <p>ULIF032290618BONDOPTFND111</p>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <p>Corporate Bond Fund</p>
+            </td>
+            <td>
+              <p>ULIF033290618CORBONDFND111</p>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <p>Midcap Fund</p>
+            </td>
+            <td>
+              <p>ULIF031290915MIDCAPFUND111</p>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <p>Pure Fund</p>
+            </td>
+            <td>
+              <p>ULIF030290915PUREULPFND111</p>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <p>Bluechip Fund</p>
+            </td>
+            <td>
+              <p>ULIF034250824BLUECHPFND111</p>
+            </td>
+          </tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!showProposer">
+    <div class="animate__animated animate__zoomIn">
+      <h4 style="padding-bottom: 10px">
+        SBI Life - Accident Benefit Rider-Linked (111A042V01)
+      </h4>
+      <div class="Box White-shadowBox1 mb-3">
+        <div class="form-group-checkbox">
+          <div class="checkboxWrap">
+            <input type="checkbox" class="checkbox" formControlName="isADB" id="isADB" />
+            <label for="isADB">
+              <div class="check"></div>
+              Option A : Accidental Death Benefit (ADB)
+            </label>
+          </div>
+        </div>
+        <br />
+
+        <div class="col-md-12" *ngIf="smartFortuneBuilderForm.value.isADB">
+          <div class="col6 exmar" style="width: 45%">
+            <p class="text-bold">ADB PPT</p>
+            <div class="form-group">
+              <select class="form-control select defult" formControlName="ADBPPT">
+                <option *ngFor="let item of riderPPTList">
+                  {{ item }}
+                </option>
+              </select>
+            </div>
+            <!-- <div
+                      class="errColor"
+                      *ngIf="smartFortuneBuilderForm.controls.isADB"
+                    >
+                      <div *ngIf="smartFortuneBuilderForm.errors?.['ADBPPTMaxErr']" class="errColor">
+                        `Premium Paying Term for Accidental Death Benefit Rider
+                        should be between 5 to
+                        {{ smartFortuneBuilderForm.value.PPT }}
+                      </div>
+
+                      <div *ngIf="smartFortuneBuilderForm.errors?.['ADBPPTPTErr']" class="errColor">
+                        For ADB ,PPT can be equal or less than PT
+                      </div>
+                    </div> -->
+          </div>
+
+          <div class="col6 exmar" style="width: 45%">
+            <p class="text-bold">ADB Policy Term*</p>
+            <div class="form-group">
+              <select type="number" class="form-control select defult" formControlName="ADBTerm">
+                <option *ngFor="let item of riderTermList">
+                  {{ item }}
+                </option>
+              </select>
+            </div>
+            <div class="errColor" *ngIf="
+                smartFortuneBuilderForm.controls.isADB &&
+                smartFortuneBuilderForm.errors?.['ADBTermErr']
+              ">
+              Max Policy Term for Accidental Death Benefit Rider is
+              {{ 75 - age }}
+            </div>
+          </div>
+
+          <div class="col">
+            <div class="form-group">
+              <p class="text-bold" style="width: max-content">ADB Sum Assured*</p>
+              <input type="number" formControlName="ADBSumAssured" class="form-control input" preCalResponse
+                title="Only numbers allowed" />
+              <div *ngIf="smartFortuneBuilderForm.controls.ADBSumAssured.dirty">
+                <div *ngIf="smartFortuneBuilderForm.errors?.['ADBSAMinMaxErr']" class="errColor">
+                  Enter Sum assured for Accidental Death Benefit Rider between
+                  {{ minRiderLimit }}
+                  and
+                  {{ maxADBRiderLimit }}
+                </div>
+
+                <div *ngIf="smartFortuneBuilderForm.errors?.['ADBSADivisbleErr']" class="errColor">
+                  Enter Sum assured for Accidental Death Benefit Rider in
+                  multiples of 1,000
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- *APPDB -->
+    <div class="animate__animated animate__zoomIn">
+      <div class="Box White-shadowBox1 mb-3">
+        <div class="form-group-checkbox">
+          <div class="checkboxWrap">
+            <input type="checkbox" class="checkbox" formControlName="isAPPDB" id="isAPPDB" />
+            <label for="isAPPDB">
+              <div class="check"></div>
+              Option B : Accidental Partial Permanent Disability Benefit (APPD)
+            </label>
+          </div>
+        </div>
+
+        <br />
+
+        <div class="col-md-12" *ngIf="smartFortuneBuilderForm.value.isAPPDB">
+          <div class="col6 exmar" style="width: 45%">
+            <p class="text-bold">APPD PPT*</p>
+            <div class="form-group">
+              <select class="form-control select defult" formControlName="APPDBPPT">
+                <option *ngFor="let item of riderPPTList">
+                  {{ item }}
+                </option>
+              </select>
+            </div>
+            <!-- <div
+                      *ngIf="smartFortuneBuilderForm.controls.isAPPDB"
+                    >
+                       <div *ngIf="smartFortuneBuilderForm.errors?.['APPDBPPTMaxErr']"  class="errColor">
+                        Max Premium Paying Term for Accidental Total & Permanent
+                        Disability Rider is 5 to
+                        {{ smartFortuneBuilderForm.value.PPT }}
+                      </div> 
+
+                      <div *ngIf="smartFortuneBuilderForm.errors?.['APPDBPPTPTErr']" class="errColor">
+                        For APPDB ,PPT can be equal or less than PT
+                      </div>
+                    </div> -->
+          </div>
+
+          <div class="col6 exmar" style="width: 45%">
+            <p class="text-bold">APPD Policy Term*</p>
+            <div class="form-group">
+              <select class="form-control select defult" formControlName="APPDBTerm">
+                <option *ngFor="let item of riderTermList">
+                  {{ item }}
+                </option>
+              </select>
+              <div class="errColor" *ngIf="
+                  smartFortuneBuilderForm.controls.isADB &&
+                  smartFortuneBuilderForm.errors?.['ADBTermErr']
+                ">
+                Max Policy Term for Accidental Death Benefit Rider is
+                {{ 75 - age }}
+              </div>
+            </div>
+          </div>
+
+          <div class="col">
+            <div class="form-group">
+              <p class="text-bold" style="width: max-content">APPD Sum Assured*</p>
+              <input type="number" formControlName="APPDBSumAssured" class="form-control input" preCalResponse
+                title="Only numbers allowed" />
+
+              <div *ngIf="smartFortuneBuilderForm.controls.APPDBSumAssured.dirty">
+                <div *ngIf="smartFortuneBuilderForm.errors?.['APPDBSAMinMaxErr']" class="errColor">
+                  Enter Sum assured for Accidental Total and Permenent
+                  Disability Benefit Rider between
+                  {{ minRiderLimit }}
+                  and
+                  {{ maxAPPDBRiderLimit }}
+                </div>
+
+                <div *ngIf="smartFortuneBuilderForm.errors?.['APPDBSADivisbleErr']" class="errColor">
+                  Enter Sum assured for Accidental Total and Permenent
+                  Disability Benefit Rider in multiples of 1,000
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ///new rider -->
+    <!-- 
+               <div class="div" *ngIf="smartFortuneBuilderForm.value.planType != 'Single'">
+
+     <div class="animate__animated animate__zoomIn">
+       <h4 style="padding-bottom: 10px">
+        SBI Life - Waiver of Premium Rider(UIN:111A042V01)
+      </h4>
+      <div class="Box White-shadowBox1 mb-3">
+        <div class="form-group-checkbox">
+          <div class="checkboxWrap">
+            <input type="checkbox" class="checkbox" formControlName="isWoPR" id="isWoPR" />
+            <label for="isWoPR">
+              <div class="check"></div>
+             SBI Life - Waiver of Premium(WoP) Rider
+            </label>
+          </div>
+        </div>
+
+        <br />
+
+        <div class="col-md-12" *ngIf="smartFortuneBuilderForm.value.isWoPR">
+          <div class="col6" style="width: 40%">
+            <div class="form-group">
+              <p class="text-bold">WOPR PPT*</p>
+              <select class="form-control select defult" formControlName="WOPRPPT" style="width: 100%">
+                <option *ngFor="let item of riderPPTList">
+                  {{ item }}
+                </option>
+              </select>
+            </div>
+         
+          </div>
+
+          <div class="col6 exmar" style="width: 40%">
+            <p class="text-bold">WOPR Policy Term*</p>
+            <div class="form-group">
+              <select class="form-control select defult" formControlName="WOPRTerm" style="width: 100%">
+                <option *ngFor="let item of riderTermList">
+                  {{ item }}
+                </option>
+              </select>
+              <div class="errColor" *ngIf="
+                  smartFortuneBuilderForm.controls.isADB &&
+                  smartFortuneBuilderForm.errors?.['ADBTermErr']
+                ">
+                Max Policy Term for Accidental Death Benefit Rider is
+                {{ 75 - age }}
+              </div>
+            </div>
+          </div>
+
+          <div class="col12" style="width: 100%">
+            <div class="form-group">
+              <p class="text-bold">WOPR Sum Assured*</p>
+              <input type="number" formControlName="WOPRSumAssured" class="form-control input" preCalResponse
+                title="Only numbers allowed" />
+
+              <div *ngIf="smartFortuneBuilderForm.controls.WOPRSumAssured.dirty">
+                <div *ngIf="smartFortuneBuilderForm.errors?.['WOPRSAMinMaxErr']" class="errColor">
+                  Enter Sum assured for Accidental Total and Permenent
+                  Disability Benefit Rider between
+                  {{ minRiderLimit }}
+                  and
+                  {{ maxWOPRRiderLimit }}
+                </div>
+
+                <div *ngIf="smartFortuneBuilderForm.errors?.['WOPRSADivisbleErr']" class="errColor">
+                  Enter Sum assured for Accidental Total and Permenent
+                  Disability Benefit Rider in multiples of 1,000
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div> -->
+    <!-- ///new rider -->
+  </div>
+
+  <div class="row" style="justify-content: center">
+    <a class="btn-default-w arrow" onclick="window.history.go(-1); return false;">Back</a>
+    <a class="btn-default arrow" value="Submit" (click)="validateForm()">Proceed</a>
+  </div>
+</form>

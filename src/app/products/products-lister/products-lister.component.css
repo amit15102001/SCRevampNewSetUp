@@ -1,0 +1,85 @@
+.PremiumCalculatorWrapper {
+  width: -webkit-fill-available;
+  margin: 0 auto;
+  max-width: 280px;
+}
+
+.he {
+  padding-bottom: 5px;
+}
+
+.PremiumCalculatorWrapper .he,
+.PremiumCalculatorWrapper .form-group .input {
+  margin: unset !important;
+  text-align: left;
+  width: 100%;
+  color: var(--darkBlue1);
+}
+
+.margin_bottom {
+  margin-bottom: 10px;
+}
+
+.modal-title {
+  font-size: 20px;
+  color: var(--darkBlue5);
+  margin-top: -20px;
+}
+
+.popupWrapper .form-group .input {
+  width: 100%;
+}
+
+.Buyonlineproducts-wrapper .productbox .headding .logo {
+  display: none;
+}
+
+.Buyonlineproducts-wrapper .productbox .headding h3 {
+  background: linear-gradient(
+    to right,
+    rgba(213, 14, 71, 1) 0%,
+    rgba(40, 0, 113, 1)
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding-left: 0;
+}
+
+.Buyonlineproducts-wrapper .productbox .t2 {
+  font-size: 13px;
+}
+
+.rotate180 {
+  transform: rotate(180deg) !important;
+}
+
+#blinking-text {
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.container, .container-fluid, .container-xxl, .container-xl, .container-lg, .container-md, .container-sm {
+    --bs-gutter-x: 1.5rem;
+    --bs-gutter-y: 0;
+    width: 100%;
+    padding-right: calc(var(--bs-gutter-x) * 0.5);
+    padding-left: calc(var(--bs-gutter-x) * 0.5);
+    margin-right: auto;
+    margin-left: auto;
+}
+
+.container-fluid {
+    position: relative;
+    z-index: 1;
+}

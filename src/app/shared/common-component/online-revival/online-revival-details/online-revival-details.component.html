@@ -1,0 +1,217 @@
+<app-display-pop-up></app-display-pop-up>
+<br>
+<div class="container d-flex align-items-baseline gap-2 px-2 py-1 mb-3 justify-content-center"
+  style="background-color: #E6F7FD; font-size: 12px;">
+  <img src="assets/images/exclaim.svg" class="w-10" />
+  <p class="font-blue mb-0 text-uppercase">
+    Revive your policy by paying the outstanding premium & continue to avail your policy benefits
+  </p>
+</div>
+<div class="date-box" *ngIf="policyDataSelected">
+  <div class="container">
+    <div class=" border-0">
+      <div class="d-flex justify-content-between align-items-start policy-header">
+        <div class="d-flex flex-column align-items-start gap-2">
+          <div
+            class="badge bg-warning text-dark d-flex align-items-center gap-2 px-3 py-2 rounded-pill">
+            <i class="bi bi-award-fill"></i> {{ policyDataSelected?.policyType | policyCategory: policyDataSelected?.policySubType}}
+          </div>
+          <h5 class="mb-0" style="color:#2A2076">{{policyDataSelected?.productName}}</h5>
+          <div class="d-flex align-items-center gap-3 mt-md-0">
+            <span class="text-muted small">POLICY NUMBER:
+              <strong>{{policyDataSelected?.policyNumber}}</strong></span>
+            </div>
+          </div>
+          <span class="badge pill-bg px-3 py-2 rounded-pill">{{policyDataSelected?.status}}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  @if (revivalQuatationDetails.first_name!='') {
+    <div class="content">
+      <div class="my-3">
+        <div class="card custom-card">
+          <!-- ====================== TOP DETAILS ====================== -->
+          <div class="row g-3 mb-2">
+            <div class="col-6">
+              <p class="label">DATE OF COMMENCEMENT</p>
+              <p class="value">{{ revivalQuatationDetails.commencement_date }}</p>
+            </div>
+            <div class="col-6 text-end">
+              <p class="label">SUM ASSURED</p>
+              <p class="value">{{ revivalQuatationDetails.sumnp | currency:'INR':'₹':'1.2-2':'en-IN' }}</p>
+            </div>
+            <div class="col-6">
+              <p class="label">PLAN</p>
+              <p class="value">{{ revivalQuatationDetails.product_s }}</p>
+            </div>
+            <div class="col-6 text-end">
+              <p class="label">POLICY TERM</p>
+              <p class="value">{{ revivalQuatationDetails.term_n }}</p>
+            </div>
+            <div class="col-6">
+              <p class="label">DATE OF BIRTH</p>
+              <p class="value">{{ revivalQuatationDetails.dob }}</p>
+            </div>
+            <div class="col-6 text-end">
+              <p class="label">AGE AS ON DATE</p>
+              <p class="value">{{ revivalQuatationDetails.age }}</p>
+            </div>
+            <div class="col-6">
+              <p class="label">PREMIUM NOT PAID SINCE</p>
+              <p class="value">{{ revivalQuatationDetails.fup_dt }}</p>
+            </div>
+            <div class="col-6 text-end">
+              <p class="label">QUOTATION DATE</p>
+              <p class="value">{{ moment().format("DD/MM/YYYY") }}</p>
+            </div>
+            <div class="col-6">
+              <p class="label">Frequency</p>
+              <p class="value">{{ revivalQuatationDetails.mode }}</p>
+            </div>
+            <div class="col-6 text-end">
+              <p class="label">PHYSICAL EXTRA</p>
+              <p class="value"> {{
+                revivalQuatationDetails.physical_extra
+                | currency: "INR" : "₹ " : "1.0-2" : "en-IN"
+              }}</p>
+            </div>
+            <div class="col-6">
+              <p class="label">INSTALMENT PREMIUM</p>
+              <p class="value">{{ revivalQuatationDetails.inst_premium | currency:'INR':'₹':'1.2-2':'en-IN' }}</p>
+            </div>
+            
+            <div class="col-6 text-end">
+              <p class="label">CI/CRITICAL ILLNESS</p>
+              <p class="value">{{ revivalQuatationDetails.ci_extra || 'None' }}</p>
+            </div>
+
+            <div class="col-6">
+              <p class="label">EMR Extra</p>
+              <p class="value">{{ revivalQuatationDetails.emr_extra | currency:'INR':'₹':'1.2-2':'en-IN' }}</p>
+            </div>
+          </div>
+          <hr />
+          <!-- ====================== QUOTATION SCHEDULE ====================== -->
+          <h6 class="section-title mb-2 font-blue">Quotation Schedule</h6>
+          @if (quotationSchedule.length > 0) {
+            <div class="table-responsive">
+              <table class="table table-sm quotation-table text-center align-middle">
+                <thead class="table-light text-center">
+                  <tr>
+                    <th class="border">If Paid By Date</th>
+                    <th class="border">Latest <br> Due</th>
+                    <th class="border">No. of Premiums</th>
+                    <th class="border">Total Amount</th>
+                    <th class="border">Rate of Interest</th>
+                    <th class="border">Late Fee(B)</th>
+                    <th class="border">Interest Waived</th>
+                    <th class="border">Net Amount</th>
+                  </tr>
+                </thead>
+<tbody>
+
+                <tbody>
+  @for (q of quotationSchedule; track q) {
+    <tr>
+      <td>{{ q.paid_by }}</td>
+      <td>{{ q.latest_due }}</td>
+      <td>{{ q.no_premiums }}</td>
+
+      <!-- Always 2 decimals -->
+      <td>₹{{ q.total_amount | number:'1.2-2' }}</td>
+
+      <td>{{ q.rate_of_interest | number:'1.2-2' }}%</td>
+
+      <!-- Change from 1.0-1 to 1.2-2 -->
+      <td>{{ q.late_fee | currency:'INR':'₹':'1.2-2':'en-IN' }}</td>
+
+      <!-- Change from 1.0-1 to 1.2-2 -->
+      <td>{{ q.interest_waived | currency:'INR':'₹':'1.2-2':'en-IN' }}</td>
+
+      <!-- Already correct but keeping consistent -->
+      <td>{{ q.net_amount | currency:'INR':'₹':'1.2-2':'en-IN' }}</td>
+    </tr>
+  }
+</tbody>
+
+              </table>
+            </div>
+          } @else {
+            <p class="text-center text-muted">No Quotation Schedule Available</p>
+          }
+          <hr />
+          <!-- ====================== BREAKUP SECTION ====================== -->
+          <h6 class="section-title mb-2 font-blue">Quote Breakup Of Pending Dues On Policy
+          </h6>
+          @if (revivalDues.length > 0) {
+            <!-- <div class="row g-3 mt-2 mb-3 breakup-grid">
+              <div class="col-3 col-md-3">
+                <p class="breakup-label">Breakup Charges*</p>
+                <p class="breakup-value"> {{ revivalDues[0].bank_charges }}</p>
+              </div>
+              <div class="col-3 col-md-3">
+                <p class="breakup-label">Back Dated Interest</p>
+                <p class="breakup-value">{{ revivalDues[0].backdated_interest}}</p>
+              </div>
+              <div class="col-3 col-md-3">
+                <p class="breakup-label">Earlier Shortfall</p>
+                <p class="breakup-value"> {{ revivalDues[0].earlier_shortfall}}</p>
+              </div>
+              <div class="col-3 col-md-3">
+                <p class="breakup-label">Duplicate Policy</p>
+                <p class="breakup-value"> {{ revivalDues[0].duplicate_policy}}</p>
+              </div>
+            </div> -->
+          <div class="table-responsive mt-2 mb-3">
+          <table class="table table-sm quotation-table text-center align-middle">
+            <thead class="table-light text-center">
+              <tr>
+                <th>Breakup Charges*</th>
+                <th>Back Dated Interest</th>
+                <th>Earlier Shortfall</th>
+                <th>Duplicate Policy</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>{{ revivalDues[0].bank_charges }}</td>
+                <td>{{ revivalDues[0].backdated_interest }}</td>
+                <td>{{ revivalDues[0].earlier_shortfall }}</td>
+                <td>{{ revivalDues[0].duplicate_policy }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+          } @else {
+            <p class="text-center text-muted">No Dues Found</p>
+          }
+          <!-- INFO BOX -->
+         
+
+
+
+<div
+  class="w-100 px-3 py-2 mt-3 text-center"
+  style="background-color: #E6F7FD; font-size: 12px; border-radius: 8px;"
+>
+  <p  class="font-blue mb-0 text-uppercase  gap-2">
+    <img style="margin-bottom: 4px;" src="assets/images/exclaim.svg"  />
+    You may be requested to share supporting documents, basis your response
+    and medical evaluation.
+  </p>
+</div>
+
+
+
+
+          <!-- CTA BUTTON -->
+          <button class="btn w-100 revival-btn mt-3"
+            (click)="onApplyForRevival()">
+            Apply for Revival
+          </button>
+        </div>
+      </div>
+    </div>
+  }

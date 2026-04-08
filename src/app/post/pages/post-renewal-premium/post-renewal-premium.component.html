@@ -1,0 +1,5 @@
+<app-display-pop-up></app-display-pop-up>
+<app-policy-tab-headers (policyNumber)="onPolicySelect($event)" [particularpolicy]="policynum"></app-policy-tab-headers>
+<div>
+    <app-renewal-premium [inputData]="policyData" [loginType]="loginType"></app-renewal-premium>
+</div>

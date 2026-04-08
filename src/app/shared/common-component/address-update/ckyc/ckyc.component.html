@@ -1,0 +1,102 @@
+<!-- <div class="tab-pane fade px-0 pt-2" id="pills-CKYC" role="tabpanel" aria-labelledby="pills-C-KYC">
+    <div class="mobile-input-wrapper mb-4">
+        <div class="mobile-input-container">
+            <div class="input-block">
+                <input type="number" id="ckyc" class="mobile-input" placeholder="14 digit CKYC Number" required>
+                <label for="ckyc" class="form-label">CKYCNumber</label>
+            </div>
+        </div>
+        <span class="helper-text">Your SBI Life KYC Number</span>
+    </div>
+
+    <div class="mobile-input-wrapper mb-4">
+        <div class="disclaimer">
+            <h5 style="color: #464646; font-weight: 500;" class="mb-3">I, Kartik Ramesh Kumar
+            </h5>
+            <div class="d-flex justify-content-between">
+                <input class="form-check-input" type="checkbox" id="robotCheck">
+                <div class="ms-2" style="font-size: 14px;">
+                    <p>hereby provide my consent for utilizing KYC details retrieved through
+                        C-KYC
+                        for
+                        verification purpose by SBI Life.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div> -->
+<app-display-pop-up></app-display-pop-up>
+<div class="mobile-input-wrapper mb-4">
+    <div class="mobile-input-container">
+        <div class="input-block">
+            <select id="idType" class="mobile-input form-select" [(ngModel)]="selectIDType"
+                (change)="onDocumentChange($event)">
+                <option *ngFor="let o of ArrayIDType" [value]="o.value">
+                    {{ o.name }}
+                </option>
+            </select>
+            <label for="idType" class="form-label">Select Document Type</label>
+        </div>
+    </div>
+</div>
+<div class="mobile-input-wrapper mb-4" *ngIf="selectIDType != ArrayIDType[0].name">
+    <div class="mobile-input-container">
+        <div class="input-block">
+            <input class="mobile-input" autocomplete="off" type="text" name="edtIDNumber" id="edtIDNumber"
+                (keyup)="edtIDNumber = checkIdNumber($event)" placeholder="ID Number" [(ngModel)]="edtIDNumber"
+                [disabled]="!isShowData" />
+            <label for="ckyc" class="form-label">ID Number</label>
+        </div>
+    </div>
+    <!-- <div class="errColor">{{ errMsg }}</div> -->
+    <small class="text-danger" style="font-size: 12px;">{{ errMsg }}</small>
+    <!-- <span class="helper-text">Your SBI Life KYC Number</span> -->
+</div>
+
+<p class="aa1" *ngIf="selectIDType == 'E'">
+    Note: UID : Please enter last 4 digits of Policy Holder Aadhar Number
+  </p>
+
+  <!-- <h2>I, {{ holderName }}</h2> -->
+  <!-- <input
+    type="checkbox"
+    checked="checked"
+    value="Salary"
+    [(ngModel)]="cb_delaration"
+  /> -->
+  <!-- <span class="checkmark"></span> -->
+  <!-- <p class="disclaimer">
+    hereby provide my consent for utilizing KYC details retrieved through C-KYC
+    for verification purpose by SBI Life.
+  </p> -->
+
+  <!-- <div class="row text-center mt-4" *ngIf="isShowData">
+    <a class="btn-default m-auto arrow" (click)="ckycSubmit()">Submit</a>
+  </div> -->
+
+<div class="mobile-input-wrapper mb-4">
+    <div class="disclaimer">
+        <h5 style="color: #464646; font-weight: 500;" class="mb-3">I, {{ holderName }}
+        </h5>
+        <div class="d-flex justify-content-between">
+            <input class="form-check-input" id="robotCheck" type="checkbox" checked="checked" value="Salary"
+            type="checkbox"
+            checked="checked"
+            value="Salary"
+            [(ngModel)]="cb_delaration" />
+            <div class="ms-2" style="font-size: 14px;">
+                <p>hereby provide my consent for utilizing KYC details retrieved through
+                    C-KYC
+                    for
+                    verification purpose by SBI Life.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- <div class="row text-center mt-4" *ngIf="isShowData">
+    <a class="btn-default m-auto arrow" (click)="ckycSubmit()">Submit</a>
+  </div> -->
+  <div class="d-grid gap-2 mb-2 mt-4 blue-btn" *ngIf="isShowData">
+    <button (click)="ckycSubmit()" class="btn sbi-btn">Submit</button>
+</div>

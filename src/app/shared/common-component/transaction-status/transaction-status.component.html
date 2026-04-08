@@ -1,0 +1,115 @@
+<app-display-pop-up></app-display-pop-up>
+<div class="page-center">
+  <div class="MyProfileSection partial-withdrawal-quote">
+    <div class="animate__animated animate__zoomIn animate__delay-2s mt-4">
+      <div class="main-card" *ngIf="paymentStatusSucess">
+        <div class="success-header">
+          <img
+            src="assets/Images/bncc_Icons/sucess.jpg"
+            alt="Success Icon"
+            style="mix-blend-mode: multiply; width: 40px"
+          />
+          <h4>Payment Successful!</h4>
+          <div
+            class="transaction-details"
+            style="margin-left: 50px; width: 80%"
+          >
+            <div>
+              <b>Transaction ID:</b><b>{{ TXN_ID }}</b>
+            </div>
+            <div>
+              <b>Policy Number:</b><b>{{ parsed.policyNumber }}</b>
+            </div>
+            <div>
+              <b>Amount:</b>
+              <b>Rs.{{ parsed.loanAmount ?? parsed.premiumAmountPayale }}</b>
+            </div>
+          </div>
+          <div *ngIf="paymentStatusSucess && requireMentType === 'loan'">
+            <button class="btn-default" (click)="onClickViewReceipt()">
+              DOWNLOAD RECEIPT
+            </button>
+          </div>
+        </div>
+        <div
+          class="info-box"
+          *ngIf="paymentStatusSucess && requireMentType === 'loan'"
+        >
+          <p>
+            The payment shall be adjusted to your outstanding loan in the policy
+            in 24 Hrs.
+          </p>
+          <p>
+            We shall 1<sup>st</sup> adjust towards the capitalised interest and
+            then towards principal outstanding.
+          </p>
+          <p>You may recheck after 24 Hrs the new outstanding, if any.</p>
+          <p>Please do not retry payment, if successfully done.</p>
+          <p>
+            For any further clarification, you may call us at 1800 267 9090
+            (24X7) or write to us on
+            <a href="mailto:info&#64;sbilife.co.in">info&#64;sbilife.co.in</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="MyProfileSection partial-withdrawal-quote">
+    <div class="animate__animated animate__zoomIn animate__delay-2s mt-4">
+      <div class="main-card" *ngIf="paymentStatusfailed">
+        <div class="success-header">
+          <img
+            src="assets/Images/bncc_Icons/sucess.jpg"
+            alt="Success Icon"
+            style="mix-blend-mode: multiply; width: 40px"
+          />
+          <h4 style="color: red">Payment Failed!</h4>
+          <div
+            class="transaction-details"
+            style="margin-left: 50px; width: 80%"
+          >
+            <!-- <div><b>Transaction ID:</b><b>xcdrfurmd2344465467867</b></div> -->
+            <div>
+              <b>Policy Number:</b><b>{{ parsed.policyNumber }}</b>
+            </div>
+            <div>
+              <b>Amount:</b>
+              <b>Rs.{{ parsed.loanAmount ?? parsed.premiumAmountPayale }}</b>
+            </div>
+          </div>
+          <div *ngIf="paymentStatusfailed && requireMentType === 'loan'">
+            <button class="btn-default" (click)="RetryPayment()">
+              Retry Payment
+            </button>
+          </div>
+        </div>
+        <div
+          class="info-box"
+          *ngIf="paymentStatusfailed && requireMentType === 'loan'"
+        >
+          <p>Your Payment attempt has failed.</p>
+          <p>
+            In case the amount is deducted from your account, you may contact
+            your bank for the same.
+          </p>
+          <p>
+            For any further clarification, you may call us at 1800 267 9090
+            (24X7) or write to us on
+            <a href="mailto:info&#64;sbilife.co.in">info&#64;sbilife.co.in</a>
+          </p>
+        </div>
+        <div
+          class="info-box"
+          *ngIf="paymentStatusfailed && requireMentType === 'rider'"
+        ></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div
+  class="MyProfileSection partial-withdrawal-quotex"
+  *ngIf="paymentStatusSucess && requireMentType === 'rider' && isMandate"
+>
+  <app-mandate-configuration></app-mandate-configuration>
+</div>

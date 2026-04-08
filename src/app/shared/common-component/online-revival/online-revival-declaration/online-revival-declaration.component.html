@@ -1,0 +1,24 @@
+<!-- LIFE ASSURED 1 -->
+ <app-display-pop-up></app-display-pop-up>
+<app-dgh-form
+  [isLifeAssured]="true"
+  [policyNo]="policyNumber"
+  [selectedPolicy]="selectedPolicy"
+  [showHumsfurForm]="showHumsfurForm"
+  [mobileDOB]="mobileDOB"
+  (dghSubmit)="onDghSubmit($event, true)">
+</app-dgh-form>
+
+<!-- LIFE ASSURED 2 (ONLY FOR HUMSAFAR) -->
+@if (showHumsfurForm) {
+  <div class="mt-3">
+    <app-dgh-form
+      [isLifeAssured]="false"
+      [policyNo]="policyNumber"
+      [selectedPolicy]="selectedPolicy"
+      [showHumsfurForm]="showHumsfurForm"
+      [mobileDOB]="mobileDOB"
+      (dghSubmit)="onDghSubmit($event, false)">
+    </app-dgh-form>
+  </div>
+}

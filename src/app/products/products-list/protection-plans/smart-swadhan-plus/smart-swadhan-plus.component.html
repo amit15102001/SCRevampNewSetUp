@@ -1,0 +1,322 @@
+<form class="PremiumCalculatorWrapper mt-3" name="smartSwadhanPlus" id="smartSwadhanPlus" [formGroup]="smartSwadhanPlus"
+  (ngSubmit)="onSubmit()">
+
+  <div class="animate__animated animate__zoomIn" id="divStaffDiscount">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Staff Discount</div>
+      <div class="form-group radiogrup w-75">
+        <label class="radiolabel ex">
+          <input type="radio" id="yes1" name="staff_discount" value="true" formControlName="staff_discount" />
+          <span class="checkmark shadow"></span>
+          Yes</label>
+        <label class="radiolabel ex float-end">
+          <input type="radio" id="no1" name="staff_discount" value="false" formControlName="staff_discount" checked />
+          <span class="checkmark shadow"></span>No</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Gender</div>
+      <div class="form-group radiogrup">
+        <label class="radiolabel">
+          <input type="radio" id="male" name="gender" value="Male" checked formControlName="gender" />
+          <span class="checkmark shadow"></span>Male</label>
+        <label class="radiolabel">
+          <input type="radio" id="female" name="gender" value="Female" formControlName="gender" />
+          <span class="checkmark shadow"></span>Female</label>
+        <label class="radiolabel">
+          <input type="radio" id="transgender" name="gender" formControlName="gender" value="Third Gender" />
+          <span class="checkmark shadow"></span>Third Gender</label>
+      </div>
+      <div class="errColor" id="genderErrId"></div>
+    </div>
+  </div>
+
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Date of Birth</div>
+      <div class="form-group">
+        <app-date-input [label]="''" [name]="'dob'" [isFormControl]="true" [formGroup]="smartSwadhanPlus"
+          [control]="this.smartSwadhanPlus.controls.dob" [datePlaceHolder]="'DD/MM/YYYY'" [blurdatePlaceHolder]="'DD/MM/YYYY'"
+          [maxDate]="moment()"></app-date-input>
+      </div>
+
+      <div *ngIf="f.dob?.touched && f.dob?.invalid">
+        <div class="errColor" *ngIf="f.dob.errors?.['ageErr1'] || f.dob?.touched">
+          Age should be between 18 and 60.
+        </div>
+      </div>
+    </div>
+  </div>
+  <input type="text" name="age" value="0" class="form-control input" hidden disabled />
+
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div style="width: 100%; display: inline-block">
+        <div class="he">Plan *</div>
+        <div class="form-group">
+          <select class="form-control select defult" name="plan" formControlName="plan" required>
+            <option value="Single">Single</option>
+            <option value="Regular">Regular</option>
+            <option value="LPPT">LPPT</option>
+          </select>
+        </div>
+
+        <div class="errColor" id="policyTermErrId"></div>
+      </div>
+    </div>
+  </div>
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div style="width: 100%; display: inline-block">
+        <div class="he">Policy Term *</div>
+        <div class="form-group">
+          <select class="form-control select defult" name="policyTerm" formControlName="policyTerm" required>
+            <option *ngFor="let term of terms" value="{{ term }}">
+              {{ term }}
+            </option>
+          </select>
+        </div>
+
+        <div class="errColor" id="policyTermErrId"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="animate__animated animate__zoomIn" *ngIf="f.plan.value == 'LPPT'">
+    <div class="Box White-shadowBox1 mb-3">
+      <div style="width: 100%; display: inline-block">
+        <div class="he">Premium Paying Term *</div>
+        <div class="form-group">
+          <select class="form-control select defult" name="premiumPayingTerm" formControlName="premiumPayingTerm" required>
+            <option *ngFor="let paying of payings" value="{{ paying }}">
+              {{ paying }}
+            </option>
+          </select>
+        </div>
+        <!-- <div
+                  class="errColor"
+                  id="policyTermErrId"
+                  *ngIf="smartSwadhanPlus.errors?.['ppt1Error']"
+                >
+                  Please enter Premium Paying Term as 5 Or 10.
+                </div>
+                <div
+                  class="errColor"
+                  id="policyTermErrId"
+                  *ngIf="smartSwadhanPlus.errors?.['ppt2Error']"
+                >
+                  Please enter Premium Paying Term as 5.
+                </div> -->
+      </div>
+    </div>
+  </div>
+
+  <div class="animate__animated animate__zoomIn" *ngIf="f.plan.value != 'Single'">
+    <div class="Box White-shadowBox1 mb-3">
+      <div style="width: 100%; display: inline-block">
+        <div class="he">Premium Frequency *</div>
+        <div class="form-group">
+          <select class="form-control select defult" name="premiumFrequency" formControlName="premiumFrequency" required>
+            <option *ngFor="let frequency of frequencys" value="{{ frequency }}">
+              {{ frequency }}
+            </option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Sum Assured*</div>
+      <div class="Term sumas">
+        <input type="text" class="input SumAssuredAmount ComaSep NumberOnly" name="sumAssuredtext"
+          formControlName="sumAssuredtext" #val (blur)="minmax(val.value, 500000, 2490000)" style="width: 137px"
+          style="width: 137px" required />
+      </div>
+      <div class="Slider annPremiumSlider">
+        <input
+          class="Slider annPremiumSlider ui-slider ui-corner-all ui-slider-horizontal ui-widget ui-widget-content ui-slider-pips ui-slider-float"
+          name="sumAssured" formControlName="sumAssured" style="width: 100%" type="range" min="500000" step="10000"
+          max="2490000" #val1 (input)="showText(val1.value)" />
+        <app-slider-range [minSALimit]="500000" [maxSALimit]="2490000"></app-slider-range>
+      </div>
+      <div class="errColor" id="sumAssuredErrId" *ngIf="f.sumAssuredtext.errors?.['multipleErr']">
+        Sum Assured should be multiple of 10000
+      </div>
+      <!-- <div
+                class="errColor"
+                id="sumAssuredErrId"
+                *ngIf="f.sumAssuredtext.errors?.['invalidInput']"
+              >
+                Please enter valid Sum Assured.
+              </div> -->
+    </div>
+  </div>
+  <div class="errColor" id="sumAssuredErrId" *ngIf="smartSwadhanPlus.errors?.['matErr']">
+    Maximum maturity age is 75 years.
+  </div>
+  <div class="animate__animated animate__zoomIn">
+    <h4 style="padding-bottom: 10px">SBI Life-Accidental Benefit Rider(111B041V01)</h4>
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="form-group-checkbox">
+        <div class="checkboxWrap">
+          <input type="checkbox" class="checkbox" name="showADB" value="" id="adbRider" formControlName="showADB" />
+          <label for="adbRider">
+            <div class="check"></div>
+            Option A: Accidental Death Benefit (ADB)
+          </label>
+        </div>
+      </div>
+      <br />
+      <div class="col-md-12" id="AbdRidrDiv" *ngIf="smartSwadhanPlus.value.showADB">
+        <div class="col6 exmar" style="width: 40%">
+          <p class="text-bold">Term for ADB Rider</p>
+          <div class="form-group">
+            <!-- <input type="text" name="ADBTerm" class="form-control input" title="Only numbers allowed"
+                                                                        formControlName="ADBTerm" /> -->
+            <select class="form-control select defult" formControlName="ADBTerm" style="width: 100%">
+              <option value="">Select</option>
+              <option *ngFor="let item of adbRiderTermList" value="{{ item }}">
+                {{ item }}
+              </option>
+            </select>
+            <div class="errColor" *ngIf="
+                (smartSwadhanPlus.get('ADBTerm')?.hasError('required') ||
+                  smartSwadhanPlus.errors?.['adbRiderTermIds']) &&
+                smartSwadhanPlus.get('ADBTerm')?.dirty
+              ">
+              {{ adbRiderTermId }}
+              <!-- @if (smartSwadhanSupreme.errors?.['adbRiderTermIds'] ) {
+                                                                                {{adbRiderTermId}}
+                                                                                } -->
+            </div>
+          </div>
+        </div>
+        <div class="col6" style="width: 56%">
+          <div class="form-group">
+            <p class="text-bold" style="width: max-content">
+              ADB Rider Sum Assured (Rs.)
+            </p>
+            <input type="number" name="ADBSA" class="form-control input" title="Only numbers allowed" formControlName="ADBSA" />
+            <div class="errColor" id="adbSumAssuredErrorId"></div>
+
+            <div class="errColor" *ngIf="
+                (smartSwadhanPlus.get('ADBSA')?.hasError('required') &&
+                  smartSwadhanPlus.get('ADBSA')?.touched) ||
+                (smartSwadhanPlus.errors?.['adbSumAssuredErrorId'] &&
+                  smartSwadhanPlus.get('ADBSA')?.touched)
+              ">
+              {{ adbSumAssuredErrorId }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="form-group-checkbox">
+        <div class="checkboxWrap">
+          <input type="checkbox" class="checkbox" name="showAPPDB" value="" id="appdbRider" formControlName="showAPPDB" />
+          <label for="appdbRider">
+            <div class="check"></div>
+            Option B: Accidental Partial Permanent Disability Benefit (APPD)
+          </label>
+        </div>
+      </div>
+      <br />
+      <div class="col-md-12" id="APPDBRiderDiv" *ngIf="smartSwadhanPlus.value.showAPPDB">
+        <div class="col6 exmar" style="width: 40%">
+          <p class="text-bold">Term for APPD Rider</p>
+          <div class="form-group">
+            <!-- <input type="number" name="APPDBTerm" class="form-control input" title="Only numbers allowed"
+                        formControlName="APPDTerm" /> -->
+            <select class="form-control select defult" formControlName="APPDTerm" style="width: 100%">
+              <option value="">Select</option>
+              <option *ngFor="let item of appdbRiderTermList" value="{{ item }}">
+                {{ item }}
+              </option>
+            </select>
+            <div class="errColor" *ngIf="
+                smartSwadhanPlus.get('APPDTerm')?.hasError('required') ||
+                smartSwadhanPlus.errors?.['appdTermErrIds']
+              ">
+              {{ appdRiderTermId }}
+            </div>
+
+            <!-- <div class="errColor">
+                        @if (smartSwadhanSupreme.errors?.['appdTermErrIds']) {
+                        {{appdRiderTermId}}
+                        } -->
+            <!-- </div> -->
+          </div>
+        </div>
+        <div class="col6" style="width: 56%">
+          <div class="form-group">
+            <p class="text-bold" style="width: max-content">
+              APPD Rider Sum Assured (Rs.)
+            </p>
+            <input type="number" name="APPDBSA" class="form-control input" title="Only numbers allowed" formControlName="APPDBSA" />
+            <div class="errColor" *ngIf="
+                ((smartSwadhanPlus.get('APPDBSA')?.hasError('required') ||
+                  smartSwadhanPlus.errors?.['appdbSumAssuredErrorId']) &&
+                  smartSwadhanPlus.get('APPDBSA')?.touched) ||
+                (smartSwadhanPlus.errors?.['appdbSumAssuredErrorId'] &&
+                  smartSwadhanPlus.get('APPDBSA')?.touched)
+              ">
+              {{ appdbSumAssuredErrorId }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- <div class="animate__animated animate__zoomIn" *ngIf="f.plan.value != 'Single'">
+    <h4 style="padding-bottom: 10px">SBI Life – Waiver of Premium Rider(UIN : 111B041V01)</h4>
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="form-group-checkbox">
+        <div class="checkboxWrap">
+          <input type="checkbox" class="checkbox" name="showWaiver" value="" id="waiverRider"
+            formControlName="showWaiver" />
+          <label for="waiverRider">
+            <div class="check"></div>
+            SBI Life – Waiver of Premium(WoP) Rider
+          </label>
+        </div>
+      </div>
+      <br />
+      <div class="col-md-12" id="WaiverDiv" *ngIf="smartSwadhanPlus.value.showWaiver">
+        <div class="col6 exmar" style="width: 40%">
+          <p class="text-bold">Term for WoP</p>
+          <div class="form-group">
+         
+            <select class="form-control select defult" formControlName="WaiverTerm" style="width: 100%">
+              <option value="">Select</option>
+              <option *ngFor="let item of WaiverRiderTermList" value="{{ item }}">
+                {{ item }}
+              </option>
+            </select>
+            <div class="errColor" *ngIf="
+                        (smartSwadhanPlus.get('WaiverTerm')?.hasError('required') ||
+                          smartSwadhanPlus.errors?.['WaiverRiderTermId']) &&
+                        smartSwadhanPlus.get('WaiverTerm')?.dirty
+                      ">
+              {{ adbRiderTermId }}
+            
+            </div>
+          </div>
+        </div>
+     
+      </div>
+    </div>
+  </div> -->
+  <div class="row" style="justify-content: center">
+    <button class="btn-default-w arrow" onclick="window.history.go(-1); return false;">
+      Back</button><button type="submit" class="btn-default arrow">Proceed</button>
+  </div>
+</form>

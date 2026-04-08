@@ -1,0 +1,13 @@
+<app-display-pop-up></app-display-pop-up>
+
+<!-- <div class="page-container">
+    <div class="desktop-box"> -->
+<div>
+    <app-policy-tab-headers (policyNumber)="onPolicySelect($event)"
+        [particularpolicy]="policynum"></app-policy-tab-headers>
+
+    <share-policy-document [inputData]="policyData" [loginType]="loginType"></share-policy-document>
+
+</div>
+<!-- </div>
+</div> -->

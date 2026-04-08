@@ -1,0 +1,64 @@
+<form [formGroup]="parentForm">
+  @if (!showmpin) {
+  <div class="mobile-container position-relative newone">
+    <div class="tab-content mb-0 col-md-6" id="pills-tabContent" style="padding:0rem 1rem 0rem 1rem !important;">
+      <div class="mb-2 date-input-container col-md-6">
+        <small for="formFile" class="form-label-dob text-grey ">Date of Birth</small>
+        <app-date-input [label]="''" [maxDate]="today" [startDate]="startDate" [name]="'dob'" [isFormControl]="true"
+          [formGroup]="parentForm" [control]="parentForm.controls['dob']" [datePlaceHolder]="'DD/MM/YYYY'"
+          [blurdatePlaceHolder]="'DD/MM/YYYY'" [noBorder]="true">
+        </app-date-input>
+        <!-- <input class="form-control form-control-md input-style " type="date" id="formFile" formControlName="dob"> -->
+      </div>
+      @if (control?.touched && control?.invalid) {
+      <div class="text-danger small mt-1">
+        @if (control?.hasError('required')) {
+        <div>Date of birth is required.</div>
+        }
+        @if (control?.hasError('invalidFormat')) {
+        <div>Please enter a valid date (dd/mm/yyyy).</div>
+        }
+        <!-- <div *ngIf="control?.hasError('invalidRange')">
+            Year must be between 1940 and {{ today | date:'yyyy' }}.
+          </div> -->
+      </div>
+      }
+    </div>
+  </div>
+  }
+  <!-- <div class="mb-4 mobile-input-container col-md-6">
+<small for="formFile" class="form-label-dob text-grey ">Date of Birth</small>
+<app-date-input [label]="''" [maxDate]="today" [startDate]="startDate" [name]="'dob'" [isFormControl]="true"
+  [formGroup]="parentForm" [control]="parentForm.controls['dob']" [datePlaceHolder]="'DD/MM/YYYY'"
+  [blurdatePlaceHolder]="'DD/MM/YYYY'" [noBorder]="true">
+</app-date-input>
+</div> -->
+  @if (!showmpin) {
+  <div class=" mb-4 mt-2 captcha position-relative col-md-6" style="display: flex; justify-content: center;">
+    <sc-captcha (captchaGenerated)="onCaptchaGenerated($event)"></sc-captcha>
+  </div>
+  }
+
+  @if (!showmpin) {
+  <div class="mobile-input-wrapper mb-1" style="padding: 0rem 1rem 0rem 1rem !important;">
+    <div class="mobile-input-container tele-input">
+      <div class="input-block">
+        <input type="tel" inputmode="numeric" id="mobileNumber" class="mobile-input" formControlName="captcha"
+          (input)="onCaptchaInput($event)" placeholder=" " required scNoE>
+        <label for="mobileNumber" class="form-label">Enter Your Captcha</label>
+      </div>
+    </div>
+    @if (parentForm.controls['captcha'].invalid && parentForm.controls['captcha'].touched) {
+    <small class="text-danger" style="font-size: 12px;">
+      Please enter correct Captcha.
+    </small>
+    }
+  </div>
+  }
+
+  <!-- <div class=" mb-4 mt-2 mobile-input-container col-md-6">
+  <small for="captcha" class="text-grey captcha-label">Captcha</small>
+  <input class="form-control form-control-md input-style" type="number" formControlName="captcha"
+    placeholder="Enter CAPTCHA result" id="captcha" required>
+  </div> -->
+</form>

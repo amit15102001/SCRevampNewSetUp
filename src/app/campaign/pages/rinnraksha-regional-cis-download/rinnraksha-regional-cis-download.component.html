@@ -1,0 +1,49 @@
+<app-display-pop-up></app-display-pop-up>
+<div class="mobile-container position-relative p-0">
+    <div class="content" style="display: block;">
+        <!-- <h4 class="mb-3 col-md-mb-2 container-head gradient-text text-center w-100">
+                Rinn-Raksha Download Customer Information Sheet
+            </h4> -->
+        <app-form-num-input [formNumber]="formNumber" [dob]="DOB" [isDisabled]="isFormDisabled"></app-form-num-input>
+        <div class="mb-2 col-md-12 blue-btn">
+            <button (click)="onclickDownloadButton()" class="sbi-btn w-100" type="submit">Download</button>
+        </div>
+
+        <div *ngIf="consent">
+            <div class="Notebox mt-3">
+                <p>
+                    Please read the Customer Information Sheet that has been downloaded.
+                </p>
+            </div>
+
+            <br />
+
+            <input type="checkbox" [(ngModel)]="isChecked" (change)="onCheckboxChange()" />
+            <span>
+                I have read the Customer Information Sheet (CIS) and confirm having
+                noted the details.
+            </span>
+
+            <br /><br />
+
+            <input type="checkbox" [(ngModel)]="isLanguage" (change)="onCheckOfLanguage($event)" />
+            <span>I want the Customer Information Sheet in the below language</span>
+
+            <div class="form-group" *ngIf="showLanguageDrpdwn">
+                <select class="form-control select defult" (change)="onSelectoflanguage($event)">
+                    <option *ngFor="let item of listOfLanguages" [value]="item">
+                        {{ item }}
+                    </option>
+                </select>
+            </div>
+
+            <button class="btn-default arrow" [disabled]="buttonDisabled" (click)="submit()">
+                Submit
+            </button>
+        </div>
+
+        <div class="d-flex w-100 justify-content-center align-items-center mt-3 py-2 logo">
+            <img src="assets/images/logo.svg" />
+        </div>
+    </div>
+</div>

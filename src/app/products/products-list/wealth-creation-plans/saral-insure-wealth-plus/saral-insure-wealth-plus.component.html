@@ -1,0 +1,560 @@
+<app-display-pop-up></app-display-pop-up>
+<!-- <app-product-header [productObj]="productDetails"></app-product-header> -->
+<!-- <div class="row">
+    <div class="container">
+        <div class="MainPageWrapper"> -->
+<div class="animate__animated animate__zoomIn">
+  <div class="content-wrapper">
+    <section class="content fixedContent">
+      <div
+        class="container scrollableContent element"
+        style="width: unset; padding: 0px"
+      >
+        <form
+          class="PremiumCalculatorWrapper mt-3"
+          onsubmit="return false"
+          [formGroup]="saralInsureWealthPlusForm"
+        >
+          <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+              <div class="he">Staff Discount</div>
+              <div class="form-group radiogrup w-75">
+                <label class="radiolabel ex">
+                  <input
+                    type="radio"
+                    value="true"
+                    formControlName="staffDiscount"
+                  />
+                  <span class="checkmark shadow"></span>Yes</label
+                >
+                <label class="radiolabel ex float-end">
+                  <input
+                    type="radio"
+                    value="false"
+                    formControlName="staffDiscount"
+                    checked
+                  />
+
+                  <span class="checkmark shadow"></span>No</label
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- <div
+                  class="animate__animated animate__zoomIn"
+                  
+                >
+                  <div class="Box White-shadowBox1 mb-3">
+                    <div class="he">Kerala Resident</div>
+                    <div class="form-group radiogrup w-75">
+                      <label class="radiolabel ex">
+                        <input
+                          type="radio"
+                          
+                          formControlName="keralaResident"
+                          value="Yes"
+                        />
+                        <span class="checkmark shadow"></span> Yes</label
+                      >
+                      <label class="radiolabel ex float-end">
+                        <input
+                          type="radio"
+                          
+                          formControlName="keralaResident"
+                          value="No"
+                          checked
+                        />
+                        <span class="checkmark shadow"></span>No</label
+                      >
+                    </div>
+                  </div>
+                </div> -->
+          <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+              <div class="he">Gender</div>
+              <div class="form-group radiogrup">
+                <label class="radiolabel">
+                  <input
+                    type="radio"
+                    value="Male"
+                    checked
+                    formControlName="gender"
+                  />
+                  <span class="checkmark shadow"></span>Male</label
+                >
+
+                <label class="radiolabel">
+                  <input type="radio" value="Female" formControlName="gender" />
+                  <span class="checkmark shadow"></span>Female</label
+                >
+
+                <label class="radiolabel">
+                  <input
+                    type="radio"
+                    formControlName="gender"
+                    value="Third Gender"
+                  />
+                  <span class="checkmark shadow"></span>Third Gender</label
+                >
+              </div>
+
+              <div class="errColor"></div>
+            </div>
+          </div>
+
+          <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+              <div class="he">Date of Birth</div>
+              <div class="form-group">
+                <input
+                  [type]="isMobile ? 'text' : 'date'"
+                  appDatepicker
+                  id="dob"
+                  placeholder="dd-mm-yyyy"
+                  max="{{ moment().format('YYYY-MM-DD') }}"
+                  class="form-control input icondob"
+                  [ngClass]="{ mobile: isMobile }"
+                  formControlName="dob"
+                />
+              </div>
+              <div
+                class="errColor"
+                *ngIf="
+                  (saralInsureWealthPlusForm.controls.dob.hasError(
+                    'required'
+                  ) ||
+                    saralInsureWealthPlusForm.controls.dob.hasError(
+                      'dobErr'
+                    )) &&
+                  saralInsureWealthPlusForm.controls.dob.dirty
+                "
+              >
+                Age should be between
+                {{ minAgeAllowed }} days and
+                {{ maxAgeAllowed }}
+              </div>
+            </div>
+          </div>
+
+          <div class="animate__animated animate__zoomIn" *ngIf="showProposer">
+            <h4 style="padding-bottom: 10px; border-bottom: 1px solid #ccc">
+              Personal Details of Proposer
+            </h4>
+            <div class="animate__animated animate__zoomIn">
+              <div class="Box White-shadowBox1 mb-3">
+                <div class="he">Proposer Gender</div>
+                <div class="form-group radiogrup">
+                  <label class="radiolabel">
+                    <input
+                      type="radio"
+                      id="male"
+                      value="Male"
+                      checked
+                      formControlName="proposerGender"
+                    />
+                    <span class="checkmark shadow"></span>Male</label
+                  >
+
+                  <label class="radiolabel">
+                    <input
+                      type="radio"
+                      id="female"
+                      value="Female"
+                      formControlName="proposerGender"
+                    />
+                    <span class="checkmark shadow"></span>Female</label
+                  >
+
+                  <label class="radiolabel">
+                    <input
+                      type="radio"
+                      id="transgender"
+                      formControlName="proposerGender"
+                      value="Third Gender"
+                    />
+                    <span class="checkmark shadow"></span>Third Gender</label
+                  >
+                </div>
+
+                <div class="errColor" id="genderErrId"></div>
+              </div>
+            </div>
+            <div class="animate__animated animate__zoomIn">
+              <div class="Box White-shadowBox1 mb-3">
+                <div class="he">Proposer Date of Birth</div>
+                <div class="form-group">
+                  <input
+                    [type]="isMobile ? 'text' : 'date'"
+                    appDatepicker
+                    id="proposerDOB"
+                    placeholder="dd-mm-yyyy"
+                    max="{{ moment().format('YYYY-MM-DD') }}"
+                    class="form-control input icondob"
+                    [ngClass]="{ mobile: isMobile }"
+                    formControlName="proposerDOB"
+                  />
+                </div>
+                <div
+                  class="errColor"
+                  *ngIf="
+                    saralInsureWealthPlusForm.controls.proposerDOB.hasError(
+                      'proposerDOBErr'
+                    ) && saralInsureWealthPlusForm.controls.proposerDOB.dirty
+                  "
+                >
+                  Minimum Age should be 18 Years.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+              <div style="width: 100%; display: inline-block">
+                <div class="he">Plan *</div>
+                <div class="form-group">
+                  <input
+                    type="text"
+                    class="form-control input defult"
+                    formControlName="plan"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+              <div style="width: 100%; display: inline-block">
+                <div class="he">Premium Payment Mode*</div>
+                <div class="form-group">
+                  <input
+                    type="text"
+                    class="form-control input defult"
+                    formControlName="premiumPaymentMode"
+                    required
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+              <div style="width: 100%; display: inline-block">
+                <div class="he">
+                  Policy Term*<span id="policyTermMessageId"></span>
+                </div>
+                <div class="form-group">
+                  <select
+                    class="form-control select defult"
+                    id="policyTermListId"
+                    formControlName="policyTerm"
+                    onchange="validatePolicyTerm(); "
+                    required
+                  >
+                    <option
+                      *ngFor="let item of policyTermList; index as i"
+                      [selected]="i == 0"
+                    >
+                      {{ item }}
+                    </option>
+                  </select>
+                </div>
+                <div
+                  class="row errColor"
+                  style="padding: 0 15px"
+                  *ngIf="
+                    saralInsureWealthPlusForm.errors?.['maturityErr'] &&
+                    saralInsureWealthPlusForm.controls.dob.dirty
+                  "
+                >
+                  Maturity Age (Life Assured Age + Policy Term) should be
+                  between 18 years and 65 years.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+              <div class="he">Premium Amount</div>
+              <div class="Term sumas">
+                <input
+                  type="text"
+                  class="input SumAssuredAmount ComaSep NumberOnly"
+                  formControlName="premiumAmountText"
+                  #val
+                  (blur)="minmax(val.value)"
+                  style="width: 137px"
+                  value="{{ OnlyNumber }}"
+                />
+              </div>
+              <div class="Slider annPremiumSlider">
+                <input
+                  class="Slider annPremiumSlider ui-slider ui-corner-all ui-slider-horizontal ui-widget ui-widget-content ui-slider-pips ui-slider-float"
+                  formControlName="premiumAmount"
+                  value="{{ sum }}"
+                  style="width: 100%"
+                  type="range"
+                  min="{{ minPremAmt }}"
+                  step="100"
+                  max="{{ maxPremAmt }}"
+                  #val1
+                  (input)="showText(val1.value)"
+                />
+                <app-slider-range
+                  [minSALimit]="minPremAmt"
+                  [maxSALimit]="maxPremAmt"
+                ></app-slider-range>
+              </div>
+              <div
+                class="errColor"
+                id="sumAssuredErrId"
+                *ngIf="
+                  saralInsureWealthPlusForm.controls.premiumAmountText.hasError(
+                    'multipleErr'
+                  ) &&
+                  saralInsureWealthPlusForm.controls.premiumAmountText.dirty
+                "
+              >
+                Sum Assured should be multiple of 1000
+              </div>
+              <div
+                class="errColor"
+                id="sumAssuredErrId"
+                *ngIf="
+                  saralInsureWealthPlusForm.controls.premiumAmountText.hasError(
+                    'invalidInput'
+                  ) &&
+                  saralInsureWealthPlusForm.controls.premiumAmountText.dirty
+                "
+              >
+                Please enter valid Premium Amount.
+              </div>
+            </div>
+          </div>
+
+          <div class="animate__animated animate__zoomIn divFunds">
+            <div class="Box White-shadowBox1 mb-3">
+              <div class="col6 exmar">
+                <div class="form-group">
+                  <div class="he">% to be invested for Equity Fund</div>
+                  <input
+                    type="number"
+                    formControlName="equityFund"
+                    class="form-control input"
+                    placeholder="0"
+                  />
+                </div>
+              </div>
+              <div class="col6">
+                <div class="form-group">
+                  <div class="he">
+                    % to be invested for Equity Optimiser Fund
+                  </div>
+                  <input
+                    type="number"
+                    formControlName="equityOptimiserFund"
+                    class="form-control input"
+                    placeholder="0"
+                  />
+                </div>
+              </div>
+              <div class="col6 exmar">
+                <div class="form-group">
+                  <div class="he">% to be invested for Growth Fund</div>
+                  <input
+                    type="number"
+                    formControlName="growthFund"
+                    class="form-control input"
+                    placeholder="0"
+                  />
+                </div>
+              </div>
+              <div class="col6">
+                <div class="form-group">
+                  <div class="he">% to be invested for Balanced Fund</div>
+                  <input
+                    type="number"
+                    formControlName="balancedFund"
+                    class="form-control input"
+                    placeholder="0"
+                  />
+                </div>
+              </div>
+              <div class="col6 exmar">
+                <div class="form-group">
+                  <div class="he">% to be invested for Pure Fund</div>
+                  <input
+                    type="number"
+                    formControlName="pureFund"
+                    class="form-control input"
+                    placeholder="0"
+                  />
+                </div>
+              </div>
+              <div class="col6">
+                <div class="form-group">
+                  <div class="he">% to be invested for Midcap Fund</div>
+                  <input
+                    type="number"
+                    formControlName="midcapFund"
+                    class="form-control input"
+                    placeholder="0"
+                  />
+                </div>
+              </div>
+              <div class="col6 exmar">
+                <div class="form-group">
+                  <div class="he">% to be invested for Bond Optimiser Fund</div>
+                  <input
+                    type="number"
+                    formControlName="bondOptimiserFund"
+                    class="form-control input"
+                    placeholder="0"
+                  />
+                </div>
+              </div>
+
+              <div class="col6">
+                <div class="form-group">
+                  <div class="he">% to be invested for Corporate Bond Fund</div>
+                  <input
+                    type="number"
+                    formControlName="corporateBondFund"
+                    class="form-control input"
+                    placeholder="0"
+                  />
+                </div>
+              </div>
+              <br />
+
+              <div
+                class="errColor"
+                *ngIf="
+                  saralInsureWealthPlusForm.errors?.['totalAllocationError'] &&
+                  (saralInsureWealthPlusForm.controls.equityFund.dirty ||
+                    saralInsureWealthPlusForm.controls.equityOptimiserFund
+                      .dirty ||
+                    saralInsureWealthPlusForm.controls.growthFund.dirty ||
+                    saralInsureWealthPlusForm.controls.balancedFund.dirty ||
+                    saralInsureWealthPlusForm.controls.bondOptimiserFund
+                      .dirty ||
+                    saralInsureWealthPlusForm.controls.corporateBondFund
+                      .dirty ||
+                    saralInsureWealthPlusForm.controls.midcapFund.dirty ||
+                    saralInsureWealthPlusForm.controls.pureFund.dirty)
+                "
+              >
+                Total sum of % to be invested for all fund should be equal to
+                100%"
+              </div>
+            </div>
+          </div>
+
+          <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+              <div
+                class="form-group radiogrup w-75"
+                style="margin-bottom: 10px"
+              >
+                <label class="radiolabel">
+                  <input type="checkbox" formControlName="viewSFINFunds" />
+                  <span class="checkmark shadow"></span
+                  ><span>View SFIN of Funds</span>
+                </label>
+              </div>
+              <div
+                class="form-group"
+                *ngIf="saralInsureWealthPlusForm.value.viewSFINFunds"
+              >
+                <table class="table table-striped table-hover table-bordered">
+                  <tr>
+                    <td>
+                      <p>Equity Fund</p>
+                    </td>
+                    <td>
+                      <p>ULIF001100105EQUITY-FND111</p>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <p>Equity Optimiser Fund</p>
+                    </td>
+                    <td>
+                      <p>ULIF010210108EQTYOPTFND111</p>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <p>Growth Fund</p>
+                    </td>
+                    <td>
+                      <p>ULIF003241105GROWTH-FND111</p>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <p>Balanced Fund</p>
+                    </td>
+                    <td>
+                      <p>ULIF004051205BALANCDFND111</p>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <p>Pure Fund</p>
+                    </td>
+                    <td>
+                      <p>ULIF030290915PUREULPFND111</p>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <p>Midcap Fund</p>
+                    </td>
+                    <td>
+                      <p>ULIF031290915MIDCAPFND111</p>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <p>Bond Optimiser Fund</p>
+                    </td>
+                    <td>
+                      <p>ULIF032290618BONDOPT-FND111</p>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <p>Corporate Bond Fund</p>
+                    </td>
+                    <td>
+                      <p>ULIF033290618CORBOND-FND111</p>
+                    </td>
+                  </tr>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="row" style="justify-content: center">
+            <a
+              class="btn-default-w arrow"
+              onclick="window.history.go(-1); return false;"
+              >Back</a
+            >
+            <a class="btn-default arrow" value="Submit" (click)="validateForm()"
+              >Proceed</a
+            >
+          </div>
+        </form>
+      </div>
+    </section>
+  </div>
+</div>
+<!-- </div>
+    </div>
+</div> -->

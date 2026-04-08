@@ -1,0 +1,37 @@
+<app-display-pop-up></app-display-pop-up>
+  <div class="mobile-container position-relative" >
+    <div class="content">
+      <!-- <h4 class="mb-3 col-md-mb-2 container-head gradient-text text-center">
+        Download your Benefit Illustrator here.</h4> -->
+      <div class="mobile-input-wrapper mb-3 w-100">
+        <div class="mobile-input-container">
+          <div class="country-code-block">
+            <img src="assets/images/policy.svg" alt="IN" class="flag-icon">
+          </div>
+          <div class="divider"></div>
+          <div class="input-block">
+            <input type="text" id="proposalNumber" name="proposalNumber" [(ngModel)]="proposalNumber"
+              class="mobile-input-policy form-control input" placeholder="" required />
+            <label for="policy" class="form-label">Enter Proposal Number<span class="text-danger">*</span></label>
+          </div>
+        </div>
+        <!-- <p class="errColor" style="text-align: center">{{ errMsg }}</p> -->
+      </div>
+      <div class="mt-2 mb-3 col-sm-my-4 w-100">
+        <div class="mobile-input-container col-md-12">
+          <small for="formFile" class="form-label-dob text-grey mt-2">Date of Birth<span
+              class="text-danger">*</span></small>
+
+          <input class="form-control form-control-md input-style " id="DOB" name="DOB" [(ngModel)]="DOB"
+            class="form-control input" placeholder="Date of Birth" type="date" id="formFile">
+        </div>
+        <p class="errColor" style="text-align: center">{{ errMsg }}</p>
+
+      </div>
+      <div class="col-md-12 blue-btn">
+        <button class="sbi-btn w-100" (click)="onClickDownload()">
+          Download
+        </button>
+      </div>
+    </div>
+  </div>

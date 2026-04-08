@@ -1,0 +1,201 @@
+<app-display-pop-up></app-display-pop-up>
+<!-- <div class="container-fluid">
+    <div class="container">
+        <div class="MainPageWrapper"> -->
+<div class="animate__animated animate__zoomIn">
+  <div class="content-wrapper">
+    <section class="content fixedContent">
+      <div
+        class="container scrollableContent element"
+        style="width: unset; padding: 0px"
+      >
+        <form
+          class="PremiumCalculatorWrapper mt-3"
+          name="saralSwadhanPlus"
+          id="saralSwadhanPlus"
+          [formGroup]="saralSwadhanPlus"
+          (ngSubmit)="onSubmit()"
+        >
+          <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+              <div class="he">Gender</div>
+              <div class="form-group radiogrup">
+                <label class="radiolabel">
+                  <input
+                    type="radio"
+                    id="male"
+                    name="gender"
+                    value="Male"
+                    checked
+                    formControlName="gender"
+                  />
+                  <span class="checkmark shadow"></span>Male</label
+                >
+                <label class="radiolabel">
+                  <input
+                    type="radio"
+                    id="female"
+                    name="gender"
+                    value="Female"
+                    formControlName="gender"
+                  />
+                  <span class="checkmark shadow"></span>Female</label
+                >
+                <label class="radiolabel">
+                  <input
+                    type="radio"
+                    id="transgender"
+                    name="gender"
+                    formControlName="gender"
+                    value="Third Gender"
+                  />
+                  <span class="checkmark shadow"></span>Third Gender</label
+                >
+              </div>
+              <div class="errColor" id="genderErrId"></div>
+            </div>
+          </div>
+
+          <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+              <div class="he">Date of Birth</div>
+              <div class="form-group">
+                <app-date-input
+                  [label]="''"
+                  [name]="'dob'"
+                  [isFormControl]="true"
+                  [formGroup]="saralSwadhanPlus"
+                  [control]="saralSwadhanPlus.controls.dob"
+                  [datePlaceHolder]="'DD/MM/YYYY'"
+                  [blurdatePlaceHolder]="'DD/MM/YYYY'"
+                  [maxDate]="moment()"
+                ></app-date-input>
+              </div>
+              <div *ngIf="form.dob?.touched && form.dob?.invalid">
+                <div
+                  class="errColor"
+                  *ngIf="form.dob.errors?.['ageErr1'] || form.dob?.touched"
+                >
+                  Age should be between 18 and 55.
+                </div>
+              </div>
+            </div>
+          </div>
+          <input
+            type="text"
+            name="age"
+            value="0"
+            class="form-control input"
+            hidden
+            disabled
+          />
+
+          <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+              <div style="width: 100%; display: inline-block">
+                <div class="he">Policy Term *</div>
+                <div class="form-group">
+                  <select
+                    class="form-control select defult"
+                    name="policyTerm"
+                    formControlName="policyTerm"
+                    required
+                  >
+                    <option value="10">10</option>
+                    <option value="15">15</option>
+                  </select>
+                </div>
+
+                <div class="errColor" id="policyTermErrId"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+              <div style="width: 100%; display: inline-block">
+                <div class="he">Premium Frequency *</div>
+                <div class="form-group">
+                  <select
+                    class="form-control select defult"
+                    name="premiumFrequency"
+                    formControlName="premiumFrequency"
+                    required
+                  >
+                    <option value="Annual">Annual</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+              <div class="he" style="margin: 0 0 -4px 0">
+                Premium Amount
+                <br />
+                <span style="font-size: 10px"
+                  >(Min. 1500, Max. 5000) (In multiple of 500)</span
+                >
+              </div>
+
+              <div class="Term sumas">
+                <input
+                  type="text"
+                  class="input SumAssuredAmount ComaSep NumberOnly"
+                  name="premAmounttext"
+                  formControlName="premAmounttext"
+                  #val
+                  (change)="minmax(val.value, 1500, 5000)"
+                  style="width: 137px"
+                  required
+                />
+              </div>
+              <div class="Slider annPremiumSlider">
+                <input
+                  class="Slider annPremiumSlider ui-slider ui-corner-all ui-slider-horizontal ui-widget ui-widget-content ui-slider-pips ui-slider-float"
+                  name="premAmount"
+                  formControlName="premAmount"
+                  style="width: 100%; top: -6px"
+                  type="range"
+                  min="1500"
+                  step="500"
+                  max="5000"
+                  #val1
+                  (input)="showText(val1.value)"
+                />
+              </div>
+              <app-slider-range
+                [minSALimit]="1500"
+                [maxSALimit]="5000"
+              ></app-slider-range>
+              <div
+                class="errColor"
+                id="sumAssuredErrId"
+                *ngIf="form.premAmounttext.errors?.['multipleErr']"
+              >
+                Premium Amount should be multiple of 500
+              </div>
+            </div>
+          </div>
+          <div
+            class="errColor"
+            id="sumAssuredErrId"
+            *ngIf="saralSwadhanPlus.errors?.['matErr']"
+          >
+            Maturity age cannot be greater than 70.
+          </div>
+
+          <div class="row" style="justify-content: center">
+            <button
+              class="btn-default-w arrow"
+              onclick="window.history.go(-1); return false;"
+            >
+              Back</button
+            ><button type="submit" class="btn-default arrow">Proceed</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </div>
+</div>

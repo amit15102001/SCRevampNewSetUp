@@ -1,0 +1,22 @@
+.limiter-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 6px;
+  padding: 0 2px;
+}
+
+.limit-label {
+  font-size: 12px;
+  color: #6b7280; /* soft grey */
+  font-weight: 500;
+}
+
+/* Optional emphasis */
+.limit-label.min {
+  text-align: left;
+}
+
+.limit-label.max {
+  text-align: right;
+}

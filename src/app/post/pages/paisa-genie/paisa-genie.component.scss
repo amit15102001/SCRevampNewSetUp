@@ -1,0 +1,142 @@
+.CallAdviserWrapper {
+    position: relative;
+    padding-top: 2%;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 400px;
+}
+.PaisaGenieWrapper {
+    width: 400px;
+    min-height: 212px;
+    border: 1px solid #fff;
+    background-color: #fffc;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 7px 33px #ad2b5029;
+    box-sizing: border-box;
+    position: relative;
+    margin: 0 auto;
+}
+.text-center {
+    text-align: center !important;
+}
+.PaisaGenieWrapper.logowrapper {
+    width: 282px;
+    margin: auto;
+}
+.PaisaGenieWrapper ol.Link {
+    margin: 0;
+    padding: 0;
+}
+.PaisaGenieWrapper p.t3 {
+    font-size: 13px;
+    color: #2e2a65;
+    margin: 0;
+    padding: 0;
+}
+
+.PaisaGenieWrapper ol.Link li {
+    margin: 0 0 5px;
+    padding: 0 0 10px;
+    list-style: none;
+    display: inline-block;
+    width: 100%;
+    border-bottom: 1px solid rgba(171, 58, 90, .2);
+}
+.text-start {
+    text-align: left !important;
+}
+
+.pb-2 {
+    padding-bottom: .5rem !important;
+}
+.pt-3 {
+    padding-top: 1rem !important;
+}
+// .CallAdviserWrapper {
+//     position: relative;
+//     padding-top: 2%;
+//     margin: 0 auto;
+//     width: 100%;
+//     max-width: 400px;
+// }
+// .PaisaGenieWrapper {
+//   width: 400px;
+//   min-height: 212px;
+//   border: 1px solid #fff;
+//   background-color: rgba(256, 256, 256, 0.8);
+//   padding: 30px 30px;
+//   border-radius: 10px;
+//   -webkit-box-shadow: var(--boxShadow2);
+//   -moz-box-shadow: var(--boxShadow2);
+//   box-shadow: var(--boxShadow2);
+//   box-sizing: border-box;
+//   position: relative;
+//   margin: 0 auto;
+// }
+
+.PaisaGenieWrapper p.t1 {
+  font-size: 18px;
+  color: var(--darkBlue5);
+  font-weight: 600;
+  margin: 0;
+  padding: 0;
+}
+
+.PaisaGenieWrapper p.t2 {
+  font-size: 15px;
+  color: #64657d;
+  margin: 0 0 15px 0;
+  padding: 0;
+}
+
+.PaisaGenieWrapper p.t3 {
+  font-size: 13px;
+  color: var(--darkBlue2);
+  margin: 0;
+  padding: 0;
+}
+
+.PaisaGenieWrapper .logowrapper {
+  width: 282px;
+  margin: auto;
+}
+
+.PaisaGenieWrapper .logo2 {
+  width: 135px;
+  display: inline-block;
+  margin-top: 10px;
+}
+
+.PaisaGenieWrapper .logo2 img {
+  width: 100%;
+}
+
+.PaisaGenieWrapper ol.Link {
+  margin: 0;
+  padding: 0;
+}
+
+.PaisaGenieWrapper ol.Link li {
+  margin: 0 0 5px 0;
+  padding: 0 0 10px 0;
+  list-style: none;
+  display: inline-block;
+  width: 100%;
+  border-bottom: 1px solid var(--pink6);
+}
+
+.PaisaGenieWrapper ol.Link li i {
+  float: left;
+  margin-right: 10px;
+}
+
+.PaisaGenieWrapper ol.Link li p.p1 {
+  width: calc(100% - 42px);
+  margin: 0;
+  padding: 0;
+  float: left;
+  color: var(--darkBlue2) !important;
+  font-size: 13px;
+}
+

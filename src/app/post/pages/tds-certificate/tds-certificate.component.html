@@ -1,0 +1,8 @@
+<app-policy-tab-headers (policyNumber)="onPolicySelect($event)"
+[particularpolicy]="policynum"></app-policy-tab-headers>
+
+@if (personalDatails) {
+  <app-tds-certificate-details
+  [policyData]="personalDatails"></app-tds-certificate-details>
+}
+

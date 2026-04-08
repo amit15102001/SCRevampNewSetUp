@@ -1,0 +1,304 @@
+<form
+  class="PremiumCalculatorWrapper mt-3"
+  name="smartSmariddhi"
+  id="smartSmariddhi"
+  [formGroup]="smartSmariddhi"
+  (ngSubmit)="onSubmit()"
+>
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Gender</div>
+      <div class="form-group radiogrup">
+        <label class="radiolabel">
+          <input
+            type="radio"
+            id="male"
+            name="gender"
+            value="Male"
+            checked
+            formControlName="gender"
+          />
+          <span class="checkmark shadow"></span>Male</label
+        >
+        <label class="radiolabel">
+          <input
+            type="radio"
+            id="female"
+            name="gender"
+            value="Female"
+            formControlName="gender"
+          />
+          <span class="checkmark shadow"></span>Female</label
+        >
+        <label class="radiolabel">
+          <input
+            type="radio"
+            id="transgender"
+            name="gender"
+            formControlName="gender"
+            value="Third Gender"
+          />
+          <span class="checkmark shadow"></span>Third Gender</label
+        >
+      </div>
+      <div class="errColor" id="genderErrId"></div>
+    </div>
+  </div>
+
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Date of Birth</div>
+      <div class="form-group">
+        <app-date-input
+          [label]="''"
+          [name]="'dob'"
+          [isFormControl]="true"
+          [formGroup]="smartSmariddhi"
+          [control]="smartSmariddhi.controls.dob"
+          [datePlaceHolder]="'DD/MM/YYYY'"
+          [blurdatePlaceHolder]="'DD/MM/YYYY'"
+          [maxDate]="moment()"
+        
+        ></app-date-input>
+      </div>
+      <div class="errColor" *ngIf="f.dob.hasError('ageErr1') && f.dob?.touched">
+        Age should be between 30 days and 50 years.
+      </div>
+      <div
+        class="errColor"
+        *ngIf="f.dob.hasError('required') && f.dob?.dirty"
+      >
+        Please enter age.
+      </div>
+      <div
+        class="errColor"
+        id="sumAssuredErrId"
+        *ngIf="smartSmariddhi.errors?.['matErr']">
+        Maturity age should be between 18 to 65.
+      </div>
+    </div>
+  </div>
+  <div
+    class="isToShowProposerDetails"
+    id="isToShowProposerDetails"
+    *ngIf="isToShowProposerDetails"
+  >
+  <div>
+    <h2>Proposer details</h2>
+    <div class="animate__animated animate__zoomIn">
+      <div class="Box White-shadowBox1 mb-3">
+        <div class="he">Gender</div>
+        <div class="form-group radiogrup">
+          <label class="radiolabel">
+            <input
+              type="radio"
+              id="male_prop"
+              name="proposerGender"
+              formControlName="proposerGender"
+              value="Male"
+              checked
+            />
+            <span class="checkmark shadow"></span>Male</label
+          >
+          <label class="radiolabel">
+            <input
+              type="radio"
+              id="female_prop"
+              name="proposerGender"
+              formControlName="proposerGender"
+              value="Female"
+            />
+            <span class="checkmark shadow"></span>Female</label
+          >
+          <label class="radiolabel">
+            <input
+              type="radio"
+              id="transgender_prop"
+              name="proposerGender"
+              formControlName="proposerGender"
+              value="Third Gender"
+            />
+            <span class="checkmark shadow"></span>Third Gender</label
+          >
+        </div>
+        <div class="errColor" id="proposerGenderErrorId"></div>
+      </div>
+    </div>
+  </div>
+
+    <div class="animate__animated animate__zoomIn">
+      <div class="Box White-shadowBox1 mb-3">
+        <div class="he">Proposer Date of Birth</div>
+        <div class="form-group">
+          <app-date-input
+            [label]="''"
+            [name]="'proposer_dob'"
+            [isFormControl]="true"
+            [formGroup]="smartSmariddhi"
+            [control]="smartSmariddhi.controls.proposer_dob"
+            [datePlaceHolder]="'DD/MM/YYYY'"
+            [blurdatePlaceHolder]="'DD/MM/YYYY'"
+            [maxDate]="moment()"
+          ></app-date-input>
+        </div>
+        <div
+          class="errColor"
+          id="proposerAgeErrId"
+          *ngIf="f.proposer_dob.errors?.['pAge'] && f.proposer_dob?.touched"
+        >
+          Minimum age should be 18 yrs for proposer
+        </div>
+      </div>
+    </div>
+    <input
+      type="text"
+      name="proposer_age"
+      value="0"
+      class="form-control input"
+      hidden
+      disabled
+    />
+  </div>
+
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div style="width: 100%; display: inline-block">
+        <div class="he">Policy Term *</div>
+        <div class="form-group">
+          <select
+            class="form-control select defult"
+            name="policyTerm"
+            formControlName="policyTerm"
+            required
+          >
+            <option *ngFor="let term of terms" value="{{ term }}">
+              {{ term }}
+            </option>
+          </select>
+        </div>
+
+        <div class="errColor" id="policyTermErrId"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div style="width: 100%; display: inline-block">
+        <div class="he">Premium Paying Term *</div>
+        <div class="form-group">
+          <input
+            type="text"
+            class="form-control input defult"
+            formControlName="premiumPayingTerm"
+            style="width: 100%"
+          />
+        </div>
+        <div
+          class="errColor"
+          id="policyTermErrId"
+          *ngIf="smartSmariddhi.errors?.['ppt1Error']"
+        >
+          Please enter Premium Paying Term as 5 Or 10.
+        </div>
+        <div
+          class="errColor"
+          id="policyTermErrId"
+          *ngIf="smartSmariddhi.errors?.['ppt2Error']"
+        >
+          Please enter Premium Paying Term as 5.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div style="width: 100%; display: inline-block">
+        <div class="he">Premium Frequency *</div>
+        <div class="form-group">
+          <select
+            class="form-control select defult"
+            name="premiumFrequency"
+            formControlName="premiumFrequency"
+            required
+          >
+            <option
+              *ngFor="let frequency of frequencys"
+              value="{{ frequency }}"
+            >
+              {{ frequency }}
+            </option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Premium Amount (Rs.)</div>
+      <div class="Term sumas">
+        <input
+          type="text"
+          class="input SumAssuredAmount ComaSep NumberOnly"
+          name="sumAssuredtext"
+          formControlName="sumAssuredtext"
+          #val
+          (blur)="minmax(val.value, 12000, 75000)"
+          style="width: 137px"
+          style="width: 137px"
+          required
+        />
+      </div>
+      <div class="Slider annPremiumSlider">
+        <input
+          class="Slider annPremiumSlider ui-slider ui-corner-all ui-slider-horizontal ui-widget ui-widget-content ui-slider-pips ui-slider-float"
+          name="sumAssured"
+          formControlName="sumAssured"
+          style="width: 100%"
+          type="range"
+          min="12000"
+          step="1000"
+          max="75000"
+          #val1
+          (input)="showText(val1.value)"
+        />
+        <app-slider-range
+          [minSALimit]="12000"
+          [maxSALimit]="75000"
+        ></app-slider-range>
+      </div>
+      <div
+        class="errColor"
+        id="sumAssuredErrId"
+        *ngIf="f.sumAssuredtext.errors?.['multipleErr']"
+      >
+        Premium Amount should be multiple of 1000
+      </div>
+      <div
+        class="errColor"
+        id="sumAssuredErrId"
+        *ngIf="f.sumAssuredtext.errors?.['invalidInput']"
+      >
+        Please enter valid Premium Amount.
+      </div>
+      <div
+        class="errColor"
+        id="sumAssuredErrId"
+        *ngIf="smartSmariddhi.errors?.['sumAssuredErr']"
+      >
+        Please Enter the premium  between 12,000  to 75000.
+      </div>
+    </div>
+  </div>
+
+  <div class="row" style="justify-content: center">
+    <button
+      class="btn-default-w arrow"
+      onclick="window.history.go(-1); return false;"
+    >
+      Back</button
+    ><button type="submit" class="btn-default arrow">Proceed</button>
+  </div>
+</form>

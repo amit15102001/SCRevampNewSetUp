@@ -1,0 +1,22 @@
+<app-display-pop-up></app-display-pop-up>
+<app-double-action-popup
+  (nextAction2)="redirectHomePage()"
+></app-double-action-popup>
+<div class="MyProfileSection partial-withdrawal-quotex">
+  <!-- <div style="text-align: center;">Auto pay is set for maximum amount to accomodate any regulatory
+        change in tax. Debit will happen as per policy premium.
+    </div> -->
+  <hr />
+  <!-- <mandate-types #mandateTypesComponent [mandateDetails]="this.parsed"
+        (setEndDate)="this.parsed.pptEndDate"></mandate-types> -->
+  <app-mandate-types
+    #mandateTypesComponent
+    [mandateDetails]="this.parsed"
+    (setEndDate)="(this.parsed.pptEndDate)"
+  ></app-mandate-types>
+</div>
+<div class="btn-default" style="margin: 10px auto 0px auto !important">
+  <a class="" type="submit" (click)="onClickSubmit()" style="min-width: 0"
+    >Activate Now</a
+  >
+</div>

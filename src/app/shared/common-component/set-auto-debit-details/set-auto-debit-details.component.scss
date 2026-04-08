@@ -1,0 +1,457 @@
+/* Reset Bootstrap default bottom border for active tab */
+.nav-pills .nav-link {
+  border: 1px solid #ddd;
+  border-radius: 100px;
+  margin-right: 10px;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  background-color: #fff;
+  color: #3c21a8;
+  transition: all 0.3s ease;
+}
+
+/* Active tab style */
+.nav-pills .nav-link.active {
+  background-color: #ece9fc;
+  border-color: #3c21a8;
+  color: #3c21a8;
+  font-weight: 600;
+}
+
+/* Optional: hover effect */
+.nav-pills .nav-link:hover {
+  border-color: #bbb;
+  background-color: #f5f5f5;
+}
+
+.custom-pills .nav-link {
+  border: 1px solid rgba(228, 224, 235, 1) !important;
+  border-radius: 40px !important;
+}
+
+/* Wrapper to enable horizontal scroll */
+.tabs-scroll-wrapper {
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  white-space: nowrap;
+  scrollbar-width: none;
+  background-color: #fff;
+  /* Firefox */
+}
+
+.tabs-scroll-wrapper::-webkit-scrollbar {
+  display: none;
+  /* Chrome, Safari */
+}
+
+/* Ensure the list doesn't wrap */
+.custom-pills {
+  flex-wrap: nowrap;
+  display: flex;
+  width: 100%;
+}
+
+.custom-pills .nav-link {
+  background-color: transparent;
+  color: #918fa3;
+  padding: 8px 10px;
+  border-radius: 0;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  font-size: small;
+  border: 1px solid transparent;
+  width: 100%;
+  border-bottom: 2px solid transparent;
+}
+
+/* Make each tab fit its content */
+.custom-pills .nav-item {
+  flex: 1;
+  text-align: center;
+  width: 100%;
+}
+
+/* Make each tab fit its content */
+.tabs-scroll-wrapper .custom-pills .nav-link {
+  background-color: transparent;
+  color: #918fa3;
+  padding: 8px 10px;
+  border-radius: 0;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  font-size: small;
+  border: 1px solid transparent;
+  width: 100%;
+  border-bottom: 2px solid transparent;
+}
+
+.custom-pills .nav-link.active {
+  color: #2a2076 !important;
+  border: 1px solid #2a2076 !important;
+  background-color: #ece9fc !important;
+  border-radius: 40px !important;
+}
+
+/* Content */
+.content {
+  border: 1px solid rgba(228, 224, 235, 1);
+  border-radius: 0px;
+  -webkit-border-radius: 0px;
+  -moz-border-radius: 0px;
+  -ms-border-radius: 0px;
+  -o-border-radius: 0px;
+}
+
+.cont {
+  color: rgba(42, 32, 118, 1);
+}
+
+.date-box {
+  display: flex;
+  justify-content: space-between;
+  background-color: #fceef2;
+  padding: 8px;
+  /*margin-bottom: 10px;*/
+  border-radius: 0px;
+  -webkit-border-radius: 0px;
+  -moz-border-radius: 0px;
+  -ms-border-radius: 0px;
+  -o-border-radius: 0px;
+  -webkit-border-radius: 0px;
+}
+
+.date-item {
+  text-align: start;
+  flex: 1;
+}
+
+.date-item p {
+  font-size: 0.8rem;
+  margin-bottom: 5px;
+  color: #6a6a6a;
+}
+
+.date-item h6 {
+  font-weight: 600;
+  color: rgba(30, 30, 30, 1);
+}
+
+/* Payment Frequency */
+.frequency-section {
+  margin-bottom: 20px;
+  color: rgba(145, 143, 163, 1);
+}
+
+.frequency-option {
+  display: flex;
+  /* justify-content: */
+  align-items: center;
+  padding: 8px 0;
+  /* border-bottom: 1px solid #eee; */
+}
+
+.frequency-option:last-child {
+  border-bottom: none;
+}
+
+.frequency-option label {
+  font-size: 0.9rem;
+  color: #333;
+}
+
+.frequency-option span {
+  font-size: 0.8rem;
+  color: #3c21a8;
+  background: #f4f2ff;
+  padding: 3px 8px;
+  border-radius: 8px;
+  margin-left: 5px;
+}
+
+/* Select */
+select {
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  margin-bottom: 20px;
+  font-size: 0.9rem;
+}
+
+.back-icon {
+  left: 10px;
+  position: absolute;
+}
+
+/* Button */
+.btn-proceed {
+  width: 100%;
+  background-color: #3c21a8;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 8px;
+  font-weight: 500;
+  transition: all 0.3s;
+}
+
+.btn-proceed:hover {
+  background-color: #2e1880;
+}
+
+/* Info box */
+.info-box {
+  background: rgba(230, 247, 253, 1);
+  border-radius: 10px;
+  padding: 12px;
+  margin-top: 15px;
+  font-size: 0.8rem;
+  color: #4b2ea6;
+}
+
+.info-box ul {
+  margin-bottom: 0;
+  padding-left: 20px;
+}
+
+/* modal */
+/* Make the modal act like a bottom sheet that touches the bottom */
+
+/* Full height content inside modal */
+.modal-dialog-bottom .modal-content {
+  height: 100%;
+  // border-radius: 20px 20px 0 0;
+  background-color: #fff;
+  overflow-y: auto;
+  box-shadow: 0 -2px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Slide-up animation */
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* Slide from bottom animation */
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+.btn {
+  margin-top: 163px;
+}
+
+.alert-success-custom {
+  background-color: #f0fdf4;
+  border-left: 4px solid rgba(85, 184, 20, 1);
+  border-radius: 4px;
+  padding: 16px 20px;
+  max-width: 400px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: 15px;
+  margin-right: 15px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.alert-success-custom .icon {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  /* border: 1px solid rgba(85, 184, 20, 1); */
+  border-radius: 50%;
+  color: white;
+  font-size: 14px;
+}
+
+.alert-success-custom .message {
+  /* color: rgba(85, 184, 20, 1); */
+  color: black;
+  font-size: 14px;
+  font-weight: 500;
+  margin: 0;
+}
+
+.text-muted {
+  font-size: 13px;
+}
+
+.icon-divider {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin: 20px 0;
+}
+
+.icon-divider::before,
+.icon-divider::after {
+  content: "";
+  flex: 1;
+  border-bottom: 1px dotted #918fa3;
+}
+
+.divider-icon {
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #696969;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+#agreeTerms:checked {
+  background-color: #003366;
+  border-color: #003366;
+}
+
+.input-style {
+  outline: 1px solid grey;
+}
+
+input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  /* custom styles here */
+}
+
+.custom-radio {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 1.2rem;
+  height: 1.2rem;
+  border-radius: 50%;
+  border: 2px solid #6c757d;
+  appearance: none;
+  -webkit-appearance: none;
+  outline: none;
+  cursor: pointer;
+  position: relative;
+  margin-top: 0.2rem;
+  margin-right: 0.4rem;
+}
+
+.custom-radio:checked::before {
+  content: "";
+  position: absolute;
+  top: 0.25rem;
+  left: 0.25rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background-color: #6f42c1;
+  /* Deep purple fill */
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .page-container {
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .mobile-container {
+    margin-top: 30px;
+  }
+
+}
+
+.checkbox {
+  appearance: auto !important;
+  -webkit-appearance: checkbox !important;
+  opacity: 1 !important;
+}
+
+// bank details
+
+/* Container */
+.container-border {
+  border: 1px solid #dee2e6;
+  border-radius: 12px;
+  background-color: #fff;
+  overflow: hidden;
+}
+
+/* Header strip */
+.container-border>div:first-child {
+  background-color: #e6f7fd;
+}
+
+/* Inputs */
+.mobile-input-wrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+.mobile-input-container {
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 0.65rem;
+  background-color: #fff;
+  position: relative;
+}
+
+.input-block {
+  position: relative;
+}
+
+.mobile-input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 14px;
+}
+
+.form-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-size: 14px;
+  color: #6c757d;
+  background: #fff;
+  padding: 0 4px;
+  transition: all 0.2s ease;
+  pointer-events: none;
+}
+
+.mobile-input:focus+.form-label,
+.mobile-input:not(:placeholder-shown)+.form-label {
+  top: -14px;
+  font-size: 11px;
+}
+
+/* Disclaimer */
+.disclaimer {
+  background-color: #e6f7fd;
+  padding: 16px;
+  border-radius: 6px;
+}
+
+
+/* Button */
+.sbi-btn {
+  background-color: #2a2076;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 14px;
+}

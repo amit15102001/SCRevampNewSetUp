@@ -1,0 +1,137 @@
+
+/* modal */
+
+/* Full height content inside modal */
+
+.modal-dialog-bottom .modal-content {
+  height: 100%;
+  border-radius: 20px;
+  background-color: #fff;
+  overflow-y: auto;
+  box-shadow: 0 -2px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Slide-up animation */
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* Slide from bottom animation */
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+.btn {
+  margin-top: 163px;
+}
+
+.alert-success-custom {
+  background-color: #f0fdf4;
+  border-left: 4px solid rgba(85, 184, 20, 1);
+  border-radius: 4px;
+  padding: 16px 20px;
+  max-width: 400px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: 15px;
+  margin-right: 15px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.alert-success-custom .icon {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  /* border: 1px solid rgba(85, 184, 20, 1); */
+  border-radius: 50%;
+  color: white;
+  font-size: 14px;
+}
+
+.alert-success-custom .message {
+  /* color: rgba(85, 184, 20, 1); */
+  color: black;
+  font-size: 14px;
+  font-weight: 500;
+  margin: 0;
+}
+
+.input-style {
+  outline: 1px solid grey;
+}
+
+input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  /* custom styles here */
+}
+
+.custom-radio {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 1.2rem;
+  height: 1.2rem;
+  border-radius: 50%;
+  border: 2px solid #6c757d;
+  appearance: none;
+  -webkit-appearance: none;
+  outline: none;
+  cursor: pointer;
+  position: relative;
+  margin-top: 0.2rem;
+  margin-right: 0.4rem;
+}
+
+.custom-radio:checked::before {
+  content: "";
+  position: absolute;
+  top: 0.25rem;
+  left: 0.25rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background-color: #6f42c1; /* Deep purple fill */
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .page-container {
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .mobile-container {
+    margin-top: 70px;
+  }
+}
+:host ::ng-deep .custom-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.45) !important;  // lighter dim (default is 0.5)
+  backdrop-filter: blur(0px) !important;            // light blur
+  -webkit-backdrop-filter: blur(3px) !important;
+  z-index: 1040;
+}
+
+:host ::ng-deep .modal {
+  z-index: 1050;
+}
+
+

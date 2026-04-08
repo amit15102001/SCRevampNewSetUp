@@ -1,0 +1,99 @@
+<app-display-pop-up></app-display-pop-up>
+<div
+  *ngIf="show"
+  class="popupWrapper text-center animate__animated animate__fadeIn"
+  style="overflow-y: scroll"
+>
+  <div class="animate__animated animate__fadeIn">
+    <div>
+      <div class="popupbox">
+        <div class="modal-title">Request Callback</div>
+        <br />
+        <div class="animate__animated animate__zoomIn animate__delay-1s">
+          <form
+            class="PremiumCalculatorWrapper mt-3"
+            name="requestCallbackForm"
+            id="requestCallbackForm"
+          >
+            <div class="col-12 margin_bottom">
+              <div class="he">Name</div>
+              <div class="form-group">
+                <input
+                  type="text"
+                  [(ngModel)]="buyerName"
+                  id="buyerName"
+                  name="buyerName"
+                  class="form-control input"
+                  placeholder="Enter Name"
+                />
+              </div>
+            </div>
+            <div class="col-12 margin_bottom">
+              <div class="he">Email Id</div>
+              <div class="form-group">
+                <input
+                  type="email"
+                  [(ngModel)]="emailID"
+                  id="buyerEmail"
+                  name="buyerEmail"
+                  class="form-control input"
+                  placeholder="Enter Email Id"
+                  pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,3}$"
+                />
+              </div>
+              <div class="errColor" id="emailErrId">
+                {{ emailError }}
+              </div>
+            </div>
+            <div class="col-12 margin_bottom">
+              <div class="he">Mobile Number *</div>
+              <div class="form-group">
+                <input
+                  type="number"
+                  id="buyerMobile"
+                  name="buyerMobile"
+                  class="form-control input"
+                  [(ngModel)]="mobileID"
+                  placeholder="Enter Mobile Number"
+                  pattern="^[0-9]{10}$"
+                  minlength="10"
+                  maxlength="10"
+                  onKeyPress="if(this.value.length==10);"
+                  required
+                />
+              </div>
+              <div class="errColor" id="mobileNoErrId">
+                {{ mobileNoError }}
+              </div>
+            </div>
+            <div class="col-12 margin_bottom">
+              <div class="he">Description</div>
+              <div class="form-group">
+                <input
+                  type="text"
+                  [(ngModel)]="buyerDescription"
+                  id="buyerDescription"
+                  name="buyerDescription"
+                  class="form-control input"
+                  style="height: 70px"
+                  placeholder="Enter Description"
+                />
+              </div>
+            </div>
+          </form>
+          <br />
+
+          <div id="popupButtonId" class="form-group" style="display: flex">
+            <a class="btn-default arrow pulse" (click)="closePopup()">Cancel</a>
+            <a
+              class="btn-default arrow pulse submit"
+              type="submit"
+              (click)="okPopup()"
+              >OK</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

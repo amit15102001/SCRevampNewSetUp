@@ -1,0 +1,30 @@
+<app-display-pop-up></app-display-pop-up>
+      @if (!isShow && !showPanSuccess) {
+        <div class="mobile-container position-relative" >
+          <div class="content">
+            <!-- <h4 class="mb-3 col-md-mb-2 container-head gradient-text text-center">
+              Update Pan
+            </h4> -->
+            <div class="mobile-input-wrapper mb-3 w-100">
+              <app-policy-input-with-dob [ddob]="isOTPSent||isOTPVerified" [dob]="DOB"></app-policy-input-with-dob>
+            </div>
+            <div class=" mb-2 col-md-12 blue-btn">
+              <button class="sbi-btn w-100" (click)="onClickGenerateOTP()">Generate OTP</button>
+            </div>
+            <div class="d-flex w-100 justify-content-center align-items-center mt-3  py-2 logo ">
+              <img src="assets/images/logo.svg" />
+            </div>
+          </div>
+        </div>
+      }
+      <app-shared-verify-otp-popup #otpPopup (otpResult)="onOtpResult($event)"></app-shared-verify-otp-popup>
+      @if (isShow && !showPanSuccess) {
+        <div>
+          <app-pan-update [personalData]="inputData" (showPanSuccess)="onShowPanSuccess($event)" (showPanSuccessMSG)="onShowPanSuccessMSG($event)"></app-pan-update>
+        </div>
+      }
+      @if (!isShow && showPanSuccess) {
+        <div>
+          <app-pan-update-success [showPanSuccessMSG]="showPanSuccessMSG"></app-pan-update-success>
+        </div>
+      }

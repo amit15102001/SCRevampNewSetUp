@@ -1,0 +1,173 @@
+<app-display-pop-up></app-display-pop-up>
+<div class="left-slide-modal" [class.show]="isOpen">
+  <div class="modal-dialog">
+    <div class="modal-content hide-scrollbar">
+      <button
+        type="button"
+        class="btn-close position-absolute top-0 end-0 m-3 bg-white"
+        (click)="close()">
+      </button>
+
+      <!-- Put your entire profile page here -->
+      <div class="profile-container bg-white">
+
+        <!-- HEADER -->
+        <div class="profile-header text-center text-white px-4 py-4 gap-4" (click)="close()">
+          <div class="position-relative d-inline-block" data-bs-toggle="modal"
+            data-bs-target="#editProfileModal">
+            <div class="profile-avatar">
+              <span>{{initials}}</span>
+            </div>
+            <img src="assets/images/edit-icon.svg" class="edit-icon" alt="">
+          </div>
+
+          <div class="text-start">
+            <h5 class="mt-3 mb-1 fw-semibold">{{userName}}</h5>
+
+            <div class="badge active-policies-badge">
+              <span class="dot"></span> {{this.userDetail?.Table.length}} Active Policies
+            </div>
+          </div>
+        </div>
+
+        <!-- MENU LIST -->
+        <div class="menu-wrapper px-3 py-4">
+
+          <div class="menu-item shadow-sm" (click)="navigateToPersonalDetails()">
+            <div class="icon-box">
+              <img src="assets/updated-icons/Personal details.svg" alt="">
+            </div>
+            <div>
+              <p class="fw-semibold mb-0 menu-item-header">Personal Details</p>
+              <small class="text-muted">View and update your personal information.</small>
+            </div>
+          </div>
+
+          <div class="menu-item shadow-sm" (click)="navigateToNominee()">
+            <div class="icon-box">
+              <img src="assets/updated-icons/Nominee details.svg" alt="">
+            </div>
+            <div>
+              <p class="fw-semibold mb-0 menu-item-header">Nominee Details</p>
+              <small class="text-muted">Manage your nominee info.</small>
+            </div>
+          </div>
+
+          <!-- <div class="menu-item shadow-sm" (click)="navigateToChangeMPIN()">
+            <div class="icon-box">
+              <img src="assets/images/Cm.svg" alt="">
+            </div>
+            <div>
+              <p class="fw-semibold mb-0 menu-item-header">Change MPIN</p>
+              <small class="text-muted">Update your MPIN.</small>
+            </div>
+          </div> -->
+
+          <div class="menu-item shadow-sm" (click)="navigateToReferFriend()">
+            <div class="icon-box">
+              <img src="assets/updated-icons/Refer a Friend or a Family.svg" alt="">
+            </div>
+            <div>
+              <p class="fw-semibold mb-0 menu-item-header">Refer a Friend/Family</p>
+            </div>
+          </div>
+
+          <div class="menu-item shadow-sm" (click)="navigateToQueryandComplaint()">
+            <div class="icon-box">
+              <img src="assets/updated-icons/Queries and Complaints.svg" alt="">
+            </div>
+            <div>
+              <p class="fw-semibold mb-0 menu-item-header">Query & Feedback</p>
+            </div>
+          </div>
+            <div
+            class="menu-item shadow-sm" *ngIf="isMobileDevice"
+          >
+            <div class="icon-box">
+              <img src="assets/updated-icons/Queries and Complaints.svg" alt="" />
+            </div>
+            <div style="display: flex; justify-content: space-evenly" >
+              <p class="fw-semibold mb-0 menu-item-header">Bio Metric</p>
+              <label class="switch" style="margin-left: 10px">
+                <input type="checkbox" [checked]="biometricEnabled" (change)="toggleBiometric($event)"/>
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="menu-item shadow-sm" (click)="logout()">
+            <div class="icon-box">
+              <img src="assets/updated-icons/Log out.svg" alt="">
+            </div>
+            <div>
+              <p class="fw-semibold mb-0 menu-item-header" >Log out</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+@if (isOpen) {
+  <div class="custom-backdrop" (click)="close()"></div>
+}
+<div class="modal fade" id="editProfileModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-fullscreen-sm-down modal-dialog-bottom">
+    <div class="modal-content">
+      <div class="modal-body position-relative p-4">
+
+        <!-- Close Button -->
+        <button type="button" class="btn-close position-absolute top-0 end-0 m-3" data-bs-dismiss="modal"
+        aria-label="Close"></button>
+
+        <!-- Content -->
+        <div class=" d-flex flex-column">
+
+          <h6 class="mb-3 font-blue">
+            Edit Profile Photo
+          </h6>
+
+          <!-- <div class="menu-item shadow-sm">
+          <div class="icon-box">
+            <img src="assets/images/Gallery.svg" alt="">
+          </div>
+          <div>
+            <p class="fw-semibold mb-0 menu-item-header">Choose from gallery</p>
+          </div>
+        </div> -->
+
+        <label for="fileUpload" class="menu-item shadow-sm">
+          <div class="icon-box">
+            <img src="assets/images/Gallery.svg" alt="">
+          </div>
+          <div>
+            <p class="fw-semibold mb-0 menu-item-header">Choose from gallery</p>
+          </div>
+        </label>
+
+        <input type="file" id="fileUpload" hidden>
+
+
+        <div class="menu-item shadow-sm">
+          <div class="icon-box">
+            <img src="assets/images/Cam.svg" alt="">
+          </div>
+          <div>
+            <p class="fw-semibold mb-0 menu-item-header">Take Photo</p>
+          </div>
+        </div>
+
+        <div class="menu-item shadow-sm">
+          <div class="icon-box">
+            <img src="assets/images/bin.svg" alt="">
+          </div>
+          <div>
+            <p class="fw-semibold mb-0 menu-item-header text-danger">Delete photo</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>

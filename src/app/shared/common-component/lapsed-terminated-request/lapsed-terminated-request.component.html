@@ -1,0 +1,168 @@
+<!-- <div class="page-container"> -->
+  <app-display-pop-up></app-display-pop-up>
+  <div class="page-container">
+    <div class="desktop-box">
+      <form [formGroup]="LTRForm">
+        <div class="mobile-container">
+          <div class="content mt-2 p-md-0 p-3">
+            <div class="row g-3">
+              <div class="col-md-12">
+                <div class="mobile-input-wrapper mb-2">
+                  <div class="mobile-input-container">
+                    <div class="input-block">
+                      <input
+                        [type]="showPassword ? 'text' : 'password'"
+
+                        id="account"
+                        class="mobile-input"
+                        placeholder="Enter Account Number"
+                        value=""
+                        formControlName="bankAccName"
+                        placeholder="Bank Account Number"
+                        (keyup)="
+                          LTRForm.controls.bankAccName.patchValue(
+                            validationService.numberOnly($event)
+                          )
+                        "
+                        maxlength="18"
+                        />
+                        <label for="account" class="form-label"
+                          >Bank Account Number<span class="text-danger"
+                          >*</span
+                          ></label
+                          >
+                          <img
+                            [src]="showPassword ? 'assets/images/eye-slash-regular-full.svg':'assets/images/view.png'"
+                                class="input-icon fa-eye" alt=""
+                            (click)="showAccountNumber()"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="col-md-12">
+                      <div class="mobile-input-wrapper mb-2">
+                        <div class="mobile-input-container">
+                          <div class="input-block">
+                            <input
+                              type="text"
+                              id="ifsc"
+                              class="mobile-input"
+                              placeholder="Enter IFSC Code"
+                              value=""
+                              formControlName="IFSC"
+                              placeholder="IFSC"
+                        (keyup)="
+                          LTRForm.controls.IFSC.patchValue(
+                            ifscService.validateIFSCCode($event).toUpperCase()
+                          )
+                        "
+                              onkeypress="return (((event.charCode > 47 && event.charCode < 58) || (event.charCode > 64 && event.charCode < 91) || (event.charCode > 96 && event.charCode < 123)) && this.value.length < 11)"
+                              />
+                              <label for="ifsc" class="form-label"
+                                >IFSC Code<span class="text-danger">*</span></label
+                                >
+                              </div>
+                            </div>
+                            <!-- @if (!bankBranchDetails.isIFSCValid) {
+                              <small class="text-danger" style="font-size: 12px"
+                                >Please enter IFSC code</small
+                                >
+                            } -->
+                          </div>
+                        </div>
+                        @if (bankBranchDetails.isIFSCValid) {
+                          <div>
+                            <div class="col6 border-end">
+                              <p id="bankNameParaId">
+                                Bank Name:- {{ bankBranchDetails.bn_NAME }}
+                              </p>
+                            </div>
+                            <div class="col6">
+                              <p id="branchNameParaId">
+                                Branch Name:- {{ bankBranchDetails.br_NAME }}
+                              </p>
+                            </div>
+                          </div>
+                        }
+
+                        <button class="btn sbi-btn w-100" (click)="onChangeIFSCCode()">Validate</button>
+                      </div>
+                    </div>
+
+                    <div class="content mt-2 p-md-0 p-4">
+                      <div class="row g-3">
+                        <div class="col-md-12 select-box mb-2">
+                          <div class="mobile-input-wrapper mb-2">
+                            <div class="input-block">
+                              <div class="mobile-input-container">
+                                <select
+                                  id="select-three"
+                                  class="mobile-input form-select"
+                                  required
+                                  formControlName="residentStatus"
+                                  (change)="onResidenceChange()"
+                                  >
+                                  <!-- <option value="" disabled selected>
+                                  Select Residence Status
+                                </option>
+                                <option value="aadhaar_card">RESIDENT</option>
+                                <option value="driving_license">NON-RESIDENT</option> -->
+                                <option [ngValue]="''" disabled selected>Select Residence Status</option>
+                                @for (item of residentList; track item) {
+                                  <option
+                                    [ngValue]="item"
+                                    >
+                                    {{ item }}
+                                  </option>
+                                }
+                              </select>
+                              <label for="select-three" class="form-label-select"
+                                >Resident Status</label
+                                >
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="col-md-12 select-box mb-2">
+                          <div class="mobile-input-wrapper mb-2">
+                            <div class="input-block">
+                              <div class="mobile-input-container">
+                                <select
+                                  id="select-three"
+                                  class="mobile-input form-select"
+                                  required
+                                  formControlName="country"
+                                  >
+                                  <!-- <option value="" disabled selected>
+                                  Select Country
+                                </option>
+                                <option value="aadhaar_card">India</option>
+                                <option value="driving_license">Others</option> -->
+                                <option [ngValue]="''" disabled selected>Select Country</option>
+                                @for (item of countryList; track item) {
+                                  <option [ngValue]="item">
+                                    {{ item }}
+                                  </option>
+                                }
+                              </select>
+                              <label for="select-three" class="form-label-select"
+                                >Country of Residence</label
+                                >
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <button class="btn sbi-btn w-100"  (click)="onSubmit()">Submit</button>
+                      </div>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+          <!-- </div> -->
+          <!-- <app-shared-verify-otp-popup #otpPopup (otpResult)="onOtpResult($event)">
+          </app-shared-verify-otp-popup> -->

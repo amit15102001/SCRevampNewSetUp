@@ -1,0 +1,327 @@
+<app-display-pop-up></app-display-pop-up>
+<app-double-action-popup (nextAction2)="editBankInfo()"></app-double-action-popup>
+<div class="desktop-box">
+  <div class="content">
+    <div class="mobile-container">
+      @if (!editbankbtn) {
+      <h6 style="color: #2A2076; font-weight: 400;" class="mb-4 text-center">
+        Update your bank account <br> Keep your account details/IFSC handy.</h6>
+      }
+      <form [formGroup]="bankAccUpdateForm">
+        <ul class="nav nav-pills custom-pills mb-2 align-items-center" role="tablist">
+          <li>
+            <small style="color: #918FA3;">Account Type:</small>
+          </li>
+
+          <li class="nav-item ps-2">
+            <button type="button" class="nav-link"
+              [class.active]="bankAccUpdateForm.get('bankAccType')?.value === 'SAV'" (click)="setAccountType('SAV')"
+              [disabled]="bankAccUpdateForm.get('bankAccType')?.disabled" style="font-size: 11px;">
+              Savings Account
+            </button>
+          </li>
+
+          <li class="nav-item">
+            <button type="button" class="nav-link"
+              [class.active]="bankAccUpdateForm.get('bankAccType')?.value === 'CUR'" (click)="setAccountType('CUR')"
+              [disabled]="bankAccUpdateForm.get('bankAccType')?.disabled" style="font-size: 11px;">
+              Current Account
+            </button>
+          </li>
+        </ul>
+
+        <!-- Savings account -->
+        <div class="tab-content">
+          <div class="tab-pane fade show active px-0 pt-2 " id="pills-EKYC" role="tabpanel"
+            aria-labelledby="pills-E-KYC">
+            <div class="container mt-4 px-0">
+              <div class="row g-3">
+                <div class="col-md-12">
+                  <div class="mobile-input-wrapper mb-2">
+                    <div class="mobile-input-container"
+                      [ngStyle]="{'color':!editbankbtn ? '#000000':'#198FA3','background-color':!editbankbtn ? '#ffffff':'#f5f5f5'}">
+                      <div class="input-block">
+                        <input type="text" id="holder" formControlName="holderName" class="mobile-input" (keyup)="
+                                                bankAccUpdateForm.controls.holderName.patchValue(
+                                                  validationService.alphaNumericWithSpace($event)
+                                                )">
+                        <label for="holder" class="form-label">
+                          Bank Account Holder Name<span class="text-danger">*</span>
+                        </label>
+                      </div>
+                    </div>
+                    <!-- <small class="text-danger" style="font-size: 12px;">Please enter bank
+                      account holder name</small> -->
+                  </div>
+                </div>
+                @if (!editbankbtn) {
+                <div class="col-md-12">
+                  <div class="mobile-input-wrapper mb-2">
+                    <div class="mobile-input-container">
+                      <div class="input-block">
+                        <input formControlName="bankAccNo" [type]="password" class="mobile-input" (keyup)="
+                                                bankAccUpdateForm.controls.bankAccNo.patchValue(
+                                                  validationService.numberOnly($event))" onpaste="return false"
+                          ondrop="return false" maxlength="18">
+                        <label for="account" class="form-label">
+                          Bank Account Number
+                          <span class="text-danger">*</span>
+                        </label>
+                      </div>
+                      <button (click)="onClick()">
+                        <img [src]="show ? 'assets/images/eye-slash-regular-full.svg':'assets/images/view.png'"
+                          class="input-icon fa-eye" alt="">
+                        <!-- <img [ngClass]="show ? 'fa-eye-slash' : 'fa-eye'"
+                                src="assets/images/view.png" aria-hidden="true"
+                                class="input-icon fa-eye"> -->
+                        <!-- <i class="fa" [ngClass]="show ? 'fa-eye-slash' : 'fa-eye'"
+                              aria-hidden="true">EYE-ICON</i> -->
+                      </button>
+                    </div>
+                    <!-- <small class="text-danger" style="font-size: 12px;">Please enter bank
+                        account number</small> -->
+                  </div>
+                </div>
+                }
+                <div class="col-md-12">
+                  <div class="mobile-input-wrapper mb-2">
+                    <div class="mobile-input-container"
+                      [ngStyle]="{'color':!editbankbtn ? '#000000':'#198FA3','background-color':!editbankbtn ? '#ffffff':'#f5f5f5'}">
+                      <div class="input-block">
+                        <input type="text" id="account2" class="mobile-input" (keyup)="
+                                                    bankAccUpdateForm.controls.bankAccNoRe.patchValue(
+                                                    validationService.validateBankAccNo($event))" ondrop="return false"
+                          onpaste="return false" formControlName="bankAccNoRe" maxlength="18">
+                        <label for="account2" class="form-label">
+                          @if (!editbankbtn) {
+                          <span>Re-enter</span>
+                          }
+                          Bank Account Number
+                          <span class="text-danger">*</span>
+                        </label>
+                      </div>
+                    </div>
+                    <!-- <small class="text-danger" style="font-size: 12px;">Please re-enter bank
+                      account number</small> -->
+                  </div>
+                </div>
+                <div class="col-md-12">
+                  <div class="mobile-input-wrapper mb-2">
+                    <!-- <div class="mobile-input-container"
+                      [ngStyle]="{'color':!editbankbtn ? '#000000':'#198FA3','background-color':!editbankbtn ? '#ffffff':'#f5f5f5'}">
+                      <div class="input-block">
+                        <input type="text" id="bankIFSCCodeId" class="mobile-input"
+                          (blur)='validateIFSC()' formControlName="bankIFSCCode">
+                          <label for="ifsc" class="form-label">
+                            IFSC Code
+                            <span class="text-danger">*</span>
+                          </label>
+                        </div>
+                      </div> -->
+                    <div class="mobile-input-container"
+                      [ngStyle]="{'color':!editbankbtn ? '#000000':'#198FA3','background-color':!editbankbtn ? '#ffffff':'#f5f5f5'}">
+                      <div class="input-block">
+                        <input type="text" id="bankIFSCCodeId" class="mobile-input" (keyup)="
+                                                  bankAccUpdateForm.controls.bankIFSCCode.patchValue(
+                                                    ifscService.validateIFSCCode($event))" onpaste="return false"
+                          ondrop="return false" (change)="validateIFSC()" formControlName="bankIFSCCode">
+                        <label for="ifsc" class="form-label">
+                          IFSC Code
+                          <span class="text-danger">*</span>
+                        </label>
+                      </div>
+                    </div>
+                    <!-- <small class="text-danger" style="font-size: 12px;">Please enter IFSC
+                      code</small> -->
+                  </div>
+                </div>
+              </div>
+
+              @if (branchDetails.isIFSCValid) {
+              <ng-container class="form-group">
+                <div id="bankNameParaId">
+                  Bank Name - <b class="branchDetails">{{ branchDetails.bn_NAME }}</b>
+                </div>
+                <div id="branchNameParaId">
+                  Branch Name -
+                  <b class="branchDetails">{{ branchDetails.br_NAME }}</b>
+                </div>
+              </ng-container>
+              }
+
+              @if (isShowDocument) {
+              <div class="container-border mt-2">
+                <div class="pb-0 mb-0">
+                  <h6>Bank Details Proof</h6>
+                  <p class="helper-text mb-4">
+                    Upload file extension in JPEG, JPG, PNG, and PDF format. <br>
+                    Please ensure file size is under 1Mb.</p>
+                  <div class="row w-100">
+                    <div class="col-md-6 col-12 select-box">
+                      <div class="mobile-input-wrapper mb-2">
+                        <div class="input-block">
+                          <div class="upload-btn rounded-2 p-1">
+                            <select class="form-select border-0" id="bankDocSelectId" name="bankDocSelectId"
+                              formControlName="bankDocType" aria-placeholder="Select Document"
+                              (change)="onDocSelectChange()" required>
+                              <option value="" disabled selected>Select ID type
+                              </option>
+                              <option value="68">Copy of Bank Statement</option>
+                              <option value="69">Copy of Bank Passbook</option>
+                              <option value="70">Cancelled Cheque</option>
+                              <option value="71">Annexure</option>
+                            </select>
+                            <label for="select-one" class="form-label-select">Select
+                              Document<span class="text-danger">*</span></label>
+                          </div>
+                          @if (docerr) {
+                          <small class="text-danger">Please select a
+                            document type
+                            from the dropdown</small>
+                          }
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-6 col-12 text-center">
+                      <label class="btn upload-btn d-flex justify-content-center align-items-center gap-2 mb-0">
+                        <img src="assets/images/upload.svg" alt="upload" />
+                        Upload
+                        <!-- <input type="file"
+                                (change)="onBrowseDocument($event, 'bank_doc_id')" name="myfile"
+                                id="bank_doc_id" value="proposerFile" hidden> -->
+                        <input type="file" (change)="onBankDocSelect($event)" name="myfile" #bankDocInput
+                          id="bank_doc_id" value="proposerFile" hidden>
+                      </label>
+                      @if (selectedFileName) {
+                      <span class="mt-2">
+                        <b>Selected File:&nbsp;{{ selectedFileName}}</b>
+                      </span>
+                      }
+                      @if (selectedFileName) {
+                      <span (click)="deleteSelectedFile(bankDocInput)" class="cursor-pointer">
+                        &#10060;
+                      </span>
+                      }
+                    </div>
+                  </div>
+                </div>
+              </div>
+              }
+              <!-- <div class="container-border mt-3" *ngIf="isShowDocument">
+                      <div class="form-group">
+                        <select class="form-control select defult" id="bankDocSelectId"
+                          name="bankDocSelectId" formControlName="bankDocType"
+                          aria-placeholder="Select Document" (change)="onDocSelectChange()">
+                          <option value="">Select Document</option>
+                          <option value="68">Copy of Bank Statement</option>
+                          <option value="69">Copy of Bank Passbook</option>
+                          <option value="70">Cancelled Cheque</option>
+                          <option value="71">Annexure</option>
+                        </select>
+                        <small *ngIf="docerr" class="text-danger">Please select a document type
+                        from the dropdown</small>
+                      </div>
+                      <div class="p-3">
+                        <h4 class="mb-3">Bank Details Proof</h4>
+                        <p class="helper-text">You can upload Aadhaar Card, Driving License or your
+                          passport
+                          in
+                        JPEG, JPG, PNG JFIF, PDF format only.</p>
+                        <div class="">
+                          <input type="file" class="btn upload-btn d-flex align-items-center gap-2"
+                            (change)="onBrowseDocument($event, 'bank_doc_id')" name="myfile"
+                            id="bank_doc_id" value="proposerFile">
+                            <img src="assets/images/upload.svg" alt="upload" class="" />
+                            Upload
+                            {{ statusTrId }}
+                          </div>
+                        </div>
+                      </div> -->
+            </div>
+          </div>
+        </div>
+        <div class="d-flex justify-content-center mx-0">
+          @if (editbankbtn) {
+          <button type="button" class="sbi-btn my-2 col-5 text-center mx-2" (click)="editBankInfo()">
+            Edit Account Details
+          </button>
+          }
+          <button type="button" class="sbi-btn my-2 col-5 text-center mx-2" (click)="cancel()">
+            Cancel
+          </button>
+          @if (isShowDocument) {
+          <button type="button" class="sbi-btn my-2 col-5 text-center mx-2" (click)="submitdoc()">
+            submit
+          </button>
+          }
+          @if (!isOTPSent && !isOTPVerified && !editbankbtn) {
+          <button type="button" class="sbi-btn my-2 col-5 text-center mx-2" (click)="generateOTP()">
+            Generate OTP
+          </button>
+          }
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<app-shared-verify-otp-popup #otpPopup (otpResult)="onOtpResult($event)">
+</app-shared-verify-otp-popup>
+
+<!-- <div class="modal fade" #otpBank tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-fullscreen-sm-down modal-dialog-bottom">
+          <div class="modal-content">
+            <div class="modal-body position-relative p-4">
+
+              <button type="button" class="btn-close position-absolute top-0 end-0 m-3" data-bs-dismiss="modal"
+              aria-label="Close"></button>
+
+              <div class=" d-flex flex-column">
+
+                <h4 class="mb-3">
+                  <span class="gradient-text ">Verify</span> with OTP
+                </h4>
+
+                <div class="text-center mb-4 flex-shrink-0">
+                  <p class="text-muted text-start">
+                    We’ve sent an <span class="otp-text">OTP on your registered mobile
+                  number,</span> Please enter it here to continue.
+                </p>
+              </div>
+
+              <div class="py-2 flex-grow-1 overflow-auto">
+
+                <h5>Enter OTP</h5>
+
+                <form class="d-flex flex-column h-100">
+                  <div class="d-flex justify-content-center gap-2 mb-3">
+                    <input #otpInput type="text" maxlength="1" class="form-control otp-input text-center"
+                      *ngFor="let item of otpArray; let i = index" (input)="moveToNext($event, i)" />
+                    </div>
+                    <div class="text-danger mt-2">{{ otpErrorMsg }}</div>
+
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+
+                      <span class="text-danger fw-semibold">
+                      00:{{ timer() < 10 ? '0' + timer() : timer() }} </span>
+                      <button type="button" class="text-decoration-none btn btn-link p-0"
+                        [class.text-muted]="isResendDisabled()"
+                        [class.text-primary]="!isResendDisabled()"
+                        [style.pointer-events]="isResendDisabled() ? 'none' : 'auto'"
+                        [style.cursor]="isResendDisabled() ? 'not-allowed' : 'pointer'"
+                        (click)="resendglobalOTPGeneration()">
+                        Resend OTP
+                      </button>
+                    </div>
+
+                    <div class="">
+                      <button type="button" class="sbi-btn btn-lg w-100"
+                      (click)="validateOTPLogin()">Continue</button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div> -->

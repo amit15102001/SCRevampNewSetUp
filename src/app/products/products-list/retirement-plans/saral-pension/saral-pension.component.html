@@ -1,0 +1,428 @@
+<form
+  class="PremiumCalculatorWrapper mt-3"
+  onsubmit="return false"
+  [formGroup]="saralPensionForm"
+  id="saralPensionForm"
+>
+  <div class="animate__animated animate__zoomIn" id="divStaffDiscount">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Staff Discount</div>
+      <div class="form-group radiogrup w-75">
+        <label class="radiolabel ex">
+          <input
+            type="radio"
+            id="yes1"
+            value="true"
+            formControlName="staffDiscount"
+          />
+          <span class="checkmark shadow"></span>Yes</label
+        >
+        <label class="radiolabel ex float-end">
+          <input
+            type="radio"
+            id="no1"
+            value="false"
+            formControlName="staffDiscount"
+            checked
+          />
+          <span class="checkmark shadow"></span>No</label
+        >
+      </div>
+    </div>
+  </div>
+
+  <h4 style="padding-bottom: 10px">Proposer Details / First Annuitant</h4>
+
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Gender</div>
+      <div class="form-group radiogrup">
+        <label class="radiolabel">
+          <input
+            type="radio"
+            id="male"
+            value="Male"
+            checked
+            formControlName="proposerGender"
+          />
+          <span class="checkmark shadow"></span>Male</label
+        >
+
+        <label class="radiolabel">
+          <input
+            type="radio"
+            id="female"
+            value="Female"
+            formControlName="proposerGender"
+          />
+          <span class="checkmark shadow"></span>Female</label
+        >
+
+        <label class="radiolabel">
+          <input
+            type="radio"
+            id="transgender"
+            formControlName="proposerGender"
+            value="Third Gender"
+          />
+          <span class="checkmark shadow"></span>Third Gender</label
+        >
+      </div>
+
+      <div class="errColor" id="genderErrId"></div>
+    </div>
+  </div>
+
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Date of Birth</div>
+      <div class="form-group">
+        <app-date-input
+          [label]="''"
+          [name]="'proposerDOB'"
+          [isFormControl]="true"
+          [formGroup]="saralPensionForm"
+          [control]="saralPensionForm.controls.proposerDOB"
+          [datePlaceHolder]="'DD/MM/YYYY'"
+          [blurdatePlaceHolder]="'DD/MM/YYYY'"
+          [maxDate]="moment()"
+        ></app-date-input>
+      </div>
+      <div
+        class="errColor"
+        *ngIf="
+          (saralPensionForm.controls.proposerDOB.hasError('required') ||
+            saralPensionForm.controls.proposerDOB.hasError('ProposerDOBErr')) &&
+          saralPensionForm.controls.proposerDOB.dirty
+        "
+      >
+        Age should be between
+        {{ minPAgeLimit }} and
+        {{ maxPAgeLimit }}
+      </div>
+    </div>
+  </div>
+
+  <h4 style="padding-bottom: 10px">Annuitant Details</h4>
+
+  <div class="animate__animated animate__zoomIn" id="divStaffDiscount">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Annuitant Details (if same as Proposer)</div>
+      <div class="form-group radiogrup w-75">
+        <label class="radiolabel ex">
+          <input
+            type="radio"
+            id="yes1"
+            formControlName="isFASameAsProposer"
+            value="Yes"
+          />
+          <span class="checkmark shadow"></span>
+          Yes</label
+        >
+        <label class="radiolabel ex float-end">
+          <input
+            type="radio"
+            id="no1"
+            formControlName="isFASameAsProposer"
+            value="No"
+            checked
+          />
+          <span class="checkmark shadow"></span>No</label
+        >
+      </div>
+    </div>
+  </div>
+
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">First Annuitant Gender</div>
+      <div class="form-group radiogrup">
+        <label class="radiolabel">
+          <input
+            type="radio"
+            id="Male"
+            formControlName="FAGender"
+            value="Male"
+            checked
+          />
+          <span class="checkmark shadow"></span>Male</label
+        >
+        <label class="radiolabel">
+          <input
+            type="radio"
+            id="Female"
+            formControlName="FAGender"
+            value="Female"
+          />
+          <span class="checkmark shadow"></span>Female</label
+        >
+        <label class="radiolabel">
+          <input
+            type="radio"
+            id="Transgender"
+            formControlName="FAGender"
+            value="Third Gender"
+          />
+          <span class="checkmark shadow"></span>Third Gender</label
+        >
+      </div>
+      <div class="errColor" id="FAGenderErrId"></div>
+    </div>
+  </div>
+
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">First Annuitant Date of Birth</div>
+      <div class="form-group">
+        <app-date-input
+          [label]="''"
+          [name]="'FADOB'"
+          [isFormControl]="true"
+          [formGroup]="saralPensionForm"
+          [control]="saralPensionForm.controls.FADOB"
+          [datePlaceHolder]="'DD/MM/YYYY'"
+          [blurdatePlaceHolder]="'DD/MM/YYYY'"
+          [maxDate]="moment()"
+        ></app-date-input>
+      </div>
+      <div
+        class="errColor"
+        *ngIf="
+          (saralPensionForm.controls.FADOB.hasError('required') ||
+            saralPensionForm.controls.FADOB.hasError('AnnDOBErr')) &&
+          saralPensionForm.controls.FADOB.dirty
+        "
+      >
+        Age should be between
+        {{ minAAgeLimit }} and
+        {{ maxAAgeLimit }}
+      </div>
+    </div>
+  </div>
+
+  <div
+    *ngIf="saralPensionForm.value.annuityOption == 'Option2'"
+    id="secondAnnuitantDivId"
+  >
+    <h4 style="padding-bottom: 10px">Second Annuitant Details</h4>
+
+    <div class="animate__animated animate__zoomIn">
+      <div class="Box White-shadowBox1 mb-3">
+        <div class="he">Second Annuitant Gender</div>
+        <div class="form-group radiogrup">
+          <label class="radiolabel">
+            <input
+              type="radio"
+              id="secondAnnuitantMale"
+              formControlName="SAGender"
+              value="Male"
+              checked
+            />
+            <span class="checkmark shadow"></span>Male</label
+          >
+          <label class="radiolabel">
+            <input
+              type="radio"
+              id="secondAnnuitantFemale"
+              formControlName="SAGender"
+              value="Female"
+            />
+            <span class="checkmark shadow"></span>Female</label
+          >
+          <label class="radiolabel">
+            <input
+              type="radio"
+              id="secondAnnuitantTransgender"
+              formControlName="SAGender"
+              value="Third Gender"
+            />
+            <span class="checkmark shadow"></span>Third Gender</label
+          >
+        </div>
+        <div class="errColor" id="SAGenderErrId"></div>
+      </div>
+    </div>
+
+    <div class="animate__animated animate__zoomIn">
+      <div class="Box White-shadowBox1 mb-3">
+        <div class="he">Second Annuitant Date of Birth</div>
+        <div class="form-group">
+          <app-date-input
+            [label]="''"
+            [name]="'SADOB'"
+            [isFormControl]="true"
+            [formGroup]="saralPensionForm"
+            [control]="saralPensionForm.controls.SADOB"
+            [datePlaceHolder]="'DD/MM/YYYY'"
+            [blurdatePlaceHolder]="'DD/MM/YYYY'"
+            [maxDate]="moment()"
+          ></app-date-input>
+        </div>
+        <div
+          class="errColor"
+          *ngIf="
+            (saralPensionForm.controls.SADOB.hasError('required') ||
+              saralPensionForm.controls.SADOB.hasError('AnnDOBErr')) &&
+            saralPensionForm.controls.SADOB.dirty
+          "
+        >
+          Age should be between
+          {{ minAAgeLimit }} and
+          {{ maxAAgeLimit }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Source of Business</div>
+      <div class="form-group">
+        <select
+          class="form-control select defult"
+          id="sourceOfBusinessId"
+          formControlName="sourceOfBusiness"
+          style="width: 100%"
+        >
+          <option *ngFor="let item of sourceOfBusinessList">
+            {{ item }}
+          </option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="animate__animated animate__zoomIn">
+    <div
+      class="justify-content-center w-100 d-inline-block"
+      style="width: 100%"
+    >
+      <div class="col6 exmar">
+        <div class="Box White-shadowBox1 mb-3">
+          <div class="he">Mode of Annuity Payouts</div>
+          <div class="form-group">
+            <select
+              class="form-control select defult"
+              id="annuityPayoutModeId"
+              formControlName="annuityPayoutMode"
+              style="width: 100%"
+            >
+              <option *ngFor="let item of annuityPayoutModeList">
+                {{ item }}
+              </option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="col6">
+        <div class="Box White-shadowBox1 mb-3">
+          <div class="he">Annuity Option</div>
+          <div class="form-group radiogrup">
+            <label class="radiolabel ex">
+              <input
+                type="radio"
+                formControlName="annuityOption"
+                value="Option1"
+                checked
+              />
+
+              <span class="checkmark shadow"></span>
+              Option 1</label
+            >
+
+            <label class="radiolabel ex float-end">
+              <input
+                type="radio"
+                formControlName="annuityOption"
+                value="Option2"
+              />
+              <span class="checkmark shadow"></span>Option 2</label
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Proposal Date</div>
+      <div class="form-group">
+        <app-date-input
+          [label]="''"
+          [name]="'proposalDate'"
+          [isFormControl]="true"
+          [formGroup]="saralPensionForm"
+          [control]="saralPensionForm.controls.proposalDate"
+          [datePlaceHolder]="'DD/MM/YYYY'"
+          [blurdatePlaceHolder]="'DD/MM/YYYY'"
+          [maxDate]="moment()"
+        ></app-date-input>
+      </div>
+      <div class="errColor" id="proposalDateErrId"></div>
+    </div>
+  </div>
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Premium <small>(Inclusive taxes)</small></div>
+      <div class="Term sumas">
+        <input
+          type="text"
+          class="input premiumAmount ComaSep NumberOnly"
+          formControlName="premiumAmountText"
+          id="premiumAmount"
+          #val
+          value="{{ onlyNumber }}"
+          (blur)="minmax(val.value)"
+          style="width: 137px"
+        />
+      </div>
+
+      <div class="Slider PremiumAmountSlider">
+        <input
+          class="Slider annPremiumSlider ui-slider ui-corner-all ui-slider-horizontal ui-widget ui-widget-content ui-slider-pips ui-slider-float"
+          formControlName="premiumAmount"
+          value="{{ sum }}"
+          style="width: 100%"
+          type="range"
+          min="{{ minPremiumAmt }}"
+          step="1000"
+          max="10000000"
+          #val1
+          (input)="showText(val1.value)"
+        />
+        <app-slider-range
+          [minSALimit]="minPremiumAmt"
+          [maxSALimit]="maxPremiumAmt"
+        ></app-slider-range>
+      </div>
+      <div
+        class="errColor"
+        *ngIf="
+          (saralPensionForm.controls.premiumAmount?.hasError('') ||
+            saralPensionForm.controls.premiumAmount.hasError('premAmtErr')) &&
+          saralPensionForm.controls.premiumAmount.touched
+        "
+      >
+        Premium amount should not be less than
+        {{ minPremiumAmt }}
+      </div>
+    </div>
+  </div>
+
+  <div class="errColor" id="annuityAmtErrId"></div>
+
+  <div class="animate__animated animate__zoomIn">
+    <div class="row" style="justify-content: center">
+      <a
+        class="btn-default-w arrow"
+        onclick="window.history.go(-1); return false;"
+        >Back</a
+      >
+      <a class="btn-default arrow" value="Submit" (click)="validateForm()"
+        >Proceed</a
+      >
+    </div>
+  </div>
+</form>

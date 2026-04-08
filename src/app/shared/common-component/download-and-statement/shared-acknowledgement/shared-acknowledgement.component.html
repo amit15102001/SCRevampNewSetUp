@@ -1,0 +1,46 @@
+<app-display-pop-up></app-display-pop-up>
+<!-- <div class="page-container white-bkg ">
+    <div class="desktop-box">
+        <div class="mobile-container"> -->
+<div class="tab-content mt-3">
+    <!-- ========== MAIN TAB 1 ========== -->
+    <div class="tab-pane fade show active" id="pills-one" role="tabpanel" aria-labelledby="pills-one-tab">
+        <div class="content">
+            <div class="date-box mb-3">
+                <div class="container">
+                    <div class=" border-0">
+                        <div class="d-flex justify-content-between align-items-start flex-wrap">
+                            <div class="d-flex flex-column align-items-start gap-2 gap-md-2">
+                                <div
+                                    class="badge bg-warning text-dark d-flex align-items-center gap-2 px-3 py-2 rounded-pill">
+                                    <!-- SAVINGS PLAN -->
+                                    {{ inputData?.policyType }}
+                                </div>
+                                <h5 class="mb-0" style="color:#2A2076">{{inputData?.productName }}</h5>
+                                <div class="d-flex align-items-center gap-3 mt-md-0">
+                                    <span class="text-muted small">POLICY NUMBER:
+                                        <strong>{{ inputData?.policyNumber }}</strong></span>
+                                </div>
+                            </div>
+                            <span  class="badge pill-active px-3 py-2 rounded-pill">{{
+                                inputData?.status}}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row w-100">
+                <div class="col-6 small-screen-full" (click)="onClickDownload('PPA', '', '')">
+                    <button class="btn sbi-btn w-100 mb-3 mb-sm-0">Download</button>
+                </div>
+
+                <div class="col-6 small-screen-full" (click)="onClickDownload('PPA', '', '', true)">
+                    <button class="btn sbi-btn w-100 mb-3 mb-sm-0">Send on Mail</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- </div>
+    </div>
+</div> -->

@@ -1,0 +1,17 @@
+@if (!showSuccess && !showNewEmailPage && personalDatails.customerEmail) {
+  <div>
+    <app-email-update [personalData]="personalDatails"
+    (showNewEmailPage)="onshowNewEmailPage($event)"></app-email-update>
+  </div>
+}
+@if (!isShow && !showSuccess && showNewEmailPage) {
+  <div>
+    <app-new-email-update [personalData]="personalDatails"
+    (showSuccessPage)="onShowSuccess($event)"></app-new-email-update>
+  </div>
+}
+@if (!isShow && showSuccess && !showNewEmailPage) {
+  <div>
+    <app-email-upadate-success></app-email-upadate-success>
+  </div>
+}

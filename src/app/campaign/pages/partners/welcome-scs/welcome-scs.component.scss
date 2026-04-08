@@ -1,0 +1,265 @@
+.container,
+.container-fluid,
+.container-xxl,
+.container-xl,
+.container-lg,
+.container-md,
+.container-sm {
+    --bs-gutter-x: 1.5rem;
+    --bs-gutter-y: 0;
+    width: 100%;
+    padding-right: calc(var(--bs-gutter-x) * .5);
+    padding-left: calc(var(--bs-gutter-x) * .5);
+    margin-right: auto;
+    margin-left: auto;
+}
+
+.MainPageWrapper {
+    width: 100%;
+    padding-bottom: 100px;
+    display: inline-block;
+    position: relative;
+}
+
+.mt-3 {
+    margin-top: 1rem !important;
+}
+
+.Buyonlineproducts-wrapper .productbox {
+    box-shadow: unset;
+}
+
+.Buyonlineproducts-wrapper .productbox .headding {
+    display: table;
+    width: 100%;
+}
+
+.Buyonlineproducts-wrapper .productbox .headding {
+    display: table;
+    width: 100%;
+}
+
+.headding {
+    display: table;
+    width: 100%
+}
+
+.headding {
+    background: #fff !important;
+}
+
+.Buyonlineproducts-wrapper .productbox .headding h3 {
+    padding-left: 15px;
+    font-size: 18px;
+    color: #2a2076;
+    font-weight: 600;
+    position: relative;
+    display: table-cell;
+    vertical-align: middle;
+}
+
+.Buyonlineproducts-wrapper .productbox {
+    width: 100%;
+    min-height: 212px;
+    border: 1px solid #fff;
+    background-color: #ffffff80;
+    padding: 20px;
+    border-radius: 10px;
+    margin: 0 auto 20px;
+    box-shadow: 0 7px 33px #ad2b5029;
+    box-sizing: border-box;
+    position: relative;
+}
+
+.row {
+    --bs-gutter-x: 1.5rem;
+    --bs-gutter-y: 0;
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: calc(-1 * var(--bs-gutter-y));
+    margin-right: calc(-.5 * var(--bs-gutter-x));
+    margin-left: calc(-.5 * var(--bs-gutter-x));
+}
+
+.Buyonlineproducts-wrapper {
+    position: relative;
+}
+
+*,
+*:before,
+*:after {
+    box-sizing: border-box;
+}
+
+.animate__zoomIn {
+    -webkit-animation-name: zoomIn;
+    animation-name: zoomIn;
+}
+
+.Personal-DetailsWrapper {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 0;
+    position: relative;
+}
+
+.w-100 {
+    width: 100% !important;
+}
+
+.mt-3 {
+    margin-top: 1rem !important;
+}
+
+.Buyonlineproducts-wrapper {
+    position: relative;
+}
+
+*,
+*:before,
+*:after {
+    box-sizing: border-box;
+}
+
+.Buyonlineproducts-wrapper .productbox {
+    box-shadow: unset;
+}
+
+.Buyonlineproducts-wrapper .productbox {
+    width: 100%;
+    min-height: 212px;
+    border: 1px solid #fff;
+    background-color: #ffffff80;
+    padding: 20px;
+    border-radius: 10px;
+    margin: 0 auto 20px;
+    box-shadow: 0 7px 33px #ad2b5029;
+    box-sizing: border-box;
+    position: relative;
+}
+
+.productbox {
+    border: 1px solid #cbcccc !important;
+}
+
+#bootstrap-overrides a {
+    cursor: pointer;
+    text-decoration: none;
+}
+
+// new css
+
+.intro {
+    padding-left: 8rem;
+    padding-right: 8rem;
+}
+
+
+.Buyonlineproducts-wrapper.productbox.t1 {
+    margin: 0;
+    padding: 10px 0;
+    min-height: 100px;
+}
+
+.Buyonlineproducts-wrapper.productbox p {
+    font-size: 14px;
+    color: #2e2a65;
+    padding: 15px 0;
+    margin: 0;
+}
+
+///
+/// 
+/// 
+/// 
+/// 
+/// 
+.PremiumCalculatorWrapper {
+    width: -webkit-fill-available;
+    margin: 0 auto;
+    max-width: 280px;
+}
+
+.he {
+    padding-bottom: 5px;
+}
+
+.PremiumCalculatorWrapper .he,
+.PremiumCalculatorWrapper .form-group .input {
+    margin: unset !important;
+    text-align: left;
+    width: 100%;
+}
+
+.margin_bottom {
+    margin-bottom: 10px;
+}
+
+.modal-title {
+    font-size: 20px;
+    color: #007bff;
+    margin-top: -20px;
+}
+
+body:before {
+    background-color: white !important;
+    /* background: white !important; */
+    color: black !important;
+    background: radial-gradient(ellipse at center, rgba(255, 255, 255, 1) 0%, rgb(255 255 255) 70%, rgb(253 253 253) 100%);
+}
+
+body {
+    /* color: #333333 !important; */
+}
+
+.colorTheme {
+    /* color: #333333 !important; */
+}
+
+.productbox {
+    border: 1px solid #cbcccc !important;
+}
+
+.headding {
+    background: white !important;
+}
+
+.Buyonlineproducts-wrapper .productbox {
+    -webkit-box-shadow: unset;
+    box-shadow: unset;
+}
+
+.t2 {
+    font-size: 16px;
+    padding: 10px 0 0;
+    color: #2a2076;
+    margin: 0;
+    font-weight: 700;
+}
+
+// .Buyonlineproducts-wrapper .productbox .headding .logo {
+//     width: 130px;
+//     height: auto;
+//     display: table-cell;
+//     vertical-align: middle;
+//     border-right: 1px solid #d3d6dc;
+//     padding-right: 15px;
+// }
+
+// .divider {
+//     // height: 25px;
+//     width: 1px;
+//     background-color: #ccc;
+//     margin: 8px -11px;
+// }
+// .divider {
+//     width: 1px;
+//     height: 100%;
+//     background-color: #ccc;
+//     margin-right: 0.5rem;
+// }
+
+a{
+    text-decoration: none;
+}

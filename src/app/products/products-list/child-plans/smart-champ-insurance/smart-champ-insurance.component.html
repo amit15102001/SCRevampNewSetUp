@@ -1,0 +1,325 @@
+<app-display-pop-up></app-display-pop-up>
+<!-- <app-product-header [productObj]="productDetails"></app-product-header> -->
+<!-- <div class="container-fluid">
+    <div class="row">
+        <div class="container">
+            <div class="MainPageWrapper"> -->
+<div class="animate__animated animate__zoomIn" id="productBI">
+  <div class="content-wrapper">
+    <section class="content fixedContent">
+      <div
+        class="container scrollableContent element"
+        style="width: unset; padding: 0px"
+      >
+        <form
+          class="PremiumCalculatorWrapper mt-3"
+          onsubmit="return false"
+          id="smartChampInsuranceForm"
+          [formGroup]="smartChampInsuranceForm"
+        >
+          <div class="animate__animated animate__zoomIn" id="divStaffDiscount">
+            <div class="Box White-shadowBox1 mb-3">
+              <div class="he">Staff Discount</div>
+              <div class="form-group radiogrup w-75">
+                <label class="radiolabel ex">
+                  <input
+                    type="radio"
+                    id="yes1"
+                    value="true"
+                    formControlName="staffDiscount"
+                  />
+                  <span class="checkmark shadow"></span>Yes</label
+                >
+
+                <label class="radiolabel ex float-end">
+                  <input
+                    type="radio"
+                    id="no1"
+                    value="false"
+                    formControlName="staffDiscount"
+                    checked
+                  />
+                  <span class="checkmark shadow"></span>No</label
+                >
+              </div>
+            </div>
+          </div>
+          <h4 style="padding-bottom: 10px">Personal Details of Life Assured</h4>
+          <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+              <div class="he">Gender</div>
+              <div class="form-group radiogrup">
+                <label class="radiolabel">
+                  <input
+                    type="radio"
+                    id="male"
+                    value="Male"
+                    checked
+                    formControlName="LAGender"
+                  />
+                  <span class="checkmark shadow"></span>Male</label
+                >
+
+                <label class="radiolabel">
+                  <input
+                    type="radio"
+                    id="female"
+                    value="Female"
+                    formControlName="LAGender"
+                  />
+                  <span class="checkmark shadow"></span>Female</label
+                >
+
+                <label class="radiolabel">
+                  <input
+                    type="radio"
+                    id="transLAGender"
+                    formControlName="LAGender"
+                    value="Third Gender"
+                  />
+                  <span class="checkmark shadow"></span>Third Gender</label
+                >
+              </div>
+
+              <div class="errColor" id="genderErrId"></div>
+            </div>
+          </div>
+
+          <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+              <div class="he">Date of Birth</div>
+              <div class="form-group">
+                <app-date-input
+                  [label]="''"
+                  [name]="'LADOB'"
+                  [isFormControl]="true"
+                  [formGroup]="smartChampInsuranceForm"
+                  [control]="smartChampInsuranceForm.controls.LADOB"
+                  [datePlaceHolder]="'DD/MM/YYYY'"
+                  [blurdatePlaceHolder]="'DD/MM/YYYY'"
+                  [maxDate]="moment()"
+                ></app-date-input>
+              </div>
+              <div
+                class="errColor"
+                *ngIf="
+                  (smartChampInsuranceForm.controls.LADOB?.hasError(
+                    'required'
+                  ) ||
+                    smartChampInsuranceForm.controls.LADOB?.hasError(
+                      'LADOBErr'
+                    )) &&
+                  smartChampInsuranceForm.controls.LADOB.dirty
+                "
+              >
+                Age should be between
+                {{ minLAAgeLimit }} and
+                {{ maxLAAgeLimit }}
+              </div>
+            </div>
+          </div>
+
+          <h4 style="padding-bottom: 10px">Personal Details of Child</h4>
+
+          <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+              <div class="he">Gender</div>
+              <div class="form-group radiogrup">
+                <label class="radiolabel">
+                  <input
+                    type="radio"
+                    id="childMale"
+                    formControlName="childGender"
+                    value="Male"
+                    checked
+                  />
+                  <span class="checkmark shadow"></span>Male</label
+                >
+                <label class="radiolabel">
+                  <input
+                    type="radio"
+                    id="childFemale"
+                    formControlName="childGender"
+                    value="Female"
+                  />
+                  <span class="checkmark shadow"></span>Female</label
+                >
+                <label class="radiolabel">
+                  <input
+                    type="radio"
+                    id="childTransgender"
+                    formControlName="childGender"
+                    value="Third Gender"
+                  />
+                  <span class="checkmark shadow"></span>Third Gender</label
+                >
+              </div>
+              <div class="errColor" id="childGenderErrId"></div>
+            </div>
+          </div>
+
+          <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+              <div class="he">Date of Birth</div>
+              <div class="form-group">
+                <app-date-input
+                  [label]="''"
+                  [name]="'childDOB'"
+                  [isFormControl]="true"
+                  [formGroup]="smartChampInsuranceForm"
+                  [control]="smartChampInsuranceForm.controls.childDOB"
+                  [datePlaceHolder]="'DD/MM/YYYY'"
+                  [blurdatePlaceHolder]="'DD/MM/YYYY'"
+                  [maxDate]="moment()"
+                ></app-date-input>
+              </div>
+              <div
+                class="errColor"
+                *ngIf="
+                  (smartChampInsuranceForm.controls.childDOB.hasError(
+                    'required'
+                  ) ||
+                    smartChampInsuranceForm.controls.childDOB.hasError(
+                      'childDOBErr'
+                    )) &&
+                  smartChampInsuranceForm.controls.childDOB.dirty
+                "
+              >
+                Age should be between
+                {{ minChildAgeLimit }} and
+                {{ maxChildAgeLimit }}
+              </div>
+            </div>
+          </div>
+
+          <div class="animate__animated animate__zoomIn" id="atpdbDiv">
+            <div class="Box White-shadowBox1 mb-3">
+              <div class="he">Policy Term*</div>
+              <div class="form-group">
+                <input
+                  type="text"
+                  formControlName="policyTerm"
+                  class="form-control input"
+                  value=""
+                />
+              </div>
+              <div
+                class="row errColor"
+                *ngIf="
+                  smartChampInsuranceForm.errors?.['maturityAgeErr'] &&
+                  smartChampInsuranceForm.controls.LADOB.dirty
+                "
+              >
+                Maturity Age (Life Assured Age + Policy Term) should be between
+                42 years and 70 years.
+              </div>
+            </div>
+          </div>
+          <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+              <div style="width: 100%; display: inline-block">
+                <div class="he">Premium Frequency*</div>
+                <div class="form-group">
+                  <select
+                    class="form-control select defult"
+                    formControlName="premiumFrequency"
+                    required
+                  >
+                    <option *ngFor="let item of premiumFrequencyList">
+                      {{ item }}
+                    </option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="animate__animated animate__zoomIn" *ngIf="showPPT">
+            <div class="Box White-shadowBox1 mb-3">
+              <div class="he">Premium Paying Term*</div>
+              <div class="form-group">
+                <input
+                  type="text"
+                  formControlName="PPT"
+                  class="form-control input"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+              <div class="he">Sum Assured*</div>
+              <div class="Term sumas">
+                <input
+                  type="text"
+                  class="input SumAssuredAmount ComaSep NumberOnly"
+                  formControlName="sumAssuredText"
+                  #val
+                  (blur)="minmax(val.value)"
+                  style="width: 137px"
+                  value="{{ OnlyNumber }}"
+                  style="width: 137px"
+                />
+              </div>
+
+              <div class="Slider annPremiumSlider">
+                <input
+                  class="Slider annPremiumSlider ui-slider ui-corner-all ui-slider-horizontal ui-widget ui-widget-content ui-slider-pips ui-slider-float"
+                  formControlName="sumAssured"
+                  value="{{ sum }}"
+                  style="width: 100%; top: -7px"
+                  type="range"
+                  min="{{ this.minSALimit }}"
+                  step="1000"
+                  max="{{ this.maxSALimit }}"
+                  #val1
+                  (input)="showText(val1.value)"
+                />
+                <app-slider-range
+                  [minSALimit]="minSALimit"
+                  [maxSALimit]="maxSALimit"
+                ></app-slider-range>
+              </div>
+              <div
+                class="errColor"
+                *ngIf="
+                  smartChampInsuranceForm.controls.sumAssuredText.hasError(
+                    'multipleErr'
+                  ) && smartChampInsuranceForm.controls.sumAssuredText.dirty
+                "
+              >
+                Sum Assured should be multiple of 1000
+              </div>
+              <div
+                class="errColor"
+                id="sumAssuredErrId"
+                *ngIf="
+                  smartChampInsuranceForm.controls.sumAssuredText.hasError(
+                    'invalidInput'
+                  ) && smartChampInsuranceForm.controls.sumAssuredText.dirty
+                "
+              >
+                Please enter valid Sum Assured.
+              </div>
+            </div>
+          </div>
+
+          <div class="row" style="justify-content: center">
+            <a
+              class="btn-default-w arrow"
+              onclick="window.history.go(-1); return false;"
+              >Back</a
+            >
+            <a class="btn-default arrow" value="Submit" (click)="validateForm()"
+              >Proceed</a
+            >
+          </div>
+        </form>
+      </div>
+    </section>
+  </div>
+</div>
+<!-- </div>
+        </div>
+    </div>
+</div> -->

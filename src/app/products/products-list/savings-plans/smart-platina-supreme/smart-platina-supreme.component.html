@@ -1,0 +1,556 @@
+<app-display-pop-up></app-display-pop-up>
+<!-- <div class="container-fluid">
+    <div class="container">
+        <div class="MainPageWrapper"> -->
+<!-- <div class="animate__animated animate__zoomIn">
+  <div class="content-wrapper">
+    <section class="content fixedContent">
+      <div class="container scrollableContent element" style="width: unset; padding: 0px"> -->
+<form
+  class="PremiumCalculatorWrapper mt-3"
+  name="saralSwadhanPlus"
+  id="saralSwadhanPlus"
+  [formGroup]="smartPlatinaSupreme"
+  (ngSubmit)="onSubmit()"
+>
+  <div class="animate__animated animate__zoomIn" id="divStaffDiscount">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Staff Discount</div>
+      <div class="form-group radiogrup w-75">
+        <label class="radiolabel ex">
+          <input
+            type="radio"
+            id="yes1"
+            name="staff_discount"
+            value="true"
+            formControlName="staff_discount"
+          />
+          <span class="checkmark shadow"></span>
+          Yes</label
+        >
+        <label class="radiolabel ex float-end">
+          <input
+            type="radio"
+            id="no1"
+            name="staff_discount"
+            value="false"
+            formControlName="staff_discount"
+            checked
+          />
+          <span class="checkmark shadow"></span>No</label
+        >
+      </div>
+    </div>
+  </div>
+
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Gender</div>
+      <div class="form-group radiogrup">
+        <label class="radiolabel">
+          <input
+            type="radio"
+            id="male"
+            name="gender"
+            value="Male"
+            checked
+            formControlName="gender"
+          />
+          <span class="checkmark shadow"></span>Male</label
+        >
+        <label class="radiolabel">
+          <input
+            type="radio"
+            id="female"
+            name="gender"
+            value="Female"
+            formControlName="gender"
+          />
+          <span class="checkmark shadow"></span>Female</label
+        >
+        <label class="radiolabel">
+          <input
+            type="radio"
+            id="transgender"
+            name="gender"
+            formControlName="gender"
+            value="Third Gender"
+          />
+          <span class="checkmark shadow"></span>Third Gender</label
+        >
+      </div>
+      <div class="errColor" id="genderErrId"></div>
+    </div>
+  </div>
+
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Date of Birth *</div>
+      <div class="form-group">
+        <app-date-input
+          [label]="''"
+          [name]="'dob'"
+          [isFormControl]="true"
+          [formGroup]="smartPlatinaSupreme"
+          [control]="smartPlatinaSupreme.controls.dob"
+          [datePlaceHolder]="'DD/MM/YYYY'"
+          [blurdatePlaceHolder]="'DD/MM/YYYY'"
+          [maxDate]="moment()"
+        ></app-date-input>
+      </div>
+      <div *ngIf="form.dob?.touched && form.dob?.invalid">
+        <div
+          class="errColor"
+          *ngIf="form.dob.errors?.['ageErr1'] || form.dob?.touched"
+        >
+          Age should be between 3 and 60.
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Age</div>
+      <div class="form-group">
+        <input
+          type="text"
+          placeholder=""
+          id="age"
+          name="age"
+          class="form-control input"
+          formControlName="age"
+        />
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="showProposer">
+    <div class="animate__animated animate__zoomIn">
+      <div class="Box White-shadowBox1 mb-3">
+        <div class="he">Proposer Gender</div>
+        <div class="form-group radiogrup">
+          <label class="radiolabel">
+            <input
+              type="radio"
+              value="Male"
+              checked
+              formControlName="proposerGender"
+            />
+            <span class="checkmark shadow"></span>Male</label
+          >
+
+          <label class="radiolabel">
+            <input
+              type="radio"
+              value="Female"
+              formControlName="proposerGender"
+            />
+            <span class="checkmark shadow"></span>Female</label
+          >
+
+          <label class="radiolabel">
+            <input
+              type="radio"
+              formControlName="proposerGender"
+              value="Third Gender"
+            />
+            <span class="checkmark shadow"></span>Third Gender</label
+          >
+        </div>
+
+        <div class="errColor"></div>
+      </div>
+    </div>
+
+    <div class="animate__animated animate__zoomIn">
+      <div class="Box White-shadowBox1 mb-3">
+        <div class="he">Proposer Date of Birth</div>
+        <div class="form-group">
+          <app-date-input
+            [label]="''"
+            [name]="'proposerDOB'"
+            [isFormControl]="true"
+            [formGroup]="smartPlatinaSupreme"
+            [control]="smartPlatinaSupreme.controls.proposerDOB"
+            [datePlaceHolder]="'DD/MM/YYYY'"
+            [blurdatePlaceHolder]="'DD/MM/YYYY'"
+            [maxDate]="moment()"
+          ></app-date-input>
+        </div>
+        <div
+          class="errColor"
+          *ngIf="
+            (smartPlatinaSupreme.controls.proposerDOB?.hasError('required') ||
+              smartPlatinaSupreme.controls.proposerDOB?.hasError(
+                'proposerDOBErr'
+              )) &&
+            smartPlatinaSupreme.controls.proposerDOB?.dirty || (smartPlatinaSupreme.controls.proposerDOB?.hasError('required') && smartPlatinaSupreme.controls.proposerAge.value == 0)
+          "
+        >
+          Minimum age should be 18 years for proposer
+        </div>
+      </div>
+    </div>
+    <div class="animate__animated animate__zoomIn">
+      <div class="Box White-shadowBox1 mb-3">
+        <div class="he">Proposer Age</div>
+        <div class="form-group">
+          <input
+            type="text"
+            placeholder=""
+            id="age"
+            name="age"
+            class="form-control input"
+            formControlName="proposerAge"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div style="width: 100%; display: inline-block">
+        <div class="he">Premium Paying Term *</div>
+        <div class="form-group">
+          <select
+            class="form-control select defult"
+            id="ppt"
+            name="ppt"
+            formControlName="ppt"
+          >
+            <option [value]="i" *ngFor="let i of ppt">{{ i }}</option>
+          </select>
+        </div>
+
+        <div class="errColor" id="policyTermErrId"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div style="width: 100%; display: inline-block">
+        <div class="he">Policy Term *</div>
+        <div class="form-group">
+          <select
+            class="form-control select defult"
+            name="policyTerm"
+            formControlName="policyTerm"
+            required
+          >
+            <option [value]="i" *ngFor="let i of terms">{{ i }}</option>
+          </select>
+        </div>
+
+        <div class="errColor" id="policyTermErrId"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div style="width: 100%; display: inline-block">
+        <div class="he">Payout Period *</div>
+        <div class="form-group">
+          <select
+            class="form-control select defult"
+            name="payoutPeriods"
+            formControlName="payoutPeriods"
+            required
+          >
+            <option [value]="i" *ngFor="let i of PPlist">{{ i }}</option>
+          </select>
+        </div>
+
+        <div class="errColor" id="policyTermErrId"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div style="width: 100%; display: inline-block">
+        <div class="he">Premium Frequency *</div>
+        <div class="form-group">
+          <select
+            class="form-control select defult"
+            name="premiumFrequency"
+            formControlName="premiumFrequency"
+          >
+            <option value="Yearly">Yearly</option>
+            <option value="Half-Yearly">Half-Yearly</option>
+            <option value="Monthly">Monthly</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div style="width: 100%; display: inline-block">
+        <div class="he">Income Plan*</div>
+        <div class="form-group">
+          <select
+            class="form-control select defult"
+            formControlName="incomePlan"
+          >
+            <option *ngFor="let item of incomePlanTypeList; let i = index">
+              {{ item }}
+            </option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div style="width: 100%; display: inline-block">
+        <div class="he">Guaranteed Income Frequency *</div>
+        <div class="form-group">
+          <select
+            class="form-control select defult"
+            name="incomeFrequency"
+            formControlName="incomeFrequency"
+          >
+            <option value="Yearly">Yearly</option>
+            <option value="Half-Yearly">Half-Yearly</option>
+            <option value="Quarterly">Quarterly</option>
+            <option value="Monthly">Monthly</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Annual Premium (Rs.)</div>
+      <div class="Term sumas">
+        <input
+          type="text"
+          class="input SumAssuredAmount ComaSep NumberOnly"
+          name="sumAmount"
+          formControlName="sumAmounttext"
+          #val
+          (blur)="minmax(val.value, 50000, 999900000)"
+          style="width: 137px"
+          style="width: 137px"
+          required
+        />
+      </div>
+      <div class="Slider annPremiumSlider">
+        <input
+          class="Slider annPremiumSlider ui-slider ui-corner-all ui-slider-horizontal ui-widget ui-widget-content ui-slider-pips ui-slider-float"
+          formControlName="sumAmount"
+          style="width: 100%"
+          type="range"
+          min="50000"
+          step="1000"
+          max="999900000"
+          #val1
+          (input)="showText(val1.value)"
+        />
+        <app-slider-range
+          [minSALimit]="50000"
+          [maxSALimit]="999900000"
+        ></app-slider-range>
+      </div>
+      <!-- <div
+                class="errColor"
+                id="sumAssuredErrId"
+                *ngIf="form.sumAmounttext.errors?.['multipleErr']"
+              >
+                Premium Amount should be multiple of 1000
+              </div> -->
+      <div
+        class="errColor"
+        id="sumAssuredErrId"
+        *ngIf="form.sumAmounttext.errors?.['invalidInput']"
+      >
+        Please enter valid Premium Amount.
+      </div>
+    </div>
+  </div>
+
+  <div
+    class="errColor"
+    id="sumAssuredErrId"
+    *ngIf="smartPlatinaSupreme.errors?.['matErr']"
+  >
+    Maturity age should be between {{ minMaturityAge }} and
+    {{ maxMaturityAge }}.
+  </div>
+
+  <!-- Rider Details -->
+
+  <div class="animate__animated animate__zoomIn" *ngIf="!showProposer">
+    <h4 style="padding-bottom: 10px">SBI Life-Accidental Benefit Rider(111B041V01)</h4>
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="form-group-checkbox">
+        <div class="checkboxWrap">
+          <input
+            type="checkbox"
+            class="checkbox"
+            name="showADB"
+            value=""
+            id="adbRider"
+            formControlName="showADB"
+          />
+          <label for="adbRider">
+            <div class="check"></div>
+            Option A: Accidental Death Benefit (ADB)
+          </label>
+        </div>
+      </div>
+      <br />
+      <div
+        class="col-md-12"
+        id="AbdRidrDiv"
+        *ngIf="smartPlatinaSupreme.value.showADB"
+      >
+        <div class="col6 exmar" style="width: 40%">
+          <p class="text-bold">ADB Rider Term</p>
+          <div class="form-group">
+            <select
+              type="number"
+              class="form-control select defult"
+              name="ADBTerm"
+              formControlName="ADBTerm"
+            >
+              <option *ngFor="let item of adbRiderTermList" value="{{ item }}">
+                {{ item }}
+              </option>
+            </select>
+            <div class="errColor">
+              @if (smartPlatinaSupreme.errors?.["adbRiderTermIds"]) {
+                {{ adbRiderTermId }}
+              }
+            </div>
+          </div>
+        </div>
+        <div class="col6" style="width: 56%">
+          <div class="form-group">
+            <p class="text-bold" style="width: max-content">
+              ADB Rider Sum Assured (Rs.)
+            </p>
+            <input
+              type="number"
+              name="ADBSA"
+              class="form-control input"
+              title="Only numbers allowed"
+              formControlName="ADBSA"
+            />
+
+            <div class="errColor" id="adbSumAssuredErrorId"></div>
+
+            <div
+              class="errColor"
+              *ngIf="
+                (smartPlatinaSupreme.get('ADBSA')?.hasError('required') ||
+                  smartPlatinaSupreme.errors?.['adbSumAssuredErrorId']) &&
+                smartPlatinaSupreme.get('ADBSA')?.dirty
+              "
+            >
+              {{ adbSumAssuredErrorId }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="animate__animated animate__zoomIn" *ngIf="!showProposer">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="form-group-checkbox">
+        <div class="checkboxWrap">
+          <input
+            type="checkbox"
+            class="checkbox"
+            name="showAPPD"
+            value=""
+            id="appdRider"
+            formControlName="showAPPD"
+          />
+          <label for="appdRider">
+            <div class="check"></div>
+            Option B: Accidental Partial Permanent Disability Benefit (APPD)
+          </label>
+        </div>
+      </div>
+      <br />
+      <div
+        class="col-md-12"
+        id="APPDRiderDiv"
+        *ngIf="smartPlatinaSupreme.value.showAPPD"
+      >
+        <div class="col6 exmar" style="width: 40%">
+          <p class="text-bold">APPD Rider Term</p>
+          <div class="form-group">
+            <select
+              class="form-control select defult"
+              name="ATPDTerm"
+              formControlName="APPDTerm"
+            >
+              <option
+                *ngFor="let item of appdbRiderTermList"
+                value="{{ item }}"
+              >
+                {{ item }}
+              </option>
+            </select>
+
+            <div
+              class="errColor"
+              *ngIf="
+                smartPlatinaSupreme.get('APPDTerm')?.hasError('required') ||
+                smartPlatinaSupreme.errors?.['APPDTermErrIds']
+              "
+            >
+              {{ APPDTermErrId }}
+            </div>
+          </div>
+        </div>
+        <div class="col6" style="width: 56%">
+          <div class="form-group">
+            <p class="text-bold" style="width: max-content">
+              APPD Rider Sum Assured (Rs.)
+            </p>
+            <input
+              type="number"
+              name="APPDSA"
+              class="form-control input"
+              title="Only numbers allowed"
+              formControlName="APPDSA"
+            />
+            <div
+              class="errColor"
+              *ngIf="
+                (smartPlatinaSupreme.get('APPDSA')?.hasError('required') ||
+                  smartPlatinaSupreme.errors?.['appdSumAssuredErrorId']) &&
+                smartPlatinaSupreme.get('APPDSA')?.dirty
+              "
+            >
+              {{ appdSumAssuredErrorId }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row" style="justify-content: center">
+    <button
+      class="btn-default-w arrow"
+      onclick="window.history.go(-1); return false;"
+    >
+      Back</button
+    ><button type="submit" class="btn-default arrow">Proceed</button>
+  </div>
+</form>
+<!-- </div>
+    </section>
+  </div>
+</div> -->

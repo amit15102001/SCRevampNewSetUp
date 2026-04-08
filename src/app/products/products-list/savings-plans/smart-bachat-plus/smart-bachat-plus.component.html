@@ -1,0 +1,346 @@
+<app-display-pop-up></app-display-pop-up>
+
+<!-- <div class="animate__animated animate__zoomIn">
+  <div class="content-wrapper">
+    <section class="content fixedContent">
+      <div
+        class="container scrollableContent element"
+        style="width: unset; padding: 0px"
+      > -->
+<form
+  class="PremiumCalculatorWrapper mt-3"
+  id="smartBachatForm"
+  [formGroup]="smartBachatPlus"
+  (ngSubmit)="onSubmit()"
+>
+  <!-- //staff discount -->
+  <div class="animate__animated animate__zoomIn" id="divStaffDiscount">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Staff Discount</div>
+      <div class="form-group radiogrup w-75">
+        <label class="radiolabel ex">
+          <input
+            type="radio"
+            id="yes1"
+            name="staff"
+            formControlName="staff"
+            value="true"
+          />
+          <span class="checkmark shadow"></span>
+          Yes</label
+        >
+        <label class="radiolabel ex float-end">
+          <input
+            type="radio"
+            id="no1"
+            name="staff"
+            value="false"
+            formControlName="staff"
+          />
+          <span class="checkmark shadow"></span>No</label
+        >
+      </div>
+    </div>
+  </div>
+  <!--Gender-->
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Gender</div>
+      <div class="form-group radiogrup">
+        <label class="radiolabel">
+          <input
+            type="radio"
+            id="male"
+            formControlName="gender"
+            value="Male"
+            name="gender"
+          />
+          <span class="checkmark shadow"></span>Male</label
+        >
+        <label class="radiolabel">
+          <input
+            type="radio"
+            id="female"
+            formControlName="gender"
+            value="Female"
+            name="gender"
+          />
+          <span class="checkmark shadow"></span>Female</label
+        >
+        <label class="radiolabel">
+          <input
+            type="radio"
+            id="Transgender"
+            formControlName="gender"
+            value="transgender"
+            name="gender"
+          />
+          <span class="checkmark shadow"></span>Third Gender</label
+        >
+      </div>
+    </div>
+  </div>
+  <!--DOB-->
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Date of Birth</div>
+      <div class="form-group">
+        <app-date-input
+          [label]="''"
+          [name]="'dob'"
+          [isFormControl]="true"
+          [formGroup]="smartBachatPlus"
+          [control]="smartBachatPlus.controls.dob"
+          [datePlaceHolder]="'DD/MM/YYYY'"
+          [blurdatePlaceHolder]="'DD/MM/YYYY'"
+          [maxDate]="moment()"
+        >
+        </app-date-input>
+        @if (
+          this.smartBachatPlus.controls.dob.touched &&
+          this.smartBachatPlus.controls.dob.hasError("ageError")
+        ) {
+          <div class="errColor">
+            {{ this.smartBachatPlus.controls.dob.errors?.["ageError"] }}
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+  <!--Propose details-->
+  <div class="isToShowProposerDetails" *ngIf="isToShowProposerDetails">
+    <div class="animate__animated animate__zoomIn">
+      <div class="Box White-shadowBox1 mb-3">
+        <div class="he">Proposer Gender</div>
+        <div class="form-group radiogrup">
+          <label class="radiolabel">
+            <input
+              type="radio"
+              id="male_prop"
+              name="proposerGender"
+              formControlName="proposerGender"
+              value="Male"
+              checked
+            />
+            <span class="checkmark shadow"></span>Male</label
+          >
+          <label class="radiolabel">
+            <input
+              type="radio"
+              id="female_prop"
+              name="proposerGender"
+              formControlName="proposerGender"
+              value="Female"
+            />
+            <span class="checkmark shadow"></span>Female</label
+          >
+          <label class="radiolabel">
+            <input
+              type="radio"
+              id="transgender_prop"
+              name="proposerGender"
+              formControlName="proposerGender"
+              value="Third Gender"
+            />
+            <span class="checkmark shadow"></span>Third Gender</label
+          >
+        </div>
+        <div class="errColor" id="proposerGenderErrorId"></div>
+      </div>
+    </div>
+
+    <div class="animate__animated animate__zoomIn">
+      <div class="Box White-shadowBox1 mb-3">
+        <div class="he">Proposer Date of Birth</div>
+        <div class="form-group">
+          <app-date-input
+            [label]="''"
+            [name]="'proposer_dob'"
+            [isFormControl]="true"
+            [formGroup]="smartBachatPlus"
+            [control]="smartBachatPlus.controls.proposer_dob"
+            [datePlaceHolder]="'DD/MM/YYYY'"
+            [blurdatePlaceHolder]="'DD/MM/YYYY'"
+            [maxDate]="moment()"
+          ></app-date-input>
+        </div>
+        <div class="errColor">
+          @if (this.smartBachatPlus.controls.proposer_dob.touched) {
+            {{ this.smartBachatPlus.controls.proposer_dob.errors?.["agePErr"] }}
+          }
+        </div>
+      </div>
+    </div>
+    <!-- <input
+              type="text"
+              name="proposer_age"
+              value="0"
+              class="form-control input"
+            /> -->
+  </div>
+  <!--Plan Option-->
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div style="width: 100%; display: inline-block">
+        <div class="he">Plan Option*</div>
+        <div class="form-group">
+          <select
+            class="form-control select defult"
+            name="plan"
+            formControlName="planOption"
+          >
+            @for (planOpt of planOption; track planOpt) {
+              <option [value]="planOpt">
+                {{ planOpt }}
+              </option>
+            }
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!--Plan-->
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div style="width: 100%; display: inline-block">
+        <div class="he">Plan *</div>
+        <div class="form-group">
+          <select
+            class="form-control select defult"
+            name="plan"
+            formControlName="plan"
+          >
+            @for (plan of plans; track plan) {
+              <option [value]="plan">
+                {{ plan }}
+              </option>
+            }
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!--Policy Term-->
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div style="width: 100%; display: inline-block">
+        <div class="he">Policy Term *</div>
+        <div class="form-group">
+          <select
+            class="form-control select defult"
+            name="policyTerm"
+            formControlName="policyTerm"
+          >
+            @for (policy of policyTerm; track policy) {
+              <option [value]="policy">
+                {{ policy }}
+              </option>
+            }
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!--PPT-->
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div style="width: 100%; display: inline-block">
+        <div class="he">Premium payment term *</div>
+        <div class="form-group">
+          <select
+            class="form-control select defult"
+            name="ppt"
+            formControlName="ppt"
+          >
+            @for (paymentTerm of ppt; track paymentTerm) {
+              <option [value]="paymentTerm">{{ paymentTerm }}</option>
+            }
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!--premium Frequency-->
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div style="width: 100%; display: inline-block">
+        <div class="he">Premium Frequency *</div>
+        <div class="form-group">
+          <select
+            class="form-control select defult"
+            name="frequency"
+            formControlName="frequency"
+          >
+            @for (freq of frequency; track freq) {
+              <option [value]="freq">
+                {{ freq }}
+              </option>
+            }
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!--Sum assured-->
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Sum Assured*</div>
+      <div class="Term sumas">
+        <input
+          type="number"
+          class="input SumAssuredAmount ComaSep NumberOnly"
+          name="sumAssured"
+          formControlName="sumAssuredtext"
+          style="width: 137px"
+        />
+      </div>
+      <div class="Slider annPremiumSlider">
+        <input
+          class="Slider annPremiumSlider ui-slider ui-corner-all ui-slider-horizontal ui-widget ui-widget-content ui-slider-pips ui-slider-float"
+          formControlName="sumAssured"
+          style="width: 100%"
+          type="range"
+          style="width: 100%"
+          type="range"
+          min="200000"
+          step="1000"
+          [max]="maxSumAssured"
+        />
+        <app-slider-range
+          [minSALimit]="200000"
+          [maxSALimit]="maxSumAssured"
+        ></app-slider-range>
+        <div class="errColor">
+          {{
+            this.smartBachatPlus.controls.sumAssuredtext.errors?.["multipleErr"]
+          }}
+          {{
+            this.smartBachatPlus.controls.sumAssuredtext.errors?.["minSumAss"]
+          }}
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="errColor">
+    @if (
+      this.smartBachatPlus.hasError("maturityErr") &&
+      this.smartBachatPlus.controls.dob.touched
+    ) {
+      {{ this.smartBachatPlus.errors?.["maturityErr"] }}
+    }
+  </div>
+
+  <!--back and proceed method-->
+  <div class="row" style="justify-content: center">
+    <button
+      class="btn-default-w arrow"
+      onclick="window.history.go(-1); return false;"
+    >
+      Back</button
+    ><button type="submit" class="btn-default arrow">Proceed</button>
+  </div>
+</form>
+<!-- </div>
+    </section>
+  </div>
+</div> -->

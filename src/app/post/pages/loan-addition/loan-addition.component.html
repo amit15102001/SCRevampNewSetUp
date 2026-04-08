@@ -1,0 +1,10 @@
+<app-loan-addition-shared *ngIf="step === 1" (continueClicked)="nextStep()">
+</app-loan-addition-shared>
+
+<app-loan-overview *ngIf="step === 2" (applyClicked)="nextStep()">
+</app-loan-overview>
+
+<app-loan-upgrade *ngIf="step === 3" (detailsClicked)="nextStep()">
+</app-loan-upgrade>
+
+<app-loan-details *ngIf="step === 4"></app-loan-details>

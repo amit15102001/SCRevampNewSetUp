@@ -1,0 +1,99 @@
+<app-display-pop-up></app-display-pop-up>
+<div class="content-btn">
+  <div class="w-100 p-1 p-sm-2 align-items-center mb-3 text-center" style="background-color: #fff;">
+    <!-- <h5 class="font-blue text-center fw-normal">View active or past
+    proposals
+  </h5> -->
+    <div class="d-flex justify-content-center">
+      <ul class="nav nav-pills inner-switch" id="inner-tab" role="tablist">
+        <li class="nav-item mb-0" role="presentation">
+          <button class="nav-link active" id="policy-tab"   [class.active]="isActiveProposalsAvailable"
+            type="button" role="tab" (click)="isActiveProposalsAvailable = true">
+            Active Proposals
+          </button>
+        </li>
+
+        <li class="nav-item mb-0" role="presentation">
+          <button class="nav-link " id="sr-tab" [class.active]="!isActiveProposalsAvailable"
+            (click)="isActiveProposalsAvailable = false">
+            All Proposals
+          </button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+
+
+@if (isActiveProposalsAvailable) {
+<!-- <div
+    class="animate__animated animate__zoomIn"
+    > -->
+<div class="content" >
+  <div class="w-100 mb-2">
+    <div class="tab-content mt-3">
+      <div class="tab-pane fade show active" id="policy-pane" role="tabpanel">
+        <div class="row cards-row">
+          @if (activeProposalList?.length > 0) {
+            @for (proposal of activeProposalList; track proposal) {
+              <div class="col-12 col-md-6 mb-4">
+                <proposal-card 
+                  [proposalData]="proposal" 
+                  [personalData]="personalData"
+                  (onDownloadPolicyDoc)="onClickPolicyDocDownload($event)">
+                </proposal-card>
+              </div>
+            }
+          } @else {
+            <div class="col-12 text-center mt-4">
+              <p class="text-muted">There are no active proposals.</p>
+            </div>
+          }
+
+          <!-- @for (proposal of activeProposalList; track proposal) {
+            <div class="col-12 col-md-6 mb-4" >
+          <proposal-card [proposalData]="proposal" [personalData]="personalData"
+            (onDownloadPolicyDoc)="onClickPolicyDocDownload($event)">
+          </proposal-card>
+           </div>
+          } -->
+         
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- </div> -->
+}
+
+
+@if (!isActiveProposalsAvailable) {
+<!-- <div
+    class="animate__animated animate__zoomIn"
+    > -->
+<div class="content">
+  <div class="w-100 mb-2">
+    <div class="tab-content mt-3">
+      <div class="tab-pane fade show active" id="sr-pane" role="tabpanel">
+        <div class="row cards-row">
+          @for (proposal of allProposalList; track proposal) {
+                  <div class="col-12 col-md-6 mb-4" >
+
+
+            <proposal-card [proposalData]="proposal" [personalData]="personalData"
+              (onDownloadPolicyDoc)="onClickPolicyDocDownload($event)">
+            </proposal-card>
+       
+                  </div>
+          }
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- </div> -->
+<!-- </div> -->
+}
+<app-shared-verify-otp-popup #otpPopup (otpResult)="onOtpResult($event)"></app-shared-verify-otp-popup>

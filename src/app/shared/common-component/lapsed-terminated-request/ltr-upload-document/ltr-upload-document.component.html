@@ -1,0 +1,213 @@
+<app-display-pop-up></app-display-pop-up>
+<div class="content mt-2 p-md-0 py-3">
+  <h5 class="font-blue mb-3">Upload Documents</h5>
+
+  <div class="table-container">
+    <table class="table table-hover">
+      <tbody>
+        @for (docType of documentList; track docType.name) {
+          <tr>
+            <td width="50%">
+              {{ docType.name }}
+              @if (docType.name !== "PAN") {
+                <span class="text-danger">*</span>
+              }
+            </td>
+
+            <td>
+              <!-- BROWSE / CAPTURE BUTTON -->
+              <div class="col-12 text-center">
+                <button
+                  type="button"
+                  class="btn upload-btn-docs d-flex justify-content-center align-items-center gap-2 my-1"
+                  (click)="
+                    isBrowseFile(docType.type)
+                      ? fileInput.click()
+                      : displayCameraLiveStream(docType.type)
+                  "
+                >
+                  <!-- <img
+                  [src]="
+                    'assets/Images/svgicons/' +
+                    (docType.type === 'photo'
+                      ? 'Camera-01.svg'
+                      : 'Attached-DOC-01.svg')
+                  "
+                    alt=""
+                    /> -->
+                  {{ docType.type === "photo" ? "Capture" : "Browse" }}
+                </button>
+
+                <!-- HIDDEN FILE INPUT -->
+                <input
+                  #fileInput
+                  type="file"
+                  hidden
+                  (change)="compressFile(docType.type, $event)"
+                />
+              </div>
+
+              <!-- VIEW BUTTON -->
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 2;">
+                <!-- @if (docType.base64) {
+                  <div class="col-06 text-center">
+                    <button
+                      type="button"
+                      class="btn upload-btn-docs d-flex justify-content-center align-items-center gap-2 my-1"
+                      (click)="onClickViewButton(docType)"
+                    >
+                      <img src="assets/images/upload.svg" alt="upload" />
+                       View
+                    </button>
+                  </div>
+                } -->
+                @if (docType.fileName) {
+                  @if (!docType.isUploaded) {
+                    <div class="col-06 text-center">
+                      <button
+                        type="button"
+                        class="btn upload-btn-docs d-flex justify-content-center align-items-center gap-2 my-1"
+                        (click)="uploadDoc(docType)"
+                      >
+                        <img src="assets/images/upload.svg" alt="upload" />
+                        Upload
+                      </button>
+                    </div>
+                  }
+                  @if (docType.isUploaded) {
+                    <div class="col-12 text-center" (click)="onClickViewButton(docType)" style="text-decoration: underline; cursor: pointer;">
+                      <img src="assets/Icons/icon-completed.png" alt="upload" />
+                      View
+                    </div>
+                  }
+                }
+              </div>
+            </td>
+          </tr>
+
+          <!-- FILE NAME + UPLOAD -->
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <button class="btn sbi-btn w-100" (click)="onSubmitClick()">Generate OTP</button>
+</div>
+
+@if (showWebcam || showWebcamImage) {
+  <div
+    [ngClass]="showWebcam || showWebcamImage ? 'activeLiveStream' : ''"
+    id="livePhotoDivId"
+  >
+    <div class="activeLiveStreamInternal">
+      @if (showWebcam) {
+        <webcam
+          id="video"
+          [trigger]="triggerObservable"
+          (imageCapture)="handleImage($event)"
+          [allowCameraSwitch]="allowCameraSwitch"
+          [switchCamera]="nextWebcamObservable"
+          [imageQuality]="1"
+          (initError)="handleInitError($event)"
+          [videoOptions]="videoOptions"
+        ></webcam>
+      }
+      @if (showWebcamImage) {
+        <div class="webcamIg">
+          <img [src]="webcamImage.imageAsDataUrl" />
+        </div>
+      }
+      <!-- <div class="capture_btns_div">
+          <div
+            class="capture-btns btn-close other_photo_btn"
+            id="close_photo_btn"
+            (click)="onCloseWebcam()"
+            >
+            <span></span>
+          </div>
+          <div
+            class="capture-btns"
+            id="take_photo_btn"
+            *ngIf="showTakeBtn"
+            (click)="onPhotoCapture()"
+          ></div>
+          <div
+            class="capture-btns other_photo_btn"
+            id="done_photo_btn"
+            *ngIf="showDoneBtn"
+            (click)="onConfirmImg()"
+            >
+            <span>&#10004;</span>
+          </div>
+        </div> -->
+      <div class="capture_btns_div">
+        <!-- Close Button -->
+        <div
+          id="close_photo_btn"
+          class="icon-btn"
+          (click)="onCloseWebcam()"
+          title="Close"
+        >
+          &times;
+        </div>
+        <!-- Capture Button -->
+        @if (showTakeBtn) {
+          <div
+            id="take_photo_btn"
+            (click)="onPhotoCapture()"
+            title="Capture"
+          ></div>
+        }
+        <!-- Done / Confirm Button -->
+        @if (showDoneBtn) {
+          <div
+            id="done_photo_btn"
+            class="icon-btn"
+            (click)="onConfirmImg()"
+            title="Done"
+          >
+            &#10004;
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+}
+
+<div
+  class="modal fade"
+  id="cropImagePop"
+  tabindex="-1"
+  role="dialog"
+  aria-labelledby="myModalLabel"
+  aria-hidden="true"
+>
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button
+          type="button"
+          class="close"
+          data-bs-dismiss="modal"
+          aria-label="Close"
+        >
+          <span aria-hidden="true">&times;</span>
+        </button>
+        <h4 class="modal-title" id="myModalLabel"></h4>
+      </div>
+      <div class="modal-body">
+        <div id="upload-demo" class="center-block"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">
+          Close
+        </button>
+        <button type="button" id="cropImageBtn" class="btn btn-primary">
+          Crop
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+ <app-shared-verify-otp-popup #otpPopup (otpResult)="onOtpResult($event)">
+          </app-shared-verify-otp-popup>

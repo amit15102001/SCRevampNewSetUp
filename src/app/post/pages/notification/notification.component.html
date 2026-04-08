@@ -1,0 +1,18 @@
+<div class="content">
+    <div class="notification-item unread" *ngFor="let item of notifications">
+        <div class="notification-icon">
+            <img [src]="item.icon" style="min-height: 2rem;" alt="Notification Icon">
+        </div>
+        <div class="notification-content">
+            <p class="notification-message">
+                {{ item.message }}
+                <ng-container *ngIf="item.route">
+                    <a class="clickable-span" [routerLink]="item.route">
+                        Click here
+                    </a>
+                    for a quick & paperless online process.
+                </ng-container>
+            </p>
+        </div>
+    </div>
+</div>

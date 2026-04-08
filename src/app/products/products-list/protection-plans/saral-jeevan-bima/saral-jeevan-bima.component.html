@@ -1,0 +1,319 @@
+<form
+  #saralJeevanBimaForm="ngForm"
+  class="PremiumCalculatorWrapper mt-3"
+  name="saralJeevanBimaForm"
+  id="saralJeevanBimaForm"
+>
+  <div class="animate__animated animate__zoomIn" id="divStaffDiscount">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Staff Discount</div>
+      <div class="form-group radiogrup w-75">
+        <label class="radiolabel ex">
+          <input
+            type="radio"
+            id="yes1"
+            name="staff_discount"
+            [(ngModel)]="staffDiscount"
+            [value]="true"
+          />
+          <span class="checkmark shadow"></span>
+          Yes</label
+        >
+        <label class="radiolabel ex float-end">
+          <input
+            type="radio"
+            id="no1"
+            name="staff_discount"
+            [(ngModel)]="staffDiscount"
+            [value]="false"
+          />
+          <span class="checkmark shadow"></span>No</label
+        >
+      </div>
+    </div>
+  </div>
+
+  <div
+    class="animate__animated animate__zoomIn"
+    *ngIf="false"
+    id="tablerowKerlaDiscount"
+  >
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Kerala Resident</div>
+      <div class="form-group radiogrup w-75">
+        <label class="radiolabel ex">
+          <input
+            type="radio"
+            id="keralaYes"
+            name="keralaResident"
+            value="Yes"
+            [(ngModel)]="keralaResident"
+          />
+          <span class="checkmark shadow"></span>
+          Yes</label
+        >
+        <label class="radiolabel ex float-end">
+          <input
+            type="radio"
+            id="keralaNo"
+            name="keralaResident"
+            value="No"
+            [(ngModel)]="keralaResident"
+            checked
+          />
+          <span class="checkmark shadow"></span>No</label
+        >
+      </div>
+    </div>
+  </div>
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Gender</div>
+      <div class="form-group radiogrup">
+        <label class="radiolabel">
+          <input
+            type="radio"
+            id="male"
+            name="gender"
+            [(ngModel)]="gender"
+            value="Male"
+            checked
+            (change)="validateGender()"
+          />
+          <span class="checkmark shadow"></span>Male</label
+        >
+        <label class="radiolabel">
+          <input
+            type="radio"
+            id="female"
+            name="gender"
+            value="Female"
+            [(ngModel)]="gender"
+            (change)="validateGender()"
+          />
+          <span class="checkmark shadow"></span>Female</label
+        >
+        <label class="radiolabel">
+          <input
+            type="radio"
+            id="transgender"
+            name="gender"
+            [(ngModel)]="gender"
+            value="Third Gender"
+            (change)="validateGender()"
+          />
+          <span class="checkmark shadow"></span>Third Gender</label
+        >
+      </div>
+      <div class="errColor" id="genderErrId"></div>
+      {{ genderErrId }}
+    </div>
+  </div>
+
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Date of Birth *</div>
+      <div class="date-input-container">
+        <img class="calendar-icon" src="assets/images/Calender-01.svg" (click)="showDatePicker()" />
+        <input id="dob" inputmode="numeric" [(ngModel)]="dob" name="dob" class="date-input"
+        placeholder="DD/MM/YYYY"
+        (focus)="'DD/MM/YYYY'" (keyup)="formatDates($event)" [max]="moment()" maxlength="10"
+        autocomplete="off" [type]="'text'" 
+        (keypress)="onDateKeyPress($event)" (paste)="onDatePaste($event)"
+        (change)="calculateAge(dob); validatePolicyTerm()"/>
+        <!-- <input
+          [type]="isMobile ? 'text' : 'date'"
+          appDatepicker
+          placeholder="dd-mm-yyyy"
+          max="{{ moment().format('YYYY-MM-DD') }}"
+          id="dob"
+          name="dob"
+          [(ngModel)]="dob"
+          class="form-control input icondob"
+          [ngClass]="{ mobile: isMobile }"
+          (change)="calculateAge(dob); validatePolicyTerm()"
+        /> -->
+      </div>
+      <div class="errColor" id="ageErrId">
+        {{ ageErrId }}
+      </div>
+    </div>
+  </div>
+
+  <input
+    type="text"
+    name="age"
+    value="0"
+    class="form-control"
+    hidden
+    disabled
+  />
+
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div style="width: 100%; display: inline-block">
+        <div class="he">Premium Payment Option *</div>
+
+        <div class="form-group">
+          <select
+            class="form-control select defult"
+            name="premiumPaymentOption"
+            [(ngModel)]="premiumPaymentOption"
+            (change)="onPaymentOptionChange(); valPremiumPayingTerm()"
+            required
+          >
+            <!-- <option [ngValue]="''">Select Premium Payment Option</option> -->
+            <option
+              *ngFor="
+                let premiumPaymentOption of saralJeevanProp.premiumPaymentOptionList
+              "
+            >
+              {{ premiumPaymentOption }}
+            </option>
+            <!-- doubt over here -->
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- <div class="animate__animated animate__zoomIn" id="premiumFrequencyDivId" style="display: none;"> -->
+  <div
+    class="animate__animated animate__zoomIn"
+    id="premiumFrequencyDivId"
+    *ngIf="premiumFrequencyDivId"
+  >
+    <div class="Box White-shadowBox1 mb-3">
+      <div style="width: 100%; display: inline-block">
+        <div class="he">Premium Frequency *</div>
+        <div class="form-group">
+          <select
+            class="form-control select defult"
+            [(ngModel)]="premiumFrequency"
+            name="premiumFrequency"
+            onchange=""
+            required
+          >
+            <option
+              *ngFor="
+                let premiumFrequency of saralJeevanProp.premiumFrequencyList
+              "
+            >
+              {{ premiumFrequency }}
+            </option>
+
+            <!-- why does it displays with policy term  -->
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div style="width: 100%; display: inline-block">
+        <div class="he">Policy Term *</div>
+        <div class="form-group">
+          <select
+            class="form-control select defult"
+            name="policyTerm"
+            [(ngModel)]="policyTerm"
+            (change)="validatePolicyTerm(); valPremiumPayingTerm()"
+            required
+          >
+            <option *ngFor="let policy of policyTermList">
+              {{ policy }}
+            </option>
+          </select>
+        </div>
+        <div class="errColor" id="policyTermErrId">
+          {{ policyTermErrId }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- <div class="animate__animated animate__zoomIn" id="premiumPaymentTermDivId" style="display: none;"> -->
+  <div
+    class="animate__animated animate__zoomIn"
+    id="premiumPaymentTermDivId"
+    *ngIf="premiumPaymentTermDivId"
+  >
+    <div class="Box White-shadowBox1 mb-3">
+      <div style="width: 100%; display: inline-block">
+        <div class="he">Premium Payment Term *</div>
+        <div class="form-group">
+          <select
+            class="form-control select defult"
+            name="premiumPaymentTerm"
+            [(ngModel)]="premiumPaymentTerm"
+            id="premiumPaymentTerm"
+            (change)="valPremiumPayingTerm()"
+            required
+          >
+            <option
+              *ngFor="
+                let premiumPaymentTerm of saralJeevanProp.premiumPaymentTermList
+              "
+            >
+              {{ premiumPaymentTerm }}
+            </option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Sum Assured*</div>
+      <div class="Term sumas">
+        <!-- <input type="text" class="input SumAssuredAmount ComaSep NumberOnly" [(ngModel)]="getSumAssured" name="sumAssured" oninput="validateSumAssured();" onblur="this.value = minmax(this.value, minLimitOfSumAssured, maxLimitOfSumAssured)" style="width: 137px;" required> -->
+        <input
+          type="text"
+          class="input SumAssuredAmount ComaSep NumberOnly"
+          [(ngModel)]="sumAssured"
+          id="sumAssured"
+          name="sumAssured"
+          (change)="validateSumAssured()"
+          style="width: 137px"
+          required
+        />
+      </div>
+      <div class="Slider SumAssuredSlider">
+        <input
+          type="range"
+          name="saSlider"
+          id="saSlider"
+          min="500000"
+          step="100000"
+          max="2500000"
+          value="500000"
+          (input)="onChangeSASlider(); commaSeperator(); validateSumAssured()"
+          [(ngModel)]="saSlider"
+          class="Slider annPremiumSlider ui-slider ui-corner-all ui-slider-horizontal ui-widget ui-widget-content ui-slider-pips ui-slider-float"
+          style="width: 100%"
+          #val1
+        />
+        <app-slider-range
+          [minSALimit]="500000"
+          [maxSALimit]="2500000"
+        ></app-slider-range>
+      </div>
+      <div class="errColor" id="sumAssuredErrId">
+        {{ sumAssuredErrId }}
+      </div>
+    </div>
+  </div>
+
+  <div class="errColor" id="maturityAgeErrId">
+    {{ maturityAgeErrId }}
+  </div>
+
+  <div class="row" style="justify-content: center">
+    <a class="btn-default-w arrow" onclick="window.history.go(-1);">Back</a>
+    <a class="btn-default arrow" value="Submit" (click)="validatForm()"
+      >Proceed</a
+    >
+  </div>
+</form>

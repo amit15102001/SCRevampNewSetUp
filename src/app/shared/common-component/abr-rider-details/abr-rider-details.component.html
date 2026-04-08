@@ -1,0 +1,1042 @@
+<!-- =====[ Header ]==== -->
+<app-display-pop-up></app-display-pop-up>
+
+<app-double-action-popup
+  (nextAction1)="cancelledProcess()"
+  (nextAction2)="UpdateAbrStatusProcessFlag()"
+></app-double-action-popup>
+
+<div class="" style="background-color: rgb(250 249 253)">
+  <div class="">
+    <div
+      class="mobile-container"
+      *ngIf="showPolicyForm"
+      style="background-color: #f7f6f9"
+    >
+      <div class="content-box">
+        <div class="bg-white w-100 p-2 mb-3" *ngIf="policyDetail?.productName">
+          <h6 class="font-blue fw-semibold">
+            Product Name: {{ policyDetail?.productName }} - UIN({{
+              policyDetail?.UIN
+            }})
+          </h6>
+        </div>
+        <form
+          [formGroup]="policyForm"
+          class="PremiumCalculatorWrapper mt-3"
+          style="max-width: none"
+          name="abrRider"
+          id="abrRider"
+        >
+          <div class="benefit-box">
+            <div class="table-box mb-3">
+              <div class="rider-header">
+                <div class="d-flex align-items-center justify-content-between">
+                  <h6 class="font-blue fw-semibold">
+                    Accidental Death Benefit Rider (ADB)
+                  </h6>
+                  <div class="form-check rider-checkbox">
+                    <input
+                      class="form-check-input"
+                      type="checkbox"
+                      formControlName="showADB"
+                    />
+                  </div>
+                </div>
+
+                <!-- <div class="font-blue fw-semibold">
+                  Accidental Death Benefit Rider (ADB)
+                </div> -->
+              </div>
+
+              <!-- EXPAND / COLLAPSE -->
+              <ng-container *ngIf="policyForm.get('showADB')?.value">
+                <div class="table-row">
+                  <div class="label table-data table-title">
+                    Rider Cover Details
+                  </div>
+                </div>
+
+                <div class="table-row">
+                  <div class="label table-data">Rider Sum Assured (Rs.)</div>
+                  <div class="divider-line"></div>
+                  <div class="value table-data">
+                    <input
+                      type="text"
+                      class="form-control form-control-sm"
+                      name="sumAmounttext"
+                      formControlName="sumAmounttext"
+                      #val
+                      (change)="
+                        minmax(
+                          val.value,
+                          50000,
+                          Math.min(
+                            this.maxSumassured['ADB'],
+                            DefenceSumassured,
+                            3 * (policyDetail?.policySumAssured || 0)
+                          )
+                        )
+                      "
+                    />
+                  </div>
+                </div>
+                <div class="table-row slider-wrapper">
+                  <input
+                    class="smart-slider"
+                    name="sumAmount"
+                    formControlName="sumAmount"
+                    style="width: 100%; top: -6px"
+                    type="range"
+                    min="50000"
+                    step="1000"
+                    [max]="
+                      Math.min(
+                        this.maxSumassured['ADB'],
+                        DefenceSumassured,
+                        3 * (policyDetail?.policySumAssured || 0)
+                      )
+                    "
+                    #val1
+                    (input)="showText(val1.value)"
+                  />
+                </div>
+                <div>
+                  <app-slider-range
+                    [minSALimit]="50000"
+                    [maxSALimit]="
+                      Math.min(
+                        this.maxSumassured['ADB'],
+                        DefenceSumassured,
+                        3 * (policyDetail?.policySumAssured || 0)
+                      )
+                    "
+                  ></app-slider-range>
+                </div>
+                <div class="table-row">
+                  <div class="label table-data">
+                    Rider Premium Payable (Rs.)
+                  </div>
+                  <div class="divider-line"></div>
+                  <div class="value table-data">
+                    ₹{{ policyForm.get("ADBpremiumAmount")?.value }}
+                  </div>
+                </div>
+
+                <div class="table-row">
+                  <div class="label table-data">Rider Term Year</div>
+                  <div class="divider-line"></div>
+                  <div class="value table-data">
+                    <select
+                      class="form-select form-select-sm"
+                      formControlName="adbpolicyTerm"
+                      (change)="onPolicyTermChange('adb')"
+                    >
+                      <option value="">Select ADB Policy Term</option>
+                      <option *ngFor="let item of adbTerm" [value]="item">
+                        {{ item }}
+                      </option>
+                    </select>
+                  </div>
+                </div>
+                <div class="table-row">
+                  <div class="label table-data">
+                    Outstanding Premium Payment Term
+                  </div>
+                  <div class="divider-line"></div>
+                  <div class="value table-data">
+                    {{ policyDetail.OutstandingPPT }}
+                  </div>
+                </div>
+              </ng-container>
+            </div>
+
+            <!-- Section: Rider Cover Details2 -->
+            <div class="table-box mb-3">
+              <div class="rider-header">
+                <div class="d-flex align-items-center justify-content-between">
+                  <h6 class="font-blue fw-semibold">
+                    Accidental Partial Permanent Disability Benefit Rider(APPD)
+                  </h6>
+                  <div class="form-check rider-checkbox">
+                    <input
+                      type="checkbox"
+                      class="form-check-input"
+                      name="showATPD"
+                      value=""
+                      id="ATPDBRider"
+                      formControlName="showATPD"
+                    />
+                  </div>
+                </div>
+
+                <!-- <div class="font-blue fw-semibold">
+                  Accidental Partial Permanent Disability Benefit Rider(APPD)
+                </div> -->
+              </div>
+
+              <ng-container *ngIf="policyForm.get('showATPD')?.value">
+                <div class="table-row">
+                  <div class="label table-data table-title">
+                    Rider Cover Details
+                  </div>
+                </div>
+                <div class="table-row">
+                  <div class="label table-data">Rider Sum Assured (Rs.)</div>
+                  <div class="divider-line"></div>
+                  <div class="value table-data">
+                    <input
+                      type="text"
+                      class="form-control form-control-sm"
+                      name="sumAmountATPDtext"
+                      formControlName="sumAmountATPDtext"
+                      #val
+                      (change)="
+                        minmax1(
+                          val.value,
+                          50000,
+                          Math.min(
+                            this.maxSumassured['APPD'],
+                            DefenceSumassured,
+                            policyDetail?.policySumAssured || 0
+                          )
+                        )
+                      "
+                      style="width: 137px"
+                      required
+                    />
+                  </div>
+                </div>
+                <div class="table-row slider-wrapper">
+                  <input
+                    class="smart-slider"
+                    name="sumAmountATPD"
+                    formControlName="sumAmountATPD"
+                    style="width: 100%; top: -6px"
+                    type="range"
+                    min="50000"
+                    step="1000"
+                    [max]="
+                      Math.min(
+                        this.maxSumassured['APPD'],
+                        DefenceSumassured,
+                        policyDetail?.policySumAssured || 0
+                      )
+                    "
+                    #val1
+                    (input)="showText1(val1.value)"
+                  />
+                </div>
+                <div>
+                  <app-slider-range
+                    [minSALimit]="50000"
+                    [maxSALimit]="
+                      Math.min(
+                        this.maxSumassured['APPD'],
+                        DefenceSumassured,
+                        policyDetail?.policySumAssured || 0
+                      )
+                    "
+                  ></app-slider-range>
+                </div>
+
+                <div class="table-row">
+                  <div class="label table-data">
+                    Rider Premium Payable (Rs.)
+                  </div>
+                  <div class="divider-line"></div>
+                  <div class="value table-data">
+                    ₹{{ policyForm.get("ATPDPremiumAmount")?.value }}
+                  </div>
+                </div>
+
+                <div class="table-row">
+                  <div class="label table-data">Rider Term Year</div>
+                  <div class="divider-line"></div>
+                  <div class="value table-data">
+                    <select
+                      class="form-select form-select-sm"
+                      formControlName="atpdpolicyTerm"
+                      (change)="onPolicyTermChange('atpd')"
+                    >
+                      <option value="" disabled selected>
+                        Select APPD Policy Term
+                      </option>
+                      <option *ngFor="let item of atpdTerm" [value]="item">
+                        {{ item }}
+                      </option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="table-row">
+                  <div class="label table-data">
+                    Outstanding Premium Payment Term
+                  </div>
+                  <div class="divider-line"></div>
+                  <div class="value table-data">
+                    {{ policyDetail.OutstandingPPT }}
+                  </div>
+                </div>
+              </ng-container>
+            </div>
+          </div>
+
+          <!-- Premium Details -->
+          <div class="bg-white w-100 mb-3">
+            <div class="table-row bg-white">
+              <div class="label table-data">Existing Yearly Premium</div>
+              <div class="divider-line"></div>
+              <div class="value table-data">
+                ₹
+                {{
+                  formatIndianNumberWithZero(
+                    policyDetail?.premiumAmount &&
+                      policyDetail?.premiumAmount !== 0
+                      ? policyDetail?.premiumAmount
+                      : policyDetail?.INST_PREM
+                  )
+                }}
+              </div>
+            </div>
+
+            <div class="table-row bg-white">
+              <div class="label table-data">
+                Revised total {{ policyDetail?.frequency }} Premium including
+                riders
+              </div>
+              <div class="divider-line"></div>
+              <div class="value table-data">
+                ₹{{ formatIndianNumberWithZero(premiumAmountPayale) }}
+              </div>
+            </div>
+          </div>
+
+          <div class="table-box mb-2 total-sec">
+            <div class="table-row">
+              <div class="label table-data">Applicable Tax Amount (Rs.)</div>
+              <div class="divider-line"></div>
+              <div class="value table-data">0</div>
+            </div>
+
+            <!-- <div class="table-row">
+              <div class="label table-data">
+                Total Rider Premium Payable (Rs.)
+              </div>
+              <div class="divider-line"></div>
+              <div class="value table-data">₹14,802</div>
+            </div>
+
+            <div class="table-row">
+              <div class="label table-data">Base Premium Payable (Rs.)</div>
+              <div class="divider-line"></div>
+              <div class="value table-data">75,00,000</div>
+            </div>
+
+            <div class="table-row">
+              <div class="label table-data">Total Amount Payable (Rs.)</div>
+              <div class="divider-line"></div>
+              <div class="value table-data">75,00,000</div>
+            </div> -->
+          </div>
+
+          <small class="text-muted mb-3"
+            >*Taxes shall be applicable as mandated by Government of India from
+            time to time.
+          </small>
+
+          <!-- <div class="container bg-white p-3 border-box my-4">
+          <p class="" style="font-size: 15px">
+            Is there any change in Nationality & Occupdation?
+          </p>
+
+          <div class="btn-group gap-3" role="group">
+            <input
+              type="radio"
+              class="btn-check"
+              name="change"
+              id="changeYes"
+              autocomplete="off"
+            />
+            <label
+              class="btn container-border px-4 form-btn-small"
+              for="changeYes"
+              >Yes</label
+            >
+
+            <input
+              type="radio"
+              class="btn-check"
+              name="change"
+              id="changeNo"
+              autocomplete="off"
+              checked
+            />
+            <label
+              class="btn container-border px-4 form-btn-small"
+              for="changeNo"
+              >No</label
+            >
+          </div>
+        </div> -->
+          <div class="container bg-white p-3 border-box my-4">
+            <p style="font-size: 15px">
+              Is there any change in Nationality & Occupation?
+            </p>
+
+            <div class="btn-group gap-3" role="group">
+              <!-- YES -->
+              <input
+                type="radio"
+                class="btn-check"
+                id="changeYes"
+                [checked]="isOccupationOpen === true"
+                autocomplete="off"
+                (change)="toggleOccupation()"
+              />
+              <label
+                class="btn container-border px-4 form-btn-small"
+                for="changeYes"
+              >
+                Yes
+              </label>
+
+              <!-- NO -->
+              <input
+                type="radio"
+                class="btn-check"
+                id="changeNo"
+                autocomplete="off"
+                [checked]="isOccupationOpen === false"
+                autocomplete="off"
+                (change)="toggleOccupation()"
+              />
+              <label
+                class="btn container-border px-4 form-btn-small"
+                for="changeNo"
+              >
+                No
+              </label>
+            </div>
+          </div>
+
+          <!-- Confirmation -->
+
+          <div class="mb-3 mt-3 od-checkbox" *ngIf="isOccupationOpen">
+            <div class="container-border">
+              <div
+                style="
+                  background-color: #e6f7fd;
+                  border-top-left-radius: 10px;
+                  border-top-right-radius: 10px;
+                "
+                class="text-center p-2 w-100"
+              >
+                <h6
+                  style="
+                    color: #2a2076;
+                    font-size: 12px;
+                    font-weight: 400;
+                    text-transform: uppercase;
+                  "
+                  class="mb-0"
+                >
+                  Other details
+                </h6>
+              </div>
+
+              <div
+                class="container pt-4 bg-white pb-3"
+                style="
+                  border-bottom-left-radius: 10px;
+                  border-bottom-right-radius: 10px;
+                "
+              >
+                <div class="row g-3 container-border mb-4">
+                  <div class="mobile-input-wrapper w-100 mb-3 mt-0">
+                    <div class="mobile-input-container input-select border-0">
+                      <div class="input-block">
+                        <label for="relation" class="form-label-select"
+                          >Nationality<span class="text-danger">*</span></label
+                        >
+                        <select
+                          class="form-select mb-0"
+                          id="relation"
+                          formControlName="nationality"
+                        >
+                          <option value="" disabled selected>
+                            Select Nationality
+                          </option>
+                          <option
+                            *ngFor="let option of nationalityOptions"
+                            [value]="option.value"
+                          >
+                            {{ option.label }}
+                          </option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row g-3 container-border mt-4">
+                  <div class="mobile-input-wrapper w-100 mb-3 mt-0">
+                    <div class="mobile-input-container input-select border-0">
+                      <div class="input-block">
+                        <label for="relation" class="form-label-select"
+                          >Occupation Category<span class="text-danger"
+                            >*</span
+                          ></label
+                        >
+                        <select
+                          class="form-select mb-0"
+                          id="relation"
+                          formControlName="occupationCategory"
+                        >
+                          <option value="" selected>
+                            Select Occupation Category
+                          </option>
+                          <option
+                            *ngFor="let option of occupationOptions"
+                            [value]="option.value"
+                          >
+                            {{ option.label }}
+                          </option>
+                        </select>
+                      </div>
+                      <div></div>
+                    </div>
+                  </div>
+                </div>
+                <br />
+
+                <div
+                  class="Box White-shadowBox1 mb-3"
+                  *ngIf="
+                    policyForm.get('occupationCategory')?.value === 'Others'
+                  "
+                >
+                  <div class="he">
+                    Others, please provide details
+                    <span style="color: red">*</span>:
+                  </div>
+
+                  <div class="form-group">
+                    <input
+                      type="text"
+                      placeholder=""
+                      id="otherOccupationDetails"
+                      name="otherOccupationDetails"
+                      class="form-control input"
+                      formControlName="otherOccupationDetails"
+                    />
+                  </div>
+                  <div
+                    class="text-danger mt-1"
+                    style="background-color: transparent !important"
+                    *ngIf="
+                      policyForm.get('otherOccupationDetails')?.invalid &&
+                      (policyForm.get('otherOccupationDetails')?.dirty ||
+                        policyForm.get('otherOccupationDetails')?.touched)
+                    "
+                  >
+                    This field is required.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="container bg-white p-3 border-box my-4">
+            <p style="font-size: 15px">
+             Do you have any past or current medical condition / disabilities, or are you engaged in any hazardous occupation/hobbies?
+            </p>
+
+            <!-- YES -->
+            <div class="btn-group gap-3" role="group">
+              <input
+                type="radio"
+                class="btn-check"
+                id="medicalYes"
+                [checked]="isMedicalOpen === true"
+                (change)="toggleMedicalSection()"
+                autocomplete="off"
+              />
+              <label
+                class="btn container-border px-4 form-btn-small"
+                for="medicalYes"
+                >Yes</label
+              >
+
+              <!-- NO -->
+              <input
+                type="radio"
+                class="btn-check"
+                id="medicalNo"
+                [checked]="isMedicalOpen === false"
+                (change)="toggleMedicalSection()"
+                autocomplete="off"
+              />
+              <label
+                class="btn container-border px-4 form-btn-small"
+                for="medicalNo"
+                >No</label
+              >
+            </div>
+          </div>
+
+          <!-- Medical -->
+          <div
+            class="mb-3 bg-white radius-top-lg radius-bottom-lg"
+            *ngIf="isMedicalOpen"
+          >
+            <div class="container-border">
+              <div
+                style="background-color: #e6f7fd"
+                class="text-center p-2 w-100 radius-top-lg"
+              >
+                <h6
+                  style="
+                    color: #2a2076;
+                    font-size: 12px;
+                    font-weight: 400;
+                    text-transform: uppercase;
+                  "
+                  class="mb-0"
+                >
+                  Medical Questions
+                </h6>
+              </div>
+              <div class="container p-0 pt-1 bg-white mb-3">
+                <div class="p-2">
+                  <div class="container p-3 border-box mb-4">
+                    <p class="" style="font-size: 15px">
+                     Have any of your applications or reinstatements for life, accident, health, critical illness, or disability insurance ever been declined, postponed, accepted with extra premium, or issued with modified terms?
+                    </p>
+
+                    <div class="btn-group gap-3 mb-3" role="group">
+                      <input
+                        type="radio"
+                        class="btn-check"
+                        formControlName="insuranceHistory"
+                        name="insuranceHistory"
+                        id="healthYes"
+                        autocomplete="off"
+                        [value]="true"
+                      />
+                      <label
+                        class="btn container-border px-4 form-btn-small"
+                        for="healthYes"
+                        >Yes</label
+                      >
+
+                      <input
+                        type="radio"
+                        class="btn-check"
+                        formControlName="insuranceHistory"
+                        name="insuranceHistory"
+                        id="healthNo"
+                        autocomplete="off"
+                        [value]="false"
+                      />
+                      <label
+                        class="btn container-border px-4 form-btn-small"
+                        for="healthNo"
+                        >No</label
+                      >
+                    </div>
+
+                    <div
+                      class="panelBody mt-0"
+                      *ngIf="policyForm.get('insuranceHistory')?.value == true"
+                    >
+                      <input
+                        type="text"
+                        id="insuranceHistoryDetails"
+                        name="insuranceHistoryDetails"
+                        class="form-control input"
+                        formControlName="insuranceHistoryDetails"
+                        style="line-height: 2"
+                        placeholder="Please provide details"
+                      />
+                      <div
+                        class="text-danger mt-1"
+                        *ngIf="
+                          policyForm.get('insuranceHistoryDetails')?.invalid &&
+                          (policyForm.get('insuranceHistoryDetails')?.dirty ||
+                            policyForm.get('insuranceHistoryDetails')?.touched)
+                        "
+                      >
+                        This field is required.
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="toggle-sec">
+                    <div class="container p-3 border-box mb-4">
+                      <p class="" style="font-size: 15px">
+                        Are you exposed to any special hazard associated with your occupation (e.g. mines, chemical factory, explosives, corrosives, etc) which may render you susceptible to injuries or illnesses?
+                      </p>
+
+                      <div class="btn-group gap-3 mb-3" role="group">
+                        <input
+                          type="radio"
+                          class="btn-check"
+                          name="occupationalHazard"
+                          id="q1Yes"
+                          formControlName="occupationalHazard"
+                          [value]="true"
+                          autocomplete="off"
+                        />
+                        <label
+                          class="btn container-border px-4 form-btn-small"
+                          for="q1Yes"
+                          >Yes</label
+                        >
+
+                        <input
+                          type="radio"
+                          class="btn-check"
+                          name="occupationalHazard"
+                          id="q1No"
+                          formControlName="occupationalHazard"
+                          [value]="false"
+                          autocomplete="off"
+                        />
+                        <label
+                          class="btn container-border px-4 form-btn-small"
+                          for="q1No"
+                          >No</label
+                        >
+                      </div>
+                      <div
+                        class="panelBody"
+                        *ngIf="
+                          policyForm.get('occupationalHazard')?.value === true
+                        "
+                      >
+                        <input
+                          type="text"
+                          id="occupationalHazardDetails"
+                          name="occupationalHazardDetails"
+                          class="form-control input"
+                          formControlName="occupationalHazardDetails"
+                          style="line-height: 2"
+                          placeholder="Please provide details"
+                        />
+                        <div
+                          class="text-danger mt-1"
+                          *ngIf="
+                            policyForm.get('occupationalHazardDetails')
+                              ?.invalid &&
+                            (policyForm.get('occupationalHazardDetails')
+                              ?.dirty ||
+                              policyForm.get('occupationalHazardDetails')
+                                ?.touched)
+                          "
+                        >
+                          This field is required.
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="container p-3 border-box mb-4">
+                      <p class="" style="font-size: 15px">
+                      Do you take part in or do you have any intention of taking part in any hazardous sports, hobbies, activities or pursuits (e.g. mountaineering, diving, racing or aviation other than as a fare paying passenger) that could be dangerous in any way?
+                      </p>
+
+                      <div class="btn-group gap-3 mb-3" role="group">
+                        <input
+                          type="radio"
+                          class="btn-check"
+                          name="hazardousActivity"
+                          id="q0Yes"
+                          formControlName="hazardousActivity"
+                          [value]="true"
+                          autocomplete="off"
+                        />
+                        <label
+                          class="btn container-border px-4 form-btn-small"
+                          for="q0Yes"
+                          >Yes</label
+                        >
+
+                        <input
+                          type="radio"
+                          class="btn-check"
+                          name="hazardousActivity"
+                          id="q0No"
+                          formControlName="hazardousActivity"
+                          [value]="false"
+                          autocomplete="off"
+                        />
+                        <label
+                          class="btn container-border px-4 form-btn-small"
+                          for="q0No"
+                          >No</label
+                        >
+                      </div>
+
+                      <div
+                        class="panel"
+                        [ngClass]="
+                          policyForm.get('hazardousActivity')?.value
+                            ? 'panel-open'
+                            : 'panel-close'
+                        "
+                      >
+                        <div
+                          class="panelBody"
+                          *ngIf="
+                            policyForm.get('hazardousActivity')?.value == true
+                          "
+                        >
+                          <input
+                            type="text"
+                            id="hazardousActivityDetails"
+                            name="hazardousActivityDetails"
+                            class="form-control input"
+                            formControlName="hazardousActivityDetails"
+                            style="line-height: 2"
+                            placeholder="Please provide details"
+                          />
+                          <div
+                            class="text-danger mt-1"
+                            *ngIf="
+                              policyForm.get('hazardousActivityDetails')
+                                ?.invalid &&
+                              (policyForm.get('hazardousActivityDetails')
+                                ?.dirty ||
+                                policyForm.get('hazardousActivityDetails')
+                                  ?.touched)
+                            "
+                          >
+                            This field is required.
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="container p-3 border-box mb-4">
+                      <p class="" style="font-size: 15px">
+                       Do you have, or have you ever had, any condition affecting mobility, vision, or mental/physical health—including congenital issues, stroke, epilepsy, paralysis, psychiatric disorders, or any condition requiring ongoing medical care?
+                      </p>
+
+                      <div class="btn-group gap-3 mb-3" role="group">
+                        <input
+                          type="radio"
+                          class="btn-check"
+                          name="healthCondition"
+                          id="q2Yes"
+                          autocomplete="off"
+                          formControlName="healthCondition"
+                          [value]="true"
+                        />
+                        <label
+                          class="btn container-border px-4 form-btn-small"
+                          for="q2Yes"
+                          >Yes</label
+                        >
+
+                        <input
+                          type="radio"
+                          class="btn-check"
+                          name="healthCondition"
+                          id="q2No"
+                          autocomplete="off"
+                          formControlName="healthCondition"
+                          [value]="false"
+                        />
+                        <label
+                          class="btn container-border px-4 form-btn-small"
+                          for="q2No"
+                          >No</label
+                        >
+                      </div>
+                      <div
+                        class="panel"
+                        [ngClass]="
+                          policyForm.get('healthCondition')?.value
+                            ? 'panel-open'
+                            : 'panel-close'
+                        "
+                      >
+                        <div
+                          class="panelBody"
+                          *ngIf="
+                            policyForm.get('healthCondition')?.value == true
+                          "
+                        >
+                          <input
+                            type="text"
+                            id="healthConditionDetails"
+                            name="healthConditionDetails"
+                            class="form-control input"
+                            formControlName="healthConditionDetails"
+                            style="line-height: 2"
+                            placeholder="Please provide details"
+                          />
+                          <div
+                            class="text-danger mt-1"
+                            *ngIf="
+                              policyForm.get('healthConditionDetails')
+                                ?.invalid &&
+                              (policyForm.get('healthConditionDetails')
+                                ?.dirty ||
+                                policyForm.get('healthConditionDetails')
+                                  ?.touched)
+                            "
+                          >
+                            This field is required.
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </form>
+
+        <div class="form-check tnc p-2 mb-3">
+          <!-- <input class="form-check-input me-2" type="checkbox" id="confirm1" />
+          <label class="form-check-label" for="confirm1">
+            I agree to the <a href="#">Terms & Conditions</a>
+          </label> -->
+          <div
+            #tooltipDiv
+            class="radiolabel"
+            data-bs-toggle="tooltip"
+            data-bs-placement="right"
+            title="Please Click on Terms and Conditions"
+            (touchstart)="showTooltip(tooltipDiv, $event)"
+          >
+            <input
+              type="checkbox"
+              [(ngModel)]="iAgreeFlag"
+              [disabled]="isDisable"
+              (change)="onClickIAgree()"
+              [disabled]="!isTermsAndConditionViewed"
+            />
+
+            <span class="checkmark"></span>
+            I Agree to the
+            <a
+              #targetInput
+              class="termConditionerm"
+              (click)="onClickTermsAndCondition(); $event.stopPropagation()"
+              style="color: #2c2a67"
+              >Terms and Conditions</a
+            >
+          </div>
+        </div>
+
+        <div
+          class="container d-flex align-items-baseline gap-2 p-2 justify-content-center mb-3"
+          style="
+            background-color: #e6f7fd;
+            font-size: 12px;
+            border-radius: 10px;
+            max-width: 600px;
+          "
+        >
+          <img src="assets/images/exclaim.svg" class="w-10" />
+          <div>
+            <p class="font-blue mb-2 text-uppercase">Disclaimer:</p>
+            <ul
+              class="font-blue mb-0 text-uppercase ps-3"
+              style="text-align: justify"
+            >
+              <li>
+                Post acceptance of rider please ensure payment is completed
+                through successful mandate registration or online payment. Rider
+                request will be cancelled if premium is not paid or new mandate
+                registered.
+              </li>
+              <li>
+                Once rider is accepted, partial payment of rider premium or
+                renewal premium is not allowed. Policyholder to ensure total
+                premium including rider premium is paid.
+              </li>
+              <li>
+                Rider acceptance offer will terminate if premium is not paid
+                within policy due date.
+              </li>
+              <li>
+                If renewal premium is debited from your bank account based on
+                your existing mandate while rider request is under process, same
+                will be refunded”. This is for cases where auto debit request is
+                already sent to Bank.
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Action Button -->
+        <!-- <button
+          class="btn btn-primary w-100 py-2 fw-semibold"
+          data-bs-toggle="modal"
+          data-bs-target="#previewModal"
+        >
+          Preview
+        </button> -->
+        <div
+          *ngIf="!isformPreview && !isOTPSent && !isOTPVerified"
+          style="margin-top: -20px"
+        >
+          <button
+            (click)="formPreview()"
+            class="btn btn-primary w-100 py-2 fw-semibold"
+          >
+            Preview
+          </button>
+        </div>
+
+        <!-- {{isformPreview}} {{ValidationPassed}} -->
+        <div *ngIf="isformPreview">
+          <!-- <div *ngIf="!isOTPSent && !isOTPVerified"> -->
+          <button
+            type="button"
+            *ngIf="!ValidationPassed"
+            class="btn-default arrow"
+            (click)="onSubmit()"
+          >
+            Proceed and Generate OTP
+          </button>
+        </div>
+
+        <!-- </div> -->
+      </div>
+      <div #mandateSection *ngIf="mandateconfig">
+        <br />
+        <p style="text-align: center">
+          Your existing auto-debit has been deactivated and now set up a new
+          auto debit facility
+        </p>
+        <app-mandate-configuration></app-mandate-configuration>
+      </div>
+    </div>
+  </div>
+</div>
+<app-modal
+  class="tncLinksContent"
+  [header]="modalHeader"
+  [mainContent]="modalContent"
+  *ngIf="isModalVisible"
+  (onCloseModal)="onCloseModal($event)"
+>
+</app-modal>
+
+<app-abr-modal
+  class="tncLinksContent"
+  [calciPremData]="calciPremData"
+  [policyFormData]="policyFormData"
+  *ngIf="isModalVisiblePreview"
+  (onCloseModal)="onCloseModalPreview($event)"
+>
+</app-abr-modal>
+<!-- <app-mandate-configuration></app-mandate-configuration> -->
+<!-- <app-mandate-configuration></app-mandate-configuration> -->
+
+<app-shared-verify-otp-popup #otpPopup (otpResult)="onOtpResult($event)">
+</app-shared-verify-otp-popup>

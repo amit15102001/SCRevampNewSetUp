@@ -1,0 +1,580 @@
+<display-pop-up></display-pop-up>
+<div class="animate__animated animate__zoomIn">
+  <div class="content-wrapper">
+    <section class="content fixedContent">
+      <div
+        class="container scrollableContent element"
+        style="width: unset; padding: 0px"
+      >
+        <form class="PremiumCalculatorWrapper" [formGroup]="smartPrivilegeForm">
+          <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+              <div class="he">Staff Discount</div>
+              <div class="form-group radiogrup w-75">
+                <label class="radiolabel ex">
+                  <input
+                    type="radio"
+                    value="true"
+                    formControlName="staffDiscount"
+                  />
+                  <span class="checkmark shadow"></span>Yes</label
+                >
+                <label class="radiolabel ex float-end">
+                  <input
+                    type="radio"
+                    value="false"
+                    formControlName="staffDiscount"
+                    checked
+                  />
+
+                  <span class="checkmark shadow"></span>No</label
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+              <div class="he">Gender</div>
+              <div class="form-group radiogrup">
+                <label class="radiolabel">
+                  <input
+                    type="radio"
+                    value="Male"
+                    checked
+                    formControlName="gender"
+                  />
+                  <span class="checkmark shadow"></span>Male</label
+                >
+
+                <label class="radiolabel">
+                  <input type="radio" value="Female" formControlName="gender" />
+                  <span class="checkmark shadow"></span>Female</label
+                >
+
+                <label class="radiolabel">
+                  <input
+                    type="radio"
+                    formControlName="gender"
+                    value="Third Gender"
+                  />
+                  <span class="checkmark shadow"></span>Third Gender</label
+                >
+              </div>
+
+              <div class="errColor"></div>
+            </div>
+          </div>
+
+          <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+              <div class="he">Date of Birth</div>
+              <div class="form-group">
+                <input
+                  [type]="isMobile ? 'text' : 'date'"
+                  appDatepicker
+                  placeholder="dd-mm-yyyy"
+                  max="{{ moment().format('YYYY-MM-DD') }}"
+                  class="form-control input icondob mobile"
+                  formControlName="dob"
+                  id="dob"
+                />
+              </div>
+              <div
+                class="errColor"
+                *ngIf="
+                  (smartPrivilegeForm.controls.dob.hasError('required') ||
+                    smartPrivilegeForm.controls.dob.hasError('dobErr')) &&
+                  smartPrivilegeForm.controls.dob.dirty
+                "
+              >
+                Age should be between
+                {{ minAgeLimit }} and
+                {{ maxAgeLimit }}
+              </div>
+            </div>
+          </div>
+
+          <div class="animate__animated animate__zoomIn" *ngIf="showProposer">
+            <h4 style="padding-bottom: 10px; border-bottom: 1px solid #ccc">
+              Personal Details of Proposer
+            </h4>
+            <div class="animate__animated animate__zoomIn">
+              <div class="Box White-shadowBox1 mb-3">
+                <div class="he">Proposer Gender</div>
+                <div class="form-group radiogrup">
+                  <label class="radiolabel">
+                    <input
+                      type="radio"
+                      value="Male"
+                      checked
+                      formControlName="proposerGender"
+                    />
+                    <span class="checkmark shadow"></span>Male</label
+                  >
+
+                  <label class="radiolabel">
+                    <input
+                      type="radio"
+                      value="Female"
+                      formControlName="proposerGender"
+                    />
+                    <span class="checkmark shadow"></span>Female</label
+                  >
+
+                  <label class="radiolabel">
+                    <input
+                      type="radio"
+                      formControlName="proposerGender"
+                      value="Third Gender"
+                    />
+                    <span class="checkmark shadow"></span>Third Gender</label
+                  >
+                </div>
+
+                <div class="errColor"></div>
+              </div>
+            </div>
+            <div class="animate__animated animate__zoomIn">
+              <div class="Box White-shadowBox1 mb-3">
+                <div class="he">Proposer Date of Birth</div>
+                <div class="form-group">
+                  <input
+                    [type]="isMobile ? 'text' : 'date'"
+                    appDatepicker
+                    placeholder="dd-mm-yyyy"
+                    max="{{ moment().format('YYYY-MM-DD') }}"
+                    class="form-control input icondob"
+                    [ngClass]="{ mobile: isMobile }"
+                    formControlName="proposerDOB"
+                  />
+                </div>
+                <div class="errColor"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+              <div style="width: 100%; display: inline-block">
+                <div class="he">Plan Type*</div>
+                <div class="form-group">
+                  <select
+                    class="form-control select defult"
+                    formControlName="plan"
+                  >
+                    <option *ngFor="let item of planTypeList; let i = index">
+                      {{ item }}
+                    </option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+              <div style="width: 100%; display: inline-block">
+                <div class="he">Policy Term *</div>
+                <div class="form-group">
+                  <select
+                    class="form-control select defult"
+                    formControlName="policyTerm"
+                  >
+                    <option *ngFor="let item of policyTermList">
+                      {{ item }}
+                    </option>
+                  </select>
+                </div>
+                <div
+                  class="errColor"
+                  *ngIf="
+                    smartPrivilegeForm.errors?.['policyTermErr'] &&
+                    (smartPrivilegeForm.controls.policyTerm.dirty ||
+                      smartPrivilegeForm.controls.plan.dirty)
+                  "
+                >
+                  Policy Term should be in between
+                  {{ minPolicyTerm }} Years to {{ maxPolicyTerm }} Years.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+              <div class="he">Premium Amount</div>
+              <div class="Term sumas">
+                <input
+                  type="text"
+                  class="input SumAssuredAmount ComaSep NumberOnly"
+                  formControlName="premiumAmountText"
+                  #val
+                  (blur)="minmax(val.value)"
+                  style="width: 137px"
+                />
+              </div>
+              <div class="Slider annPremiumSlider">
+                <input
+                  class="Slider annPremiumSlider ui-slider ui-corner-all ui-slider-horizontal ui-widget ui-widget-content ui-slider-pips ui-slider-float"
+                  formControlName="premiumAmount"
+                  style="width: 100%"
+                  value="{{ sum }}"
+                  type="range"
+                  min="{{ this.minPremiumAmt }}"
+                  step="1000"
+                  max="{{ this.maxPremiumAmt }}"
+                  #val1
+                  (input)="showText(val1.value)"
+                />
+                <app-slider-range
+                  [minSALimit]="minPremiumAmt"
+                  [maxSALimit]="maxPremiumAmt"
+                ></app-slider-range>
+              </div>
+
+              <div
+                class="errColor"
+                *ngIf="
+                  smartPrivilegeForm.controls.premiumAmountText.hasError(
+                    'multipleErr'
+                  ) && smartPrivilegeForm.controls.premiumAmountText.dirty
+                "
+              >
+                Premium amount should be multiple of 1000
+              </div>
+              <div
+                class="errColor"
+                *ngIf="
+                  smartPrivilegeForm.controls.premiumAmountText.hasError(
+                    'invalidInput'
+                  ) && smartPrivilegeForm.controls.premiumAmountText.dirty
+                "
+              >
+                Please enter valid Premium Amount.
+              </div>
+            </div>
+          </div>
+
+          <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+              <div style="width: 100%; display: inline-block">
+                <div class="he">Sum Assured Multiple Factor [SAMF]*</div>
+                <div class="form-group">
+                  <input
+                    type="text"
+                    class="form-control input defult"
+                    value="1.25"
+                    formControlName="SAMF"
+                    readonly
+                  />
+                </div>
+                <div class="errColor"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="animate__animated animate__zoomIn" *ngIf="showPF">
+            <div class="Box White-shadowBox1 mb-3">
+              <div style="width: 100%; display: inline-block">
+                <div class="he">Premium Frequency*</div>
+                <div class="form-group">
+                  <select
+                    class="form-control select defult"
+                    formControlName="premiumFrequency"
+                  >
+                    <option *ngFor="let item of premFreqList">
+                      {{ item }}
+                    </option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="animate__animated animate__zoomIn" *ngIf="showPPT">
+            <div class="Box White-shadowBox1 mb-3">
+              <div style="width: 100%; display: inline-block">
+                <div class="he">Premium Paying Term*</div>
+                <div class="form-group">
+                  <select
+                    class="form-control select defult"
+                    formControlName="premiumPayingTerm"
+                  >
+                    <option *ngFor="let item of PPTList">
+                      {{ item }}
+                    </option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="animate__animated animate__zoomIn divFunds">
+            <div class="Box White-shadowBox1 mb-3">
+              <div class="col6 exmar">
+                <div class="form-group">
+                  <div class="he">% to be invested for Equity Fund</div>
+                  <input
+                    type="number"
+                    formControlName="equityFund"
+                    class="form-control input"
+                    placeholder="0"
+                  />
+                </div>
+              </div>
+              <div class="col6">
+                <div class="form-group">
+                  <div class="he">
+                    % to be invested for Equity Optimiser Fund
+                  </div>
+                  <input
+                    type="number"
+                    formControlName="equityOptimiserFund"
+                    class="form-control input"
+                    placeholder="0"
+                  />
+                </div>
+              </div>
+              <div class="col6 exmar">
+                <div class="form-group">
+                  <div class="he">% to be invested for Growth Fund</div>
+                  <input
+                    type="number"
+                    formControlName="growthFund"
+                    class="form-control input"
+                    placeholder="0"
+                  />
+                </div>
+              </div>
+              <div class="col6">
+                <div class="form-group">
+                  <div class="he">% to be invested for Balanced Fund</div>
+                  <input
+                    type="number"
+                    formControlName="balancedFund"
+                    class="form-control input"
+                    placeholder="0"
+                  />
+                </div>
+              </div>
+              <div class="col6 exmar">
+                <div class="form-group">
+                  <div class="he">% to be invested for Bond Fund</div>
+                  <input
+                    type="number"
+                    formControlName="bondFund"
+                    class="form-control input"
+                    placeholder="0"
+                  />
+                </div>
+              </div>
+              <div class="col6">
+                <div class="form-group">
+                  <div class="he">% to be invested for Top 300 Fund</div>
+                  <input
+                    type="number"
+                    formControlName="top300Fund"
+                    class="form-control input"
+                    placeholder="0"
+                  />
+                </div>
+              </div>
+              <div class="col6 exmar">
+                <div class="form-group">
+                  <div class="he">% to be invested for Pure Fund</div>
+                  <input
+                    type="number"
+                    formControlName="pureFund"
+                    class="form-control input"
+                    placeholder="0"
+                  />
+                </div>
+              </div>
+              <div class="col6">
+                <div class="form-group">
+                  <div class="he">% to be invested for Midcap Fund</div>
+                  <input
+                    type="number"
+                    formControlName="midcapFund"
+                    class="form-control input"
+                    placeholder="0"
+                  />
+                </div>
+              </div>
+              <div class="col6 exmar">
+                <div class="form-group">
+                  <div class="he">% to be invested for Bond Optimiser Fund</div>
+                  <input
+                    type="number"
+                    formControlName="bondOptimiserFund"
+                    class="form-control input"
+                    placeholder="0"
+                  />
+                </div>
+              </div>
+
+              <div class="col6">
+                <div class="form-group">
+                  <div class="he">% to be invested for Money Market Fund</div>
+                  <input
+                    type="number"
+                    formControlName="moneyMarketFund"
+                    class="form-control input"
+                    placeholder="0"
+                  />
+                </div>
+              </div>
+              <div class="col6 exmar">
+                <div class="form-group">
+                  <div class="he">% to be invested for Corporate Bond Fund</div>
+                  <input
+                    type="number"
+                    formControlName="corporateBondFund"
+                    class="form-control input"
+                    placeholder="0"
+                  />
+                </div>
+              </div>
+
+              <br />
+            </div>
+            <div
+              class="errColor"
+              *ngIf="
+                smartPrivilegeForm.errors?.['totalAllocationError'] &&
+                (smartPrivilegeForm.controls.equityFund.touched ||
+                  smartPrivilegeForm.controls.equityOptimiserFund.touched ||
+                  smartPrivilegeForm.controls.growthFund.touched ||
+                  smartPrivilegeForm.controls.balancedFund.touched ||
+                  smartPrivilegeForm.controls.bondOptimiserFund.touched ||
+                  smartPrivilegeForm.controls.corporateBondFund.touched ||
+                  smartPrivilegeForm.controls.midcapFund.touched ||
+                  smartPrivilegeForm.controls.pureFund.touched)
+              "
+            >
+              Total sum of % to be invested for all fund should be equal to
+              100%"
+            </div>
+          </div>
+
+          <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+              <div
+                class="form-group radiogrup w-75"
+                style="margin-bottom: 10px"
+              >
+                <label class="radiolabel">
+                  <input type="checkbox" formControlName="viewSFINFunds" />
+                  <span class="checkmark shadow"></span
+                  ><span>View SFIN of Funds</span>
+                </label>
+              </div>
+              <div
+                class="form-group"
+                *ngIf="smartPrivilegeForm.value.viewSFINFunds"
+              >
+                <table class="table table-striped table-hover table-bordered">
+                  <tr>
+                    <td>
+                      <p>Equity Fund</p>
+                    </td>
+                    <td>
+                      <p>ULIF001100105EQUITY-FND111</p>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <p>Equity Optimiser Fund</p>
+                    </td>
+                    <td>
+                      <p>ULIF010210108EQTYOPTFND111</p>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <p>Growth Fund</p>
+                    </td>
+                    <td>
+                      <p>ULIF003241105GROWTH-FND111</p>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <p>Balanced Fund</p>
+                    </td>
+                    <td>
+                      <p>ULIF004051205BALANCDFND111</p>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <p>Bond Optimiser Fund</p>
+                    </td>
+                    <td>
+                      <p>ULIF032290618BONDOPTFND111</p>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <p>Corporate Bond Fund</p>
+                    </td>
+                    <td>
+                      <p>ULIF033290618CORBONDFND111</p>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <p>Bond Fund</p>
+                    </td>
+                    <td>
+                      <p>ULIF002100105BONDULPFND111</p>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <p>Top 300 Fund</p>
+                    </td>
+                    <td>
+                      <p>ULIF016070110TOP300-FND111</p>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <p>Pure Fund</p>
+                    </td>
+                    <td>
+                      <p>ULIF030290915PUREULPFND111</p>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <p>Midcap Fund</p>
+                    </td>
+                    <td>
+                      <p>ULIF031290915MIDCAPFND111</p>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <p>Money Market Fund</p>
+                    </td>
+                    <td>
+                      <p>ULIF005010206MONYMKTFND111</p>
+                    </td>
+                  </tr>
+                </table>
+              </div>
+            </div>
+          </div>
+          <div class="row" style="justify-content: center">
+            <a class="btn-default-w arrow">Back</a>
+            <a class="btn-default arrow" value="Submit" (click)="validateForm()"
+              >Proceed</a
+            >
+          </div>
+        </form>
+      </div>
+    </section>
+  </div>
+</div>

@@ -1,0 +1,546 @@
+<app-display-pop-up></app-display-pop-up>
+<div class="proposal-detail">
+
+    <div class="card premium-card py-3 px-2 p-md-3 mt-3 mb-4">
+        <div class="date-box pb-4 mb-3">
+            <div class="container">
+                <div class=" border-0">
+                    <div class="d-flex justify-content-between align-items-start flex-wrap mb-3">
+                        <div class="d-flex flex-column align-items-start gap-2 gap-md-2">
+                            <h6 class="mb-0 text-uppercase" style="color:#2A2076">
+                                {{proposalData.PRODUCTNAME}}</h6>
+                            <!-- <div class="d-flex align-items-center gap-3 mt-md-0">
+                                <span class="font-blue small">Proposal Number:
+                                    <strong>{{ proposalData.PL_PROP_NUM }}</strong></span>
+                            </div> -->
+                            <!-- <div class="d-flex align-items-center gap-3 mt-md-0">
+                                <span class="font-blue small">Life Assured Name:
+                                    <strong>{{
+                                        proposalData.NAME
+                                        | currency: "INR" : "symbol" : "1.2-2" : "en-IN"
+                                        }}</strong></span>
+                            </div> -->
+                        </div>
+                    </div>
+
+                    <div class="sr-details-card p-3 rounded-4">
+
+                        <div class="detail-row d-flex justify-content-between py-2">
+                            <span class="label">Proposal no.</span>
+                            <span class="value">{{ proposalData.PL_PROP_NUM }}</span>
+                        </div>
+
+                        <div class="detail-row d-flex justify-content-between py-2">
+                            <span class="label">Premium</span>
+                            <span class="value">{{
+                                proposalData.PREMIUMGROSSAMOUNT
+                                | currency: "INR" : "symbol" : "1.2-2" : "en-IN"
+                                }}</span>
+                        </div>
+
+                        <div class="detail-row d-flex justify-content-between py-2">
+                            <span class="label">Sum assured</span>
+                            <span class="value">{{
+                                proposalData.POLICYSUMASSURED
+                                | currency: "INR" : "symbol" : "1.2-2" : "en-IN"
+                                }}</span>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row w-100 text-center">
+            <!-- <div class="col-6 small-screen-full mb-3">
+                <button class="btn sbi-btn w-100" style="font-size: 14px;" (click)="onProductVideoClick()">Product
+                    Video</button>
+            </div> -->
+
+            <!-- <div class="col-12 small-screen-full mb-3">
+                <button class="btn sbi-btn w-100" style="font-size: 14px;" (click)="generateOtp('viewProposal')">View
+                    Proposal</button>
+            </div> -->
+           <div class="col-12 small-screen-full mb-3 text-center">
+    <a class="view-link" (click)="generateOtp('viewProposal')">
+        View Proposal
+    </a>
+</div>
+        </div>
+    </div>
+<!-- 
+    <div *ngIf="productVideo.isAvailable && productVideo.isToDisplay" id="productVideoDivId">
+        <div class="animate__animated animate__fadeInDown animate__delay-1s">
+            <div class="accordionItem close active">
+                <div class="accordionItemHeading">
+                    <div class="AccoBoxHeadding box1" style="
+            height: unset;
+            margin: 0 auto;
+            justify-content: center;
+            text-align: center;
+            padding: 15px;
+          ">
+                        <div style="float: right; color: grey; font-size: 14px" (click)="closeVideo()">
+                            X
+                        </div>
+                        <video width="400" controls>
+                            <source [src]="productVideo.url" />
+                        </video>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div> -->
+
+    <div class="accordion accordion-flush" id="flushAccordion">
+
+        <!-- Item 1 -->
+        <div class="accordion-item p-3 mb-3" *ngIf="!proposalTrackerData?.isChatBotLink">
+            <h2 class="accordion-header" id="flush-headingOne">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#flush-collapseOne" aria-expanded="false" aria-controls="flush-collapseOne">
+                    <!-- bg-success -->
+                    <!-- [ngClass]="{
+   'bg-success': proposalTrackerStatus?.payment?.status?.toLowerCase() == 'received',
+   'bg-warning': proposalTrackerStatus?.payment?.status?.toLowerCase() == 'pending'}" -->
+                    Personal Details <span class="badge px-3 mx-2" 
+    > {{ proposalTrackerStatus.payment.status
+                        }}</span>
+                </button>
+            </h2>
+
+            <div id="flush-collapseOne" class="accordion-collapse collapse" aria-labelledby="flush-headingOne"
+                data-bs-parent="#flushAccordion">
+                <div class="accordion-body">
+                    <ul>
+                        <li>Policyholder Name: <span class="f-semibold">{{
+                                proposalData.PR_FULL_NM ? proposalData.PR_FULL_NM : "-"
+                                }}</span></li>
+                        <li>Person DOB: <span class="f-semibold">{{
+                  proposalTrackerData.dob ? proposalTrackerData.dob : (proposalTrackerData.dob | date:'dd/MM/yyyy')  
+                                }}</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="accordion-item p-3 mb-3" *ngIf="!proposalTrackerData?.isChatBotLink">
+            <h2 class="accordion-header" id="flush-headingTwo">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#flush-collapseTwo" aria-expanded="false" aria-controls="flush-collapseTwo">
+                        <!-- [ngClass]="{
+    'bg-success': proposalTrackerStatus?.payment?.status?.toLowerCase() == 'received',
+    'bg-success': proposalTrackerStatus?.payment?.status?.toLowerCase() == 'pending'}" -->
+                    Payment<span class="badge  px-3 mx-2 bg-success" 
+                
+    >RECEIVED</span>
+                </button>
+            </h2>
+
+            <div id="flush-collapseTwo" class="accordion-collapse collapse" aria-labelledby="flush-headingTwo"
+                data-bs-parent="#flushAccordion">
+                <div class="accordion-body" *ngIf="
+                proposalTrackerStatus.payment.paymentData;
+                
+              ">
+                    <ul *ngFor="
+                    let paymentBlock of proposalTrackerStatus.payment
+                      .paymentData
+                  ">
+                        <li>Date of Payment: <span class="f-semibold">{{ paymentBlock.REC_ADD_DT }}</span></li>
+                        <li>Mode of payment: <span class="f-semibold">
+                            {{ paymentBlock.PA_PAYMODE?.toLowerCase() === 'draft' ? 'Demand Draft' : paymentBlock.PA_PAYMODE }}
+                        </span></li>
+                        <li>Amount: <span class="f-semibold">{{
+                                paymentBlock.PA_CHEQUE_AMT
+                                | currency: "INR" : "symbol" : "1.2-2" : "en-IN"
+                                }}</span></li>
+                    </ul>
+                    <ng-template #noPaymentFound>Payment details not found!</ng-template>
+                    <div class="w-100 sm-center text-center row w-100 justify-content-center gap-3" *ngIf="
+                    proposalTrackerStatus.payment.shortageData.isShortageAvailable
+                  ">
+                        <!-- <button class="action-btn col-12 col-md-6">
+                            <a id="uploadShortageLinkId" href="{{ proposalTrackerStatus.payment.shortageData.url }}"
+                                target="deviceService.getAnchorTarget()">Pay Premium Shortfall Now</a></button> -->
+
+  <button class="action-btn col-12 col-md-6"
+          (click)="openShortageLink()">
+    Pay Premium Shortfall Now
+  </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="accordion-item p-3 mb-3">
+            <h2 class="accordion-header" id="flush-headingThree">
+                <button 
+  class="accordion-button collapsed"
+  [class.disabled-accordion]="proposalTrackerStatus.customerVerification?.toLowerCase() === 'completed'"
+  [attr.data-bs-toggle]="proposalTrackerStatus.customerVerification?.toLowerCase() !== 'completed' ? 'collapse' : null"
+  [attr.data-bs-target]="proposalTrackerStatus.customerVerification?.toLowerCase() !== 'completed' ? '#flush-collapseThree' : null"
+  [attr.aria-expanded]="false"
+  aria-controls="flush-collapseThree"
+>
+                <!-- <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#flush-collapseThree" aria-expanded="false" aria-controls="flush-collapseThree"> -->
+                    Customer Verification
+                    <!-- <span class="badge bg-purple px-3 mx-2">{{ proposalTrackerStatus.customerVerification }}</span> -->
+                   <span class="badge  px-3 mx-2" [ngClass]="{
+    'bg-success': proposalTrackerStatus.customerVerification?.toLowerCase() == 'completed',
+    'bg-warning': proposalTrackerStatus.customerVerification?.toLowerCase() == 'pending'
+  }">{{ proposalTrackerStatus.customerVerification }}</span>
+                </button>
+                <!-- <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#flush-collapseTwo" aria-expanded="false"
+                    aria-controls="flush-collapseTwo">
+                    Payment<span class="badge bg-warning px-3 mx-2">{{ proposalTrackerStatus.payment.status }}</span>
+                </button> -->
+            </h2>
+
+            <div id="flush-collapseThree" class="accordion-collapse collapse" aria-labelledby="flush-headingThree"
+                data-bs-parent="#flushAccordion">
+                <div class="accordion-body">
+                    <h6 class="mb-3"></h6>
+                    <!-- <ul>
+                        <li> <span class="f-semibold"></span></li>
+                    </ul> -->
+                    <!-- <div class="sm-center w-100 text-center row w-100 justify-content-center gap-3">
+                        <button class="action-btn col-12 col-md-6">CTA</button>
+                    </div> -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Item 4 -->
+        <div class="accordion-item p-3 mb-3">
+            <h2 class="accordion-header" id="flush-headingFour">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#flush-collapseFour" aria-expanded="false" aria-controls="flush-collapseThree">
+                    Additional information or requirement
+                    <span class="badge  px-3 mx-2" [ngClass]="{
+    'bg-success':  proposalTrackerStatus.additionalDoc.status?.toLowerCase() == 'received',
+    'bg-warning':  proposalTrackerStatus.additionalDoc.status?.toLowerCase() == 'pending'  ||  proposalTrackerStatus.additionalDoc.status == ''
+  }">{{ proposalTrackerStatus.additionalDoc.status || 'N.A' }}</span>
+                </button>
+            </h2>
+
+            <div id="flush-collapseFour" class="accordion-collapse collapse" aria-labelledby="flush-headingFour"
+                data-bs-parent="#flushAccordion">
+                <div class="accordion-body" *ngIf="
+                proposalTrackerStatus.additionalDoc.isRequimentsAvailable()
+              ">
+                    <h6 class="mb-3">Pending Documents :-</h6>
+                    <!-- <p class="font-blue text-decoration-underline">Non-Medical</p> -->
+                    <ng-container *ngFor="
+                      let documentCategory of proposalTrackerStatus
+                        .additionalDoc.additionalRequirements | keyvalue;
+                      index as i
+                    ">
+                        <h6 class="requirement_flag">
+                            {{ documentCategory.key }}
+                        </h6>
+                        <ul class="paymentInfo">
+                            <li style="margin: 0px" *ngFor="let document of getDocuments(documentCategory)">
+                                <p class="doc_description">
+                                    {{ document.DESCRIPTION }}
+                                </p>
+                            </li>
+                        </ul>
+                    </ng-container>
+                    <!-- <ul *ngFor="
+                    let documentCategory of proposalTrackerStatus
+                      .additionalDoc.additionalRequirements | keyvalue;
+                    index as i
+                  ">
+                        <li>  {{ documentCategory.key }}</li>
+                    </ul>
+                    <ul *ngFor="let document of getDocuments(documentCategory)">
+                        <li>   {{ document.DESCRIPTION }}</li>
+                    </ul> -->
+
+                    <div class="sm-center w-100 text-center row w-100 justify-content-center gap-3">
+                        <button class="action-btn col-12 col-md-6" *ngIf="
+                        proposalTrackerStatus.additionalDoc.isRequimentsAvailable()
+                      " (click)="navigateToProposalsDocumentUpload()">Upload Image</button>
+                        <!-- <button class="action-btn col-12 col-md-6" > -->
+                            <a *ngIf="
+                    proposalTrackerStatus.payment.shortageData
+                      .isShortageAvailable
+                  " id="uploadReqDocLinkId" class="btn-default arrow ex-mar"
+                                href="{{ proposalTrackerStatus.payment.shortageData.url }}"
+                                target="deviceService.getAnchorTarget()">Submit Online</a>
+                            <!-- </button> -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Item 5 -->
+
+
+        <!-- Item 6 -->
+        <div class="accordion-item p-3 mb-3">
+            <h2 class="accordion-header" id="flush-headingSix">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#flush-collapseSix" aria-expanded="false" aria-controls="flush-collapseSix">
+                    Medical
+                 
+   <span class="badge  px-3 mx-2" [ngClass]="{
+    'bg-success': proposalTrackerStatus.medical.status?.toLowerCase() == 'received',
+    'bg-warning':  proposalTrackerStatus.medical.status?.toLowerCase() == 'pending' ||   proposalTrackerStatus.medical.status == ''
+  }">{{ proposalTrackerStatus.medical.status || 'N.A' }}</span>
+                </button>
+            </h2>
+
+            <div id="flush-collapseSix" class="accordion-collapse collapse" aria-labelledby="flush-headingSix"
+                data-bs-parent="#flushAccordion">
+                <div class="accordion-body" *ngIf="
+                proposalTrackerStatus.medical.isMedicalRequirementAvailable()
+              ">
+                    <h6 class="mb-3">Medical Requirement :-</h6>
+                    <ul *ngFor="
+                    let medicalDoc of proposalTrackerStatus.medical
+                      .medicalRequirement
+                  ">
+                        <li> {{ medicalDoc.PENDINGSTATUS}}</li>
+                        <!-- <li>Category C</li>
+                        <li>TREAD MILL TEST</li> -->
+                    </ul>
+                    <div class="sm-center w-100 text-center row w-100 justify-content-center gap-3">
+                        <button class="action-btn col-12 col-md-6" (click)="onScheduleMedAppointment()">Book
+                            Appointment</button>
+                    </div>
+                    <!-- //extracode from old uat -->
+                    <div id="medAppointmentScheduleForm" *ngIf="isWillingToScheduleAppointment"
+                        style="max-width: 240px; margin: 20px 0 0 0px">
+                        <label>Select your preferred date and time</label>
+                        <div class="form-group padding_bottom" style="display: none">
+                            <div class="col-md-12" style="padding: 10px 0">
+                                <select class="form-control select defult" name="tpaId" id="tpaId" [(ngModel)]="tpaId">
+                                    <option value="''">Select TPA</option>
+                                    <option value="cml.care@callmedilife.com">
+                                        Medi Life
+                                    </option>
+                                    <option value="support.SBIL@callhealth.com">
+                                        Health
+                                    </option>
+                                    <option value="contact@healthassure.in">
+                                        Health Assure
+                                    </option>
+                                    <option value="dmd@healthindiatpa.com">
+                                        Health India
+                                    </option>
+                                    <option value="sbil@mdindia.com">MD India</option>
+                                    <option value="sbispoc@medibuddy.in">
+                                        Medi Assist
+                                    </option>
+                                    <option value="jitesh.mhaskar@uhcindia.com">
+                                        UHCI
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+                        <br />
+                        <div class="form-group padding_bottom" style="padding-bottom: 20px">
+                            <input type="date" id="appointmentDateId" name="appointmentDateId"
+                                class="form-control input icondob" placeholder="DD/MM/YYYY" style="margin-bottom: 20px"
+                                [(ngModel)]="appointmentDateId" />
+                            <input type="time" id="appointmentTimeId" name="appointmentTimeId"
+                                class="form-control input iconclock" placeholder="HH:MM" style="position: relative"
+                                [(ngModel)]="appointmentTimeId" />
+                            <div class="errColor" id="appointmentScheduleErrId">
+                                {{ appointmentScheduleErrId }}
+                            </div>
+                        </div>
+                        <button class="btn-default arrow ex-mar" (click)="validateAppointmentScheduleForm()"
+                            style="padding: 12px !important">
+                            Submit
+                        </button>
+                        <br />
+                    </div>
+                    <!-- //extracode from old uat -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Item 7 -->
+        <div class="accordion-item p-3 mb-3" *ngIf="!proposalTrackerData?.isChatBotLink">
+            <h2 class="accordion-header" id="flush-headingSeven">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#flush-collapseSeven" aria-expanded="false" aria-controls="flush-collapseSeven">
+                    Policy Issuance
+                   
+ <span class="badge  px-3 mx-2" [ngClass]="{
+    'bg-success': proposalTrackerStatus.issuance.status?.toLowerCase() == 'issued',
+    'bg-warning': proposalTrackerStatus.issuance.status?.toLowerCase() == 'pending'
+  }">{{ proposalTrackerStatus.issuance.status }}</span>
+                </button>
+                <!-- //extra code from old uat -->
+                <!-- <span>{{ proposalTrackerStatus.issuance.status }}</span> -->
+                <!-- //extra code from old uat -->
+            </h2>
+
+            <div id="flush-collapseSeven" class="accordion-collapse collapse" aria-labelledby="flush-headingSeven"
+                data-bs-parent="#flushAccordion">
+                <div class="accordion-body">
+                    <ul>
+                        <li>Policy Issue date: <span class="f-semibold">{{
+                                dateMethods.getFormatedDate(
+                                (proposalData.POLICYISSUEDATE
+                                ? proposalData.POLICYISSUEDATE
+                                : ""
+                                ) | date:'dd-MMM-yyyy'
+                                )
+                                }}</span></li>
+                        <li>Underwriting Decision: <span class="f-semibold"> {{
+                                proposalData.UNDERWRITINGDECISIONSTATUS
+                                ? proposalData.UNDERWRITINGDECISIONSTATUS
+                                : "-"
+                                }}</span></li>
+                    </ul>
+                    <!-- <div class="sm-center w-100 text-center row w-100 justify-content-center gap-3">
+                        <button class="action-btn col-12 col-md-6">CTA Button</button>
+                    </div> -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Item 8 -->
+        <div class="accordion-item p-3 mb-3" *ngIf="!proposalTrackerData?.isChatBotLink">
+            <h2 class="accordion-header" id="flush-headingEight">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#flush-collapseEight" aria-expanded="false" aria-controls="flush-collapseEight">
+                    Policy Document Dispatch
+                    <span class="badge px-3 mx-2" [ngClass]="{
+    'bg-success': proposalTrackerStatus.policyDispatch.status?.toLowerCase() == 'received',
+    'bg-warning': proposalTrackerStatus.policyDispatch.status?.toLowerCase() == 'pending'
+  }">{{ proposalTrackerStatus.policyDispatch.status }}</span>
+                </button>
+                <!-- //extra code form old uat -->
+                <!-- //extra code form old uat -->
+            </h2>
+
+            <div id="flush-collapseEight" class="accordion-collapse collapse" aria-labelledby="flush-headingEight"
+                data-bs-parent="#flushAccordion">
+                <div class="accordion-body">
+                      <div class="text-center" *ngIf="!isPolicyGenerated(inputData.policyNumber)">
+                Policy has not been generated for your proposal yet.
+              </div>
+                    <div class="p-3" style="background-color: #fcecff; border-radius: 10px;" *ngIf="isPolicyGenerated(inputData.policyNumber) && proposalTrackerStatus?.policyDispatch?.dispatchDetails?.length">
+                        <h6 class="mb-3 font-blue">Dispatch details :-</h6>
+                        <div class="mt-4 p-3" style="background-color: #fcecff; border-radius: 10px;" *ngFor="
+                        let dispatchData of proposalTrackerStatus.policyDispatch
+                          .dispatchDetails
+                      ">
+
+                            <div class="row mb-2">
+                                <div class="col-6 d-key a-key">Policy number</div>
+                                <div class="col-6 fw-semibold d-value">{{dispatchData.policyNumber}}</div>
+                            </div>
+
+                            <div class="row mb-2">
+                                <div class="col-6 d-key a-key">Report Type:</div>
+                                <div class="col-6 fw-semibold d-value">{{dispatchData.reportType}}</div>
+                            </div>
+
+                            <div class="row mb-2">
+                                <div class="col-6 d-key a-key">Doc Type:</div>
+                                <div class="col-6 fw-semibold d-value">{{dispatchData.docType}}</div>
+                            </div>
+
+                            <div class="row mb-2">
+                                <div class="col-6 d-key a-key">Proposal Number:</div>
+                                <div class="col-6 fw-semibold d-value">{{dispatchData.proposalNumber}}</div>
+                            </div>
+
+                            <div class="row mb-2">
+                                <div class="col-6 d-key a-key">Dispatch to:</div>
+                                <div class="col-6 fw-semibold d-value">{{dispatchData.dispatchTo}}</div>
+                            </div>
+
+                            <div class="row mb-2">
+                                <div class="col-6 d-key a-key">Dispatch through:</div>
+                                <div class="col-6 fw-semibold d-value">{{ dispatchData.dispatchThrough }}</div>
+                            </div>
+
+                            <div class="row mb-2">
+                                <div class="col-6 d-key a-key">AWB Number:</div>
+                                <div class="col-6 fw-semibold d-value">{{
+                                    dispatchData.awbno
+                                    }}</div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-6 d-key a-key">Dispatch date:</div>
+                                <div class="col-6 fw-semibold d-value">{{ dispatchData.despDate }}</div>
+                            </div>
+                        </div>
+                        <div class="sm-center w-100 text-center row w-100 justify-content-center gap-3">
+                            <button class="action-btn col-12 col-md-6">Track Consignment</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Item 9 -->
+        <div class="accordion-item p-3 mb-3" *ngIf="!proposalTrackerData?.isChatBotLink">
+            <h2 class="accordion-header" id="flush-headingNine">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#flush-collapseNine" aria-expanded="false" aria-controls="flush-collapseNine">
+                    Policy Document
+                    <span class="badge px-3 mx-2" [ngClass]="{
+    'bg-success': proposalTrackerStatus.policyDocument.status?.toLowerCase() == 'received',
+    'bg-warning': proposalTrackerStatus.policyDocument.status?.toLowerCase() == 'pending'
+  }">{{ proposalTrackerStatus.policyDocument.status }}</span>
+                </button>
+            </h2>
+
+            <div id="flush-collapseNine" class="accordion-collapse collapse" aria-labelledby="flush-headingNine"
+                data-bs-parent="#flushAccordion">
+                <div class="accordion-body">
+                    <!-- <h6 class="mb-3">Heading :-</h6>
+                    <ul>
+                        <li>Sub Head: <span class="f-semibold">Value</span></li>
+                    </ul> -->
+                    <div class="sm-center w-100 text-center row w-100 justify-content-center gap-3">
+                        <button class="action-btn col-12 col-md-6" *ngIf="
+                        proposalTrackerStatus.policyDocument.status !== pending_status
+                      " (click)="generateOtp('policydocument')"> Download Policy Document</button>
+                        <div class="text-center" *ngIf="!isPolicyGenerated(inputData.policyNumber)">
+                            Policy has not been generated for your proposal yet.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Item 10 -->
+        <!-- (click)="sendASPLink()" -->
+        <!-- <div class="accordion-item p-3 mb-3 disabled-accordion" *ngIf="!proposalTrackerData?.isChatBotLink && !isLogin"
+            >
+            <h2 class="accordion-header" id="flush-headingTen">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#flush-collapseTen" aria-expanded="false" aria-controls="flush-collapseThree">
+                    Send ASP link
+                </button>
+            </h2>
+
+            <div id="flush-collapseTen" class="accordion-collapse collapse" aria-labelledby="flush-headingTen"
+                data-bs-parent="#flushAccordion">
+                <div class="accordion-body">
+                    <h6 class="mb-3"> </h6>
+                 
+                </div>
+            </div>
+        </div> -->
+
+    </div>
+
+
+</div>
+<app-shared-verify-otp-popup #otpPopup (otpResult)="onOtpResult($event)"></app-shared-verify-otp-popup>

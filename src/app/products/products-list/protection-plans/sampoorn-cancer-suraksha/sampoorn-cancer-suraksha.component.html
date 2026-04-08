@@ -1,0 +1,287 @@
+<app-display-pop-up></app-display-pop-up>
+<!-- <app-product-header [productObj]="productDetails"></app-product-header> -->
+<!-- <div class="container-fluid">
+    <div class="row"> -->
+
+<!-- <div class="container">
+            <div class="MainPageWrapper"> -->
+<div class="animate__animated animate__zoomIn">
+  <!-- Content Wrapper. Contains page content -->
+  <div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <!-- Main content -->
+    <section class="content fixedContent">
+      <!-- Main div start from here-->
+
+      <div
+        class="container scrollableContent element"
+        style="width: unset; padding: 0px"
+      >
+        <form
+          class="PremiumCalculatorWrapper mt-3"
+          name="sampoornCancerSurakshaForm"
+          id="sampoornCancerSurakshaForm"
+        >
+          <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+              <div class="he">Discount</div>
+              <div class="form-group radiogrup">
+                <label class="radiolabel">
+                  <input
+                    type="radio"
+                    id="staff"
+                    name="discount"
+                    value="Staff"
+                    [(ngModel)]="staffDiscount"
+                  />
+                  <span class="checkmark shadow"></span>
+                  Staff
+                </label>
+                <label class="radiolabel">
+                  <input
+                    type="radio"
+                    id="none"
+                    name="discount"
+                    value="None"
+                    [(ngModel)]="staffDiscount"
+                    checked
+                  />
+                  <span class="checkmark shadow"></span>None</label
+                >
+                <label class="radiolabel">
+                  <input
+                    type="radio"
+                    id="online"
+                    name="discount"
+                    [(ngModel)]="staffDiscount"
+                    value="Online"
+                  />
+                  <span class="checkmark shadow"></span>Online</label
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+              <div class="he">Gender</div>
+              <div class="form-group radiogrup">
+                <label class="radiolabel">
+                  <input
+                    type="radio"
+                    id="male"
+                    name="gender"
+                    value="Male"
+                    [(ngModel)]="gender"
+                    checked
+                    (change)="validateGender()"
+                  />
+                  <!-- (change) ="validateGender(this.name)"> -->
+                  <span class="checkmark shadow"></span>Male</label
+                >
+                <label class="radiolabel">
+                  <input
+                    type="radio"
+                    id="female"
+                    name="gender"
+                    value="Female"
+                    [(ngModel)]="gender"
+                    (change)="validateGender()"
+                  />
+                  <span class="checkmark shadow"></span>Female</label
+                >
+                <label class="radiolabel">
+                  <input
+                    type="radio"
+                    id="transgender"
+                    name="gender"
+                    [(ngModel)]="gender"
+                    value="Third Gender"
+                    (change)="validateGender()"
+                  />
+                  <span class="checkmark shadow"></span>Third Gender</label
+                >
+              </div>
+              <div class="errColor" id="genderErrId">
+                {{ genderErrId }}
+              </div>
+            </div>
+          </div>
+
+          <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+              <div class="he">Date of Birth</div>
+              <div class="form-group">
+                <input
+                  [type]="isMobile ? 'text' : 'date'"
+                  appDatepicker
+                  placeholder="dd-mm-yyyy"
+                  max="{{ moment().format('YYYY-MM-DD') }}"
+                  id="dob"
+                  name="dob"
+                  [(ngModel)]="dob"
+                  class="form-control input icondob mobile"
+                  [ngClass]="{ mobile: isMobile }"
+                  value=""
+                  (change)="calculateAge(); updatePolicyTermList()"
+                />
+              </div>
+              <div class="errColor" id="ageErrId">
+                {{ this.ageErrId }}
+              </div>
+            </div>
+          </div>
+
+          <input
+            type="text"
+            name="age"
+            value="0"
+            class="form-control input"
+            hidden
+            disabled
+          />
+          <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+              <div style="width: 100%; display: inline-block">
+                <div class="he">Plan *</div>
+                <div class="form-group">
+                  <select
+                    class="form-control select defult"
+                    [(ngModel)]="plan"
+                    name="plan"
+                    required
+                    id="temp"
+                  >
+                    <option
+                      *ngFor="let plans of SampoornCancerSurakshaProp.planList"
+                    >
+                      {{ plans }}
+                    </option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+              <div style="width: 100%; display: inline-block">
+                <div class="he">Policy Term *</div>
+                <div class="form-group">
+                  <select
+                    class="form-control select defult"
+                    [(ngModel)]="policyTerm"
+                    name="policyTerm"
+                    required
+                  >
+                    <option *ngFor="let policyT of policyTermList">
+                      {{ policyT }}
+                    </option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="animate__animated animate__zoomIn"
+            id="premiumFrequencyDivId"
+          >
+            <div class="Box White-shadowBox1 mb-3">
+              <div style="width: 100%; display: inline-block">
+                <div class="he">Premium Frequency*</div>
+                <div class="form-group">
+                  <select
+                    class="form-control select defult"
+                    [(ngModel)]="premiumFrequency"
+                    name="premiumFrequency"
+                  >
+                    <option
+                      *ngFor="
+                        let premFreq of SampoornCancerSurakshaProp.premiumFrequencyList
+                      "
+                    >
+                      {{ premFreq }}
+                    </option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+              <div class="he">Sum Assured*</div>
+              <div class="Term sumas">
+                <!-- <input type="text" class="input SumAssuredAmount ComaSep NumberOnly" id="sumAssured" name="sumAssured" onblur="this.value = minmax(this.value, 1000000, 5000000)" style="width: 137px;" value="1000000" required> -->
+                <input
+                  type="text"
+                  class="input SumAssuredAmount ComaSep NumberOnly"
+                  [(ngModel)]="sumAssured"
+                  id="sumAssured"
+                  name="sumAssured"
+                  #val
+                  (change)="minmax(val.value, 1000000, 5000000)"
+                  style="width: 137px"
+                  value="1000000"
+                  required
+                />
+              </div>
+              <div class="Slider SumAssuredSlider">
+                <input
+                  class="Slider annPremiumSlider ui-slider ui-corner-all ui-slider-horizontal ui-widget ui-widget-content ui-slider-pips ui-slider-float"
+                  name="saSlider"
+                  [(ngModel)]="saSlider"
+                  style="width: 100%"
+                  type="range"
+                  min="1000000"
+                  step="100000"
+                  max="5000000"
+                  #val1
+                  (input)="showText(val1.value)"
+                />
+                <!-- <input
+                  type="range"
+                  name="saSlider"
+                  id="saSlider"
+                  min="1000000"
+                  step="100000"
+                  max="5000000"
+                  #val1
+                  (input)="showText(val1.value)"
+                  [(ngModel)]="saSlider"
+                  class="Slider annPremiumSlider ui-slider ui-corner-all ui-slider-horizontal ui-widget ui-widget-content ui-slider-pips ui-slider-float"
+                  style="width: 100%"
+                /> -->
+                <app-slider-range
+                  [minSALimit]="1000000"
+                  [maxSALimit]="5000000"
+                ></app-slider-range>
+              </div>
+              <div class="errColor" id="sumAssuredErrId">
+                {{ sumAssuredErrId }}
+              </div>
+            </div>
+          </div>
+
+          <div class="row" style="justify-content: center">
+            <a class="btn-default-w arrow" onclick="window.history.go(-1);"
+              >Back</a
+            >
+            <a class="btn-default arrow" value="Submit" (click)="validatForm()"
+              >Proceed</a
+            >
+          </div>
+        </form>
+      </div>
+      <!-- end cards -->
+      <!-- Main div start from here-->
+    </section>
+  </div>
+  <!-- /.content-wrapper -->
+</div>
+<!-- </div>
+        </div> -->
+
+<!-- </div>
+</div> -->

@@ -1,0 +1,164 @@
+<app-display-pop-up></app-display-pop-up>
+
+<div class="content mt-3">
+  <div class="card w-100 p-2 p-md-4 shadow-sm premium-card mb-2">
+    <div class="mb-3">
+      <ul class="nav nav-pills inner-switch" id="inner-tab">
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" [class.active]="showpolicynumber" type="button" (click)="showPolicy()">
+            Policy Number
+          </button>
+        </li>
+
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" [class.active]="showsrnumber" type="button" (click)="showSR()">
+            SR Number
+          </button>
+        </li>
+      </ul>
+    </div>
+
+    <!-- <ul class="nav nav-pills inner-switch" id="inner-tab">
+    <li class="nav-item" role="presentation">
+      <button class="nav-link active" id="policy-tab" (click)="showPolicy()" type="button" role="tab">
+        Policy Number
+      </button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" id="sr-tab" type="button" (click)="showSR()" role="tab">
+        SR Number
+      </button>
+    </li>
+  </ul> -->
+
+    @if (showpolicynumber) {
+    <div class="tab-content mt-3">
+      <!-- for Policy Number -->
+      <div class="tab-pane fade show active" id="policy-pane">
+        <div class="row">
+          <div class="col-md-12 mb-4">
+            <div class="mobile-input-wrapper mb-2">
+              <div class="input-block">
+                <div class="mobile-input-container">
+                  <!-- form-select -->
+                  <select id="select-one" class="mobile-input " [(ngModel)]="selectedPolicy"
+                    (change)="onSelectOfPolicy(selectedPolicy)">
+                    @for (policy of policies; track policy) {
+                    <option [ngValue]="policy.policyNumber">
+                      {{ policy.policyNumber }}
+                    </option>
+                    }
+                  </select>
+                  <label for="select-one" class="form-label-select">Select
+                    Policy Number<span class="text-danger">*</span></label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <!-- From Date -->
+          <div class="col-12 col-md-6">
+            <div class="input-block">
+              <div class="mt-2 col-sm-my-4 w-100" style="margin-bottom: 2rem;">
+                <div class="mobile-input-container col-md-12">
+                  <small for="formFile" class="form-label-date text-grey mt-2">From
+                    Date<span class="text-danger">*</span></small>
+                  <!-- <input class="form-control form-control-md input-style " type="date"
+                      id="fromDate"> -->
+                  <app-date-input [label]="''" [name]="'FromDate'" [isFormControl]="true"
+                    [formGroup]="myTransactionForm" [control]="myTransactionForm.controls.FromDate"
+                    [datePlaceHolder]="'DD/MM/YYYY'" [blurdatePlaceHolder]="'DD/MM/YYYY'"></app-date-input>
+                </div>
+
+              </div>
+            </div>
+          </div>
+          <!-- To Date -->
+          <div class="col-12 col-md-6">
+            <div class="input-block">
+              <div class="mt-2 col-sm-my-4 w-100" style="margin-bottom: 2rem;">
+                <div class="mobile-input-container col-md-12">
+                  <small for="formFile" class="form-label-date text-grey mt-2">To
+                    Date<span class="text-danger">*</span></small>
+                  <!-- <input class="form-control form-control-md input-style " type="date"
+                        id="toDate"> -->
+                  <app-date-input [label]="''" [name]="'ToDate'" [isFormControl]="true" [formGroup]="myTransactionForm"
+                    [control]="myTransactionForm.controls.ToDate" [datePlaceHolder]="'DD/MM/YYYY'"
+                    [blurdatePlaceHolder]="'DD/MM/YYYY'"></app-date-input>
+                </div>
+
+              </div>
+            </div>
+          </div>
+          <div class="col-12 d-flex justify-content-center mb-1">
+            <div class="errColor">{{ validationErr }}</div>
+
+          </div>
+        </div>
+        <button class="btn sbi-btn w-100 mb-4" (click)="onClickSubmit()">Proceed</button>
+        @if (showTable) {
+        <div class="container px-0">
+          <div class="table-responsive">
+            <table class="table custom-table mb-0">
+              <thead>
+                <tr>
+                  <th>Sr.No</th>
+                  <th>SR Number</th>
+                  <th>Create Date</th>
+                  <th>Last Updated Date</th>
+                  <th>Source</th>
+                  <th>Status</th>
+                  <th>Service Request</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (item of policydata; track item; let i = $index) {
+                <tr>
+                  <td>{{ (currentPage - 1) * pageSize + i + 1 }}</td>
+                  <!-- <td>{{ item.Policy_Number }}</td> -->
+                  <td>{{ item.SR_Number || "-" }}</td>
+                  <td>{{ item.SR_CreatedOn || "-" }}</td>
+                  <td>{{ item.SR_LastUpdateDate || "-" }}</td>
+                  <td>{{ item.SR_Source || "-" }}</td>
+                  <td>{{ item.SR_Status || "-" }}</td>
+                  <td>
+                    {{
+                    isObject(item.SubCategory) ? "-" : item.SubCategory || "-"
+                    }}
+                  </td>
+                </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+          <div class="pagination-container">
+            <button class="page-btn" [disabled]="currentPage === 1" (click)="changePage(currentPage - 1)">
+              Prev
+            </button>
+            @for (page of pagesToShow(); track page) {
+            @if (page !== '...') {
+            <button class="page-btn" [class.active]="currentPage === page" (click)="changePage(page)">
+              {{ page }}
+            </button>
+            }
+            @if (page === '...') {
+            <span class="ellipsis">…</span>
+            }
+            }
+            <button class="page-btn" [disabled]="currentPage === totalPages" (click)="changePage(currentPage + 1)">
+              Next
+            </button>
+          </div>
+        </div>
+        }
+      </div>
+    </div>
+    }
+    @if (showsrnumber) {
+    <div>
+      <app-service-request></app-service-request>
+    </div>
+    }
+  </div>
+</div>

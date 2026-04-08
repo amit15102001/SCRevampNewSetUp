@@ -1,0 +1,558 @@
+<app-display-pop-up></app-display-pop-up>
+
+<div class="animate__animated animate__zoomIn">
+  <div class="content-wrapper">
+    <section class="content fixedContent">
+      <div
+        class="container scrollableContent element"
+        style="width: unset; padding: 0px"
+      >
+        <form
+          class="PremiumCalculatorWrapper mt-3"
+          name="smartHumsafar"
+          id="smartHumsafar"
+          [formGroup]="smartHumsafar"
+        >
+          <div
+            class="animate__animated animate__zoomIn"
+            id="divStaffDiscount"
+            style="display: none"
+          >
+            <div class="Box White-shadowBox1 mb-3">
+              <div class="he">Staff Discount</div>
+              <div class="form-group radiogrup w-75">
+                <label class="radiolabel ex">
+                  <input
+                    type="radio"
+                    id="yes1"
+                    name="staffDiscount"
+                    value="true"
+                    formControlName="staffDiscount"
+                  />
+                  <span class="checkmark shadow"></span>
+                  Yes</label
+                >
+                <label class="radiolabel ex float-end">
+                  <input
+                    type="radio"
+                    id="no1"
+                    name="staffDiscount"
+                    value="false"
+                    formControlName="staffDiscount"
+                    checked
+                  />
+                  <span class="checkmark shadow"></span>No</label
+                >
+              </div>
+            </div>
+          </div>
+          <h4 style="padding-bottom: 10px">Personal Details of Life Assured</h4>
+          <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+              <div class="he">Gender</div>
+              <div class="form-group radiogrup">
+                <label class="radiolabel">
+                  <input
+                    type="radio"
+                    id="male"
+                    name="genderLA"
+                    value="Male"
+                    checked
+                    formControlName="genderLA"
+                    (change)="validateGender('la_gender')"
+                  />
+                  <span class="checkmark shadow"></span>Male</label
+                >
+
+                <label class="radiolabel">
+                  <input
+                    type="radio"
+                    id="female"
+                    name="genderLA"
+                    value="Female"
+                    formControlName="genderLA"
+                    (change)="validateGender('la_gender')"
+                  />
+                  <span class="checkmark shadow"></span>Female</label
+                >
+
+                <label class="radiolabel">
+                  <input
+                    type="radio"
+                    id="transgender"
+                    name="genderLA"
+                    formControlName="genderLA"
+                    value="Third Gender"
+                    (change)="validateGender('la_gender')"
+                  />
+                  <span class="checkmark shadow"></span>Third Gender</label
+                >
+              </div>
+
+              <div class="errColor">{{ genderErrId }}</div>
+            </div>
+          </div>
+
+          <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+              <div class="he">Date of Birth</div>
+              <div class="form-group">
+                <app-date-input
+                  [label]="''"
+                  [name]="'dobLA'"
+                  [isFormControl]="true"
+                  [formGroup]="smartHumsafar"
+                  [control]="smartHumsafar.controls.dobLA"
+                  [datePlaceHolder]="'DD/MM/YYYY'"
+                  [blurdatePlaceHolder]="'DD/MM/YYYY'"
+                  [maxDate]="moment()"
+                ></app-date-input>
+              </div>
+              <div
+                class="errColor"
+                *ngIf="
+                  (smartHumsafar.get('dobLA')?.hasError('required') ||
+                    smartHumsafar.get('dobLA')?.hasError('dobLAErrortId')) &&
+                  smartHumsafar.get('dobLA')?.touched
+                "
+              >
+                Age should be between {{ minAge_LA }} and
+                {{ maxAge_LA }}
+              </div>
+            </div>
+          </div>
+          <input
+            type="text"
+            name="age"
+            value="0"
+            class="form-control input"
+            hidden
+            disabled
+          />
+
+          <h4 style="padding-bottom: 10px">Personal Details of Spouse</h4>
+          <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+              <div class="he">Gender</div>
+              <div class="form-group radiogrup">
+                <label class="radiolabel">
+                  <input
+                    type="radio"
+                    id="male"
+                    name="genderSpouse"
+                    value="Male"
+                    checked
+                    formControlName="genderSpouse"
+                    (change)="validateGender('spouse_gender')"
+                  />
+                  <span class="checkmark shadow"></span>Male</label
+                >
+
+                <label class="radiolabel">
+                  <input
+                    type="radio"
+                    id="female"
+                    name="genderSpouse"
+                    value="Female"
+                    formControlName="genderSpouse"
+                    (change)="validateGender('spouse_gender')"
+                  />
+                  <span class="checkmark shadow"></span>Female</label
+                >
+
+                <label class="radiolabel">
+                  <input
+                    type="radio"
+                    id="transgender"
+                    name="genderSpouse"
+                    formControlName="genderSpouse"
+                    value="Third Gender"
+                    (change)="validateGender('spouse_gender')"
+                  />
+                  <span class="checkmark shadow"></span>Third Gender</label
+                >
+              </div>
+
+              <div class="errColor">{{ genderErrId }}</div>
+            </div>
+          </div>
+
+          <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+              <div class="he">Date of Birth</div>
+              <div class="form-group">
+                <app-date-input
+                  [label]="''"
+                  [name]="'dobSpouse'"
+                  [isFormControl]="true"
+                  [formGroup]="smartHumsafar"
+                  [control]="smartHumsafar.controls.dobSpouse"
+                  [datePlaceHolder]="'DD/MM/YYYY'"
+                  [blurdatePlaceHolder]="'DD/MM/YYYY'"
+                  [maxDate]="moment()"
+                ></app-date-input>
+                <div
+                  class="errColor"
+                  *ngIf="
+                    (smartHumsafar.get('dobSpouse')?.hasError('required') ||
+                      smartHumsafar
+                        .get('dobSpouse')
+                        ?.hasError('dobSpouseErrortId')) &&
+                    smartHumsafar.get('dobSpouse')?.touched
+                  "
+                >
+                  Age should be between {{ minAge_LA }} and
+                  {{ maxAge_LA }}
+                </div>
+              </div>
+            </div>
+          </div>
+          <input
+            type="text"
+            name="age"
+            value="0"
+            class="form-control input"
+            hidden
+            disabled
+          />
+
+          <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+              <div style="width: 100%; display: inline-block">
+                <div class="he">Policy Term *</div>
+                <div class="form-group">
+                  <select
+                    class="form-control select defult"
+                    name="policyTerm"
+                    formControlName="policyTerm"
+                    (change)="onADBRiderChosenUpdate()"
+                  >
+                    <option
+                      *ngFor="let item of policyTermOptionList"
+                      value="{{ item }}"
+                    >
+                      {{ item }}
+                    </option>
+                  </select>
+                </div>
+
+                <div
+                  class="errColor"
+                  *ngIf="
+                    (smartHumsafar.get('policyTerm')?.hasError('required') ||
+                      smartHumsafar.errors?.['policyTerErrId']) &&
+                    (smartHumsafar.get('policyTerm')?.dirty ||
+                      smartHumsafar.get('PPM')?.dirty)
+                  "
+                >
+                  {{ policyTermErrId }}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+              <div style="width: 100%; display: inline-block">
+                <div class="he">Premium Frequency Mode*</div>
+                <div class="form-group">
+                  <select
+                    class="form-control select defult"
+                    name="PFM"
+                    formControlName="PFM"
+                  >
+                    <option
+                      *ngFor="let item of premiumRequencyOptionList"
+                      value="{{ item }}"
+                    >
+                      {{ item }}
+                    </option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+              <div class="he">Sum Assured*</div>
+              <div class="Term sumas">
+                <input
+                  type="text"
+                  class="input SumAssuredAmount ComaSep NumberOnly"
+                  name="sumAssuredText"
+                  formControlName="sumAssuredText"
+                  style="width: 137px"
+                  style="width: 137px"
+                />
+              </div>
+              <div class="Slider annPremiumSlider">
+                <input
+                  class="Slider annPremiumSlider ui-slider ui-corner-all ui-slider-horizontal ui-widget ui-widget-content ui-slider-pips ui-slider-float"
+                  formControlName="sumAssured"
+                  style="width: 100%"
+                  type="range"
+                  min="100000"
+                  step="100000"
+                  max="50000000"
+                  #val1
+                  (input)="ShowText(val1.value, 'sum')"
+                />
+                <app-slider-range
+                  [minSALimit]="100000"
+                  [maxSALimit]="50000000"
+                ></app-slider-range>
+              </div>
+              <div
+                class="errColor"
+                *ngIf="
+                  smartHumsafar
+                    .get('sumAssuredText')
+                    ?.hasError('sumAssuredErrId') ||
+                  (smartHumsafar.errors?.['sumAssuredErrId'] &&
+                    smartHumsafar.get('sumAssuredText')?.dirty)
+                "
+              >
+                {{ sumAssuredErrId }}
+              </div>
+              <div
+                class="errColor"
+                id="sumAssuredErrId"
+                *ngIf="
+                  smartHumsafar
+                    .get('sumAssuredText')
+                    ?.hasError('multipleErr') &&
+                  smartHumsafar.get('sumAssuredText')?.dirty
+                "
+              >
+                Sum Assured should be multiple of 1000
+              </div>
+            </div>
+          </div>
+
+          <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+              <div class="form-group-checkbox">
+                <div class="checkboxWrap">
+                  <input
+                    type="checkbox"
+                    class="checkbox"
+                    name="showADB"
+                    value=""
+                    id="adbRider"
+                    formControlName="showADB"
+                  />
+                  <label for="adbRider">
+                    <div class="check"></div>
+                    SBI Life - Accidental Death Benefit (ADB) Rider
+                  </label>
+                </div>
+              </div>
+              <br />
+            </div>
+          </div>
+
+          <div id="AbdRidrDiv" *ngIf="smartHumsafar.value.showADB">
+            <div
+              class="animate__animated animate__zoomIn"
+              *ngIf="isADBRiderChosen"
+            >
+              <div class="Box White-shadowBox1 mb-3">
+                <div style="width: 100%; display: inline-block">
+                  <div class="he">Applicable for*</div>
+                  <div class="form-group">
+                    <select
+                      class="form-control select defult"
+                      name="applicableFor"
+                      formControlName="applicableFor"
+                      (change)="showRiderBlocks()"
+                    >
+                      <option
+                        *ngFor="let item of applicableForOptionList"
+                        value="{{ item }}"
+                      >
+                        {{ item }}
+                      </option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="animate__animated animate__zoomIn"
+              *ngIf="LifeAssuredADBDiv"
+            >
+              <h4 style="padding-bottom: 10px">
+                Rider Details for Life to be Assured
+              </h4>
+              <div class="Box White-shadowBox1 mb-3">
+                <div style="width: 100%; display: inline-block">
+                  <div class="he">Term Adb Rider*</div>
+                  <div class="form-group">
+                    <select
+                      class="form-control select defult"
+                      name="lifeAssuredADBTerm"
+                      formControlName="lifeAssuredADBTerm"
+                    >
+                      <option
+                        *ngFor="let item of lifeAssPolicyTermOptionList"
+                        value="{{ item }}"
+                      >
+                        {{ item }}
+                      </option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="Box White-shadowBox1 mb-3">
+                <div class="he">ADB Sum Assured*</div>
+                <div class="Term sumas">
+                  <input
+                    type="text"
+                    class="input laSumAssuredAmount ComaSep NumberOnly"
+                    name="ADBSALAText"
+                    formControlName="ADBSALAText"
+                    style="width: 137px"
+                  />
+                </div>
+
+                <div class="Slider laSumAssuredSlider">
+                  <input
+                    class="Slider laSumAssuredSlider ui-slider ui-corner-all ui-slider-horizontal ui-widget ui-widget-content ui-slider-pips ui-slider-float"
+                    formControlName="ADBSALA"
+                    style="width: 100%"
+                    type="range"
+                    min="25000"
+                    step="1000"
+                    max="5000000"
+                    #val2
+                    (input)="ShowText(val2.value, 'LAsum')"
+                  />
+                </div>
+                <div
+                  class="errColor"
+                  *ngIf="
+                    smartHumsafar
+                      .get('ADBSALAText')
+                      ?.hasError('laSumAssuredErrId') ||
+                    (smartHumsafar.errors?.['laSumAssuredErrId'] &&
+                      smartHumsafar.get('ADBSALAText')?.dirty)
+                  "
+                >
+                  {{ laSumAssuredErrId }}
+                </div>
+              </div>
+              <div
+                class="errColor"
+                *ngIf="
+                  smartHumsafar.get('ADBSALAText')?.hasError('multipleErr') &&
+                  smartHumsafar.get('ADBSALAText')?.dirty
+                "
+              >
+                Sum Assured should be multiple of 1000
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="animate__animated animate__zoomIn"
+            *ngIf="SpouseLifeAssuredDiv"
+          >
+            <h4 style="padding-bottom: 10px">
+              Rider Details for Spouse Life to be Assured
+            </h4>
+            <div class="Box White-shadowBox1 mb-3">
+              <div style="width: 100%; display: inline-block">
+                <div class="he">Term Adb Rider*</div>
+                <div class="form-group">
+                  <select
+                    class="form-control select defult"
+                    name="SpouseADBTerm"
+                    formControlName="SpouseADBTerm"
+                  >
+                    <option
+                      *ngFor="let item of spousePolicyTermOptionList"
+                      value="{{ item }}"
+                    >
+                      {{ item }}
+                    </option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div class="Box White-shadowBox1 mb-3">
+              <div class="he">ADB Sum Assured*</div>
+              <div class="Term sumas">
+                <input
+                  type="text"
+                  class="input SumAssuredAmount ComaSep NumberOnly"
+                  name="ADBSASpouseText"
+                  formControlName="ADBSASpouseText"
+                  style="width: 137px"
+                />
+              </div>
+
+              <div class="Slider SumAssuredSlider">
+                <input
+                  class="Slider SumAssuredSlider ui-slider ui-corner-all ui-slider-horizontal ui-widget ui-widget-content ui-slider-pips ui-slider-float"
+                  formControlName="SpouseADBSA"
+                  style="width: 100%"
+                  type="range"
+                  min="25000"
+                  step="1000"
+                  max="5000000"
+                  #val3
+                  (input)="ShowText(val3.value, 'SpouseSum')"
+                />
+              </div>
+
+              <div
+                class="errColor"
+                *ngIf="
+                  smartHumsafar
+                    .get('ADBSASpouseText')
+                    ?.hasError('spouseSumAssuredErrId') ||
+                  (smartHumsafar.errors?.['spouseSumAssuredErrId'] &&
+                    smartHumsafar.get('ADBSASpouseText')?.dirty)
+                "
+              >
+                {{ spouseSumAssuredErrId }}
+              </div>
+              <div
+                class="errColor"
+                *ngIf="
+                  smartHumsafar
+                    .get('ADBSASpouseText')
+                    ?.hasError('multipleErr') &&
+                  smartHumsafar.get('ADBSASpouseText')?.dirty
+                "
+              >
+                Sum Assured should be multiple of 1000
+              </div>
+            </div>
+          </div>
+          <div class="row errColor" id="ageDifferenceKeyId">
+            {{ ageDifferenceKeyId }}
+          </div>
+
+          <div class="row" style="justify-content: center">
+            <button
+              class="btn-default-w arrow"
+              onclick="window.history.go(-1); return false;"
+            >
+              Back</button
+            ><button
+              type="submit"
+              class="btn-default arrow"
+              (click)="validateForm()"
+            >
+              Proceed
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </div>
+</div>

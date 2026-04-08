@@ -1,0 +1,220 @@
+body {
+  /* background-color: #faf8ff; */
+  font-family: "Inter", sans-serif;
+  /* padding-bottom: 40px; */
+}
+
+.logo {
+  bottom: 80px;
+  width: 200px;
+}
+
+.logo img {
+  width: 550px;
+}
+
+.page-container {
+  /* max-width: 420px; */
+  width: 100%;
+  margin: 0 auto;
+  background: #f7f6f9;
+  border-radius: 20px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+}
+
+/* Header */
+.header-i {
+  display: flex;
+  align-items: center;
+  padding: 2px;
+  background-color: #fcecff;
+}
+
+.header-i i {
+  color: #4b2ea6;
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+
+.header-i span {
+  flex-grow: 1;
+  text-align: center;
+  color: #3b2170;
+  font-weight: 600;
+  font: 16px;
+  margin: 0;
+}
+
+/* Tabs */
+
+.head-container {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  width: 100%;
+
+  height: 80px;
+  position: fixed;
+  flex-shrink: 0;
+  /* Prevents header from shrinking */
+  padding-top: 40px;
+}
+
+/* new tab */
+
+/* Reset Bootstrap default bottom border for active tab */
+
+/* Active tab style */
+
+/* Optional: hover effect */
+
+/* Wrapper to enable horizontal scroll */
+
+/* Ensure the list doesn't wrap */
+
+/* Make each tab fit its content */
+
+/* Make each tab fit its content */
+
+/* Content */
+/* .content {
+  border: 1px solid rgba(228, 224, 235, 1);
+  border-radius: 0px;
+  -webkit-border-radius: 0px;
+  -moz-border-radius: 0px;
+  -ms-border-radius: 0px;
+  -o-border-radius: 0px;
+} */
+
+/* Payment Frequency */
+
+/* Select */
+
+.back-icon {
+  left: 10px;
+  position: absolute;
+}
+/* Button */
+
+/* Info box */
+
+/* modal */
+/* Make the modal act like a bottom sheet that touches the bottom */
+
+/* Full height content inside modal */
+
+/* Slide-up animation */
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* Slide from bottom animation */
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+.text-muted {
+  font-size: 13px;
+}
+
+/* keep table normal — don't put overflow on big parents */
+
+/* scroll only the long-number container */
+
+/* hide scrollbar (optional) — shows on hover or when focused if needed) */
+
+.form-control:focus {
+  box-shadow: none !important;
+}
+
+body {
+  background-color: #f7f7fb;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont;
+}
+
+/* Outstanding banner */
+
+/* Cards */
+
+/* Labels & values */
+
+/* Radio rows */
+
+/* Input */
+.form-control {
+  border-radius: 10px;
+  font-weight: 500;
+}
+
+/* Pay button */
+
+.card-body {
+  background: #fcecff;
+  border-radius: 10px;
+  -webkit-border-radius: 10px;
+  -moz-border-radius: 10px;
+  -ms-border-radius: 10px;
+  -o-border-radius: 10px;
+}
+
+.outstanding-card {
+  background: #eaf2fb;
+  border: none;
+  border-radius: 14px;
+}
+
+.card {
+  border-radius: 14px;
+}
+
+.table th,
+.table td {
+  white-space: nowrap;
+}
+
+.table-head {
+  font-weight: 500;
+}
+
+/* Responsive */
+
+@media (min-width: 600px) {
+
+  .modal-dialog {
+    max-width: 600px !important;
+  }
+
+  .desktop-box {
+    margin-top: 110px !important;
+    min-height: calc(100vh - 110px) !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-container {
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .content {
+    background-color: #fff;
+    padding: 0px;
+  }
+
+  .mobile-container {
+    margin-top: 70px;
+  }
+}

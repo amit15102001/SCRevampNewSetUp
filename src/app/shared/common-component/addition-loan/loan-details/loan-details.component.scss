@@ -1,0 +1,584 @@
+.nav-pills .nav-link {
+  border: 1px solid #ddd;
+  border-radius: 100px;
+  margin-right: 10px;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  background-color: #fff;
+  color: #3c21a8;
+  transition: all 0.3s ease;
+}
+
+/* Active tab style */
+.nav-pills .nav-link.active {
+  background-color: #ece9fc;
+  border-color: #3c21a8;
+  color: #3c21a8;
+  font-weight: 600;
+}
+
+/* Optional: hover effect */
+.nav-pills .nav-link:hover {
+  border-color: #bbb;
+  background-color: #f5f5f5;
+}
+
+.custom-pills .nav-link {
+  border: 1px solid rgba(228, 224, 235, 1) !important;
+  border-radius: 40px !important;
+}
+
+/* Wrapper to enable horizontal scroll */
+.tabs-scroll-wrapper {
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  white-space: nowrap;
+  scrollbar-width: none;
+  background-color: #fff;
+  /* Firefox */
+}
+
+.tabs-scroll-wrapper::-webkit-scrollbar {
+  display: none;
+  /* Chrome, Safari */
+}
+
+/* Ensure the list doesn't wrap */
+.custom-pills {
+  flex-wrap: nowrap;
+  display: flex;
+  width: 100%;
+}
+
+.custom-pills .nav-link {
+  background-color: transparent;
+  color: #918fa3;
+  padding: 8px 10px;
+  border-radius: 0;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  font-size: small;
+  border: 1px solid transparent;
+  width: 100%;
+  border-bottom: 2px solid transparent;
+}
+
+/* Make each tab fit its content */
+.custom-pills .nav-item {
+  flex: 1;
+  text-align: center;
+  /* width: 100%; */
+  width: fit-content;
+}
+
+/* Make each tab fit its content */
+.tabs-scroll-wrapper .custom-pills .nav-link {
+  background-color: transparent;
+  color: #918fa3;
+  padding: 8px 10px;
+  border-radius: 0;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  font-size: small;
+  border: 1px solid transparent;
+  width: 100%;
+  border-bottom: 2px solid transparent;
+}
+
+.custom-pills .nav-link.active {
+  color: #2a2076 !important;
+  border: 1px solid #2a2076 !important;
+  background-color: #ece9fc !important;
+  border-radius: 40px !important;
+}
+
+/* Content */
+/* .content {
+  border: 1px solid rgba(228, 224, 235, 1);
+  border-radius: 0px;
+  -webkit-border-radius: 0px;
+  -moz-border-radius: 0px;
+  -ms-border-radius: 0px;
+  -o-border-radius: 0px;
+} */
+
+.date-box {
+  display: flex;
+  justify-content: space-between;
+  background-color: #fceef2;
+  padding: 10px;
+  /*margin-bottom: 10px;*/
+  border-radius: 0px;
+  -webkit-border-radius: 0px;
+  -moz-border-radius: 0px;
+  -ms-border-radius: 0px;
+  -o-border-radius: 0px;
+  -webkit-border-radius: 0px;
+}
+
+/* Payment Frequency */
+
+/* Select */
+
+.back-icon {
+  left: 10px;
+  position: absolute;
+}
+/* Button */
+
+/* Info box */
+
+/* modal */
+/* Make the modal act like a bottom sheet that touches the bottom */
+
+/* Full height content inside modal */
+.modal-dialog-bottom .modal-content {
+  height: 100%;
+  border-radius: 20px 20px 0 0;
+  background-color: #fff;
+  overflow-y: auto;
+  box-shadow: 0 -2px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Slide-up animation */
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* Slide from bottom animation */
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+.text-muted {
+  font-size: 13px;
+}
+
+#agreeTerms:checked {
+  background-color: #003366;
+  border-color: #003366;
+}
+
+input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  /* custom styles here */
+}
+
+.premium-card {
+  /* border-radius: 12px; */
+  background: #fff;
+}
+
+.pill-active {
+  background-color: #fff;
+  color: #55b814;
+}
+
+/* keep table normal — don't put overflow on big parents */
+.premium-card table {
+  width: 100%;
+}
+
+/* scroll only the long-number container */
+
+/* hide scrollbar (optional) — shows on hover or when focused if needed) */
+
+.form-control:focus {
+  box-shadow: none !important;
+}
+
+.action-btn {
+  background-color: transparent;
+  color: #2a2076;
+  border: 1.5px solid #2a2076;
+  border-radius: 10px;
+  font-weight: 600;
+  padding: 8px 20px;
+  transition: all 0.3s ease;
+}
+
+.action-btn:hover {
+  background-color: #2a2076;
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(42, 32, 118, 0.3);
+  transform: translateY(-1px);
+  transform: translateY(-2px);
+}
+
+.fs-table {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Outstanding banner */
+
+/* Cards */
+
+/* Labels & values */
+.label {
+  font-size: 12px;
+  color: #8a8a8a;
+}
+
+.value {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Radio rows */
+
+.form-check-input {
+  margin-left: 0;
+}
+
+/* Input */
+.form-control {
+  border-radius: 10px;
+  font-weight: 500;
+}
+
+/* Pay button */
+
+.card-body {
+  background: #fcecff;
+  border-radius: 10px;
+  -webkit-border-radius: 10px;
+  -moz-border-radius: 10px;
+  -ms-border-radius: 10px;
+  -o-border-radius: 10px;
+}
+
+/* loan overview */
+.loan-wrapper {
+  max-width: 600px;
+  width: 100%;
+}
+
+/* Colors */
+.text-purple {
+  color: #5a1f6f;
+}
+
+/* Progress Bar */
+.loan-progress {
+  height: 28px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #e9e9e9;
+}
+
+.progress-bar {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.repaid {
+  background: #1e88e5;
+}
+
+.outstanding {
+  background: #5a1f6f;
+}
+
+.available {
+  background: #e6d5ad;
+  color: #000;
+}
+
+/* Summary Cards */
+.summary-card {
+  border-radius: 12px;
+  padding: 10px;
+  text-align: center;
+  font-size: 13px;
+}
+
+.repaid-card {
+  background: #e8f0fd;
+}
+
+.outstanding-card {
+  background: #efe7f4;
+}
+
+.available-card {
+  background: #f8f2e4;
+}
+
+.summary-card h6 {
+  margin: 0;
+  font-weight: 700;
+}
+
+.label {
+  margin: 4px 0;
+  font-size: 12px;
+  color: #555;
+}
+
+/* Dots */
+.dot {
+  width: 8px;
+  height: 8px;
+  display: inline-block;
+  border-radius: 50%;
+  margin-bottom: 4px;
+}
+
+.repaid-dot {
+  background: #1e88e5;
+}
+
+.outstanding-dot {
+  background: #5a1f6f;
+}
+
+.available-dot {
+  background: #d4b24c;
+}
+
+/* Loan Details */
+.loan-details {
+  border-radius: 16px;
+  border: none;
+  background: #faf8fb;
+}
+
+.section-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #5a1f6f;
+}
+
+.key {
+  font-size: 12px;
+  color: #777;
+  margin-bottom: 0;
+}
+
+.value {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+/* Button */
+.apply-btn {
+  background: #2a2076;
+  color: #fff;
+  border-radius: 12px;
+  padding: 12px;
+  font-weight: 600;
+}
+
+.apply-btn:hover {
+  background: #403974;
+  color: #fff;
+}
+
+/* Loan updgrade */
+.loan-upgrade-wrapper {
+  max-width: 600px;
+  width: 100%;
+}
+
+/* Limit Bar */
+.limit-bar {
+  height: 6px;
+  background: #d9d9d9;
+  border-radius: 4px;
+  position: relative;
+}
+
+.limit-fill {
+  height: 100%;
+  width: 60%;
+  background: #5a1f6f;
+  border-radius: 4px;
+}
+
+/* Markers */
+.limit-marker {
+  position: absolute;
+  top: -33px;
+  text-align: center;
+  font-size: 11px;
+}
+
+.limit-marker span {
+  font-weight: 600;
+  display: block;
+}
+
+.limit-marker small {
+  color: #777;
+}
+
+.limit-marker::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: #5a1f6f;
+  border-radius: 50%;
+  display: block;
+  margin: 4px auto 0;
+}
+
+.limit-marker.current {
+  left: 55%;
+}
+
+.limit-marker.new {
+  left: 70%;
+}
+
+.limit-marker.new::after {
+  background: #f5b000;
+}
+
+/* Card */
+.amount-card {
+  border-radius: 16px;
+  border: none;
+  background: #faf8fb;
+}
+
+.form-control {
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+/* Buttons */
+.btn-purple {
+  background: #2a2076;
+  color: #fff;
+  border-radius: 12px;
+  padding: 12px;
+  font-weight: 600;
+}
+
+.btn-purple:hover {
+  background: #2a2076;
+  color: #fff;
+}
+
+#current {
+  background-color: #e9ecef;
+  opacity: 1;
+}
+
+/* Loan Details */
+.info-card {
+  border: none;
+  border-radius: 16px;
+  background: #faf8fb;
+  width: 100%;
+}
+
+.section-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #5a1f6f;
+  letter-spacing: 0.4px;
+}
+
+.label {
+  font-size: 12px;
+  color: #777;
+  margin-bottom: 2px;
+}
+
+.value {
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.text-purple {
+  color: #5a1f6f;
+}
+
+hr {
+  border-color: #e6e6e6;
+}
+
+.loan-details-wrapper {
+  width: 100%;
+}
+
+/* Responsive */
+
+@media (min-width: 600px) {
+
+  .modal-dialog {
+    max-width: 600px !important;
+  }
+
+  .loan-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 15px rgba(0, 0, 0, 0.5);
+    padding: 30px !important;
+    background-color: #fff;
+    border-radius: 10px;
+    -webkit-border-radius: 10px;
+    -moz-border-radius: 10px;
+    -ms-border-radius: 10px;
+    -o-border-radius: 10px;
+  }
+
+  /* .desktop-box {
+    margin-top: 110px !important;
+    min-height: calc(100vh - 110px) !important;
+  } */
+}
+
+@media (max-width: 480px) {
+  .page-container {
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .content {
+    background-color: #fff;
+    padding: 0px;
+  }
+
+  .mobile-container {
+    margin-top: 70px;
+  }
+
+  .loan-wrapper,
+  .loan-upgrade-wrapper,
+  .loan-details-wrapper {
+    padding: 1rem;
+  }
+
+  #successModal .modal-dialog-bottom {
+    min-height: calc(100dvh - 50dvh) !important;
+    height: 50dvh !important;
+  }
+
+  /* .mobile-container {
+    height: calc(100dvh - 70px) !important;
+  } */
+}

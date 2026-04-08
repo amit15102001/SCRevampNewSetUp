@@ -1,0 +1,55 @@
+<div class="tncLinks" style="display: flex;">
+  <a
+    (click)="openModal(privacyPolicyContent, 'Privacy Policy')"
+    style="margin: 10px; cursor: pointer;"
+  >
+    <b><u>Privacy Policy</u></b></a
+  >
+
+  <a (click)="openModal(disclaimerContent, 'Disclaimers')" style="margin: 10px; cursor: pointer;">
+    <b><u>Disclaimers</u></b></a
+  >
+
+   <a (click)="redirectContactus()" class="showMob" style="margin: 10px; cursor: pointer;">
+    <b><u>Contact us</u></b></a
+  >
+</div>
+
+<div class="modal-backdrop show" *ngIf="isModalVisible"></div>
+<div class="modal-backdrop show" style="display: none"></div>
+<div class="modal-open" *ngIf="isModalVisible">
+  <div
+    class="modal mt-5"
+    id="disclaimer_modal"
+    role="dialog"
+    data-bs-backdrop="true"
+  >
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header text-center">
+          <h4 class="modal-title">
+            {{ modalHeader }}
+            <br />
+          </h4>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            (click)="closeModal()"
+          ></button>
+        </div>
+        <div class="modal-body" [innerHTML]="modalContent"></div>
+        <div class="modal-footer">
+          <button
+            type="button"
+            class="btn-default arrow"
+            data-bs-dismiss="modal"
+            (click)="closeModal()"
+          >
+            {{ submitBtnName }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

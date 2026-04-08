@@ -1,0 +1,134 @@
+<app-display-pop-up></app-display-pop-up>
+<app-double-action-popup
+  (nextAction1)="skip()"
+  (nextAction2)="wishToResetMpin()"
+></app-double-action-popup>
+
+@if (!showOtp) {
+  <div
+    class="mobile-container position-relative heading"
+    style="margin-top: -4rem"
+  >
+    <form [formGroup]="loginForm">
+      <div class="content">
+        <!-- <h4 class="mb-4 container-head"> <span class="gradient-text ">Set MPIN</span>
+      </h4> -->
+        <h4 class="mb-4 container-head" style="text-align: center;">
+          <span class="gradient-text">{{ heading }}</span>
+        </h4>
+        <div class="tab-content mb-4 col-md-6" id="pills-tabContent">
+          <div
+            class="tab-pane fade show active px-0 pt-2"
+            id="pills-home"
+            role="tabpanel"
+            aria-labelledby="pills-home-tab"
+          >
+            <!-- Mobile tab -->
+            <div class="mobile-input-wrapper mb-1">
+              <div class="mobile-input-container tele-input">
+                <div class="country-code-block">
+                  <img
+                    src="assets/images/policy.svg"
+                    alt="IN"
+                    class="flag-icon"
+                  />
+                </div>
+                <div class="divider"></div>
+                <div class="input-block">
+                  <input
+                    type="text"
+                    formControlName="policy"
+                    id="policy"
+                    (input)="onpolicyNoInput($event)"
+                    class="mobile-input"
+                    placeholder=" "
+                    required
+                  />
+                  <label for="policy" class="form-label"
+                    >Enter your policy number</label
+                  >
+                </div>
+              </div>
+              <span class="helper-text">Log in with your policy number</span>
+              @if (
+                loginForm.controls["policy"].invalid &&
+                loginForm.controls["policy"].touched
+              ) {
+                <small class="text-danger" style="font-size: 12px">
+                  Please enter correct policy number.
+                </small>
+              }
+            </div>
+          </div>
+        </div>
+        <!-- <div class="mb-4 mobile-input-container col-md-6" *ngIf="showdob">
+        <small for="formFile" class="form-label-dob text-grey ">Date of Birth</small>
+        <input class="form-control form-control-md input-style " type="date" id="formFile" formControlName="dob">
+      </div> -->
+        @if (showdob) {
+          <div class="tab-content">
+            <div class="mb-4 date-input-container col-md-6">
+              <small for="formFile" class="form-label-dob text-grey"
+                >Date of Birth</small
+              >
+              <app-date-input
+                [label]="''"
+                [maxDate]="today"
+                [startDate]="startDate"
+                [name]="'dob'"
+                [isFormControl]="true"
+                [formGroup]="loginForm"
+                [control]="loginForm.controls['dob']"
+                [datePlaceHolder]="'DD/MM/YYYY'"
+                [blurdatePlaceHolder]="'DD/MM/YYYY'"
+                [noBorder]="true"
+              >
+              </app-date-input>
+              <!-- <input class="form-control form-control-md input-style " type="date" id="formFile" formControlName="dob"> -->
+            </div>
+          </div>
+        }
+        @if (showdob) {
+          <div class="tab-content">
+            <div class="d-grid gap-2 mb-2 col-md-12 blue-btn">
+              <!-- <a class="btn sbi-btn" (click)="navigateVerifyOTP()"></a> -->
+              <a
+                href="javascript:void(0)"
+                [class.disabled]="!isFormValid() || loading"
+                [attr.aria-disabled]="!isFormValid() || loading"
+                (click)="generateOTP()"
+                class="btn sbi-btn"
+                >{{ loading ? "Generating OTP.." : "Submit" }}</a
+              >
+              <div class="d-flex justify-content-end align-items-center mb-4">
+                <a
+                  class="text-primary text-decoration-none"
+                  routerLink="/loginpre"
+                  >Login Using OTP</a
+                >
+                <!-- <a class="text-primary text-decoration-none" routerLink="/set-pin"> /Forgot M-Pin?</a> -->
+              </div>
+            </div>
+          </div>
+        }
+        <!-- <div
+          class="d-flex w-100 justify-content-center align-items-center py-5 logo"
+        >
+          <img src="assets/images/logo.svg" />
+        </div> -->
+      </div>
+    </form>
+  </div>
+}
+
+@if (showOtp) {
+  <div>
+    <sc-verify-otp
+      [data]="validateOtpPayload"
+      [triggerTimer]="triggerTimer"
+      [loading]="loading"
+      (clicked)="validateOTP($event)"
+      (resendOTP)="generateOTP()"
+    ></sc-verify-otp>
+  </div>
+}

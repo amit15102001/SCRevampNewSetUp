@@ -1,0 +1,32 @@
+// .bottom-nav{
+//     // height: 100px !important;
+// }
+.bottom-nav {
+  position: fixed;
+  bottom: -0.05rem;
+  width: 100%;
+  padding-bottom: min(env(safe-area-inset-bottom), 7rem);
+    padding-top: max(0.5rem, calc(env(safe-area-inset-bottom) / 8));
+
+  /* height grows proportionally with padding-bottom */
+  // height: calc(80px + (min(env(safe-area-inset-bottom), 8rem) / 8rem) * 40px);
+  height: calc(90px + (min(env(safe-area-inset-bottom), 8rem) / 8rem) * 40px);
+  background-color: white;
+ border-top: 1px solid #e4e1e1;
+}
+
+.bottom-nav img {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  display: block;
+}
+
+.bottom-nav img {
+  width: 28px;
+  height: 28px;
+}
+
+.bottom-nav > div {
+  gap: 4px;
+}

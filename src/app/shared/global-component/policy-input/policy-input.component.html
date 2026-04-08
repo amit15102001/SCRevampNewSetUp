@@ -1,0 +1,47 @@
+@if (showMobileField) {
+  <div>
+    <div class="mobile-input-container tele-input">
+      <div class="input-block">
+        <input type="text" id="inputmobileNumber" name="inputmobileNumber" class="mobile-input"
+            [(ngModel)]="inputmobileNumber" [disabled]="isDisabledmob" placeholder="" (keyup)="onmobileNumber()" (copy)="(false)" (cut)="(false)" />
+          <!-- <input type="number" id="mobileNumber" class="mobile-input" placeholder=" " required> -->
+          <label for="mobileNumber" class="form-label">Enter registered mobile no<span
+          class="text-danger">*</span></label>
+        </div>
+      </div>
+      <div class=" text-danger">{{ mobErr }}</div>
+      @if (campaignHide) {
+        <span class="helper-text">Log in with your registered mobile number</span>
+        }<br>
+        <!-- <small class="text-danger" style="font-size: 12px;">Please enter correct mobile number.</small> -->
+        <div class="icon-divider mb-4">
+          <span class="divider-icon">
+            or
+          </span>
+        </div>
+      </div>
+    }
+
+    <div class="mobile-input-container">
+      <div class="country-code-block">
+        <img src="assets/images/policy.svg" alt="IN" class="flag-icon">
+      </div>
+      <div class="divider"></div>
+      <div class="input-block">
+        <input type="text" id="inputPolicyNumber" name="inputPolicyNumber" [(ngModel)]="inputPolicyNumber"
+            [disabled]="isDisabled" (keyup)="
+                inputPolicyNumber = validationService.validatePolicyNo($event);
+      capitalizePolicyNumber(inputPolicyNumber);
+      onInputPolicyNumber();
+      onKeyUp(inputPolicyNumber)
+      
+    " class="mobile-input-policy" placeholder="" autocomplete="off" (copy)="(false)" (cut)="(false)" />
+          <!-- <input type="number" id="policy" class="mobile-input-policy" placeholder="" required /> -->
+          <label for="policy" class="form-label">Enter your policy number<span class="text-danger">*</span></label>
+        </div>
+      </div>
+      <div class=" text-danger">{{ policyErrMsg }}</div>
+      @if (campaignHide) {
+        <span class="helper-text">Log in with your policy number</span>
+        }<br>
+        <!-- <small class="text-danger" style="font-size: 12px;">Please enter correct policy number.</small> -->

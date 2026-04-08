@@ -1,0 +1,95 @@
+<!-- =====[ Header ]==== -->
+<app-display-pop-up></app-display-pop-up>
+<!-- <div class="page-container ">
+
+
+<div class="desktop-box">
+  <div class="mobile-container"> -->
+    <!-- Tabs -->
+    <!-- <div class="tabs-scroll-wrapper tab-nav  px-2 bg-white">
+
+    <ul class="nav nav-pills gap-2  custom-pills " id="pills-tab" role="tablist">
+      <li *ngFor="let policy of policies; let i = index" class="nav-item" role="presentation">
+        <button class="nav-link custom-tab" [class.active]="selectedPolicy === policy.policyNumber"
+          type="button" role="tab" (click)="onPolicySelect(policy)">
+          {{ policy.productName }} <br>
+          <small>{{ policy.policyNumber }}</small>
+        </button>
+      </li>
+
+    </ul>
+  </div> -->
+  <div class="tab-content mt-3">
+
+    <!-- ========== MAIN TAB 1 ========== -->
+    <div class="tab-pane fade show active" id="pills-one" role="tabpanel" aria-labelledby="pills-one-tab">
+
+      <div class="content">
+        <div class="container px-0">
+          <div class="table-responsive">
+            <table class="table table-bordered custom-table mb-0">
+              <thead>
+                @if (bonusData.isBonusAvailable) {
+                  <tr class="accum-row">
+                    <th class="fw-semibold" style="font-size:13px; color: #918fa3;">
+                      Accumulated Bonus
+                    </th>
+                    <th class="fw-semibold">
+                      ₹{{ totalAccumulatedBonus | number : '1.2-2' }}
+                    </th>
+                  </tr>
+                }
+                <tr>
+                  <th style="font-weight: bold;">Financial Year</th>
+                  <th style="font-weight: bold;">Amount (₹)</th>
+                </tr>
+              </thead>
+              <!-- <tbody>
+
+              <tr *ngFor="let bonus of bonusData.data">
+                <td>{{ bonus.FINANCIALYEAR }}</td>
+                <td>{{ bonus.BONUS }}</td>
+              </tr>
+
+              <tr class="accum-row">
+                <td class="fw-semibold" style="font-size:13px; color: #918fa3;">Accumalated
+                Bonus</td>
+                <td class="fw-semibold">
+                  <div class="num-scroll" tabindex="0"
+                    style="font-size:13px; color: #918fa3;">
+                    ₹{{ totalAccumulatedBonus | number : '1.2-2' }}
+                  </div>
+                </td>
+              </tr>
+            </tbody> -->
+
+            <tbody>
+
+              <!-- Accumulated Bonus on TOP -->
+              
+
+              <!-- Year-wise Bonus -->
+              @for (bonus of bonusData.data; track bonus) {
+                <tr>
+                  <td>{{ bonus.FINANCIALYEAR }}</td>
+                  <td>₹{{ bonus.BONUS | number : '1.2-2'}}</td>
+                </tr>
+              }
+
+            </tbody>
+
+          </table>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+
+
+</div>
+
+<!-- </div>
+</div>
+</div> -->

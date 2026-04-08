@@ -1,0 +1,564 @@
+body {
+  /* background-color: #faf8ff; */
+  font-family: "Inter", sans-serif;
+  /* padding-bottom: 40px; */
+}
+
+.logo {
+  bottom: 80px;
+  width: 200px;
+}
+
+.logo img {
+  width: 550px;
+}
+
+.page-container {
+  /* max-width: 420px; */
+  width: 100%;
+  margin: 0 auto;
+  background: #f7f6f9;
+  border-radius: 20px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+}
+
+/* Header */
+.header-i {
+  display: flex;
+  align-items: center;
+  padding: 2px;
+  background-color: #fcecff;
+}
+
+.header-i i {
+  color: #4b2ea6;
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+
+.header-i span {
+  flex-grow: 1;
+  text-align: center;
+  color: #3b2170;
+  font-weight: 600;
+  font: 16px;
+  margin: 0;
+}
+
+/* Tabs */
+
+.tab-content {
+  /* background-color: #fff; */
+  margin-inline: 10px;
+  margin-top: 10px;
+}
+
+.tab {
+  padding: 10px 16px;
+  font-size: small;
+  white-space: nowrap;
+  color: #6c63ff;
+  border: 1px solid rgba(228, 224, 235, 1);
+  cursor: pointer;
+  border-radius: 40px;
+  margin-right: 10px;
+  margin-top: 20px;
+  margin-bottom: 20px;
+  transition: all 0.3s;
+}
+
+.tab.active {
+  color: #3c21a8;
+  border: 1px solid #3c21a8;
+  font-weight: 600;
+  background-color: #ece9fc;
+  border-radius: 40px;
+}
+
+.head-container {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  width: 100%;
+
+  height: 80px;
+  position: fixed;
+  flex-shrink: 0;
+  /* Prevents header from shrinking */
+  padding-top: 40px;
+}
+
+/* new tab */
+
+/* Reset Bootstrap default bottom border for active tab */
+.nav-pills .nav-link {
+  border: 1px solid #ddd;
+  border-radius: 100px;
+  margin-right: 10px;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  background-color: #fff;
+  color: #3c21a8;
+  transition: all 0.3s ease;
+}
+
+/* Active tab style */
+.nav-pills .nav-link.active {
+  background-color: #ece9fc;
+  border-color: #3c21a8;
+  color: #3c21a8;
+  font-weight: 600;
+}
+
+/* Optional: hover effect */
+.nav-pills .nav-link:hover {
+  border-color: #bbb;
+  background-color: #f5f5f5;
+}
+
+.custom-pills .nav-link {
+  border: 1px solid rgba(228, 224, 235, 1) !important;
+  border-radius: 40px !important;
+}
+
+/* Wrapper to enable horizontal scroll */
+.tabs-scroll-wrapper {
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  white-space: nowrap;
+  scrollbar-width: none;
+  background-color: #fff;
+  /* Firefox */
+}
+
+.tabs-scroll-wrapper::-webkit-scrollbar {
+  display: none;
+  /* Chrome, Safari */
+}
+
+/* Ensure the list doesn't wrap */
+.custom-pills {
+  flex-wrap: nowrap;
+  display: flex;
+  width: 100%;
+}
+
+.custom-pills .nav-link {
+  background-color: transparent;
+  color: #918fa3;
+  padding: 8px 10px;
+  border-radius: 0;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  font-size: small;
+  border: 1px solid transparent;
+  width: 100%;
+  border-bottom: 2px solid transparent;
+}
+
+/* Make each tab fit its content */
+.custom-pills .nav-item {
+  flex: 1;
+  text-align: center;
+  /* width: 100%; */
+  width: fit-content;
+}
+
+/* Make each tab fit its content */
+.tabs-scroll-wrapper .custom-pills .nav-link {
+  background-color: transparent;
+  color: #918fa3;
+  padding: 8px 10px;
+  border-radius: 0;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  font-size: small;
+  border: 1px solid transparent;
+  width: 100%;
+  border-bottom: 2px solid transparent;
+}
+
+.custom-pills .nav-link.active {
+  color: #2a2076 !important;
+  border: 1px solid #2a2076 !important;
+  background-color: #ece9fc !important;
+  border-radius: 40px !important;
+}
+
+/* Content */
+/* .content {
+  border: 1px solid rgba(228, 224, 235, 1);
+  border-radius: 0px;
+  -webkit-border-radius: 0px;
+  -moz-border-radius: 0px;
+  -ms-border-radius: 0px;
+  -o-border-radius: 0px;
+} */
+
+.date-box {
+  display: flex;
+  justify-content: space-between;
+  background-color: #fceef2;
+  padding: 10px;
+  /*margin-bottom: 10px;*/
+  border-radius: 0px;
+  -webkit-border-radius: 0px;
+  -moz-border-radius: 0px;
+  -ms-border-radius: 0px;
+  -o-border-radius: 0px;
+  -webkit-border-radius: 0px;
+}
+
+/* Select */
+select {
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 0.9rem;
+}
+
+.back-icon {
+  left: 10px;
+  position: absolute;
+}
+/* Button */
+
+/* Info box */
+
+/* modal */
+/* Make the modal act like a bottom sheet that touches the bottom */
+
+/* Full height content inside modal */
+.modal-dialog-bottom .modal-content {
+  height: 100%;
+  border-radius: 20px 20px 0 0;
+  background-color: #fff;
+  overflow-y: auto;
+  box-shadow: 0 -2px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Slide-up animation */
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* Slide from bottom animation */
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+.text-muted {
+  font-size: 13px;
+}
+
+input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  /* custom styles here */
+}
+
+.premium-card {
+  /* border-radius: 12px; */
+  background: #fff;
+}
+
+.pill-active {
+  background-color: #fff;
+  color: #55b814;
+}
+
+/* keep table normal — don't put overflow on big parents */
+.premium-card table {
+  width: 100%;
+}
+
+/* scroll only the long-number container */
+.num-scroll {
+  display: inline-block; /* keeps it sized to content */
+  max-width: 140px; /* adjust to the visible width you want */
+  padding: 2px 6px; /* optional padding */
+  white-space: nowrap; /* prevent wrapping */
+  overflow-x: auto; /* allow horizontal scroll only here */
+  -webkit-overflow-scrolling: touch; /* smooth scrolling on iOS */
+  text-align: right; /* keep numbers aligned to right inside */
+  border-radius: 6px; /* optional visual */
+  background: transparent; /* optional */
+  /* Optional: subtle outline when focused so users can see it's scrollable */
+  outline: none;
+}
+.num-scroll:focus {
+  box-shadow: 0 0 0 3px rgba(42, 32, 118, 0.08);
+}
+
+/* hide scrollbar (optional) — shows on hover or when focused if needed) */
+.num-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+.num-scroll::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.12);
+  border-radius: 6px;
+}
+
+.stepper {
+  background-color: #fff;
+}
+
+.stepper::before {
+  content: "";
+  position: absolute;
+  top: 34px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #dee2e6;
+  z-index: 0;
+}
+
+.step {
+  position: relative;
+  text-align: center;
+  z-index: 1;
+  width: 100%;
+}
+
+.circle {
+  width: 36px;
+  height: 36px;
+  background: #e9ecef;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+}
+
+.step.active .circle {
+  background: #6f42c1; /* Bootstrap purple */
+  color: #fff;
+}
+
+.step p {
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+#loanCheck:checked {
+  background-color: #003366;
+  border-color: #003366;
+}
+
+.captcha {
+  width: fit-content !important;
+}
+
+.form-control:focus {
+  box-shadow: none !important;
+}
+
+.input-block {
+  position: relative;
+  flex: 1;
+}
+
+.mobile-input-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.bank-details .mobile-input-container {
+  display: flex;
+  align-items: center;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 0.4rem 0.65rem !important;
+  background-color: #fff;
+  position: relative;
+}
+
+.form-label {
+  position: absolute;
+  left: 0rem !important;
+  top: 0rem;
+  font-size: 1rem;
+  color: #6c757d;
+  background-color: #fff;
+  padding: 0 0.25rem;
+  transition: all 0.3s ease;
+  pointer-events: none;
+  width: 100%;
+}
+
+.mobile-input {
+  width: 100%;
+  border: none;
+  outline: none;
+  font-size: 1rem;
+  /* padding: 1rem 0.5rem 0.25rem; */
+  background: transparent;
+}
+
+.input-block .form-label-select {
+  position: absolute;
+  left: 0.5rem;
+  top: -0.8rem;
+  font-size: 12px;
+  color: #6c757d;
+  background-color: #fff;
+  padding: 0 0.25rem;
+  transition: all 0.3s ease;
+  pointer-events: none;
+  width: fit-content;
+}
+
+.mobile-input.form-select {
+  appearance: auto;
+  -webkit-appearance: auto;
+  -moz-appearance: auto;
+
+  background-image: var(--bs-form-select-bg-img);
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 16px 12px;
+}
+
+.input-icon {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+}
+
+.upload-btn {
+  border: 1px solid #2a2076;
+  color: #2a2076;
+  width: 100% !important;
+  padding: 0.65rem;
+}
+
+.form-signing {
+  width: 100%;
+  padding-bottom: 20px;
+}
+
+.form-check {
+  border: none !important;
+  padding: 0.65rem !important;
+  background-color: #fff;
+  position: static !important;
+  border-radius: 0px !important;
+  -webkit-border-radius: 0px !important;
+  -moz-border-radius: 0px !important;
+  -ms-border-radius: 0px !important;
+  -o-border-radius: 0px !important;
+}
+
+.action-btn {
+  background-color: transparent;
+  color: #2a2076;
+  border: 1.5px solid #2a2076;
+  border-radius: 10px;
+  font-weight: 600;
+  padding: 8px 20px;
+  transition: all 0.3s ease;
+}
+
+.action-btn:hover {
+  background-color: #2a2076;
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(42, 32, 118, 0.3);
+  transform: translateY(-1px);
+  transform: translateY(-2px);
+}
+
+#agreeTerms:checked {
+  background-color: #003366;
+  border-color: #003366;
+}
+
+/* Responsive */
+
+@media (min-width: 600px) {
+  .loan-amount-input-w {
+    width: 35% !important;
+  }
+
+  .mobile-input-container {
+    padding: 0.5rem !important;
+  }
+
+  .modal-dialog {
+    max-width: 600px !important;
+  }
+
+  .loan-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 15px rgba(0, 0, 0, 0.5);
+    padding: 30px !important;
+    background-color: #fff;
+    border-radius: 10px;
+    -webkit-border-radius: 10px;
+    -moz-border-radius: 10px;
+    -ms-border-radius: 10px;
+    -o-border-radius: 10px;
+  }
+
+  .modal .container {
+    margin-top: 0px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-container {
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .content {
+    background-color: #fff;
+    padding: 15px;
+  }
+
+  .mobile-container {
+    margin-top: 70px;
+  }
+
+  .step p {
+    margin-top: 8px;
+    font-size: 10px;
+  }
+
+  .modal-dialog-bottom {
+    max-height: 90dvh !important;
+    height: 90dvh !important;
+  }
+
+  #otpModal .modal-dialog-centered {
+    min-height: calc(100dvh - 90dvh) !important;
+  }
+}

@@ -1,0 +1,11 @@
+<app-display-pop-up></app-display-pop-up>
+<app-double-action-popup (nextAction1)="forceOpenStore()"></app-double-action-popup>
+<app-header></app-header>
+<main class="page-content">
+  <router-outlet></router-outlet>
+</main>
+<app-right-nav></app-right-nav>
+<!-- <app-footer *ngIf="showFooter"></app-footer> -->
+@if (isPostLogin) {
+<app-footer></app-footer>
+}

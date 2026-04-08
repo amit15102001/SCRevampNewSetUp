@@ -1,0 +1,304 @@
+<body>
+    <!-- =====[ Header ]==== -->
+    <div>
+
+        <div class="page-container">
+
+            <div class="desktop-box">
+                <div class="mobile-container">
+                    <ul class="nav nav-pills custom-pills mb-3" id="pills-tab" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="pills-E-KYC" data-bs-toggle="pill"
+                                data-bs-target="#pills-EKYC" type="button" role="tab">
+                                E-KYC</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="pills-C-KYC" data-bs-toggle="pill" data-bs-target="#pills-CKYC"
+                                type="button" role="tab">CKYC</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="pills-kyc-manual" data-bs-toggle="pill"
+                                data-bs-target="#pills-manual" type="button" role="tab">Manual</button>
+                        </li>
+                    </ul>
+                    <div class="tab-content content" id="pills-tabContent">
+                        <!-- EKYC -->
+                        <div class="tab-pane fade show active px-0 pt-2 " id="pills-EKYC" role="tabpanel"
+                            aria-labelledby="pills-E-KYC">
+                            <!-- Mobile tab -->
+                            <div class="mobile-input-wrapper mb-4">
+                                <div class="mobile-input-container">
+                                    <div class="input-block">
+                                        <select id="idType" class="mobile-input form-select" required>
+                                            <!-- <option value="" disabled selected>Select ID type</option> -->
+                                            <option value="aadhaar_card" selected>Aadhaar Card</option>
+                                            <option value="driving_license">Driving License</option>
+                                            <option value="pan_card">PAN Card</option>
+                                            <option value="voter_id">Voter ID</option>
+                                        </select>
+                                        <label for="idType" class="form-label">Select Document Type</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mobile-input-wrapper mb-4">
+                                <div class="mobile-input-container">
+                                    <div class="input-block">
+                                        <input type="number" id="mobileNumber" class="mobile-input"
+                                            placeholder="12 digit UID number" required>
+                                        <label for="mobileNumber" class="form-label">UID Number</label>
+                                    </div>
+                                </div>
+                                <span class="helper-text">As per ID proof</span>
+                                <small class="text-danger" style="font-size: 12px;">Please enter correct UID
+                                    number</small>
+                            </div>
+                            <div class="mobile-input-wrapper mb-4">
+                                <div class="disclaimer">
+                                    <h5 style="color: #464646; font-weight: 500;" class="mb-3">I, Kartik Ramesh Kumar
+                                    </h5>
+                                    <div class="d-flex justify-content-between">
+                                        <input class="form-check-input" type="checkbox" id="robotCheck">
+                                        <div class="ms-2" style="font-size: 14px;">
+                                            <p>hereby provide my consent for utilizing KYC details retrieved through
+                                                C-KYC
+                                                for
+                                                verification purpose by SBI Life.</p>
+                                            <small class="text-danger" style="font-size: 12px;">Please tick check
+                                                mark</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- CKYC -->
+                        <div class="tab-pane fade px-0 pt-2" id="pills-CKYC" role="tabpanel"
+                            aria-labelledby="pills-C-KYC">
+                            <div class="mobile-input-wrapper mb-4">
+                                <div class="mobile-input-container">
+                                    <div class="input-block">
+                                        <input type="number" id="ckyc" class="mobile-input"
+                                            placeholder="14 digit CKYC Number" required>
+                                        <label for="ckyc" class="form-label">CKYCNumber</label>
+                                    </div>
+                                </div>
+                                <span class="helper-text">Your SBI Life KYC Number</span>
+                            </div>
+
+                            <div class="mobile-input-wrapper mb-4">
+                                <div class="disclaimer">
+                                    <h5 style="color: #464646; font-weight: 500;" class="mb-3">I, Kartik Ramesh Kumar
+                                    </h5>
+                                    <div class="d-flex justify-content-between">
+                                        <input class="form-check-input" type="checkbox" id="robotCheck">
+                                        <div class="ms-2" style="font-size: 14px;">
+                                            <p>hereby provide my consent for utilizing KYC details retrieved through
+                                                C-KYC
+                                                for
+                                                verification purpose by SBI Life.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Manual -->
+                        <div class="tab-pane fade px-0 pt-2" id="pills-manual" role="tabpanel"
+                            aria-labelledby="pills-kyc-manual">
+                            <form class="container mt-1 px-0">
+                                <div class="row g-3">
+                                    <div class="col-md-12">
+                                        <div class="mobile-input-wrapper mb-2">
+                                            <div class="mobile-input-container">
+                                                <div class="input-block">
+                                                    <input type="text" id="address" class="mobile-input" placeholder=""
+                                                        value="">
+                                                    <label for="address" class="form-label">
+                                                        Address (House No., Building, Street)<span
+                                                            class="text-danger">*</span>
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="mobile-input-wrapper mb-2">
+                                            <div class="mobile-input-container">
+                                                <div class="input-block">
+                                                    <input type="text" id="area" class="mobile-input" placeholder=""
+                                                        value="">
+                                                    <label for="area" class="form-label">Locality/Area<span
+                                                            class="text-danger">*</span></label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="mobile-input-wrapper mb-2">
+                                            <div class="mobile-input-container">
+                                                <div class="input-block">
+                                                    <input type="number" id="pincode" class="mobile-input"
+                                                        placeholder="" value="">
+                                                    <label for="pincode" class="form-label">Pincode<span
+                                                            class="text-danger">*</span></label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row gap-3 p-1 w-100 mt-2">
+                                        <div class="mobile-input-wrapper gap-4 mb-2 flex-row justify-content-between">
+                                            <div class="col-6">
+                                                <div class="mobile-input-container">
+                                                    <div class="input-block">
+                                                        <input type="text" id="city" class="mobile-input" placeholder=""
+                                                            value="">
+                                                        <label for="city" class="form-label">City<span
+                                                                class="text-danger">*</span></label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="mobile-input-container">
+                                                    <div class="input-block">
+                                                        <input type="text" id="state" class="mobile-input"
+                                                            placeholder="" value="">
+                                                        <label for="state" class="form-label">State<span
+                                                                class="text-danger">*</span></label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="mobile-input-wrapper mb-4">
+                                            <div class="mobile-input-container">
+                                                <div class="input-block">
+                                                    <select id="idType" class="mobile-input form-select" required>
+                                                        <!-- <option value="" disabled selected>Select ID type</option> -->
+                                                        <option value="aadhaar_card" selected>Aadhaar Card</option>
+                                                        <option value="driving_license">Driving License</option>
+                                                        <option value="pan_card">PAN Card</option>
+                                                        <option value="voter_id">Voter ID</option>
+                                                    </select>
+                                                    <label for="idType" class="form-label">Select Document (Address
+                                                        Proof)</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="container-border">
+                                    <div class="p-3 pb-0">
+                                        <h4 class="mb-3">Identity Proof</h4>
+                                        <p class="helper-text">You can upload Aadhaar Card, Driving License or your
+                                            passport
+                                            in
+                                            JPEG, JPG, PNG JFIF, PDF format only.</p>
+                                        <div class="">
+                                            <button type="button"
+                                                class="btn upload-btn d-flex align-items-center gap-2">
+                                                <img src="assets/images/upload.svg" alt="upload" class="" />
+                                                Upload
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="icon-divider">
+                                        <span class="divider-icon">
+                                            or
+                                        </span>
+                                    </div>
+                                    <div class="verify p-2 m-2">
+                                        <div
+                                            class="d-flex mb-2 flex-align-start justify-content-between text-light h-100 w-100 gap-1">
+                                            <span class="h8 verify-text">
+                                                Verify with Aadhaar
+                                            </span>
+                                            <button class="btn btn-sm w-50 bg-white rounded-5"
+                                                style="font-size: 10px; background-image: linear-gradient(to right, #D60D47, #2A2076); color: #fff; border-radius: 5px;">FAST
+                                                &
+                                                CONVENIENT</button>
+                                        </div>
+                                        <small style="color: #918FA3;">Your Aadhaar should be linked to your Mobile No.
+                                            7798102992</small>
+                                        <div class="mt-3">
+                                            <button class="btn btn-lg w-50 bg-transparent border-primary"
+                                                style="font-size: 12px;"><img src="assets/images/verify.svg" />
+                                                Verify
+                                                &
+                                                Fetch</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="d-grid gap-2 mb-2 mt-4 blue-btn">
+                        <button data-bs-toggle="modal" data-bs-target="#otpModal" class="btn sbi-btn">Generate OTP</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="otpModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-fullscreen-sm-down modal-dialog-bottom">
+            <div class="modal-content">
+                <div class="modal-body position-relative p-4">
+                    <!-- Close Button -->
+                    <button type="button" class="btn-close position-absolute top-0 end-0 m-3" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                    <!-- Content -->
+                    <div class=" d-flex flex-column justify-content-center mt-5">
+                        <h4 class="mb-3 text-center">
+                            Verify with OTP
+                        </h4>
+                        <div class="text-center mb-4 flex-shrink-0">
+                            <p class="text-muted text-center">
+                                We’ve sent an <span class="otp-text">OTP on your registered mobile number:
+                                    ********88,</span>.
+                            </p>
+                        </div>
+                        <div class="container py-2 flex-grow-1 overflow-auto">
+                            <h5 class="text-center">Enter OTP</h5>
+                            <!-- OTP Input Boxes -->
+                            <form class="d-flex flex-column h-100">
+                                <div class="d-flex justify-content-center gap-2 mb-3">
+                                    <input type="text" maxlength="1" class="form-control otp-input text-center"
+                                        required>
+                                    <input type="text" maxlength="1" class="form-control otp-input text-center"
+                                        required>
+                                    <input type="text" maxlength="1" class="form-control otp-input text-center"
+                                        required>
+                                    <input type="text" maxlength="1" class="form-control otp-input text-center"
+                                        required>
+                                    <input type="text" maxlength="1" class="form-control otp-input text-center"
+                                        required>
+
+                                </div>
+                                <!-- Timer and Resend -->
+                                <div class="d-flex justify-content-between align-items-center mb-4">
+                                    <span class="helper-text fw-semibold me-3" id="otp-timer">Didn’t receive the
+                                        OTP?</span>
+                                    <a style="color: #000; font-size: 12px;" class="text-decoration-none">Resend in
+                                        1:00</a>
+                                </div>
+                                <!-- Continue Button fixed at bottom -->
+                                <div class="mt-350">
+                                    <button type="button" class="btn sbi-btn btn-lg w-100" data-bs-dismiss="modal"
+                                        (click)="onClick()">Continue</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+<script>
+    var firstTabEl = document.querySelector('#myTab li:last-child a')
+    if (firstTabEl) {
+        var firstTab = new bootstrap.Tab(firstTabEl);
+        firstTab.show();
+    }
+
+</script>

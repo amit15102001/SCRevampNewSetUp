@@ -1,0 +1,539 @@
+<app-display-pop-up></app-display-pop-up>
+<!-- <div class="container-fluid">
+  <div class="container">
+    <div class="MainPageWrapper"> -->
+<div class="animate__animated animate__zoomIn">
+  <div class="content-wrapper">
+    <section class="content fixedContent">
+      <div
+        class="container scrollableContent element"
+        style="width: unset; padding: 0px"
+      >
+        <form
+          class="PremiumCalculatorWrapper mt-3"
+          name="shubhNivesh"
+          id="shubhNivesh"
+          [formGroup]="shubhNivesh"
+        >
+          <div class="animate__animated animate__zoomIn" id="divStaffDiscount">
+            <div class="Box White-shadowBox1 mb-3">
+              <div class="he">Staff Discount</div>
+              <div class="form-group radiogrup w-75">
+                <label class="radiolabel ex">
+                  <input
+                    type="radio"
+                    id="yes1"
+                    name="staffDiscount"
+                    value="true"
+                    formControlName="staffDiscount"
+                  />
+                  <span class="checkmark shadow"></span> Yes</label
+                >
+                <label class="radiolabel ex float-end">
+                  <input
+                    type="radio"
+                    id="no1"
+                    name="staffDiscount"
+                    value="false"
+                    formControlName="staffDiscount"
+                    checked
+                  />
+                  <span class="checkmark shadow"></span>No</label
+                >
+              </div>
+            </div>
+          </div>
+          <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+              <div class="he">Gender</div>
+              <div class="form-group radiogrup">
+                <label class="radiolabel">
+                  <input
+                    type="radio"
+                    id="male"
+                    name="gender"
+                    value="Male"
+                    checked
+                    formControlName="gender"
+                  />
+                  <span class="checkmark shadow"></span>Male</label
+                >
+
+                <label class="radiolabel">
+                  <input
+                    type="radio"
+                    id="female"
+                    name="gender"
+                    value="Female"
+                    formControlName="gender"
+                  />
+                  <span class="checkmark shadow"></span>Female</label
+                >
+
+                <label class="radiolabel">
+                  <input
+                    type="radio"
+                    id="transgender"
+                    name="gender"
+                    formControlName="gender"
+                    value="Third Gender"
+                  />
+                  <span class="checkmark shadow"></span>Third Gender</label
+                >
+              </div>
+
+              <div class="errColor" id="genderErrId"></div>
+            </div>
+          </div>
+
+          <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+              <div class="he">Date of Birth</div>
+              <div class="form-group">
+                <app-date-input
+                  [label]="''"
+                  [name]="'dob'"
+                  [isFormControl]="true"
+                  [formGroup]="shubhNivesh"
+                  [control]="shubhNivesh.controls.dob"
+                  [datePlaceHolder]="'DD/MM/YYYY'"
+                  [blurdatePlaceHolder]="'DD/MM/YYYY'"
+                  [maxDate]="moment()"
+                ></app-date-input>
+              </div>
+              <div
+                class="errColor"
+                *ngIf="
+                  (shubhNivesh.get('dob')?.hasError('required') ||
+                    shubhNivesh.errors?.['dobErr']) &&
+                  shubhNivesh.get('dob')?.dirty
+                "
+              >
+                {{ dobErr }}
+              </div>
+              <div
+                *ngIf="
+                  shubhNivesh.get('dob')?.hasError('required') &&
+                  shubhNivesh.get('dob')?.touched
+                "
+                class="errColor"
+              >
+                Please enter valid date.
+              </div>
+            </div>
+          </div>
+          <input
+            type="text"
+            name="age"
+            value="0"
+            class="form-control input"
+            hidden
+            disabled
+          />
+          <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+              <div class="he">Plan Option*</div>
+              <div class="form-group radiogrup">
+                <label class="radiolabel ex planOption">
+                  <input
+                    type="radio"
+                    id="LT"
+                    name="planOption"
+                    formControlName="planOption"
+                    value="Endowment Option"
+                    checked
+                  />
+                  <span class="checkmark shadow"></span> Endowment Option</label
+                >
+                <label class="radiolabel ex float-end planOption">
+                  <input
+                    type="radio"
+                    id="IT"
+                    name="planOption"
+                    formControlName="planOption"
+                    value="Endowment with Whole Life Option"
+                  />
+                  <span class="checkmark shadow"></span>Endowment with Whole
+                  Life Option</label
+                >
+              </div>
+            </div>
+          </div>
+          <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+              <div style="width: 100%; display: inline-block">
+                <div class="he">Policy Term *</div>
+                <div class="form-group">
+                  <select
+                    class="form-control select defult"
+                    name="policyTerm"
+                    formControlName="policyTerm"
+                  >
+                    <option
+                      *ngFor="let item of policyTermOptionList"
+                      value="{{ item }}"
+                    >
+                      {{ item }}
+                    </option>
+                  </select>
+                </div>
+
+                <div
+                  class="errColor"
+                  *ngIf="shubhNivesh.errors?.['policyTermErrId']"
+                >
+                  {{ policyTermErrId }}
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+              <div style="width: 100%; display: inline-block">
+                <div class="he">Premium Payment Mode*</div>
+                <div class="form-group">
+                  <select
+                    class="form-control select defult"
+                    name="PPM"
+                    formControlName="PPM"
+                  >
+                    <option
+                      *ngFor="let item of premiumPaymentOptionList"
+                      value="{{ item }}"
+                    >
+                      {{ item }}
+                    </option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+              <div class="he">Sum Assured*</div>
+              <div class="Term sumas">
+                <input
+                  type="text"
+                  class="input SumAssuredAmount ComaSep NumberOnly"
+                  name="sumAssuredText"
+                  formControlName="sumAssuredText"
+                  #val
+                  (blur)="minmax(val.value, 75000, 25000000)"
+                  style="width: 137px"
+                  value="{{ OnlyNumber }}"
+                  style="width: 137px"
+                />
+              </div>
+              <div class="Slider annPremiumSlider">
+                <input
+                  class="Slider annPremiumSlider ui-slider ui-corner-all ui-slider-horizontal ui-widget ui-widget-content ui-slider-pips ui-slider-float"
+                  formControlName="sumAssured"
+                  value="{{ sum }}"
+                  style="width: 100%"
+                  type="range"
+                  min="75000"
+                  step="1000"
+                  max="25000000"
+                  #val1
+                  (input)="ShowText(val1.value)"
+                />
+                <app-slider-range
+                  [minSALimit]="75000"
+                  [maxSALimit]="25000000"
+                ></app-slider-range>
+              </div>
+              <div
+                class="errColor"
+                id="sumAssuredErrId"
+                *ngIf="
+                  shubhNivesh.get('sumAssuredText')?.hasError('multipleErr') &&
+                  shubhNivesh.get('sumAssuredText')?.touched
+                "
+              >
+                Sum Assured should be multiple of 1000
+              </div>
+              <div
+                class="errColor"
+                id="sumAssuredErrId"
+                *ngIf="
+                  shubhNivesh.get('sumAssuredText')?.hasError('invalidInput') &&
+                  shubhNivesh.get('sumAssuredText')?.touched
+                "
+              >
+                Please enter valid Sum Assured.
+              </div>
+            </div>
+          </div>
+
+          <!--? Rider Details  -->
+          <div
+            class="animate__animated animate__zoomIn"
+            id="riderDetails"
+            *ngIf="showRiders"
+          >
+            <div class="animate__animated animate__zoomIn">
+              <div class="Box White-shadowBox1 mb-3">
+                <div class="form-group-checkbox">
+                  <div class="checkboxWrap">
+                    <input
+                      type="checkbox"
+                      class="checkbox"
+                      name="showPTR"
+                      value=""
+                      id="PrfrdTrmRidr"
+                      formControlName="showPTR"
+                    />
+                    <label for="PrfrdTrmRidr">
+                      <div class="check"></div>
+                      Preferred Term Assurance Rider (UIN:111B014V02)
+                    </label>
+                  </div>
+                </div>
+                <br />
+                <div
+                  class="col-md-12"
+                  id="TrmRidrDiv"
+                  *ngIf="shubhNivesh.value.showPTR"
+                >
+                  <div class="col6 exmar" style="width: 40%">
+                    <p class="fw-bold">PTA Rider Term</p>
+                    <div class="form-group">
+                      <select
+                        class="form-control select defult"
+                        name="PTRTerm"
+                        formControlName="PTRTerm"
+                      >
+                        <option
+                          *ngFor="let item of policyTermOptionList"
+                          value="{{ item }}"
+                        >
+                          {{ item }}
+                        </option>
+                      </select>
+
+                      <div
+                        class="errColor"
+                        *ngIf="
+                          (shubhNivesh.get('PTRTerm')?.hasError('required') ||
+                            shubhNivesh.errors?.['ptaRiderTermErrId']) &&
+                          shubhNivesh.get('PTRTerm')?.dirty
+                        "
+                      >
+                        {{ ptaRiderTermErrId }}
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col6" style="width: 56%">
+                    <div class="form-group">
+                      <p class="fw-bold" style="width: max-content">
+                        PTA Rider Sum Assured (Rs.)
+                      </p>
+                      <input
+                        type="number"
+                        name="PTRSA"
+                        class="form-control input"
+                        title="Only numbers allowed"
+                        formControlName="PTRSA"
+                      />
+                      <div
+                        class="errColor"
+                        *ngIf="
+                          (shubhNivesh.get('PTRSA')?.hasError('required') ||
+                            shubhNivesh.errors?.['ptaSumAssuredErrorId']) &&
+                          shubhNivesh.get('PTRSA')?.dirty
+                        "
+                      >
+                        {{ ptaSumAssuredErrorId }}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="animate__animated animate__zoomIn">
+              <div class="Box White-shadowBox1 mb-3">
+                <div class="form-group-checkbox">
+                  <div class="checkboxWrap">
+                    <input
+                      type="checkbox"
+                      class="checkbox"
+                      name="showADB"
+                      value=""
+                      id="adbRider"
+                      formControlName="showADB"
+                    />
+                    <label for="adbRider">
+                      <div class="check"></div>
+                      Accidental Death Benefit Rider (UIN:111B015V03)
+                    </label>
+                  </div>
+                </div>
+                <br />
+                <div
+                  class="col-md-12"
+                  id="AbdRidrDiv"
+                  *ngIf="shubhNivesh.value.showADB"
+                >
+                  <div class="col6 exmar" style="width: 40%">
+                    <p class="fw-bold">ADB Rider Term</p>
+                    <div class="form-group">
+                      <select
+                        class="form-control select defult"
+                        name="ADBTerm"
+                        formControlName="ADBTerm"
+                      >
+                        <option
+                          *ngFor="let item of policyTermOptionList"
+                          value="{{ item }}"
+                        >
+                          {{ item }}
+                        </option>
+                      </select>
+
+                      <div
+                        class="errColor"
+                        *ngIf="
+                          (shubhNivesh.get('ADBTerm')?.hasError('required') ||
+                            shubhNivesh.errors?.['adbRiderTermId']) &&
+                          shubhNivesh.get('ADBTerm')?.dirty
+                        "
+                      >
+                        {{ adbRiderTermId }}
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col6" style="width: 56%">
+                    <div class="form-group">
+                      <p class="fw-bold" style="width: max-content">
+                        ADB Rider Sum Assured (Rs.)
+                      </p>
+                      <input
+                        type="number"
+                        name="ADBSA"
+                        class="form-control input"
+                        title="Only numbers allowed"
+                        formControlName="ADBSA"
+                      />
+                      <div class="errColor" id="adbSumAssuredErrorId"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  class="errColor"
+                  *ngIf="
+                    (shubhNivesh.get('ADBSA')?.hasError('required') ||
+                      shubhNivesh.errors?.['adbSumAssuredErrorId']) &&
+                    shubhNivesh.get('ADBSA')?.dirty
+                  "
+                >
+                  {{ adbSumAssuredErrorId }}
+                </div>
+              </div>
+            </div>
+
+            <div class="animate__animated animate__zoomIn">
+              <div class="Box White-shadowBox1 mb-3">
+                <div class="form-group-checkbox">
+                  <div class="checkboxWrap">
+                    <input
+                      type="checkbox"
+                      class="checkbox"
+                      name="showATPDB"
+                      value=""
+                      id="atpdbRider"
+                      formControlName="showATPDB"
+                    />
+                    <label for="atpdbRider">
+                      <div class="check"></div>
+                      Accidental Total And Permanent Disability Benefit Rider
+                      (UIN:111B016V03)
+                    </label>
+                  </div>
+                </div>
+                <br />
+                <div
+                  class="col-md-12"
+                  id="ATPDBRiderDiv"
+                  *ngIf="shubhNivesh.value.showATPDB"
+                >
+                  <div class="col6 exmar" style="width: 40%">
+                    <p class="fw-bold">ATPDB Rider Term</p>
+                    <div class="form-group">
+                      <select
+                        class="form-control select defult"
+                        name="ATPDBTerm"
+                        formControlName="ATPDBTerm"
+                      >
+                        <option
+                          *ngFor="let item of policyTermOptionList"
+                          value="{{ item }}"
+                        >
+                          {{ item }}
+                        </option>
+                      </select>
+
+                      <div
+                        class="errColor"
+                        *ngIf="
+                          (shubhNivesh.get('ATPDBTerm')?.hasError('required') ||
+                            shubhNivesh.errors?.['atpdbTermErrId']) &&
+                          shubhNivesh.get('ATPDBTerm')?.dirty
+                        "
+                      >
+                        {{ atpdbTermErrId }}
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col6" style="width: 56%">
+                    <div class="form-group">
+                      <p class="fw-bold" style="width: max-content">
+                        ATPDB Rider Sum Assured (Rs.)
+                      </p>
+                      <input
+                        type="number"
+                        name="incomeProtectATPDBRiderSumAssured"
+                        class="form-control input"
+                        title="Only numbers allowed"
+                        formControlName="ATPDBSA"
+                      />
+                      <div
+                        class="errColor"
+                        *ngIf="
+                          (shubhNivesh.get('ATPDBSA')?.hasError('required') ||
+                            shubhNivesh.errors?.['atpdbSumAssuredErrorId']) &&
+                          shubhNivesh.get('ATPDBSA')?.dirty
+                        "
+                      >
+                        {{ atpdbSumAssuredErrorId }}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row" style="justify-content: center">
+            <button
+              class="btn-default-w arrow"
+              onclick="window.history.go(-1); return false;"
+            >
+              Back</button
+            ><button
+              type="submit"
+              class="btn-default arrow"
+              (click)="validateForm()"
+            >
+              Proceed
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </div>
+</div>
+<!-- </div>
+  </div>
+</div> -->

@@ -1,0 +1,46 @@
+.mainpagewrapper {
+  gap: 10px;
+  overflow: hidden;
+}
+
+@media screen and (min-width: 969px) {
+  .mainpagewrapper {
+    display: flex;
+    flex-direction: row;
+    /* overflow-x: auto; */
+  }
+}
+
+.scrollableContent {
+  overflow: visible !important;
+}
+
+@media (max-width: 968px) {
+  .mainpagewrapper {
+    flex-direction: row;
+  }
+}
+
+.scroll-to-top {
+  position: fixed;
+  bottom: 160px;
+  right: 0px;
+  z-index: 1000;
+  background-color: #fbfbfb;
+  color: white;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.modal {
+  background-color: #00000070;
+}
+
+.popupWrapper {
+  background: #00000070 !important; 
+}

@@ -1,0 +1,84 @@
+<app-display-pop-up></app-display-pop-up>
+<div class="row">
+  <div class="col-md-12 mb-2">
+    <div class="mobile-input-wrapper mb-2">
+      <div class="mobile-input-container">
+        <div class="input-block">
+          <input type="text" id="srNumberId" name="sr-number" class="mobile-input" placeholder=" "
+            [(ngModel)]="srNumber" (input)="onSrInput($event)" maxlength="8" inputmode="numeric" required />
+          <!-- <input
+            type="text"
+            id="srNumberId"
+            name="sr-number"
+            class="mobile-input"
+            placeholder=" "
+            [(ngModel)]="srNumber"
+            (input)="srNumber = validationService.numberOnly($event)"
+            required
+            /> -->
+
+          <label for="srNumberId" class="form-label">
+            SR Number<span class="text-danger">*</span>
+          </label>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<button class="btn sbi-btn w-100 mb-4" (click)="onClickGetStatus(srNumber)">
+  Proceed
+</button>
+
+<!-- <div class="row">
+  <div class="col-md-12 mb-2">
+    <div class="mobile-input-wrapper mb-2">
+      <div class="mobile-input-container">
+        <div class="input-block">
+
+          <input type="number" id="srNumberId" #srNumberId name="sr-number" min="0" placeholder="SR Number"
+            [(ngModel)]="srNumber" (keyup)="srNumber = validationService.numberOnly($event)"
+            class="mobile-input" placeholder="">
+            <label for="name" class="form-label">
+              SR Number<span class="text-danger">*</span>
+            </label>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <button class="btn sbi-btn w-100 mb-4" (click)="onClickGetStatus(srNumberId.value)">Proceed</button> -->
+
+<div class="container my-4 p-0">
+  @if (srData.isDataAvailable) {
+  <div class="sr-details-card p-3 rounded-4">
+    <div class="detail-row d-flex justify-content-between py-2">
+      <span class="label">SR Number</span>
+      <span class="value">{{ srData.SRNumber }}</span>
+    </div>
+    <div class="detail-row d-flex justify-content-between py-2">
+      <span class="label">Subject</span>
+      <span class="value">{{ srData.SUBJECT }}</span>
+    </div>
+    <div class="detail-row d-flex justify-content-between py-2">
+      <span class="label">Status</span>
+      <span class="value">{{ srData.STATUSCODE }}</span>
+    </div>
+    <div class="detail-row d-flex justify-content-between py-2">
+      <span class="label">Created On</span>
+      <span class="value">{{ srData.CREATEDON }}</span>
+    </div>
+    <div class="detail-row d-flex justify-content-between py-2">
+      <span class="label">Close Date</span>
+      <span class="value">{{ srData.CLOSEDATE }}</span>
+    </div>
+    <div class="detail-row d-flex justify-content-between py-2">
+      <span class="label">Related To Policy No</span>
+      <span class="value">{{ srData.RELATEDTONAME }}</span>
+    </div>
+  </div>
+  }
+</div>

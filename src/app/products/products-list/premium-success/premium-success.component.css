@@ -1,0 +1,31 @@
+/* ?Harshal 3.0 */
+.PremiumCalculatorWrapper {
+  max-width: 400px;
+}
+
+.DarkBlueBox .row .col-6,
+.DarkBlueBox .row .col-4 {
+  cursor: pointer;
+}
+
+.DarkBlueBox a {
+  text-decoration: unset;
+  color: unset;
+}
+
+.productDisclaimer {
+  text-align: center;
+  margin: 20px 0;
+}
+
+#disclaimerDivId .modal-footer button {
+  color: white !important;
+}
+
+.modal {
+  background: #00000070;
+}
+
+.modal-dialog {
+  top: 20%;
+}

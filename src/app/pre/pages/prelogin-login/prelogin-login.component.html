@@ -1,0 +1,415 @@
+<app-display-pop-up></app-display-pop-up>
+@if (!otpSent) {
+  <div>
+    <div class="mobile-container position-relative" style="margin-top: -4rem">
+      <h4 class="mb-4 container-head" style="text-align: center">
+        <span class="gradient-text">Welcome!</span>
+        {{
+          showmpin
+            ? "Please enter your MPIN
+      to login."
+            : "Choose where you want to receive OTP"
+        }}
+      </h4>
+      <div class="" style="justify-content: center;display:flex">
+      <ul class="nav nav-pills custom-pills mb-4" id="pills-tab" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button
+            class="nav-link index-head-link active"
+            id="pills-mobile-tab"
+            data-bs-toggle="pill"
+            data-bs-target="#pills-mobile"
+            type="button"
+            role="tab"
+            [class.active]="selectedTab === 'Mobile'"
+            (click)="setSelectedTab('Mobile')"
+            [class.disabled]="loading"
+          >
+            <img
+              style="width: 1.5rem; height: 1.5rem"
+              src="assets/updated-icons/Mobile number_Login page.svg"
+              alt="phone"
+              class="me-2"
+            />Mobile
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button
+            class="nav-link index-head-link"
+            id="pills-email-tab"
+            data-bs-toggle="pill"
+            data-bs-target="#pills-email"
+            type="button"
+            role="tab"
+            [class.active]="selectedTab === 'Email'"
+            (click)="setSelectedTab('Email')"
+            [class.disabled]="loading"
+          >
+            <img
+              style="width: 1.5rem; height: 1.5rem"
+              src="assets/updated-icons/Email_Login page.svg"
+              alt="mail"
+              class="me-2"
+            />E-Mail
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button
+            class="nav-link index-head-link"
+            id="pills-policy-tab"
+            data-bs-toggle="pill"
+            data-bs-target="#pills-policy"
+            type="button"
+            role="tab"
+            [class.active]="selectedTab === 'Policy'"
+            (click)="setSelectedTab('Policy')"
+            [class.disabled]="loading"
+          >
+            <img
+              style="width: 1.5rem; height: 1.5rem"
+              src="assets/updated-icons/Policy Number.svg"
+              alt="policy"
+              class="me-2"
+            />Policy Number
+          </button>
+        </li>
+      </ul>
+      </div>
+      <div class="content">
+        <div
+          class="tab-content mb-4 col-md-6"
+          id="pills-tabContent"
+          style="padding: 0rem 1rem 0rem 1rem !important"
+        >
+          <div
+            class="tab-pane fade show active px-0 pt-2"
+            id="pills-mobile"
+            role="tabpanel"
+            aria-labelledby="pills-mobile-tab"
+            [class.show]="selectedTab === 'Mobile'"
+            [class.active]="selectedTab === 'Mobile'"
+          >
+            <!-- Mobile tab -->
+            <form [formGroup]="mobileForm" [class.disabled-form]="loading">
+              <div class="mobile-input-wrapper mb-1">
+                <div class="mobile-input-container tele-input">
+                  <!-- <div class="country-code-block">
+                <img src="assets/images/flag.svg" alt="IN" class="flag-icon">
+                \                  <div class="d-flex justify-content-end">
+                <select class="form-select w-auto" id="select-ele">
+                  <option value="+91" selected>+91</option>
+                </select>
+              </div>
+            </div> -->
+                  <div class="input-block">
+                    <input
+                      type="tel"
+                      id="mobileNumber"
+                      class="mobile-input"
+                      formControlName="mobileNumber"
+                      autocomplete="off"
+                      maxlength="10"
+                      name="mobileNumber"
+                      placeholder=" "
+                      required
+                      (input)="oninputChange($event)"
+                    />
+                    <label for="mobileNumber" class="form-label"
+                      >Enter registered mobile no.</label
+                    >
+                  </div>
+                  <div></div>
+                  <div></div>
+                </div>
+                @if (
+                  mobileForm.get("mobileNumber")?.invalid &&
+                  mobileForm.get("mobileNumber")?.touched &&
+                  mobileForm.get("mobileNumber")?.errors?.["required"]
+                ) {
+                  <span class="text-danger"> Please enter mobile no. </span>
+                }
+                @if (mobileForm.get("mobileNumber")?.errors?.["pattern"]) {
+                  <span class="text-danger">
+                    Please enter valid mobile no.
+                  </span>
+                }
+                <span class="helper-text"
+                  >Log in with your registered mobile number</span
+                >
+              </div>
+            </form>
+          </div>
+          <!-- Email tab -->
+          <div
+            class="tab-pane fade px-0 pt-2"
+            id="pills-email"
+            role="tabpanel"
+            aria-labelledby="pills-email-tab"
+            [class.show]="selectedTab === 'Email'"
+            [class.active]="selectedTab === 'Email'"
+          >
+            <form [formGroup]="emailForm" [class.disabled-form]="loading">
+              <div class="mobile-input-wrapper mb-1">
+                <div class="mobile-input-container">
+                  <div class="country-code-block">
+                    <img
+                      src="assets/images/email.svg"
+                      alt="IN"
+                      class="flag-icon"
+                    />
+                  </div>
+                  <div class="divider"></div>
+                  <div class="input-block">
+                    <input
+                      type="email"
+                      id="emailAddress"
+                      formControlName="email"
+                      name="email"
+                      (input)="onEmailInput($event)"
+                      class="mobile-input-email"
+                      placeholder=" "
+                      required
+                    />
+                    <label for="emailAddress" class="form-label"
+                      >Enter registered email ID</label
+                    >
+                  </div>
+                </div>
+                @if (
+                  emailForm.get("email")?.invalid &&
+                  emailForm.get("email")?.touched &&
+                  emailForm.get("email")?.errors?.["required"]
+                ) {
+                  <span class="text-danger"> Please enter email </span>
+                }
+                @if (emailForm.get("email")?.hasError?.("strictEmail")) {
+                  <span class="text-danger"> Please enter valid email </span>
+                }
+                <span class="helper-text"
+                  >Log in with your registered Email</span
+                >
+              </div>
+            </form>
+          </div>
+          <!-- Policy tab -->
+          <div
+            class="tab-pane fade px-0 pt-2"
+            id="pills-policy"
+            role="tabpanel"
+            aria-labelledby="pills-policy-tab"
+            [class.show]="selectedTab === 'Policy'"
+            [class.active]="selectedTab === 'Policy'"
+          >
+            <form [formGroup]="policyForm" [class.disabled-form]="loading">
+              <div class="mobile-input-wrapper mb-1">
+                <div class="mobile-input-container">
+                  <div class="country-code-block">
+                    <img
+                      src="assets/images/policy.svg"
+                      alt="IN"
+                      class="flag-icon"
+                    />
+                  </div>
+                  <div class="divider"></div>
+                  <div class="input-block">
+                    <input
+                      type="text"
+                      id="policy"
+                      (input)="
+                        onInputAlphaNumericChange(
+                          $event,
+                          policyForm,
+                          'policyNumber'
+                        )
+                      "
+                      formControlName="policyNumber"
+                      name="policyNumber"
+                      class="mobile-input-policy"
+                      placeholder=""
+                      required
+                      maxlength="11"
+                    />
+                    <label for="policy" class="form-label"
+                      >Enter your 11 digit policy number</label
+                    >
+                  </div>
+                </div>
+                <span class="helper-text">Log in with your policy number</span>
+              </div>
+              @if (
+                policyForm.get("policyNumber")?.invalid &&
+                policyForm.get("policyNumber")?.touched &&
+                policyForm.get("policyNumber")?.errors?.["required"]
+              ) {
+                <span class="text-danger"> </span>
+              }
+              @if (policyForm.get("policyNumber")?.errors?.["pattern"]) {
+                <span class="text-danger"> </span>
+              }
+              @if (
+                policyForm.get("policyNumber")?.touched &&
+                policyForm.get("policyNumber")?.invalid
+              ) {
+                <div class="text-danger small mt-1">
+                  @if (policyForm.get("policyNumber")?.hasError("required")) {
+                    <div>Policy no is required.</div>
+                  }
+                  @if (
+                    policyForm.get("policyNumber")?.hasError("policyInvalid")
+                  ) {
+                    <div>Please enter valid policy no.</div>
+                  }
+                </div>
+              }
+            </form>
+          </div>
+        </div>
+        <sc-common-field-form
+          [parentForm]="commonForm"
+          [showmpin]="showmpin"
+          (captchaAnswerEvent)="onCaptchaGenerated($event)"
+          style="width: 100%"
+        >
+        </sc-common-field-form>
+        @if (showmpin) {
+          <app-mpin
+            [captchaForm]="commonForm"
+            [loading]="loading"
+            (clicked)="validateMPIN($event)"
+            style="width: 100%"
+            class="mb-2"
+          ></app-mpin>
+        }
+         @if (showdob) {
+          <div class="tab-content">
+          <div class="d-grid gap-2 mt-2 mb-2 col-md-12 blue-btn">
+            <a href="javascript:void(0)" [class.disabled]="!isFormValid() || loading"
+              [attr.aria-disabled]="!isFormValid() || loading" (click)="generateOTP()" class="btn sbi-btn">{{loading
+            ?'Generating OTP..' : 'Generate OTP'}}</a>
+          </div>
+          </div>
+        }
+<div class="tab-content">
+   <div class="d-grid gap-2 mt-2 mb-2 col-md-12 blue-btn" *ngIf="isMobile">
+          <a (click)="LoginPre()" class="btn sbi-btn">{{ "M-Pin Login" }}</a>
+        </div></div>
+       
+        <!-- <div class="icon-divider">
+          <span class="divider-icon">
+            or
+          </span>
+        </div> -->
+        <!-- <div class="d-grid mt-2 gap-2 mb-2 col-md-12 blue-btn">
+        <a href="javascript:void(0)" [class.disabled]="!isFormValid() || loading"
+          [attr.aria-disabled]="!isFormValid() || loading" (click)="generateOTP()" class="btn sbi-btn">{{loading ?
+        'Generating OTP..' : 'Generate OTP'}}</a>
+      </div> -->
+        <!-- <div class="d-grid gap-2 mb-2 col-md-12 blue-btn">
+      <a href="screens/verify-mpin/verify-mpin.html" class="btn sbi-btn">Set up Mpin</a>
+    </div>
+    <div class="icon-divider">
+      
+      <span class="divider-icon">
+        or
+      </span>
+      
+    </div> -->
+        <div class="d-grid gap-2 col-md-12 blue-btn">
+          <!-- Policy Selection Row sss2026
+      <a class="btn sbi-btn" (click)="showmpin ? navigateToOTP() : navigateToSetUpMpin()">{{ showmpin ? 'Login using
+      OTP' : 'Login using MPIN'}}</a> -->
+          <!--  <div class="d-flex justify-content-end align-items-center mb-4" *ngIf="showhidempin"> -->
+          <!-- <div class="d-flex justify-content-end align-items-center mb-4">
+        <a class="text-primary text-decoration-none" [routerLink]="['/set-mpin']">
+          Set Mpin
+        </a>
+      </div> -->
+        </div>
+        <!-- <div class="d-grid gap-3 col-md-12">
+    <button class="btn mpin-btn blue-btn" type="button"
+      [class.disabled]="loading"><span class="me-2"></span> Login
+      using
+      MPIN
+    </button>
+    <button class="btn mpin-btn bio-metric blue-btn" type="button" [class.disabled]="loading">
+      <img src="assets/images/biometric.png" alt="bio-metrics" class="me-2" />
+      Login using Bio-metrics
+    </button>
+  </div> -->
+        <h6
+          class="d-flex justify-content-center align-items-center py-2 text-muted text-start container-head"
+        >
+          Group customers
+          <a
+            class="otp-text mx-1"
+            href="https://smartcare.sbilife.co.in/GroupCare/#/Home"
+            >click here</a
+          >
+          to login
+        </h6>
+       
+      </div>
+    </div>
+  </div>
+}
+@if (otpSent) {
+  <div>
+    <sc-verify-otp
+      [data]="validateOtpPayload"
+      [triggerTimer]="triggerTimer"
+      [loading]="loading"
+      (clicked)="validateOTP($event)"
+      (resendOTP)="generateOTP()"
+    ></sc-verify-otp>
+  </div>
+}
+<div
+  class="modal fade"
+  #msgModal
+  tabindex="-1"
+  role="dialog"
+  data-bs-backdrop="static"
+  data-bs-keyboard="false"
+  aria-labelledby="exampleModalLabel"
+  aria-hidden="true"
+>
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button
+          type="button"
+          class="close"
+          data-bs-dismiss="modal"
+          aria-label="Close"
+          (click)="closeSessionPopup()"
+        >
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p>
+          You have reached the maximum allowed number of concurrent sessions. To
+          continue,Sign out all other web sessions and logged-in again
+        </p>
+        <div class="row">
+          <div class="col-md-12 d-flex justify-content-center">
+            <button
+              type="button"
+              class="btn-primary btn text-center mx-2"
+              (click)="signOutAllSession()"
+            >
+              Sign out
+            </button>
+            <button
+              type="button"
+              class="btn-danger btn text-center"
+              (click)="closeSessionPopup()"
+            >
+              Cancel
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

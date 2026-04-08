@@ -1,0 +1,47 @@
+<div class="stepper d-flex justify-content-between position-relative pt-3 mb-1" *ngIf="showHeader" [ngClass]="getStepperClass()">
+
+  <div class="step"
+    (click)="changeScreen(1)"
+    [ngClass]="{ 
+      active: id >= 1,
+      green: loanObj.loanDetails?.isValid
+    }">
+
+    <span class="circle">1</span>
+    <p>Select Policy</p>
+  </div>
+
+  <div class="step"
+    (click)="changeScreen(2)"
+    [ngClass]="{ 
+      active: id >= 2,
+      green: loanObj.bankDetails?.isValid
+    }">
+
+    <span class="circle">2</span>
+    <p>Bank Account confirmation</p>
+  </div>
+
+  <div class="step"
+    (click)="changeScreen(3)"
+    [ngClass]="{ 
+      active: id >= 3,
+      green: loanObj.witnessDetails?.isValid
+    }">
+
+    <span class="circle">3</span>
+    <p>Update Witness Details</p>
+  </div>
+
+  <div class="step"
+    (click)="changeScreen(4)"
+    [ngClass]="{ 
+      active: id >= 4,
+      green: loanObj.isPolicyHolderSignied?.isPHSigned
+    }">
+
+    <span class="circle">4</span>
+    <p>Policy Holder signing</p>
+  </div>
+
+</div>

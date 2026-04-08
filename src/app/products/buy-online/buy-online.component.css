@@ -1,0 +1,18 @@
+.Buyonlineproducts-wrapper .productbox .headding .logo {
+  display: none;
+}
+
+.Buyonlineproducts-wrapper .productbox .headding h3 {
+  background: linear-gradient(
+    to right,
+    rgba(213, 14, 71, 1) 0%,
+    rgba(40, 0, 113, 1)
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding-left: 0;
+}
+
+.Buyonlineproducts-wrapper .productbox .t2 {
+  font-size: 13px;
+}

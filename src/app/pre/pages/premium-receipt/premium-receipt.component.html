@@ -1,0 +1,130 @@
+<div class="mobile-container position-relative">
+
+    <div class="content">
+        <!-- <h4 class="mb-3 col-md-mb-2 container-head gradient-text text-center">
+            Premium Receipt
+        </h4> -->
+        <!-- Mobile -->
+        <div class="mobile-input-wrapper w-100">
+            <div class="mobile-input-container tele-input">
+                <div class="input-block">
+                    <input type="number" id="mobileNumber" class="mobile-input" placeholder=" " required>
+                    <label for="mobileNumber" class="form-label">Enter registered mobile no<span
+                            class="text-danger">*</span></label>
+                </div>
+            </div>
+            <span class="helper-text">Log in with your registered mobile number</span>
+            <small class="text-danger" style="font-size: 12px;">Please enter correct mobile number.</small>
+        </div>
+        <div class="icon-divider mb-4">
+            <span class="divider-icon">
+                or
+            </span>
+        </div>
+        <!-- Policy -->
+        <div class="mobile-input-wrapper mb-3 w-100">
+            <div class="mobile-input-container">
+                <div class="country-code-block">
+                    <img src="assets/images/policy.svg" alt="IN" class="flag-icon">
+                </div>
+                <div class="divider"></div>
+
+                <div class="input-block">
+                    <input type="text"  id="policy" class="mobile-input-policy" placeholder="" required />
+                    <label for="policy" class="form-label">Enter your policy number<span
+                            class="text-danger">*</span></label>
+                </div>
+            </div>
+            <span class="helper-text">Log in with your policy number</span>
+            <small class="text-danger" style="font-size: 12px;">Please enter correct policy number.</small>
+        </div>
+        <div class="icon-divider mb-4">
+            <span class="divider-icon">
+                and
+            </span>
+        </div>
+        <!-- DOB -->
+        <div class="mt-2 mb-3 col-sm-my-4 w-100">
+            <div class="mobile-input-container col-md-12">
+                <small for="formFile" class="form-label-dob text-grey mt-2">Date of Birth<span
+                        class="text-danger">*</span></small>
+                <input class="form-control form-control-md input-style " type="date" id="formFile">
+            </div>
+            <span class="helper-text d-block mt-2">Please enter policy holder DOB.</span>
+            <small class="text-danger" style="font-size: 12px;">Please enter policy holder DOB.</small>
+        </div>
+        <div class=" mb-2 col-md-12 blue-btn">
+            <button class="sbi-btn w-100" data-bs-toggle="modal" data-bs-target="#otpModal">Generate OTP</button>
+        </div>
+        <div class="d-flex w-100 justify-content-center align-items-center mt-3  py-2 logo ">
+            <img src="assets/images/logo.svg" />
+        </div>
+    </div>
+
+
+    <!-- Bottom Sheet Modal -->
+    <div class="modal fade" id="otpModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-fullscreen-sm-down modal-dialog-bottom">
+            <div class="modal-content">
+                <div class="modal-body position-relative p-4">
+
+                    <!-- Close Button -->
+                    <button type="button" class="btn-close position-absolute top-0 end-0 m-3" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+
+                    <!-- Content -->
+                    <div class=" d-flex flex-column">
+
+                        <h4 class="mb-3">
+                            <span class="gradient-text ">Verify</span> with OTP
+                        </h4>
+
+                        <div class="text-center mb-4 flex-shrink-0">
+                            <p class="text-muted text-start">
+                                We’ve sent an <span class="otp-text">OTP on your registered mobile
+                                    number:
+                                    ********88,</span> Please enter it here to continue.
+                            </p>
+                        </div>
+
+                        <div class="py-2 flex-grow-1 overflow-auto">
+
+                            <h5>Enter OTP</h5>
+
+                            <!-- OTP Input Boxes -->
+                            <form class="d-flex flex-column h-100">
+                                <div class="d-flex justify-content-center gap-2 mb-3">
+                                    <input type="text" maxlength="1" class="form-control otp-input text-center"
+                                        required>
+                                    <input type="text" maxlength="1" class="form-control otp-input text-center"
+                                        required>
+                                    <input type="text" maxlength="1" class="form-control otp-input text-center"
+                                        required>
+                                    <input type="text" maxlength="1" class="form-control otp-input text-center"
+                                        required>
+                                    <input type="text" maxlength="1" class="form-control otp-input text-center"
+                                        required>
+                                    <input type="text" maxlength="1" class="form-control otp-input text-center"
+                                        required>
+                                </div>
+
+                                <!-- Timer and Resend -->
+                                <div class="d-flex justify-content-between align-items-center mb-4">
+                                    <span class="text-danger fw-semibold me-3" id="otp-timer">00:10</span>
+                                    <a  class="text-primary text-decoration-none">Resend OTP</a>
+                                </div>
+
+                                <!-- Continue Button fixed at bottom -->
+                                <div class="">
+                                    <button type="button" class="sbi-btn btn-lg w-100" data-bs-dismiss="modal"
+                                        aria-label="Close"
+                                        (click)="navigateToPremiumReceiptDownload()">Continue</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

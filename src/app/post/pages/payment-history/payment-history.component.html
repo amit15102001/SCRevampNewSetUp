@@ -1,0 +1,28 @@
+
+<!-- <div class="page-container">
+
+    <div class="desktop-box">
+        <div class="mobile-container"> -->
+            <!-- <div class="tabs-scroll-wrapper tab-nav  px-2 bg-white">
+                <ul class="nav nav-pills gap-2  custom-pills " id="pills-tab" role="tablist">
+                    <li *ngFor="let policy of policies; let i = index" class="nav-item" role="presentation">
+                        <button class="nav-link custom-tab" [class.active]="selectedPolicy === policy.policyNumber"
+                            type="button" role="tab" (click)="onPolicySelect(policy)">
+                            {{ policy.productName }} <br>
+                            <small>{{ policy.policyNumber }}</small>
+                        </button>
+                    </li>
+                </ul>
+            </div> -->
+
+            <app-policy-tab-headers (policyNumber)="onPolicySelect($event)"></app-policy-tab-headers>
+            <div class="tab-content mt-3">
+                @if(policyData){
+                    <app-payment-history-shared [formInputs]="policyData"></app-payment-history-shared>
+                }
+            </div>
+            <!-- <app-policy-tab-header [policyTab]="tabs"
+                (activeTabChange)="onActiveTabChanged($event)"></app-policy-tab-header> -->
+        <!-- </div>
+    </div>
+</div> -->

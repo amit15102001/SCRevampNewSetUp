@@ -1,0 +1,48 @@
+<app-display-pop-up></app-display-pop-up>
+<div class="mobile-container position-relative">
+    <div class="content">
+        <div class="mobile-input-wrapper mb-4 w-100 p-0">
+            <div class="mobile-input-container">
+                <div class="input-block">
+                    <select id="policyNumberSelectId" name="policyNumberSelectId" class="mobile-input form-select"
+                        [(ngModel)]="policyNumberSelectId" (change)="onPolicyChange(policyNumberSelectId)" required>
+                        <option [ngValue]="''">Select Policy Number</option>
+                        <option *ngFor="let policy of policies" [ngValue]="policy.policyNumber">
+                            {{ policy.policyNumber }}
+                        </option>
+                    </select>
+                    <label for="policyNumberSelectId" class="form-label">
+                        Select Policy Number <span class="text-danger">*</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+        <!-- <select id="policyNumberSelectId" name="policyNumberSelectId" class="form-control select defult mb-4"
+            [(ngModel)]="policyNumberSelectId" (change)="onPolicyChange(policyNumberSelectId)">
+            <option [ngValue]="''">Select Policy Number</option>
+            <option *ngFor="let policy of policies" [ngValue]="policy.policyNumber">
+                {{ policy.policyNumber }}
+            </option>
+        </select>
+        <small *ngIf="isPolicyInvalid" class="text-danger">{{ stringConstants.inValidPolicyPostErr }}</small> -->
+
+        <app-annuity-input [isGroupProduct]="isGroupProduct" class="w-100 mb-4"
+            style="display:none;"></app-annuity-input>
+
+        <app-coe-policy-validation [validateForm]="validateCOEFormInputs" #coePolicyValidateComponent class="w-100"
+            (otpValidated)="onOtpValidated($event)"></app-coe-policy-validation>
+
+        <div class="d-flex w-100 justify-content-center align-items-center mt-3  py-2 logo ">
+            <img src="assets/images/logo.svg" />
+        </div>
+
+    </div>
+</div>
+
+<div class="generate-coe-wrapper" #coeSection>
+<app-generate-coe [inputData]="inputData" [coeData]="coePolicyValidateComponent?.coeDetails"
+    *ngIf="isOtpValid && (coePolicyValidateComponent?.coeDetails?.isDataAvailable)">
+</app-generate-coe>
+</div>
+
+<app-coe-note *ngIf="coeNoteValid"></app-coe-note>

@@ -1,0 +1,200 @@
+<div class="content mt-md-3">
+    <div class="date-box mb-3">
+        <div class="container">
+            <div class=" border-0">
+                <div class="d-flex justify-content-between align-items-start flex-wrap">
+                    <div class="d-flex flex-column align-items-start gap-2 gap-md-2">
+                        <div class="badge bg-warning text-dark d-flex align-items-center gap-2 px-3 py-2 rounded-pill">
+                            SAVINGS PLAN
+                        </div>
+                        <h5 class="mb-0" style="color:#2A2076">Smart Platina Plus</h5>
+                        <div class="d-flex align-items-center gap-3 mt-md-0">
+                            <span class="text-muted small">POLICY NUMBER:
+                                <strong>1223458922</strong></span>
+                        </div>
+                    </div>
+                    <span class="badge pill-active px-3 py-2 rounded-pill">Active</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="loan-details-wrapper">
+        <!-- Summary Card -->
+        <div class="card info-card mb-3">
+            <div class="card-body">
+
+                <div class="d-flex justify-content-between mb-2">
+                    <span class="text-muted">Current Disbursed</span>
+                    <span class="fw-semibold">₹7,00,000</span>
+                </div>
+
+                <div class="d-flex justify-content-between mb-2">
+                    <span class="text-muted">Additional Amount</span>
+                    <span class="fw-semibold">₹1,00,000</span>
+                </div>
+
+                <hr class="my-2">
+
+                <div class="d-flex justify-content-between">
+                    <span class="fw-semibold">New Total Disbursed</span>
+                    <span class="fw-bold text-purple">₹8,00,000</span>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Upgrade Details Card -->
+        <div class="card info-card mb-3">
+            <div class="card-body">
+
+                <h6 class="section-title mb-3">UPGRADE DETAILS</h6>
+
+                <div class="row mb-2">
+                    <div class="col-6">
+                        <p class="label">Loan Upgrade Date</p>
+                        <p class="value">25/11/2025</p>
+                    </div>
+                    <div class="col-6">
+                        <p class="label">New Disbursed Amount</p>
+                        <p class="value fw-semibold">₹8,00,000</p>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-6">
+                        <p class="label">Interest Rate</p>
+                        <p class="value">8.5% p.a.</p>
+                    </div>
+                    <div class="col-6">
+                        <p class="label">New Outstanding</p>
+                        <p class="value fw-semibold">₹7,14,875</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+        <div class="mb-3 d-flex align-items-start justify-content-center gap-2" style="font-size: 13px;">
+            <input class="form-check-input" type="checkbox" id="agreeTerms">
+            <label for="agreeTerms" class="text-muted mb-0">
+                I agree to the
+                <a href="#" class="text-decoration-underline font-blue">
+                    terms and conditions
+                </a>
+            </label>
+        </div>
+
+        <div class="row g-3 w-100">
+            <div class="col-12 col-md-6">
+                <button class="sbi-btn w-100" onclick="window.location.href='./avail-loan.html'">
+                    Back
+                </button>
+            </div>
+            <div class="col-12 col-md-6">
+                <button class="sbi-btn w-100" data-bs-toggle="modal" data-bs-target="#otpModal">
+                    Get OTP
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<div class="modal fade" id="otpModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-fullscreen-sm-down modal-dialog-bottom">
+        <div class="modal-content">
+            <div class="modal-body position-relative p-4">
+
+                <!-- Close Button -->
+                <button type="button" class="btn-close position-absolute top-0 end-0 m-3" data-bs-dismiss="modal"
+                    aria-label="Close"></button>
+
+                <!-- Content -->
+                <div class=" d-flex flex-column">
+
+                    <h4 class="mb-3">
+                        <span class="gradient-text ">Verify</span> with OTP
+                    </h4>
+
+                    <div class="text-center mb-4 flex-shrink-0">
+                        <p class="text-muted text-start">
+                            We’ve sent an <span class="otp-text">OTP on your registered mobile number:
+                                ********88,</span> Please enter it here to continue.
+                        </p>
+                    </div>
+
+                    <div class="container py-2 flex-grow-1 overflow-auto">
+
+                        <h5>Enter OTP</h5>
+
+                        <!-- OTP Input Boxes -->
+                        <form class="d-flex flex-column h-100">
+                            <div class="d-flex justify-content-center gap-2 mb-3">
+                                <input type="text" maxlength="1" class="form-control otp-input text-center" required>
+                                <input type="text" maxlength="1" class="form-control otp-input text-center" required>
+                                <input type="text" maxlength="1" class="form-control otp-input text-center" required>
+                                <input type="text" maxlength="1" class="form-control otp-input text-center" required>
+                                <input type="text" maxlength="1" class="form-control otp-input text-center" required>
+                                <input type="text" maxlength="1" class="form-control otp-input text-center" required>
+                            </div>
+
+                            <!-- Timer and Resend -->
+                            <div class="d-flex justify-content-between align-items-center mb-4">
+                                <span class="text-danger fw-semibold me-3" id="otp-timer">00:10</span>
+                                <a href="#" class="text-primary text-decoration-none">Resend OTP</a>
+                            </div>
+
+                            <!-- Continue Button fixed at bottom -->
+                            <div class="">
+                                <button type="button" class="sbi-btn btn-lg w-100" data-bs-toggle="modal"
+                                    data-bs-target="#successModal" data-bs-dismiss="modal">Continue</button>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="successModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-fullscreen-sm-down modal-dialog-bottom">
+        <div class="modal-content">
+            <div class="modal-body position-relative p-4">
+
+                <!-- Close Button -->
+                <button type="button" class="btn-close position-absolute top-0 end-0 m-3" data-bs-dismiss="modal"
+                    aria-label="Close"></button>
+
+                <!-- Content -->
+                <div class=" d-flex flex-column justify-content-center mt-5">
+
+                    <img class="mb-3 mx-auto" src="assets/images/blueHonk.svg" alt="Success" />
+
+                    <h4 class="mb-3 text-center">
+                        Congratulations! Your Loan request has been accepted
+                    </h4>
+                    <!-- 
+                            <div class="text-center mb-4 flex-shrink-0">
+                                <p class="text-muted text-center">
+                                    Your rider premium is 1232.28.
+                                </p>
+                            </div> -->
+
+                </div>
+
+                <div class="mt-350">
+                    <button (click)="click()" type="button" class="btn sbi-btn btn-lg w-100">Okay</button>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+</div>

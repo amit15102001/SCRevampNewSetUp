@@ -1,0 +1,562 @@
+<form
+  class="PremiumCalculatorWrapper mt-3"
+  [formGroup]="annuityPlusForm"
+  id="annuityPlusForm"
+>
+  <div class="animate__animated animate__zoomIn" id="divStaffDiscount">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Staff Discount</div>
+      <div class="form-group radiogrup w-75">
+        <label class="radiolabel ex">
+          <input
+            type="radio"
+            id="yes1"
+            formControlName="staffDiscount"
+            value="true"
+          />
+          <span class="checkmark shadow"></span>
+          Yes</label
+        >
+        <label class="radiolabel ex float-end">
+          <input
+            type="radio"
+            id="no1"
+            formControlName="staffDiscount"
+            value="false"
+          />
+          <span class="checkmark shadow"></span>No</label
+        >
+      </div>
+    </div>
+  </div>
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Source of Business</div>
+      <div class="form-group">
+        <select
+          class="form-control select defult"
+          formControlName="sourceOfBusiness"
+          (change)="setAgeOfAnnuitant(); getAnnuityOptionList()"
+          style="width: 100%"
+        >
+          <option
+            *ngFor="let items of this.smartAnnuityPlusProp.sourceOfBusinessList"
+          >
+            {{ items }}
+          </option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Annuity Plan Type</div>
+      <div class="form-group radiogrup w-75" id="annuityPlanTypeDiv">
+        <label
+          class="radiolabel ex"
+          id="differedAnnuityDiv"
+          *ngIf="annuityPlusForm.get('sourceOfBusiness')?.value != 'NPS'"
+        >
+          <input
+            type="radio"
+            id="differedAnnuity"
+            formControlName="planType"
+            value="Deferred Annuity"
+            (change)="getAnnuityOptionList(); setAgeOfAnnuitant()"
+          />
+          <!-- onchange="onChangePlanType();showAdvanceAnnuityPayout();setAnnuityOptionList();setAgeOfAnnuitant();" > -->
+          <span class="checkmark shadow"></span>Deferred Annuity</label
+        >
+        <label class="radiolabel ex">
+          <input
+            type="radio"
+            id="immediateAnnuity"
+            formControlName="planType"
+            value="Immediate Annuity"
+            (change)="getAnnuityOptionList(); setAgeOfAnnuitant()"
+          />
+          <!-- onchange="onChangePlanType();showAdvanceAnnuityPayout();setAnnuityOptionList();setAgeOfAnnuitant();" checked> -->
+          <span class="checkmark shadow"></span>Immediate Annuity</label
+        >
+      </div>
+      <div class="errColor" id="deferredErrId"></div>
+    </div>
+  </div>
+
+  <div
+    class="animate__animated animate__zoomIn"
+    id="deferredPeriodDivId"
+    *ngIf="annuityPlusForm.get('planType')?.value == 'Deferred Annuity'"
+  >
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Deferred Peiod (In years)</div>
+      <div class="form-group">
+        <select
+          class="form-control select defult"
+          formControlName="deferredPeriod"
+          id="deferredPeriod"
+          style="width: 100%"
+        >
+          <option *ngFor="let items of deferedPeriodList">
+            {{ items }}
+          </option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Life Type</div>
+      <div class="form-group radiogrup w-75">
+        <label class="radiolabel ex">
+          <input
+            type="radio"
+            id="singleLife"
+            formControlName="lifeType"
+            value="Single Life"
+            (change)="
+              getAnnuityOptionList();
+              addOrRemoveSecAnnuitantFields();
+              setAgeOfAnnuitant()
+            "
+          />
+          <!-- onchange="addOrRemoveSecAnnuitantFields(this.value);setAnnuityOptionList()" checked> -->
+          <span class="checkmark shadow"></span>Single Life</label
+        >
+        <label class="radiolabel ex float-end">
+          <input
+            type="radio"
+            id="jointLife"
+            formControlName="lifeType"
+            value="Joint Life"
+            (change)="
+              getAnnuityOptionList();
+              addOrRemoveSecAnnuitantFields();
+              setAgeOfAnnuitant()
+            "
+          />
+          <!-- onchange="addOrRemoveSecAnnuitantFields(this.value);setAnnuityOptionList()"> -->
+          <span class="checkmark shadow"></span>Joint Life</label
+        >
+      </div>
+      <div class="errColor" id="deferredErrId"></div>
+    </div>
+  </div>
+
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Channel Type</div>
+      <div class="form-group">
+        <select
+          class="form-control select defult"
+          formControlName="channelDetails"
+          style="width: 100%"
+        >
+          <option *ngFor="let items of channelList">
+            {{ items }}
+          </option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div
+    class="animate__animated animate__zoomIn"
+    id="firstAnnuitantAgeBlock"
+    *ngIf="firstAnnuitantAgeDiv"
+  >
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">First Annuitant Age</div>
+      <div class="form-group">
+        <select
+          class="form-control select defult"
+          formControlName="firstAnnuitantAge"
+          style="width: 100%"
+        >
+          <option *ngFor="let items of firstAnnuitantAgeList">
+            {{ items }}
+          </option>
+        </select>
+      </div>
+      <div
+        class="row errColor"
+        id="firstAnnuityErrId"
+        *ngIf="annuityPlusForm.errors?.['firstAnnuitantAgeErr']"
+      >
+        First Annuitant age should be between {{ minAgeLimit }} &
+        {{ maxAgeLimit }} And Maximum Age difference between First Annuitant and
+        Second Annutant is 30 Years.
+      </div>
+    </div>
+  </div>
+
+  <div
+    class="animate__animated animate__zoomIn"
+    id="firstAnnuitantGenderBlock"
+    *ngIf="firstAnnuitantGenderDiv"
+  >
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">First Annuitant Gender</div>
+      <div class="form-group radiogrup">
+        <label class="radiolabel">
+          <input
+            type="radio"
+            id="male_first_annuitant"
+            formControlName="firstAnnuitantGender"
+            value="Male"
+          />
+          <span class="checkmark shadow"></span>Male</label
+        >
+        <label class="radiolabel">
+          <input
+            type="radio"
+            id="female_first_annuitant"
+            formControlName="firstAnnuitantGender"
+            value="Female"
+          />
+          <span class="checkmark shadow"></span>Female</label
+        >
+        <label class="radiolabel">
+          <input
+            type="radio"
+            id="transgender_first_annuitant"
+            formControlName="firstAnnuitantGender"
+            value="Third Gender"
+          />
+          <span class="checkmark shadow"></span>Third Gender</label
+        >
+      </div>
+    </div>
+  </div>
+  <div
+    class="animate__animated animate__zoomIn"
+    id="secondAnnuitantAgeBlock"
+    *ngIf="secondAnnuitantAgeDiv"
+  >
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Second Annuitant Age</div>
+      <div class="form-group">
+        <select
+          class="form-control select defult"
+          formControlName="secondAnnuitantAge"
+          style="width: 100%"
+        >
+          <option *ngFor="let items of secondAnnuitantAgeList">
+            {{ items }}
+          </option>
+        </select>
+      </div>
+      <div
+        class="row errColor"
+        id="secondAnnuityErrId"
+        *ngIf="annuityPlusForm.errors?.['secondAnnuitantAgeErr']"
+      >
+        <!-- Age should be between {{this.minAgeLimit}} and {{this.maxAgeLimit}} -->
+        Second Annuitant age should be between {{ this.minAgeLimit }} &
+        {{ this.maxAgeLimit }} And Maximum Age difference between First
+        Annuitant and Second Annutant is 30 Years.
+      </div>
+    </div>
+  </div>
+
+  <div
+    class="animate__animated animate__zoomIn"
+    id="secondAnnuitantGenderBlock"
+    *ngIf="secondAnnuitantGenderDiv"
+  >
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Second Annuitant Gender</div>
+      <div class="form-group radiogrup">
+        <label class="radiolabel">
+          <input
+            type="radio"
+            id="male_second_annuitant"
+            formControlName="secondAnnuitantGender"
+            value="Male"
+          />
+          <span class="checkmark shadow"></span>Male</label
+        >
+        <label class="radiolabel">
+          <input
+            type="radio"
+            id="female_second_annuitant"
+            formControlName="secondAnnuitantGender"
+            value="Female"
+          />
+          <span class="checkmark shadow"></span>Female</label
+        >
+        <label class="radiolabel">
+          <input
+            type="radio"
+            id="transgender_second_annuitant"
+            formControlName="secondAnnuitantGender"
+            value="Third Gender"
+          />
+          <span class="checkmark shadow"></span>Third Gender</label
+        >
+      </div>
+    </div>
+  </div>
+
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Mode Of Annuity Payouts</div>
+      <div class="form-group">
+        <select
+          class="form-control select defult"
+          id="modeAnnuityPayouts"
+          formControlName="modeAnnuityPayouts"
+          style="width: 100%"
+        >
+          <!-- onchange="showAdvanceAnnuityPayout();"> -->
+          <option
+            *ngFor="
+              let items of this.smartAnnuityPlusProp.modeOfAnnuityPayoutsList
+            "
+          >
+            {{ items }}
+          </option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="animate__animated animate__zoomIn" *ngIf="sectorDiv">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Sector</div>
+      <div class="form-group radiogrup w-75">
+        <label class="radiolabel ex">
+          <input
+            type="radio"
+            id="privateSector"
+            formControlName="sector"
+            value="Private Sector"
+          />
+          <span class="checkmark shadow"></span>Private Sector</label
+        >
+        <label class="radiolabel ex float-end">
+          <input
+            type="radio"
+            id="govSector"
+            formControlName="sector"
+            value="Government Sector"
+          />
+          <span class="checkmark shadow"></span>Government Sector</label
+        >
+      </div>
+      <div class="errColor" id="deferredErrId"></div>
+    </div>
+  </div>
+
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Annuity Option</div>
+      <div class="form-group">
+        <select
+          class="form-control select defult"
+          formControlName="annuityOption"
+          style="width: 100%"
+        >
+          <option *ngFor="let items of annuityOptionList">
+            {{ items }}
+          </option>
+        </select>
+      </div>
+    </div>
+  </div>
+  <div id="adbErrorId" class="row errColor"></div>
+
+  <div
+    class="animate__animated animate__zoomIn"
+    id="advancedAnnuityPayoutCheckBox"
+    *ngIf="
+      annuityPlusForm.get('planType')?.value == 'Immediate Annuity' &&
+      (annuityPlusForm.get('modeAnnuityPayouts')?.value == 'Yearly' ||
+        annuityPlusForm.get('modeAnnuityPayouts')?.value == 'Half Yearly')
+    "
+  >
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="form-group">
+        <div class="form-group-checkbox">
+          <div class="checkboxWrap">
+            <input
+              type="checkbox"
+              class="checkbox"
+              formControlName="isAdvanceAnnuity"
+              value=""
+              id="isAdvanceAnnuity"
+              (change)="isCheckAnnuity()"
+            />
+            <label for="isAdvanceAnnuity">
+              <div class="check"></div>
+              Advance Annuity Payout
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div
+    class="animate__animated animate__zoomIn"
+    id="advancePayoutlock"
+    *ngIf="annuityPlusForm.get('isAdvanceAnnuity')?.value"
+  >
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Advance Annuity Payout from which date</div>
+      <app-date-input
+        [label]="''"
+        [name]="'annuitypayoutDate'"
+        [isFormControl]="true"
+        [formGroup]="annuityPlusForm"
+        [control]="annuityPlusForm.controls.annuityPayoutDate"
+        [datePlaceHolder]="'DD/MM/YYYY'"
+        [blurdatePlaceHolder]="'DD/MM/YYYY'"
+      ></app-date-input>
+      <div
+        class="errColor"
+        id="payoutDateErrorId"
+        *ngIf="
+          annuityPlusForm.controls.annuityPayoutDate.hasError(
+            'halfYearlyPayoutDateError'
+          ) && annuityPlusForm.controls.annuityPayoutDate.touched
+        "
+      >
+        For Half Yearly mode Advancement Date should be between 3 to 6 months
+        from the Proposed Annuity Purchase Date
+      </div>
+      <div
+        class="errColor"
+        id="payoutDateErrorId"
+        *ngIf="
+          annuityPlusForm.controls.annuityPayoutDate.hasError(
+            'yearlyPayoutDateError'
+          ) && annuityPlusForm.controls.annuityPayoutDate.touched
+        "
+      >
+        For Yearly mode Advancement Date should be between 3 to 12 months from
+        the Proposed Annuity Purchase Date
+      </div>
+      <div
+    class="errColor"
+    *ngIf="annuityPlusForm?.controls?.annuityPayoutDate?.value?.length == 0 && !isAdvanceAnnuity">
+    Please Select Date
+  </div>
+    </div>
+  </div>
+
+  <div
+    class="animate__animated animate__zoomIn"
+    id="OptForBlock"
+    *ngIf="OptForDiv"
+  >
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Opt for</div>
+      <div class="form-group">
+        <select
+          class="form-control select defult"
+          formControlName="optFor"
+          style="width: 100%"
+        >
+          <option *ngFor="let items of this.smartAnnuityPlusProp.optForList">
+            {{ items }}
+          </option>
+          <!-- onchange="deleteAndAddFieldsUnderOptForField();"> -->
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div
+    class="animate__animated animate__zoomIn"
+    id="annuityAmountRow"
+    *ngIf="annuityPlusForm.value.optFor == 'Annuity Payout Amount'"
+  >
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Annuity Amount</div>
+      <div class="Term sumas">
+        <input
+          type="text"
+          class="input annuityAmountClass ComaSep NumberOnly"
+          #val
+          (blur)="minmax(val.value, 25000000)"
+          style="width: 137px"
+          formControlName="annuityAmount"
+          style="width: 137px"
+          required
+        />
+        <!-- oninput="validateAnnuityAmt();" onblur="this.value = minmax(this.value, modeOfAnnuityPayoutsList[modeAnnuityPayouts.value - 1].minimumAnnuityAmount, 25000000)" -->
+      </div>
+      <!-- <div class="Slider annuityAmountSlider"></div> -->
+      <div
+        class="errColor"
+        id="annuityAmountErrId"
+        *ngIf="
+          annuityPlusForm.controls.annuityAmount.hasError('annuityAmountErr') &&
+          annuityPlusForm.controls.annuityAmount.touched
+        "
+      >
+        Annuity Amount for
+        {{ annuityPlusForm.value.modeAnnuityPayouts }}
+        mode should not be less than Rs.
+        {{ minAnnuityAmount }}
+      </div>
+      <div class="Slider annuityAmountSlider">
+        <input
+          class="Slider annPremiumSlider ui-slider ui-corner-all ui-slider-horizontal ui-widget ui-widget-content ui-slider-pips ui-slider-float"
+          formControlName="sumAssured"
+          style="width: 100%"
+          type="range"
+          min="{{ sliderMin }}"
+          step="1"
+          max="25000000"
+          #val1
+          (input)="showText(val1.value)"
+        />
+        <app-slider-range
+          [minSALimit]="sliderMin"
+          [maxSALimit]="25000000"
+        ></app-slider-range>
+      </div>
+      <div class="errColor" id="sumAssuredErrId" *ngIf=""></div>
+      <div class="errColor" id="sumAssuredErrId" *ngIf=""></div>
+    </div>
+  </div>
+
+  <div
+    class="animate__animated animate__zoomIn"
+    id="premiumAmountRow"
+    *ngIf="this.annuityPlusForm.value.optFor == 'Premium Amount'"
+  >
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Premium Amount(Rs.)</div>
+      <div class="form-group">
+        <input
+          type="number"
+          formControlName="premiumAmount"
+          class="form-control input"
+          value=""
+        />
+      </div>
+      <div
+        class="row errColor"
+        id="premiumErrId"
+        *ngIf="
+          annuityPlusForm.controls.premiumAmount.hasError('premiumErr') &&
+          annuityPlusForm.controls.premiumAmount.touched
+        "
+      >
+        Please enter Vesting Amount in Rs.
+      </div>
+    </div>
+  </div>
+
+  <div class="row" style="justify-content: center">
+    <a class="btn-default-w arrow" onclick="window.history.go(-1);">Back</a>
+    <a class="btn-default arrow" value="Submit" (click)="validateForm()"
+      >Proceed</a
+    >
+  </div>
+</form>

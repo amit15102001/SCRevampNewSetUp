@@ -1,0 +1,507 @@
+<form
+  class="PremiumCalculatorWrapper mt-3"
+  onsubmit="return false"
+  [formGroup]="lifetimeSaverForm"
+>
+  <!-- * Staff Radio  -->
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Staff Discount</div>
+      <div class="form-group radiogrup w-75">
+        <label class="radiolabel ex">
+          <input type="radio" value="true" formControlName="staffDiscount" />
+          <span class="checkmark shadow"></span>Yes</label
+        >
+        <label class="radiolabel ex float-end">
+          <input
+            type="radio"
+            value="false"
+            formControlName="staffDiscount"
+            checked
+          />
+          <span class="checkmark shadow"></span>No</label
+        >
+      </div>
+    </div>
+  </div>
+
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Gender</div>
+      <div class="form-group radiogrup">
+        <label class="radiolabel">
+          <input type="radio" value="Male" checked formControlName="gender" />
+          <span class="checkmark shadow"></span>Male</label
+        >
+
+        <label class="radiolabel">
+          <input type="radio" value="Female" formControlName="gender" />
+          <span class="checkmark shadow"></span>Female</label
+        >
+
+        <label class="radiolabel">
+          <input type="radio" formControlName="gender" value="Third Gender" />
+          <span class="checkmark shadow"></span>Third Gender</label
+        >
+      </div>
+
+      <div class="errColor"></div>
+    </div>
+  </div>
+
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Date of Birth</div>
+      <div class="form-group">
+        <app-date-input
+          [label]="''"
+          [name]="'dob'"
+          [isFormControl]="true"
+          [formGroup]="lifetimeSaverForm"
+          [control]="lifetimeSaverForm.controls.dob"
+          [datePlaceHolder]="'DD/MM/YYYY'"
+          [blurdatePlaceHolder]="'DD/MM/YYYY'"
+          [maxDate]="moment()"
+        ></app-date-input>
+      </div>
+      <div
+        class="errColor"
+        *ngIf="
+          (lifetimeSaverForm.controls.dob.hasError('required') ||
+            lifetimeSaverForm.controls.dob.hasError('dobErr')) &&
+          lifetimeSaverForm.controls.dob.dirty
+        "
+      >
+        Age should be between 30 days and
+        {{ maxAgeLimit }} years.
+      </div>
+    </div>
+  </div>
+
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Age</div>
+      <div class="form-group">
+        <input
+          type="text"
+          placeholder=""
+          id="age"
+          name="age"
+          class="form-control input"
+          formControlName="age"
+        />
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="showProposer">
+    <div class="animate__animated animate__zoomIn">
+      <div class="Box White-shadowBox1 mb-3">
+        <div class="he">Proposer Gender</div>
+        <div class="form-group radiogrup">
+          <label class="radiolabel">
+            <input
+              type="radio"
+              value="Male"
+              checked
+              formControlName="proposerGender"
+            />
+            <span class="checkmark shadow"></span>Male</label
+          >
+
+          <label class="radiolabel">
+            <input
+              type="radio"
+              value="Female"
+              formControlName="proposerGender"
+            />
+            <span class="checkmark shadow"></span>Female</label
+          >
+
+          <label class="radiolabel">
+            <input
+              type="radio"
+              formControlName="proposerGender"
+              value="Third Gender"
+            />
+            <span class="checkmark shadow"></span>Third Gender</label
+          >
+        </div>
+
+        <div class="errColor"></div>
+      </div>
+    </div>
+
+    <div class="animate__animated animate__zoomIn">
+      <div class="Box White-shadowBox1 mb-3">
+        <div class="he">Proposer Date of Birth</div>
+        <div class="form-group">
+          <app-date-input
+            [label]="''"
+            [name]="'proposerDOB'"
+            [isFormControl]="true"
+            [formGroup]="lifetimeSaverForm"
+            [control]="lifetimeSaverForm.controls.proposerDOB"
+            [datePlaceHolder]="'DD/MM/YYYY'"
+            [blurdatePlaceHolder]="'DD/MM/YYYY'"
+            [maxDate]="moment()"
+          ></app-date-input>
+        </div>
+        <div
+          class="errColor"
+          *ngIf="
+            (lifetimeSaverForm.controls.proposerDOB?.hasError('required') ||
+              lifetimeSaverForm.controls.proposerDOB?.hasError(
+                'proposerDOBErr'
+              )) &&
+            lifetimeSaverForm.controls.proposerDOB?.dirty
+          "
+        >
+          Minimum age should be 18 years for proposer
+        </div>
+      </div>
+    </div>
+    <div class="animate__animated animate__zoomIn">
+      <div class="Box White-shadowBox1 mb-3">
+        <div class="he">Proposer Age</div>
+        <div class="form-group">
+          <input
+            type="text"
+            placeholder=""
+            id="age"
+            name="age"
+            class="form-control input"
+            formControlName="proposerAge"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div style="width: 100%; display: inline-block">
+        <div class="he">Policy Term*</div>
+        <div class="form-group">
+          <input
+            type="text"
+            class="form-control input default"
+            formControlName="policyTerm"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- *Premium Paying Term  -->
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Premium Payment Term*</div>
+      <div class="form-group">
+        <select class="form-control select defult" formControlName="PPT">
+          <option value="{{ item }}" *ngFor="let item of PPTList">
+            {{ item }}
+          </option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- *Premium Frequency  -->
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div style="width: 100%; display: inline-block">
+        <div class="he">Premium Frequency</div>
+        <div class="form-group">
+          <select
+            class="form-control select defult"
+            formControlName="premiumFrequency"
+          >
+            <option value="{{ item }}" *ngFor="let item of PFList">
+              {{ item }}
+            </option>
+            <!-- "**/node_modules": true -->
+          </select>
+        </div>
+        <div class="errColor"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- *Premium  -->
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Premium*(Rs.)</div>
+      <div class="Term sumas">
+        <input
+          type="text"
+          class="input SumAssuredAmount ComaSep NumberOnly"
+          formControlName="premiumText"
+          #val
+          (blur)="minmax(val.value)"
+          style="width: 137px"
+          value="{{ OnlyNumber }}"
+        />
+      </div>
+      <div class="Slider annPremiumSlider">
+        <input
+          class="Slider annPremiumSlider ui-slider ui-corner-all ui-slider-horizontal ui-widget ui-widget-content ui-slider-pips ui-slider-float"
+          formControlName="premium"
+          value="{{ sum }}"
+          style="width: 100%"
+          type="range"
+          min="{{ minPremLimit }}"
+          step="1000"
+          max="{{ maxPremLimit }}"
+          #val1
+          (input)="showText(val1.value)"
+        />
+        <app-slider-range
+          [minSALimit]="minPremLimit"
+          [maxSALimit]="maxPremLimit"
+        ></app-slider-range>
+      </div>
+
+      <div
+        class="errColor"
+        *ngIf="
+          lifetimeSaverForm.controls.premiumText?.hasError('multipleErr') &&
+          (lifetimeSaverForm.controls.premiumText?.dirty ||
+            lifetimeSaverForm.controls.premium.dirty)
+        "
+      >
+        Premium Amount should be multiple of 1000
+      </div>
+      <div
+        class="errColor"
+        *ngIf="
+          lifetimeSaverForm.controls.premiumText?.hasError('invalidInput') &&
+          (lifetimeSaverForm.controls.premiumText?.dirty ||
+            lifetimeSaverForm.controls.premium.dirty)
+        "
+      >
+        Please enter valid premium amount.
+      </div>
+    </div>
+  </div>
+  <!-- *Term Rider -->
+  <div class="animate__animated animate__zoomIn" *ngIf="!showProposer">
+    <h4 style="padding-bottom: 10px">
+      SBI Life-Accidental Benefit Rider(111B041V01)
+    </h4>
+
+    <div class="animate__animated animate__zoomIn">
+      <div class="Box White-shadowBox1 mb-3">
+        <div class="form-group-checkbox">
+          <div class="checkboxWrap">
+            <input
+              type="checkbox"
+              class="checkbox"
+              formControlName="isADB"
+              id="isADB"
+            />
+            <label for="isADB">
+              <div class="check"></div>
+              SBI Life - Accident Death Benefit (ADB) Rider
+            </label>
+          </div>
+        </div>
+        <br />
+
+        <div class="col-md-12" *ngIf="lifetimeSaverForm.value.isADB">
+          <div class="col6 exmar" style="width: 40%">
+            <p class="text-bold">Term For ADB Rider*</p>
+            <div class="form-group">
+              <select class="select NumberOnly" formControlName="ADBTerm">
+                <option *ngFor="let item of riderTermList">
+                  {{ item }}
+                </option>
+              </select>
+            </div>
+            <div
+              class="errColor"
+              *ngIf="
+                lifetimeSaverForm.controls.isADB &&
+                lifetimeSaverForm.errors?.['ADBTermErr']
+              "
+            >
+              Max Policy Term for Accidental Death Benefit Rider is
+              {{ 75 - age }}
+            </div>
+          </div>
+          <div class="col6" style="width: 56%">
+            <div class="form-group">
+              <p class="text-bold">PPT For ADB Rider</p>
+              <select class="select NumberOnly" formControlName="ADBPPT">
+                <option *ngFor="let item of riderPPTList">
+                  {{ item }}
+                </option>
+              </select>
+            </div>
+            <!-- <div
+                      class="errColor"
+                      *ngIf="lifetimeSaverForm.controls.isADB"
+                    >
+                      <div *ngIf="lifetimeSaverForm.errors?.['ADBPPTMaxErr']" class="errColor">
+                        `Premium Paying Term for Accidental Death Benefit Rider
+                        should be between 5 to
+                        {{ lifetimeSaverForm.value.PPT }}
+                      </div>
+
+                      <div *ngIf="lifetimeSaverForm.errors?.['ADBPPTPTErr']" class="errColor">
+                        For ADB ,PPT can be equal or less than PT
+                      </div>
+                    </div> -->
+          </div>
+          <div class="col12" style="width: 100%">
+            <div class="form-group">
+              <p class="text-bold">ADB Sum Assured*</p>
+              <input
+                type="number"
+                formControlName="ADBSumAssured"
+                class="form-control input"
+                preCalResponse
+                title="Only numbers allowed"
+              />
+              <div *ngIf="lifetimeSaverForm.controls.ADBSumAssured.dirty">
+                <div
+                  *ngIf="lifetimeSaverForm.errors?.['ADBSAMinMaxErr']"
+                  class="errColor"
+                >
+                  Enter Sum assured for Accidental Death Benefit Rider between
+                  {{ minRiderLimit }}
+                  and
+                  {{ maxADBRiderLimit }}
+                </div>
+
+                <div
+                  *ngIf="lifetimeSaverForm.errors?.['ADBSADivisbleErr']"
+                  class="errColor"
+                >
+                  Enter Sum assured for Accidental Death Benefit Rider in
+                  multiples of 1,000
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- *APPDB -->
+    <div class="animate__animated animate__zoomIn">
+      <div class="Box White-shadowBox1 mb-3">
+        <div class="form-group-checkbox">
+          <div class="checkboxWrap">
+            <input
+              type="checkbox"
+              class="checkbox"
+              formControlName="isAPPDB"
+              id="isAPPDB"
+            />
+            <label for="isAPPDB">
+              <div class="check"></div>
+              SBI Life - Accident Partial Permanent Disability(APPDB) Benefit
+              Rider
+            </label>
+          </div>
+        </div>
+
+        <br />
+        <div class="col-md-12" *ngIf="lifetimeSaverForm.value.isAPPDB">
+          <div class="col6 exmar" style="width: 40%">
+            <p class="text-bold">Term For APPDB Rider*</p>
+            <div class="form-group">
+              <select
+                class="form-control select defult"
+                formControlName="APPDBTerm"
+                style="width: 100%"
+              >
+                <option *ngFor="let item of riderTermList">
+                  {{ item }}
+                </option>
+              </select>
+              <div
+                class="errColor"
+                *ngIf="
+                  lifetimeSaverForm.controls.isADB &&
+                  lifetimeSaverForm.errors?.['ADBTermErr']
+                "
+              >
+                Max Policy Term for Accidental Death Benefit Rider is
+                {{ 75 - age }}
+              </div>
+            </div>
+          </div>
+          <div class="col6" style="width: 56%">
+            <div class="form-group">
+              <p class="text-bold">PPT For APPDB Rider*</p>
+              <select
+                class="form-control select defult"
+                formControlName="APPDBPPT"
+                style="width: 100%"
+              >
+                <option *ngFor="let item of riderPPTList">
+                  {{ item }}
+                </option>
+              </select>
+            </div>
+            <!-- <div
+                      *ngIf="lifetimeSaverForm.controls.isAPPDB"
+                    >
+                       <div *ngIf="lifetimeSaverForm.errors?.['APPDBPPTMaxErr']"  class="errColor">
+                        Max Premium Paying Term for Accidental Total & Permanent
+                        Disability Rider is 5 to
+                        {{ lifetimeSaverForm.value.PPT }}
+                      </div> 
+
+                      <div *ngIf="lifetimeSaverForm.errors?.['APPDBPPTPTErr']" class="errColor">
+                        For APPDB ,PPT can be equal or less than PT
+                      </div>
+                    </div> -->
+          </div>
+          <div class="col12" style="width: 100%">
+            <div class="form-group">
+              <p class="text-bold">APPDB Sum Assured*</p>
+              <input
+                type="number"
+                formControlName="APPDBSumAssured"
+                class="form-control input"
+                preCalResponse
+                title="Only numbers allowed"
+              />
+
+              <div *ngIf="lifetimeSaverForm.controls.APPDBSumAssured.dirty">
+                <div
+                  *ngIf="lifetimeSaverForm.errors?.['APPDBSAMinMaxErr']"
+                  class="errColor"
+                >
+                  Enter Sum assured for Accidental Total and Permenent
+                  Disability Benefit Rider between
+                  {{ minRiderLimit }}
+                  and
+                  {{ maxAPPDBRiderLimit }}
+                </div>
+
+                <div
+                  *ngIf="lifetimeSaverForm.errors?.['APPDBSADivisbleErr']"
+                  class="errColor"
+                >
+                  Enter Sum assured for Accidental Total and Permenent
+                  Disability Benefit Rider in multiples of 1,000
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- *Submit  -->
+  <div class="row" style="justify-content: center">
+    <a class="btn-default-w arrow">Back</a>
+    <a class="btn-default arrow" value="Submit" (click)="validateForm()"
+      >Proceed</a
+    >
+  </div>
+</form>

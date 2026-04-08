@@ -1,0 +1,467 @@
+<form
+  class="PremiumCalculatorWrapper mt-3"
+  name="saralSwadhanPlus"
+  id="saralSwadhanPlus"
+  [formGroup]="saralSwadhanSupreme"
+  (ngSubmit)="onSubmit()"
+>
+  <div class="animate__animated animate__zoomIn" id="divStaffDiscount">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Staff Discount</div>
+      <div class="form-group radiogrup w-75">
+        <label class="radiolabel ex">
+          <input
+            type="radio"
+            id="yes1"
+            name="staff_discount"
+            value="true"
+            formControlName="staff_discount"
+          />
+          <span class="checkmark shadow"></span>
+          Yes</label
+        >
+        <label class="radiolabel ex float-end">
+          <input
+            type="radio"
+            id="no1"
+            name="staff_discount"
+            value="false"
+            formControlName="staff_discount"
+            checked
+          />
+          <span class="checkmark shadow"></span>No</label
+        >
+      </div>
+    </div>
+  </div>
+
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Gender</div>
+      <div class="form-group radiogrup">
+        <label class="radiolabel">
+          <input
+            type="radio"
+            id="male"
+            name="gender"
+            value="Male"
+            checked
+            formControlName="gender"
+          />
+          <span class="checkmark shadow"></span>Male</label
+        >
+        <label class="radiolabel">
+          <input
+            type="radio"
+            id="female"
+            name="gender"
+            value="Female"
+            formControlName="gender"
+          />
+          <span class="checkmark shadow"></span>Female</label
+        >
+        <label class="radiolabel">
+          <input
+            type="radio"
+            id="transgender"
+            name="gender"
+            formControlName="gender"
+            value="Third Gender"
+          />
+          <span class="checkmark shadow"></span>Third Gender</label
+        >
+      </div>
+      <div class="errColor" id="genderErrId"></div>
+    </div>
+  </div>
+
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Date of Birth *</div>
+      <div class="form-group">
+        <app-date-input
+          [label]="''"
+          [name]="'dob'"
+          [isFormControl]="true"
+          [formGroup]="saralSwadhanSupreme"
+          [control]="saralSwadhanSupreme.controls.dob"
+          [datePlaceHolder]="'DD/MM/YYYY'"
+          [blurdatePlaceHolder]="'DD/MM/YYYY'"
+          [maxDate]="moment()"
+        ></app-date-input>
+      </div>
+      <div *ngIf="form.dob?.touched && form.dob?.invalid">
+        <div
+          class="errColor"
+          *ngIf="form.dob.errors?.['ageErr1'] || form.dob?.touched"
+        >
+          Age should be between 18 and 50.
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Age</div>
+      <div class="form-group">
+        <input
+          type="text"
+          placeholder=""
+          id="age"
+          name="age"
+          class="form-control input"
+          formControlName="age"
+        />
+      </div>
+    </div>
+  </div>
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div style="width: 100%; display: inline-block">
+        <div class="he">Policy Term *</div>
+        <div class="form-group">
+          <select
+            class="form-control select defult"
+            name="policyTerm"
+            formControlName="policyTerm"
+            required
+          >
+            <option [value]="i" *ngFor="let i of terms">{{ i }}</option>
+          </select>
+        </div>
+
+        <div class="errColor" id="policyTermErrId"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div style="width: 100%; display: inline-block">
+        <div class="he">Plan Type*</div>
+        <div class="form-group">
+          <select class="form-control select defult" formControlName="plan">
+            <option *ngFor="let item of planTypeList; let i = index">
+              {{ item }}
+            </option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="animate__animated animate__zoomIn" *ngIf="pptHidden">
+    <div class="Box White-shadowBox1 mb-3">
+      <div style="width: 100%; display: inline-block">
+        <div class="he">Premium Paying Term *</div>
+        <div class="form-group">
+          <select
+            class="form-control select defult"
+            id="ppt"
+            name="ppt"
+            formControlName="ppt"
+          >
+            <option [value]="i" *ngFor="let i of ppt">{{ i }}</option>
+          </select>
+        </div>
+
+        <div class="errColor" id="policyTermErrId"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div style="width: 100%; display: inline-block">
+        <div class="he">Premium Frequency *</div>
+        <div class="form-group">
+          <select
+            class="form-control select defult"
+            name="premiumFrequency"
+            formControlName="premiumFrequency"
+          >
+            <option value="Yearly">Yearly</option>
+            <option value="Half-Yearly">Half-Yearly</option>
+            <option value="Monthly">Monthly</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he" style="margin: 0 0 -4px 0">
+        Sum Assured
+        <br />
+        <span style="font-size: 10px"
+          >(Min. 25,00,000, Max. 50,00,000) (In multiple of 50,000)</span
+        >
+      </div>
+
+      <div class="Term sumas">
+        <input
+          type="text"
+          class="input SumAssuredAmount ComaSep NumberOnly"
+          name="sumAmounttext"
+          formControlName="sumAmounttext"
+          #val
+          (change)="minmax(val.value, 2500000, 5000000)"
+          style="width: 137px"
+          required
+        />
+      </div>
+      <div class="Slider annPremiumSlider">
+        <input
+          class="Slider annPremiumSlider ui-slider ui-corner-all ui-slider-horizontal ui-widget ui-widget-content ui-slider-pips ui-slider-float"
+          name="sumAmount"
+          formControlName="sumAmount"
+          style="width: 100%; top: -6px"
+          type="range"
+          min="2500000"
+          step="50000"
+          max="5000000"
+          #val1
+          (input)="showText(val1.value)"
+        />
+      </div>
+      <app-slider-range
+        [minSALimit]="2500000"
+        [maxSALimit]="5000000"
+      ></app-slider-range>
+      <div
+        class="errColor"
+        id="sumAssuredErrId"
+        *ngIf="form.sumAmounttext.errors?.['multipleErr']"
+      >
+        Sum Assured should be multiple of 50,000
+      </div>
+      <div
+        class="errColor"
+        id="sumAssuredErrId"
+        *ngIf="form.sumAmounttext.errors?.['invalidInput']"
+      >
+        Please enter Sum Assured in Rs.
+      </div>
+      <!---Error is already displayed so need of this error message -->
+      <!-- <div
+                class="errColor"
+                id="sumAssuredErrId"
+                *ngIf="saralSwadhanPlus.errors?.['minSumError']"
+              >
+                Premium Amount should be multiple of 500
+                
+              </div> -->
+    </div>
+  </div>
+  <div
+    class="errColor"
+    id="sumAssuredErrId"
+    *ngIf="saralSwadhanSupreme.errors?.['matErr']"
+  >
+    Maturity age should be between {{ minMaturityAge }} and
+    {{ maxMaturityAge }}.
+  </div>
+
+  <!-- Rider Details -->
+
+  <div class="animate__animated animate__zoomIn">
+    <h4 style="padding-bottom: 10px">SBI Life –
+      Accident Benefit Rider
+      (111B041V01)</h4>
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="form-group-checkbox">
+        <div class="checkboxWrap">
+          <input
+            type="checkbox"
+            class="checkbox"
+            name="showADB"
+            value=""
+            id="adbRider"
+            formControlName="showADB"
+          />
+          <label for="adbRider">
+            <div class="check"></div>
+            Option A: Accidental Death Benefit (ADB)
+          </label>
+        </div>
+      </div>
+      <br />
+      <div
+        class="col-md-12"
+        id="AbdRidrDiv"
+        *ngIf="saralSwadhanSupreme.value.showADB"
+      >
+        <div class="col6 exmar" style="width: 40%">
+          <p class="text-bold">ADB Rider Term</p>
+          <div class="form-group">
+            <select
+              type="number"
+              class="form-control select defult"
+              name="ADBTerm"
+              formControlName="ADBTerm"
+            >
+              <option *ngFor="let item of adbRiderTermList" value="{{ item }}">
+                {{ item }}
+              </option>
+            </select>
+            <div class="errColor">
+              @if (saralSwadhanSupreme.errors?.["adbRiderTermIds"]) {
+                {{ adbRiderTermId }}
+              }
+            </div>
+          </div>
+        </div>
+        <div class="col6" style="width: 56%">
+          <div class="form-group">
+            <p class="text-bold" style="width: max-content">
+              ADB Rider Sum Assured (Rs.)
+            </p>
+            <input
+              type="number"
+              name="ADBSA"
+              class="form-control input"
+              title="Only numbers allowed"
+              formControlName="ADBSA"
+            />
+
+            <div class="errColor" id="adbSumAssuredErrorId"></div>
+
+            <div
+              class="errColor"
+              *ngIf="
+                (saralSwadhanSupreme.get('ADBSA')?.hasError('required') ||
+                  saralSwadhanSupreme.errors?.['adbSumAssuredErrorId']) &&
+                saralSwadhanSupreme.get('ADBSA')?.dirty
+              "
+            >
+              {{ adbSumAssuredErrorId }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="form-group-checkbox">
+        <div class="checkboxWrap">
+          <input
+            type="checkbox"
+            class="checkbox"
+            name="showAPPD"
+            value=""
+            id="appdRider"
+            formControlName="showAPPD"
+          />
+          <label for="appdRider">
+            <div class="check"></div>
+            Option B: Accidental Partial Permanent Disability Benefit (APPD)
+          </label>
+        </div>
+      </div>
+      <br />
+      <div
+        class="col-md-12"
+        id="APPDRiderDiv"
+        *ngIf="saralSwadhanSupreme.value.showAPPD"
+      >
+        <div class="col6 exmar" style="width: 40%">
+          <p class="text-bold">APPD Rider Term</p>
+          <div class="form-group">
+            <select
+              class="form-control select defult"
+              name="ATPDTerm"
+              formControlName="APPDTerm"
+            >
+              <option
+                *ngFor="let item of appdbRiderTermList"
+                value="{{ item }}"
+              >
+                {{ item }}
+              </option>
+            </select>
+
+            <div
+              class="errColor"
+              *ngIf="
+                saralSwadhanSupreme.get('APPDTerm')?.hasError('required') ||
+                saralSwadhanSupreme.errors?.['APPDTermErrIds']
+              "
+            >
+              {{ APPDTermErrId }}
+            </div>
+          </div>
+        </div>
+        <div class="col6" style="width: 56%">
+          <div class="form-group">
+            <p class="text-bold" style="width: max-content">
+              APPD Rider Sum Assured (Rs.)
+            </p>
+            <input
+              type="number"
+              name="APPDSA"
+              class="form-control input"
+              title="Only numbers allowed"
+              formControlName="APPDSA"
+            />
+            <div
+              class="errColor"
+              *ngIf="
+                (saralSwadhanSupreme.get('APPDSA')?.hasError('required') ||
+                  saralSwadhanSupreme.errors?.['appdSumAssuredErrorId']) &&
+                saralSwadhanSupreme.get('APPDSA')?.dirty
+              "
+            >
+              {{ appdSumAssuredErrorId }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+   <!-- <div class="animate__animated animate__zoomIn">
+    <h4 style="padding-bottom: 10px">SBI Life – Waiver of Premium Rider (111B041V01)
+    </h4>
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="form-group-checkbox">
+        <div class="checkboxWrap">
+          <input type="checkbox" class="checkbox" name="showWaiver" value="" id="waiverRider" formControlName="showWaiver" />
+          <label for="waiverRider">
+            <div class="check"></div>
+            SBI Life – Waiver of Premium (WoP) Rider
+          </label>
+        </div>
+      </div>
+      <br />
+      <div class="col-md-12" id="WaiverDiv" *ngIf="saralSwadhanSupreme.value.showWaiver">
+        <div class="col6 exmar" style="width: 40%">
+          <p class="text-bold">Term for WoP</p>
+          <div class="form-group">
+            <select type="number" class="form-control select defult" name="WaiverTerm" formControlName="WaiverTerm">
+              <option *ngFor="let item of WaiverRiderTermList" value="{{ item }}">
+                {{ item }}
+              </option>
+            </select>
+            <div class="errColor">
+              @if (saralSwadhanSupreme.errors?.["WaiverRiderTermId"]) {
+              {{ WaiverRiderTermId }}
+              }
+            </div>
+          </div>
+        </div>
+      
+         </div>
+    </div>
+  </div> -->
+
+  <div class="row" style="justify-content: center">
+    <button
+      class="btn-default-w arrow"
+      onclick="window.history.go(-1); return false;"
+    >
+      Back</button
+    ><button type="submit" class="btn-default arrow">Proceed</button>
+  </div>
+</form>

@@ -1,0 +1,559 @@
+<form class="PremiumCalculatorWrapper mt-3" name="rinnRakshaForm" id="rinnRakshaForm" [formGroup]="rinnRakshaForm"
+  (ngSubmit)="onSubmit()">
+
+  <div class="animate__animated animate__zoomIn" id="divStaffDiscount">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Staff/Non-Staff</div>
+
+      <div class="form-group radiogrup w-75">
+        <label class="radiolabel ex">
+          <input type="radio" id="staffyes" name="staff_discount" formControlName="staff_discount" value="true" />
+          <span class="checkmark shadow"></span>
+          Staff</label>
+        <label class="radiolabel ex float-end">
+          <input type="radio" id="staffno" name="staff_discount" formControlName="staff_discount" value="false"
+            checked />
+          <span class="checkmark shadow"></span>Non-Staff</label>
+      </div>
+    </div>
+
+    <div class="animate__animated animate__zoomIn">
+      <div class="Box White-shadowBox1 mb-3">
+        <div style="width: 100%; display: inline-block">
+          <div class="he">Plan Type</div>
+          <div class="form-group">
+            <select class="form-control select defult" id="planType" name="planType" formControlName="planType"
+              (change)=" setmoratoriumPeriod()" required>
+              <!-- <option>LPPT</option> -->
+              <option value="Single">Single</option>
+              <!-- <option>RRB</option> -->
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="animate__animated animate__zoomIn">
+      <div class="Box White-shadowBox1 mb-3">
+        <div style="width: 100%; display: inline-block">
+          <div class="he">Loan Type</div>
+          <div class="form-group">
+            <select class="form-control select defult" id="selectLoanType" name="loanType" formControlName="loanType"
+              (change)="
+              bindCoBorrowerOption(); setmoratoriumPeriod()
+            " required>
+              <option *ngFor="let loan of rinnData.loanTypeList" value="{{ loan }}">
+                {{ loan }}
+              </option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="animate__animated animate__zoomIn" id="divLoanSubCat" *ngIf="form.loanType.value == 'Personal Loan'">
+      <div class="Box White-shadowBox1 mb-3">
+        <div style="width: 100%; display: inline-block">
+          <div class="he">Loan Sub-Category</div>
+          <div class="form-group">
+            <select class="form-control select defult" id="selectLoanSubCat" name="loanSubCat"
+              formControlName="loanSubCat" required>
+              <option *ngFor="let loanCate of rinnData.subCategoryList" value="{{ loanCate }}">
+                {{ loanCate }}
+              </option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="animate__animated animate__zoomIn">
+      <div class="Box White-shadowBox1 mb-3">
+        <div class="he">Membership Form Date</div>
+        <div class="form-group">
+          <app-date-input [label]="''" [name]="'membershipDate'" [isFormControl]="true" [formGroup]="rinnRakshaForm"
+            [control]="rinnRakshaForm.controls.membershipDate" [datePlaceHolder]="'DD/MM/YYYY'"
+            [blurdatePlaceHolder]="'DD/MM/YYYY'" [maxDate]="moment()" [isDisabled]="true"></app-date-input>
+        </div>
+        <div class="errColor" id="divErrMemberDate" *ngIf="form.membershipDate.errors?.['required']">
+          <small id="errMemberDate">Please Enter MemberShip Date</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="animate__animated animate__zoomIn">
+      <div class="Box White-shadowBox1 mb-3">
+        <div class="he">Date of First Disbursement:</div>
+        <div class="form-group">
+          <app-date-input [label]="''" [name]="'disbursementDate'" [isFormControl]="true" [formGroup]="rinnRakshaForm"
+            [control]="rinnRakshaForm.controls.disbursementDate" [datePlaceHolder]="'DD/MM/YYYY'"
+            [blurdatePlaceHolder]="'DD/MM/YYYY'" [maxDate]="moment()" [isDisabled]="true"></app-date-input>
+          <!-- placeholder="Disbursement Date" -->
+        </div>
+        <div class="errColor" id="divErrMemberDate" *ngIf="form.disbursementDate.errors?.['required']">
+          <small id="errMemberDate">Please Select Date of First Disbursement</small>
+          <small id="errMemberDate" *ngIf="form.disbursementDate.errors?.['errorMsg']">{{ errorStr }}</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="animate__animated animate__zoomIn">
+      <div class="Box White-shadowBox1 mb-3">
+        <div class="he">Loan Amount</div>
+        <div class="Term sumas">
+          <input type="text" class="input SumAssuredAmount ComaSep NumberOnly" name="txtLoanAmountText"
+            formControlName="txtLoanAmountText" id="txtLoanAmountText" #val (blur)="minmax(val.value, 0, 9990000000)"
+            style="width: 137px" style="width: 137px" required />
+        </div>
+        <div class="Slider annPremiumSlider">
+          <input
+            class="Slider annPremiumSlider ui-slider ui-corner-all ui-slider-horizontal ui-widget ui-widget-content ui-slider-pips ui-slider-float"
+            name="loanAmount" formControlName="loanAmount" style="width: 100%" type="range" min="0" step="1000"
+            max="9990000000" #val1 (input)="showText(val1.value)" />
+          <app-slider-range [minSALimit]="0" [maxSALimit]="9990000000"></app-slider-range>
+        </div>
+        <div class="errColor" id="sumAssuredErrId"
+          *ngIf="rinnRakshaForm.errors?.['errLoanAmt'] && form.loanAmount.touched">
+          {{ divErrLoanAmt }}
+        </div>
+      </div>
+    </div>
+
+    <div class="animate__animated animate__zoomIn">
+      <div class="Box White-shadowBox1 mb-3">
+        <div class="he">Loan Term(in Months)</div>
+        <div class="form-group">
+          <input type="number" name="loanTerm" formControlName="loanTerm" id="txtLoanTerm" class="form-control input"
+            value="0" />
+        </div>
+        <span id="divErrLoanTerm" class="errColor" style="padding-right: unset"
+          *ngIf="form.loanTerm.touched && rinnRakshaForm.errors?.['errLoanTerm']">
+          {{ errLoanTerm }}
+        </span>
+      </div>
+    </div>
+    <div class="animate__animated animate__zoomIn">
+      <div class="Box White-shadowBox1 mb-3">
+        <div style="width: 100%; display: inline-block">
+          <div class="he">Cover Rate </div>
+          <div class="form-group">
+            <input type="number" name="interestRate" formControlName="interestRate" id="txtCoverInterestRate"
+              class="form-control input" value="0" required min="1" max="100" />
+            <div *ngIf="
+          rinnRakshaForm.get('interestRate')?.invalid &&
+          rinnRakshaForm.get('interestRate')?.touched
+        " class="text-danger mt-1">
+              Value must be between 1 and 100
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="animate__animated animate__zoomIn" *ngIf="showEmiResult">
+      <div class="Box White-shadowBox1 mb-3 p-3">
+
+        <!-- Monthly EMI -->
+        <div class="d-flex justify-content-between mb-2">
+          <div class="he">Monthly EMI</div>
+          <div class="">
+            ₹{{ rinnRakshaForm.get('emi')?.value | number:'1.0-2' }}
+          </div>
+        </div>
+        <hr />
+
+
+
+
+        <!-- Total Interest -->
+        <div class="d-flex justify-content-between">
+          <div class="he">Total Interest</div>
+          <div class="">
+            ₹{{ rinnRakshaForm.get('totalInterest')?.value | number:'1.0-2' }}
+          </div>
+        </div>
+        <hr />
+        <!-- Total Payment -->
+        <div class="d-flex justify-content-between mb-2">
+          <div class="he">Total Payment</div>
+          <div class="">
+            ₹{{ rinnRakshaForm.get('totalPayment')?.value | number:'1.0-2' }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="animate__animated animate__zoomIn">
+      <div class="Box White-shadowBox1 mb-3">
+        <div class="he">Suraksha Interest Rate</div>
+        <div class="form-group">
+          <input type="number" name="surkshaInterestRate" formControlName="surkshaInterestRate"
+            id="txtCoverInterestRate" class="form-control input" value="0" min="1" max="100" required />
+          <div *ngIf="
+          rinnRakshaForm.get('surkshaInterestRate')?.invalid &&
+          rinnRakshaForm.get('surkshaInterestRate')?.touched
+        " class="text-danger mt-1">
+            Value must be between 1 and 100
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- second -->
+    <div class="animate__animated animate__zoomIn" *ngIf="showEmiResultforsurkha">
+      <div class="Box White-shadowBox1 mb-3 p-3">
+
+        <!-- Monthly EMI -->
+        <div class="d-flex justify-content-between mb-2">
+          <div class="he">Monthly EMI</div>
+          <div class="">
+            ₹{{ rinnRakshaForm.get('emiforsurksha')?.value | number:'1.0-2' }}
+          </div>
+        </div>
+        <hr />
+
+
+
+        <!-- Total Interest -->
+        <div class="d-flex justify-content-between">
+          <div class="he">Total Interest</div>
+          <div class="">
+            ₹{{ rinnRakshaForm.get('totalInterestforsurksha')?.value | number:'1.0-2' }}
+          </div>
+        </div>
+
+        <hr />
+        <!-- Total Payment -->
+        <div class="d-flex justify-content-between mb-2">
+          <div class="he">Total Payment</div>
+          <div class="">
+            ₹{{ rinnRakshaForm.get('totalPaymentforsurksha')?.value | number:'1.0-2' }}
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Cover Interest Rate</div>
+      <div class="form-group">
+        <input
+          type="number"
+          name="coverInterestRate"
+          formControlName="coverInterestRate"
+          id="txtCoverInterestRate"
+          class="form-control input"
+          value="0"
+          required
+        />
+      </div>
+    </div>
+  </div> -->
+
+    <div class="animate__animated animate__zoomIn" id="divMoratoriumMain" *ngIf="form.loanType.value == 'Home Loan'">
+      <div class="Box White-shadowBox1 mb-3">
+        <div style="width: 100%; display: inline-block">
+          <div class="he">Moratorium</div>
+          <div class="form-group">
+            <select class="form-control select defult" id="selectMoratorium" name="Moratorium"
+              formControlName="Moratorium" required>
+              <option value="false">No</option>
+              <option value="true">Yes</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="divMoratorium" *ngIf="
+      form.Moratorium.value == 'true' || form.loanType.value == 'Education Loan'
+    ">
+      <div class="animate__animated animate__zoomIn">
+        <div class="Box White-shadowBox1 mb-3">
+          <div style="width: 100%; display: inline-block">
+            <div class="he">Moratorium Period (in Months)</div>
+            <div class="form-group">
+              <select class="form-control select defult" id="selectMoratoriumPeriod" name="moratoriumPeriod"
+                formControlName="moratoriumPeriod" required>
+                <option *ngFor="let period of moratoriumPeriodList" value="{{ period }}">
+                  {{ period }}
+                </option>
+              </select>
+            </div>
+            <div id="divErrMoraPeriod" class="row errColor" *ngIf="
+              rinnRakshaForm.errors?.['errMoraPeriod'] &&
+              form.moratoriumPeriod.touched
+            ">
+              <small id="errMoraPeriod">{{ errMoraPeriod }}</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="animate__animated animate__zoomIn">
+        <div class="Box White-shadowBox1 mb-3">
+          <div style="width: 100%; display: inline-block">
+            <div class="he">Interest Payment</div>
+            <div class="form-group">
+              <select class="form-control select defult" id="selectInterestPayment" name="interestPayment"
+                formControlName="interestPayment" required>
+                <option value="No">No</option>
+                <option value="Yes">Yes</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="animate__animated animate__zoomIn" id="divCoBorrower" *ngIf="form.loanType.value != 'Education Loan'">
+      <div class="Box White-shadowBox1 mb-3">
+        <div style="width: 100%; display: inline-block">
+          <div class="he">Co Borrower Option</div>
+          <div class="form-group">
+            <select class="form-control select defult" id="selectCoBorrowerOption" name="coBorrowerOption"
+              formControlName="coBorrowerOption" required>
+              <option *ngFor="let borrower of coBorrowerList.coBorrowerList" value="{{ borrower }}">
+                {{ borrower }}
+              </option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="animate__animated animate__zoomIn">
+      <div class="Box White-shadowBox1 mb-3">
+        <div class="he">Primary Borrowers DOB</div>
+        <div class="form-group">
+          <app-date-input [label]="''" [name]="'primaryBorrowerDOB'" [isFormControl]="true" [formGroup]="rinnRakshaForm"
+            [control]="rinnRakshaForm.controls.primaryBorrowerDOB" [datePlaceHolder]="'DD/MM/YYYY'"
+            [blurdatePlaceHolder]="'DD/MM/YYYY'" [maxDate]="moment()"></app-date-input>
+        </div>
+        <div class="errColor" id="divErrDOB0" *ngIf="
+          form.primaryBorrowerDOB.errors?.['required'] &&
+          form.primaryBorrowerDOB.touched
+        ">
+          <p id="errDOB0" style="color: red !important; font-size: 80%">
+            Please enter Primary Borrower Date of Birth
+          </p>
+        </div>
+        <div class="errColor" id="divErrDOB2" *ngIf="
+          rinnRakshaForm.errors?.['primDob'] && form.primaryBorrowerDOB.touched
+        ">
+          <small id="errDOB2" style="color: red !important">{{
+            dobErrorMsg
+            }}</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="animate__animated animate__zoomIn" id="divSecondBorrower" *ngIf="
+      form.loanType.value != 'Education Loan' &&
+      form.coBorrowerOption.value != 'Only Primary Borrower'
+    ">
+      <div class="Box White-shadowBox1 mb-3">
+        <div class="he">Secondary Borrowers DOB</div>
+        <div class="form-group">
+          <app-date-input [label]="''" [name]="'secondaryBorrowerDOB'" [isFormControl]="true"
+            [formGroup]="rinnRakshaForm" [control]="rinnRakshaForm.controls.secondaryBorrowerDOB"
+            [datePlaceHolder]="'DD/MM/YYYY'" [blurdatePlaceHolder]="'DD/MM/YYYY'" [maxDate]="moment()"></app-date-input>
+        </div>
+        <div class="errColor" id="divErrDOB1" *ngIf="
+          form.secondaryBorrowerDOB.errors?.['required'] &&
+          form.secondaryBorrowerDOB.touched
+        ">
+          <small id="errDOB1">Please enter Second Borrower Date of Birth</small>
+        </div>
+        <div class="errColor" id="divErrDOB2" *ngIf="
+          rinnRakshaForm.errors?.['secDob'] && form.secondaryBorrowerDOB.touched
+        ">
+          <small id="errDOB2">{{ dobErrorMsg }}</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="animate__animated animate__zoomIn" id="divThirdBorrower" *ngIf="
+      form.loanType.value != 'Education Loan' &&
+      form.coBorrowerOption.value == '3 Co-Borrowers'
+    ">
+      <div class="Box White-shadowBox1 mb-3">
+        <div class="he">Third Borrowers DOB</div>
+        <div class="form-group">
+          <app-date-input [label]="''" [name]="'thirdBorrowerDOB'" [isFormControl]="true" [formGroup]="rinnRakshaForm"
+            [control]="rinnRakshaForm.controls.thirdBorrowerDOB" [datePlaceHolder]="'DD/MM/YYYY'"
+            [blurdatePlaceHolder]="'DD/MM/YYYY'" [maxDate]="moment()"></app-date-input>
+        </div>
+        <div class="errColor" id="divErrDOB2" *ngIf="
+          form.thirdBorrowerDOB.errors?.['required'] &&
+          form.thirdBorrowerDOB.touched
+        ">
+          <small id="errDOB2">Please enter third Borrower Date of Birth</small>
+        </div>
+        <div class="errColor" id="divErrDOB2" *ngIf="
+          rinnRakshaForm.errors?.['trdDob'] && form.thirdBorrowerDOB.touched
+        ">
+          <small id="errDOB2">{{ dobErrorMsg }}</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="animate__animated animate__zoomIn" id="divOption" *ngIf="
+      form.loanType.value == 'Home Loan' &&
+      form.coBorrowerOption.value != 'Only Primary Borrower'
+    ">
+      <div class="Box White-shadowBox1 mb-3">
+        <div style="width: 100%; display: inline-block">
+          <div class="he">
+            Each borrower covered to the extent of their liability
+          </div>
+          <div class="form-group">
+            <select class="form-control select defult" id="selectOption" name="option" formControlName="option">
+              <option value="1">1</option>
+              <option value="2">2</option>
+            </select>
+          </div>
+          <div id="divErrLoanShare" class="row errColor">
+            <small id="errLoanShare" *ngIf="
+              rinnRakshaForm.errors?.['errLoanShare'] &&
+              (form.firstBorrowerLoanShare.touched ||
+                form.secondBorrowerLoanShare.touched ||
+                form.thirdBorrowerLoanShare.touched)
+            ">{{ errLoanShare }}</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="animate__animated animate__zoomIn" id="divLoanSharePrimary" *ngIf="
+      form.loanType.value == 'Home Loan' &&
+      form.coBorrowerOption.value != 'Only Primary Borrower' &&
+      form.option.value == '2'
+    ">
+      <div class="Box White-shadowBox1 mb-3">
+        <div class="he">1st Borrower Loan Share(in %)</div>
+        <div class="form-group">
+          <input type="number" name="firstBorrowerLoanShare" formControlName="firstBorrowerLoanShare"
+            id="txtFirstBorrowerLoanShare" class="form-control input" value="0" />
+        </div>
+        <div id="divErrLoanShare1" class="row errColor">
+          <small id="errLoanShare1" *ngIf="
+            form.firstBorrowerLoanShare.errors?.['required'] &&
+            form.firstBorrowerLoanShare.touched
+          ">
+            Please Enter 1st Borrower Loan Share in Percentage</small>
+        </div>
+      </div>
+    </div>
+    <div class="animate__animated animate__zoomIn" id="divLoanShareSecond" *ngIf="
+      form.loanType.value == 'Home Loan' &&
+      form.coBorrowerOption.value != 'Only Primary Borrower' &&
+      form.option.value == '2'
+    ">
+      <div class="Box White-shadowBox1 mb-3">
+        <div class="he">2nd Borrower Loan Share(in %)</div>
+        <div class="form-group">
+          <input type="number" name="secondBorrowerLoanShare" formControlName="secondBorrowerLoanShare"
+            id="txtSecondBorrowerLoanShare" class="form-control input" value="0" />
+        </div>
+        <div id="divErrLoanShare2" class="row errColor">
+          <small id="errLoanShare2" *ngIf="
+            form.secondBorrowerLoanShare.errors?.['required'] &&
+            form.secondBorrowerLoanShare.touched
+          ">
+            Please Enter 2nd Borrower Loan Share in Percentage</small>
+        </div>
+      </div>
+    </div>
+    <div class="animate__animated animate__zoomIn" id="divLoanShareThird" *ngIf="
+      form.loanType.value == 'Home Loan' &&
+      form.coBorrowerOption.value == '3 Co-Borrowers' &&
+      form.option.value == '2'
+    ">
+      <div class="Box White-shadowBox1 mb-3">
+        <div class="he">3rd Borrower Loan Share(in %)</div>
+        <div class="form-group">
+          <input type="number" name="thirdBorrowerLoanShare" formControlName="thirdBorrowerLoanShare"
+            id="txtThirdBorrowerLoanShare" class="form-control input" value="0" />
+        </div>
+        <div id="divErrLoanShare3" class="row errColor">
+          <small id="errLoanShare3" *ngIf="
+            form.thirdBorrowerLoanShare.errors?.['required'] &&
+            form.thirdBorrowerLoanShare.touched
+          ">
+            Please Enter 3rd Borrower Loan Share in Percentage</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="animate__animated animate__zoomIn">
+      <div class="Box White-shadowBox1 mb-3">
+        <div style="width: 100%; display: inline-block">
+          <div class="he">Premium Paid By</div>
+          <div class="form-group">
+            <select class="form-control select defult" id="selectPremiumPaid" name="premiumPaid"
+              formControlName="premiumPaid" required>
+              <option value="Bank">Bank</option>
+              <option value="Self Paid">Self paid</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="animate__animated animate__zoomIn">
+      <div class="Box White-shadowBox1 mb-3">
+        <div style="width: 100%; display: inline-block">
+          <div class="he">Premium Frequency Mode</div>
+          <div class="form-group">
+            <select class="form-control select defult" id="selectPremiumFreqMode" name="premiumFreqMode"
+              formControlName="premiumFreqMode" required>
+              <option value="Single">Single</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- <div class="animate__animated animate__zoomIn">
+  <div class="Box White-shadowBox1 mb-3">
+    <div class="he">Monthly EMI</div>
+    <div class="Term sumas">
+      {{ rinnRakshaForm.get('emi')?.value | number:'1.0-2' }}
+    </div>
+  </div>
+</div>
+
+<div class="animate__animated animate__zoomIn">
+  <div class="Box White-shadowBox1 mb-3">
+    <div class="he">Total Payment</div>
+    <div class="Term sumas">
+      {{ rinnRakshaForm.get('totalPayment')?.value | number:'1.0-2' }}
+    </div>
+  </div>
+</div>
+
+<div class="animate__animated animate__zoomIn">
+  <div class="Box White-shadowBox1 mb-3">
+    <div class="he">Total Interest</div>
+    <div class="Term sumas">
+      {{ rinnRakshaForm.get('totalInterest')?.value | number:'1.0-2' }}
+    </div>
+  </div>
+</div> -->
+
+
+    <!-- <div class="row" style="justify-content: center">
+      <button class="btn-default-w arrow" onclick="window.history.go(-1); return false;">
+        Back</button>
+        
+        <button type="submit" class="btn-default arrow">Proceed</button>
+    </div> -->
+    <div class="row" style="justify-content: center">
+      <!-- <button class="btn-default-w arrow" onclick="window.history.go(-1); return false;">
+        Back</button> -->
+
+      <button class="btn-default arrow" (click)="downloadPdf()">Download</button>
+    </div>
+
+  </div>
+
+
+</form>

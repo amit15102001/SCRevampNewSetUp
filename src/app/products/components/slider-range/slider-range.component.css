@@ -1,0 +1,31 @@
+.limiters {
+  color: #2b2076;
+  font-size: 1em;
+  padding-bottom: 5px;
+  user-select: none;
+}
+
+.maxLimitSum {
+  display: inline;
+  position: absolute;
+  top: 5rem;
+  left: unset !important;
+  right: 20px;
+}
+
+.minLimitSum {
+  display: inline;
+  position: absolute;
+  top: 5rem;
+  left: 20px;
+}
+
+@media only screen and (min-width: 400px) {
+  .maxLimitSum {
+    top: 6rem;
+  }
+
+  .minLimitSum {
+    top: 6rem;
+  }
+}

@@ -1,0 +1,190 @@
+
+/* 🔥 ABR Eligible Box - separate from normal card */
+.abr-eligible-box {
+//   background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+// background: linear-gradient(
+//       90deg,
+//       var(--primary-pink) 0%,
+//       var(--primary-purple) 100%);
+  border: 2px solid #ff9800;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 20px 0;
+  box-shadow: 0 4px 12px rgba(255,152,0,0.3);
+  position: relative;
+  animation: pulseBox 2s infinite;
+}
+
+/* Glowing pulse effect */
+@keyframes pulseBox {
+  0%   { box-shadow: 0 0 10px rgba(255,152,0,0.4); }
+  50%  { box-shadow: 0 0 20px rgba(255,87,34,0.8); }
+  100% { box-shadow: 0 0 10px rgba(255,152,0,0.4); }
+}
+
+/* Header text with blink */
+.abr-header {
+  font-size: 18px;
+  font-weight: bold;
+  color: #d84315;
+  margin-bottom: 10px;
+}
+
+.blink {
+  animation: blinkText 0.8s infinite alternate;
+}
+
+@keyframes blinkText {
+  0%   { color: #d84315; }
+  50%  { color: #ff1744; }
+  100% { color: #d84315; }
+}
+
+/* ABR Action button */
+.abr-btn {
+//   background: linear-gradient(135deg, #ff9800, #ff5722);
+// background: linear-gradient(
+//       90deg,
+//       var(--primary-pink) 0%,
+//       var(--primary-purple) 100%);
+  color: #fff;
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(255,87,34,0.4);
+  animation: abrBtnBlink 1s infinite alternate;
+}
+
+/* Button subtle blink */
+@keyframes abrBtnBlink {
+  0%   { opacity: 1; }
+  50%  { opacity: 0.7; }
+  100% { opacity: 1; }
+}
+
+/* NEW badge on corner */
+.new-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: #ffeb3b;
+  color: #000;
+  font-size: 11px;
+  font-weight: bold;
+  padding: 4px 8px;
+  border-radius: 6px;
+  animation: badgeBlink 0.6s infinite alternate;
+}
+
+@keyframes badgeBlink {
+  0%   { background: #ffeb3b; box-shadow: 0 0 8px #ffeb3b; }
+  50%  { background: #ff1744; box-shadow: 0 0 12px #ff1744; color: #fff; }
+  100% { background: #ffeb3b; box-shadow: 0 0 8px #ffeb3b; }
+}
+
+/* Collapsible header */
+.abr-collapsible {
+//   background: #ddb2d6;
+// background: linear-gradient(
+//       90deg,
+//       var(--primary-pink) 0%,
+//       var(--primary-purple) 100%);
+  border-left: 4px solid #2a2076;
+  padding: 10px 14px;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  transition: background 0.3s ease;
+  margin: 12px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  /* &:hover {
+    background: #2214e4;
+    color: white;
+  } */
+}
+
+/* Collapsed list hidden initially */
+.abr-list {
+  margin-top: 8px;
+//   background: #ddb2d6;
+// background: linear-gradient(
+//       90deg,
+//       var(--primary-pink) 0%,
+//       var(--primary-purple) 100%);
+border-radius: 6px;
+  padding: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+/* Each eligible policy row */
+.abr-list-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #ffe0b2;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+/* Blinking ABR Button */
+.abr-btn {
+//   background: linear-gradient(135deg, #2a2076, #f1430d);
+background: linear-gradient(
+      90deg,
+      var(--primary-pink) 0%,
+      var(--primary-purple) 100%);
+color: #fff;
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(255,87,34,0.4);
+  animation: abrBtnBlink 1s infinite alternate;
+}
+
+@keyframes abrBtnBlink {
+  0%   { opacity: 1; }
+  50%  { opacity: 0.7; }
+  100% { opacity: 1; }
+}
+
+/* ✅ Blinking NEW badge if needed */
+.new-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: #ffeb3b;
+  color: #000;
+  font-size: 11px;
+  font-weight: bold;
+  padding: 4px 8px;
+  border-radius: 6px;
+  animation: badgeBlink 0.6s infinite alternate;
+}
+
+@keyframes badgeBlink {
+  0%   { background: #ffeb3b; box-shadow: 0 0 8px #ffeb3b; }
+  50%  { background: #ff1744; box-shadow: 0 0 12px #ff1744; color: #fff; }
+  100% { background: #ffeb3b; box-shadow: 0 0 8px #ffeb3b; }
+}
+
+
+
+@media screen and (min-width: 600px) {
+  .home-container .home-section {
+    gap: 5rem !important;
+  }
+
+}

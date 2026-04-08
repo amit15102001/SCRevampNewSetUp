@@ -1,0 +1,20 @@
+
+<!-- <div class="form-group text-center" id="whatsappDivId" *ngIf="showWhatsup">
+  <label class="radiolabel">
+    <input type="checkbox" [(ngModel)]="isOptIn" (change)="whatsappData.emit($event)"
+      [ngModelOptions]="{ standalone: true }" />
+    <span class="checkmark" style="top: -13px"></span>I authorize SBI Life to
+    send my receipts and other notifications on WhatsApp<img src="assets/Images/whatsapp.png" width="22" height="22"
+      alt="" /></label>
+</div>
+ -->
+
+<div class="mt-3 p-2 bg-checkbox border rounded radiolabel mb-2">
+  <label class="d-flex align-items-start gap-3 w-100">
+    <input type="checkbox" [(ngModel)]="isOptIn" (change)="whatsappData.emit($event)"
+      [ngModelOptions]="{ standalone: true }" />
+    <!-- <input type="checkbox" class="form-check-input mt-1" id="robotCheck" style="width: 1.2rem; " [(ngModel)]="isOptIn" (change)="whatsappData.emit($event)"
+   > -->
+    <span class="small">Receive receipts and other notifications on WhatsApp</span>
+  </label>
+</div>

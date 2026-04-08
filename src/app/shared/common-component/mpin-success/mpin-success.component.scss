@@ -1,0 +1,13 @@
+@media screen and (min-width: 996px) {
+  .desktop-box{
+    min-height: auto !important;
+  }
+}
+
+@media screen and (min-width: 600px) and (max-width: 996px) {
+  .desktop-box {
+    margin-top: 70px;
+    min-height: auto;
+    overflow: hidden;
+  }
+}

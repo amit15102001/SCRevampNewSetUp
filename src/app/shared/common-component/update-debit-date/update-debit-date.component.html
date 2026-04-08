@@ -1,0 +1,60 @@
+<app-display-pop-up></app-display-pop-up>
+<app-double-action-popup (nextAction2)="redirectToSetAutoPay()"></app-double-action-popup>
+<div class="tab-content mt-3">
+  @if (emandateCheck) {
+  <div class="tab-pane fade show active" id="pills-home" role="tabpanel" aria-labelledby="pills-home-tab">
+    <div class="content">
+      <h6 class="mb-3 cont">
+        Update your policy auto debit date as per your existing due
+        date
+      </h6>
+      <div class="date-box">
+        @if (debitData.fup !== '') {
+        <div class="date-item">
+          <p>NEXT DUE DATE</p>
+          <h6>{{debitData.fup}}</h6>
+        </div>
+        }
+        @if (debitData.currentDebitDate !== 0) {
+        <div class="date-item">
+          <p>CURRENT DEBIT DATE</p>
+          <h6>{{ debitData.currentDebitDate }}</h6>
+        </div>
+        }
+      </div>
+      <div class="input-wrapper">
+        <select class="custom-input" [(ngModel)]="newDebitDate" (ngModelChange)="onDebitDateChange($event)">
+          <option value="" disabled selected>
+            Select Preferred Debit Date
+          </option>
+          @for (day of dayList; track day) {
+          <option [value]="day">
+            {{ day }}
+          </option>
+          }
+        </select>
+        @if (hitDateErr) {
+        <div class="error-text">
+          Please Select Preferred Debit Date
+        </div>
+        }
+      </div>
+      <button (click)="onSubmit()" class="sbi-btn w-100">
+        Generate OTP
+      </button>
+      <div class="info-box mt-3">
+        Please note:
+        Debit Date is a date other than your Policy Due Date.
+        You can choose any Debit Date, after your Due Date and up to 2 days before the end of Grace
+        Period. Grace Period is 15 days if you pay Monthly and 30 days otherwise.
+        Example: If your policy due date is Jan 1, 2020, with a monthly mode, then you can choose a
+        Debit Date anytime between 2nd to 13th of the month.
+        And if your policy payment frequency is yearly, half yearly or quarterly, then you can
+        choose a Debit Date anytime between 2nd to 28th of the month.
+      </div>
+    </div>
+  </div>
+  }
+  <app-shared-verify-otp-popup #otpPopup (otpResult)="onOtpResult($event)">
+  </app-shared-verify-otp-popup>
+</div>

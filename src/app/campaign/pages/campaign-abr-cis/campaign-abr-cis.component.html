@@ -1,0 +1,75 @@
+<app-display-pop-up></app-display-pop-up>
+  <div class="mobile-container position-relative" >
+    <div class="content">
+      <!-- <h4 class="mb-3 col-md-mb-2 container-head gradient-text text-center">
+        ABR CIS
+      </h4> -->
+      <div class="mobile-input-wrapper mb-3 w-100">
+        <app-policy-input-with-dob
+          [showMobileField]="showMobileField"
+          [dob]="DOB"
+        ></app-policy-input-with-dob>
+      </div>
+
+      <div class="col-md-12 blue-btn">
+        <button class="sbi-btn w-100" (click)="onclickDownloadButton()">
+          Download
+        </button>
+      </div>
+
+      @if (consent) {
+        <div>
+          <div class="Notebox mt-3">
+            <p>
+              Please read the Customer Information Sheet that has been downloaded.
+            </p>
+          </div>
+          <br />
+          <input
+            type="checkbox"
+            [(ngModel)]="isChecked"
+            [ngModelOptions]="{ standalone: true }"
+            (change)="onCheckboxChange()"
+            />
+            <span>
+              I have read the Customer Information Sheet (CIS) and confirm having
+              noted the details.
+            </span>
+            <br /><br />
+            <input
+              type="checkbox"
+              [(ngModel)]="isLanguage"
+              [ngModelOptions]="{ standalone: true }"
+              (change)="onCheckOfLanguage($event)"
+              />
+              <span>I want the Customer Information Sheet in the below language</span>
+              @if (showLanguageDrpdwn) {
+                <div class="form-group">
+                  <select
+                    class="form-control select defult"
+                    (change)="onSelectoflanguage($event)"
+                    >
+                    @for (item of listOfLanguages; track item) {
+                      <option [value]="item">
+                        {{ item }}
+                      </option>
+                    }
+                  </select>
+                </div>
+              }
+              <button
+                class="btn-default arrow"
+                [disabled]="buttonDisabled"
+                (click)="submit()"
+                >
+                Submit
+              </button>
+            </div>
+          }
+          <div
+            class="d-flex w-100 justify-content-center align-items-center mt-3 py-2 logo"
+            >
+            <img src="assets/images/logo.svg" />
+          </div>
+        </div>
+      </div>

@@ -1,0 +1,330 @@
+<app-display-pop-up></app-display-pop-up>
+<!-- <app-product-header [productObj]="productDetails"></app-product-header> -->
+
+<div class="animate__animated animate__zoomIn mt-4">
+  <div class="content-wrapper">
+    <section class="content fixedContent">
+      <div
+        class="container scrollableContent element"
+        style="width: unset; padding: 0px"
+      >
+        <!-- <form class="PremiumCalculatorWrapper mt-3" onsubmit="return false" name="smartMoneyPlannerForm" id="smartSwadhanPlusForm"> -->
+        <form
+          class="PremiumCalculatorWrapper mt-3"
+          name="smartMoneyPlannerForm"
+          id="smartSwadhanPlusForm"
+          [formGroup]="smartMoneyPlannerForm"
+        >
+          <div class="animate__animated animate__zoomIn" id="divStaffDiscount">
+            <div class="Box White-shadowBox1 mb-3">
+              <div class="he">Staff Discount</div>
+              <div class="form-group radiogrup w-75">
+                <label class="radiolabel ex">
+                  <input
+                    type="radio"
+                    id="yes1"
+                    name="staffDiscount"
+                    formControlName="staffDiscount"
+                    value="true"
+                  />
+                  <span class="checkmark shadow"></span>
+                  Yes</label
+                >
+                <label class="radiolabel ex float-end">
+                  <input
+                    type="radio"
+                    id="no1"
+                    name="staffDiscount"
+                    formControlName="staffDiscount"
+                    value="false"
+                  />
+                  <span class="checkmark shadow"></span>No</label
+                >
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="animate__animated animate__zoomIn"
+            *ngIf="false"
+            id="tablerowKerlaDiscount"
+          >
+            <div class="Box White-shadowBox1 mb-3">
+              <div class="he">Kerala Resident</div>
+              <div class="form-group radiogrup w-75">
+                <label class="radiolabel ex">
+                  <input
+                    type="radio"
+                    id="keralaYes"
+                    name="keralaResident"
+                    formControlName="keralaResident"
+                    value="Yes"
+                  />
+                  <span class="checkmark shadow"></span>
+                  Yes</label
+                >
+                <label class="radiolabel ex float-end">
+                  <input
+                    type="radio"
+                    id="keralaNo"
+                    name="keralaResident"
+                    formControlName="keralaResident"
+                    value="No"
+                    checked
+                  />
+                  <span class="checkmark shadow"></span>No</label
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+              <div class="he">Gender</div>
+              <div class="form-group radiogrup">
+                <label class="radiolabel">
+                  <input
+                    type="radio"
+                    id="male"
+                    name="gender"
+                    value="Male"
+                    formControlName="gender"
+                    onchange="validateGender(this.name)"
+                  />
+                  <span class="checkmark shadow"></span>Male</label
+                >
+                <label class="radiolabel">
+                  <input
+                    type="radio"
+                    id="female"
+                    name="gender"
+                    value="Female"
+                    formControlName="gender"
+                    onchange="validateGender(this.name)"
+                  />
+                  <span class="checkmark shadow"></span>Female</label
+                >
+                <label class="radiolabel">
+                  <input
+                    type="radio"
+                    id="transgender"
+                    name="gender"
+                    formControlName="gender"
+                    value="Third Gender"
+                    onchange="validateGender(this.name)"
+                  />
+                  <span class="checkmark shadow"></span>Third Gender</label
+                >
+              </div>
+              <div class="errColor" id="genderErrId"></div>
+            </div>
+          </div>
+          <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+              <div class="he">Date of Birth</div>
+              <div class="form-group">
+                <app-date-input
+                  [label]="''"
+                  [name]="'dob'"
+                  [isFormControl]="true"
+                  [formGroup]="smartMoneyPlannerForm"
+                  [control]="smartMoneyPlannerForm.controls.dob"
+                  [datePlaceHolder]="'DD/MM/YYYY'"
+                  [blurdatePlaceHolder]="'DD/MM/YYYY'"
+                  [maxDate]="moment()"
+                ></app-date-input>
+              </div>
+              <div
+                class="errColor"
+                *ngIf="
+                  ((smartMoneyPlannerForm.get('dob')?.hasError('required') ||
+                    smartMoneyPlannerForm.get('dob')?.hasError('dobErr')) &&
+                    smartMoneyPlannerForm.get('dob')?.touched) ||
+                  planTypeAgeErr
+                "
+              >
+                Age should be between
+                {{ smartMoneyPlannerProp.minAgeLimit }}
+                and
+                {{ smartMoneyPlannerProp.maxAgeLimit }}
+              </div>
+            </div>
+          </div>
+          <input
+            type="text"
+            name="age"
+            value="0"
+            class="form-control input"
+            hidden
+            disabled
+          />
+
+          <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+              <div style="width: 100%; display: inline-block">
+                <div class="he">Plan *</div>
+                <div class="form-group">
+                  <select
+                    class="form-control select defult"
+                    name="plan"
+                    formControlName="plan"
+                    required
+                  >
+                    <option
+                      *ngFor="let item of smartMoneyPlannerProp.planList"
+                      value="{{ item }}"
+                    >
+                      {{ item }}
+                    </option>
+                  </select>
+                </div>
+                <!-- <div class="errColor" id="policyTermErrId"></div> -->
+              </div>
+            </div>
+          </div>
+
+          <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+              <div class="he">Policy Term</div>
+              <div class="form-group">
+                <input
+                  type="text"
+                  name="policyTerm"
+                  class="form-control input"
+                  formControlName="policyTerm"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="animate__animated animate__zoomIn"
+            id="premiumPayingTermDivId"
+            *ngIf="
+              smartMoneyPlannerForm.get('premiumFrequency')?.value != 'Single'
+            "
+          >
+            <div class="Box White-shadowBox1 mb-3">
+              <div class="he">Premium Paying Term*</div>
+              <div class="form-group">
+                <input
+                  type="text"
+                  name="premiumPayingTerm"
+                  class="form-control input"
+                  formControlName="premiumPayingTerm"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+              <div style="width: 100%; display: inline-block">
+                <div class="he">Premium Frequency *</div>
+                <div class="form-group">
+                  <select
+                    class="form-control select defult"
+                    name="premiumFrequency"
+                    formControlName="premiumFrequency"
+                    required
+                  >
+                    <option
+                      *ngFor="
+                        let item of smartMoneyPlannerProp.premiumFrequencyList
+                      "
+                      value="{{ item }}"
+                    >
+                      {{ item }}
+                    </option>
+                  </select>
+                </div>
+                <!-- <div class="errColor" id="policyTermErrId"></div> -->
+              </div>
+            </div>
+          </div>
+
+          <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+              <div class="he">Sum Assured*</div>
+              <div class="Term sumas">
+                <input
+                  type="text"
+                  class="input SumAssuredAmount ComaSep NumberOnly"
+                  name="sumAssured"
+                  formControlName="sumAssuredText"
+                  #val
+                  (blur)="minmax(val.value, 100000, 50000000)"
+                />
+              </div>
+              <div class="Slider annPremiumSlider">
+                <input
+                  class="Slider annPremiumSlider ui-slider ui-corner-all ui-slider-horizontal ui-widget ui-widget-content ui-slider-pips ui-slider-float"
+                  formControlName="sumAssured"
+                  style="width: 100%"
+                  type="range"
+                  min="100000"
+                  step="1000"
+                  max="50000000"
+                  #val1
+                  (input)="showText(val1.value)"
+                />
+                <app-slider-range
+                  [minSALimit]="100000"
+                  [maxSALimit]="50000000"
+                ></app-slider-range>
+              </div>
+              <div
+                class="errColor"
+                id="sumAssuredErrId"
+                *ngIf="
+                  smartMoneyPlannerForm
+                    .get('sumAssuredText')
+                    ?.hasError('multipleErr')
+                "
+              >
+                Sum Assured should be multiple of 1000
+              </div>
+            </div>
+          </div>
+
+          <!-- <div class="animate__animated animate__zoomIn" hidden>
+                            <div class="Box White-shadowBox1 mb-3">
+                                <div class="he">Wish to Backdate Policy</div>
+                                <div class="form-group radiogrup">
+                                    <label class="radiolabel">
+                                        <input type="radio" name="wishToBackdate" value="yes" formControlName="wishToBackdate"
+                                        onchange="onWishToBackdateUpdate(this.value)">
+                                        <span class="checkmark shadow"></span>Yes</label>
+                                    <label class="radiolabel">
+                                        <input type="radio" name="wishToBackdate" value="no" formControlName="wishToBackdate"
+                                        onchange="onWishToBackdateUpdate(this.value)">
+                                        <span class="checkmark shadow"></span>No</label>
+
+                                </div>
+                            </div>
+                        </div> -->
+
+          <!-- <div class="animate__animated animate__zoomIn" id="backdatingDateDivId">
+                            <div class="Box White-shadowBox1 mb-3">
+                                <div class="he">BackDating Date</div>
+                                <div class="form-group">
+                                    <input type="text" id="backDateId" name="backDate" formControlName="backDate" class="form-control input icondob" readonly>
+                                </div>
+                                <div class="row errColor" id="maturityAgeErrId"></div>
+                            </div>
+                        </div> -->
+
+          <div class="row" style="justify-content: center">
+            <!-- <a class="btn-default-w arrow" onclick="window.history.go(-1); return false;">Back</a> -->
+            <a class="btn-default-w arrow" onclick="window.history.go(-1); "
+              >Back</a
+            >
+            <a class="btn-default arrow" value="Submit" (click)="validateForm()"
+              >Proceed</a
+            >
+          </div>
+        </form>
+      </div>
+    </section>
+  </div>
+</div>

@@ -1,0 +1,190 @@
+// .White-shadowBox1 {
+//   padding: 20px;
+// }
+// app-product-header {
+//   border-bottom: 1px solid #fff;
+//   box-shadow: none;
+//   padding: 15px 0;
+//   position: relative;
+//   width: 100%;
+//   border-bottom: 1px solid #fff;
+//   box-shadow: none;
+//   padding: 15px 0;
+//   box-shadow: 0px 3px 10px 0px rgba(0, 0, 0, 0.12);
+//   background-color: #ffffff;
+//   position: fixed !important;
+//   z-index: 2;
+// }
+
+// input[type="range"] {
+//   /* -webkit-appearance: none; */
+//   margin-right: 15px;
+//   width: 200px;
+//   /* height: 5px !important; */
+//   background: #ab3a5a33;
+//   border-radius: 5px;
+//   accent-color: #2c2a67;
+// }
+
+// /* Input Thumb */
+// input[type="range"]::-webkit-slider-thumb {
+//   -webkit-appearance: none;
+//   height: 15px;
+//   width: 15px;
+//   background: #2c2a67;
+//   border-radius: 50%;
+//   border: 3px solid #fff;
+//   cursor: pointer;
+//   margin-top: -7px;
+// }
+
+// input[type="range"]::-moz-range-thumb {
+//   border: 3px solid #fff;
+//   height: 17px;
+//   width: 17px;
+//   background: #2c2a67;
+//   border-radius: 50%;
+//   cursor: pointer;
+// }
+
+// /* Input Track */
+// input[type="range"]::-webkit-slider-runnable-track {
+//   -webkit-appearance: none;
+//   box-shadow: none;
+//   /* border: 1px solid #ab3a5a33; */
+//   height: 3px;
+//   border-radius: 5px;
+//   background: #ab3a5a33;
+// }
+
+// /* input[type="date"].mobile:empty::before{
+//     content: attr(placeholder) "dd-mm-yyyy";
+//     color: #2c2a67;
+//  } */
+// /* input[type="date"].mobile:not([value=""]):focus::before{
+//     content: "" !important;
+//  } */
+// /* input[type="date"].mobile:focus::before{
+//     content: "" !important;
+//  } */
+// input[type="date"]::-webkit-inner-spin-button,
+// input[type="date"]::-webkit-calendar-picker-indicator {
+//   z-index: 99;
+//   opacity: 0;
+//   appearance: none;
+//   position: absolute;
+//   right: 0;
+//   width: 50px;
+// }
+
+// .icondob {
+//   background: #fff url("../../assets/Images/Calender-01.svg") no-repeat
+//     90% center !important;
+//   line-height: 2.5;
+// }
+
+// @media only screen and (max-width: 600px) {
+//   .productName {
+//     font-size: 10px;
+//   }
+//   .productCode {
+//     font-size: 9px;
+//   }
+// }
+
+// .PremiumCalculatorWrapper {
+//   width: 90% !important;
+// }
+
+// .MainPageWrapper {
+//   margin-top: 10px;
+// }
+@use './products.module';
+
+.White-shadowBox1 {
+  padding: 20px;
+}
+
+app-product-header {
+  width: 100%;
+  padding: 15px 0;
+  background-color: #ffffff;
+  border-bottom: 1px solid #fff;
+  box-shadow: 0px 3px 10px 0px rgba(0, 0, 0, 0.12);
+  position: fixed !important;
+  z-index: 2;
+}
+
+input[type="range"] {
+  margin-right: 15px;
+  width: 200px;
+  background: #ab3a5a33;
+  border-radius: 5px;
+  accent-color: #2c2a67;
+
+  /* Track */
+  &::-webkit-slider-runnable-track {
+    height: 3px;
+    border-radius: 5px;
+    background: #ab3a5a33;
+    box-shadow: none;
+  }
+
+  /* Thumb - Chrome / Safari */
+  &::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    height: 15px;
+    width: 15px;
+    background: #2c2a67;
+    border-radius: 50%;
+    border: 3px solid #fff;
+    cursor: pointer;
+    margin-top: -7px;
+  }
+
+  /* Thumb - Firefox */
+  &::-moz-range-thumb {
+    height: 17px;
+    width: 17px;
+    background: #2c2a67;
+    border-radius: 50%;
+    border: 3px solid #fff;
+    cursor: pointer;
+  }
+}
+
+input[type="date"] {
+  &::-webkit-inner-spin-button,
+  &::-webkit-calendar-picker-indicator {
+    z-index: 99;
+    opacity: 0;
+    appearance: none;
+    position: absolute;
+    right: 0;
+    width: 50px;
+  }
+}
+
+.icondob {
+  background: #fff url("../../assets/Images/Calender-01.svg") no-repeat 90%
+    center !important;
+  line-height: 2.5;
+}
+
+@media only screen and (max-width: 600px) {
+  .productName {
+    font-size: 10px;
+  }
+
+  .productCode {
+    font-size: 9px;
+  }
+}
+
+.PremiumCalculatorWrapper {
+  width: 90% !important;
+}
+
+.MainPageWrapper {
+  margin-top: 10px;
+}

@@ -1,0 +1,4 @@
+<app-display-pop-up></app-display-pop-up>
+<app-double-action-popup></app-double-action-popup>
+<app-policy-tab-headers (policyNumber)="onPolicySelect($event)" [pageName]="'inforce'"></app-policy-tab-headers>
+<app-abr-rider-status-details [policyDetails]="policyDetails" *ngIf="isAbrDataShow"></app-abr-rider-status-details>

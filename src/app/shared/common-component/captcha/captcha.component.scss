@@ -1,0 +1,109 @@
+// .captcha-wrapper {
+//     display: flex;
+//     align-items: center;
+//     gap: 8px;
+//     user-select: none;
+//   }
+  
+//   canvas {
+//     border: 1px solid #666;
+//     pointer-events: none; /* prevents drag/save */
+//   }
+  
+//   .refresh-btn {
+//     padding: 4px 8px;
+//     font-size: 18px;
+//     cursor: pointer;
+//     border: 1px solid #777;
+//     background-color: #fff;
+//     border-radius: 4px;
+//   }
+  
+//   .refresh-btn:hover {
+//     background-color: #eaeaea;
+//   }
+
+.captcha-newimg {
+  // margin-bottom: 0px;
+  // width: 200px !important;
+  // height: 40px;
+  // font-size: 24px;
+  // font-weight: bolder;
+  // display: inline-block;
+  background-image: url("../../../../assets/images/captcha_background.png");
+  // text-align: center;
+  // left: 42px;
+  // position: absolute;
+    background-repeat: no-repeat;
+  background-size: cover;     /* or contain */
+  width: 200px;
+  height: 40px;
+}
+
+
+.captcha-row {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  /* space between 3 items */
+  margin-top: 10px;
+}
+
+.captcha-img {
+  width: 150px;
+  height: 40px;
+  border-radius: 6px;
+}
+
+.captcha-icon {
+  width: 27px;
+  height: 27px;
+  cursor: pointer;
+}
+
+//new css
+.mobile-input-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.mobile-input-container {
+  display: flex;
+  align-items: center;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 0.75rem;
+  background-color: #fff;
+  position: relative;
+  width: 100%;
+}
+
+.input-block {
+  position: relative;
+  flex: 1;
+}
+
+.mobile-input-policy {
+  width: 100%;
+  border: none;
+  outline: none;
+  font-size: 1rem;
+  /* padding: 1rem 0.5rem 0.25rem; */
+  background: transparent;
+}
+
+.form-label {
+  position: absolute;
+  left: 0.5rem;
+  top: 0rem;
+  font-size: small;
+  color: #6c757d;
+  background-color: #fff;
+  padding: 0 0.25rem;
+  transition: all 0.3s ease;
+  pointer-events: none;
+}
+.captchasize{
+  width: 100% !important;
+}
+  

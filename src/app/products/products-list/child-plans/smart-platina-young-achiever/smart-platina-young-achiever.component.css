@@ -1,0 +1,13 @@
+.White-shadowBox1 {
+  padding: 20px;
+}
+
+header + .container {
+  top: 100px;
+}
+
+@media screen and (max-width: 400px) {
+  header + .container {
+    top: 129px;
+  }
+}

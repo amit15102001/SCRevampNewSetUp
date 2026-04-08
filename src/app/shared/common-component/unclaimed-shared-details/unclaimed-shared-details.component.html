@@ -1,0 +1,50 @@
+<app-display-pop-up></app-display-pop-up>
+<div class="container d-flex align-items-baseline gap-2 p-2 justify-content-center mb-3"
+  style="background-color: #E6F7FD; font-size: 12px; border-radius: 10px; max-width: 600px;">
+  <img src="assets/images/exclaim.svg" class="w-10" />
+  <div>
+    <p class="font-blue mb-0 text-uppercase">
+      Disclaimer:
+      In case you have already received above mentioned Unclaimed Amount or if you require any
+      further assistance/clarification, Please contact the nearest SBI Life branch or call on
+      18002679090 or write to us at info@sbilife.co.in
+    </p>
+  </div>
+</div>
+
+@if (showdata) {
+  <div class="tab-content mt-3" >
+    <div class="tab-pane fade show active" id="pills-one" role="tabpanel"
+      aria-labelledby="pills-one-tab">
+      <div class="content">
+        <div class="container px-0">
+          <div class="table-responsive">
+            <table class="table custom-table mb-0">
+              <thead>
+                <tr>
+                  <th>Unclaim ID</th>
+                  <th>Type of Claim</th>
+                  <th>Unclaim Amount (₹)</th>
+                  <th>Date</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (item of data; track item) {
+                  <tr>
+                    <td>{{ item?.UNCLAIM_ID }}</td>
+                    <td>{{ item?.TYPE_OF_CLAIM }}</td>
+                    <td> {{
+                      item?.UNCLAIM_AMOUNT
+                      | currency: "INR" : "" : "1.2-2" : "en-IN"
+                    }}</td>
+                    <td>{{ item?.DUEDATE }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+}

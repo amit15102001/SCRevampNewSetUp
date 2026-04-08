@@ -1,0 +1,49 @@
+<app-display-pop-up></app-display-pop-up>
+<div class="mobile-container position-relative">
+    <div class="content">
+
+        <fieldset [disabled]="isTopSectionDisabled" class="w-100">
+
+            <app-policy-input-with-dob [onKeyUp]="onPolicyNumberChange" [policyNumber]="policyNumber"
+                class="w-100"></app-policy-input-with-dob>
+
+            <app-annuity-input [isGroupProduct]="isGroupProduct" class="w-100"></app-annuity-input>
+
+            <!-- Policy radio group -->
+            <div class="d-flex align-items-center gap-4 mb-3 category-group w-100">
+
+                <label class="me-3 text-color" style="font-weight: 500;">Policy Type :</label>
+
+                <label class="category-option text-color">
+                    <input type="radio" name="annutitytype" value="Individual" [(ngModel)]="annuitytype">
+                    <span>Individual</span>
+                </label>
+
+                <label class="category-option text-color">
+                    <input type="radio" name="annutitytype" value="Group" [(ngModel)]="annuitytype">
+                    <span>Group</span>
+                </label>
+            </div>
+
+        </fieldset>
+
+        <app-coe-policy-validation [validateForm]="validateCOEFormInputs" #coePolicyValidateComponent class="w-100"
+            (generateOtpClicked)="onGenerateOtpClicked()"
+            (otpValidated)="onOtpValidated($event)"></app-coe-policy-validation>
+
+        <div class="d-flex w-100 justify-content-center align-items-center mt-3 py-2 logo ">
+            <img src="assets/images/logo.svg" />
+        </div>
+
+    </div>
+
+</div>
+
+<div class="generate-coe-wrapper" #coeSection>
+    <app-generate-coe [inputData]="inputData" [coeData]="coePolicyValidateComponent.coeDetails"
+        (popupMsg)="displayPopup.showPopUp($event)" *ngIf="isOtpValid && 
+    (coePolicyValidateComponent?.coeDetails?.isDataAvailable || isEnvDevelopment)">
+    </app-generate-coe>
+</div>
+
+<app-coe-note *ngIf="coeNoteValid"></app-coe-note>

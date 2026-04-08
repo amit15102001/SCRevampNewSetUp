@@ -1,0 +1,93 @@
+<div class="content mt-3">
+
+    <div class="loan-wrapper">
+
+        <!-- Header -->
+        <h5 class="text-center fw-semibold mb-3">Loan Overview</h5>
+
+        <!-- Utilization -->
+        <div class="d-flex justify-content-between mb-1">
+            <span class="text-muted small">Loan Utilization</span>
+            <span class="fw-semibold text-purple">78% utilized</span>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress loan-progress mb-2">
+            <div class="progress-bar repaid" style="width: 15%">Repaid</div>
+            <div class="progress-bar outstanding" style="width: 63%">Outstanding</div>
+            <div class="progress-bar available" style="width: 22%">Available</div>
+        </div>
+
+        <div class="d-flex justify-content-between small text-muted mb-3">
+            <span>₹0</span>
+            <span>₹9L</span>
+        </div>
+
+        <!-- Summary Cards -->
+        <div class="row g-2 mb-3">
+            <div class="col-4">
+                <div class="summary-card repaid-card">
+                    <span class="dot repaid-dot"></span>
+                    <p class="label">Repaid</p>
+                    <h6>₹100K</h6>
+                </div>
+            </div>
+
+            <div class="col-4">
+                <div class="summary-card outstanding-card">
+                    <span class="dot outstanding-dot"></span>
+                    <p class="label">Outstanding</p>
+                    <h6>₹615K</h6>
+                </div>
+            </div>
+
+            <div class="col-4">
+                <div class="summary-card available-card">
+                    <span class="dot available-dot"></span>
+                    <p class="label">Available</p>
+                    <h6>₹200K</h6>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Limit -->
+        <p class="text-center text-muted small mb-1">Total Sanctioned Limit</p>
+        <h5 class="text-center fw-bold mb-4">₹9,00,000</h5>
+
+        <!-- Loan Details Card -->
+        <div class="card loan-details mb-3">
+            <div class="card-body">
+                <h6 class="section-title mb-3">LOAN DETAILS</h6>
+
+                <div class="row mb-2">
+                    <div class="col-6">
+                        <p class="key">Loan Date :</p>
+                        <p class="value">15/08/2025</p>
+                    </div>
+                    <div class="col-6">
+                        <p class="key">Loan Disbursed :</p>
+                        <p class="value">₹7,00,000</p>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-6">
+                        <p class="key">Amount Repaid :</p>
+                        <p class="value text-primary">₹1,00,000</p>
+                    </div>
+                    <div class="col-6">
+                        <p class="key">Current Outstanding :</p>
+                        <p class="value text-purple">₹6,14,875</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA -->
+        <button class="btn apply-btn w-100" (click)="onApplyNow()">
+            Apply Now
+        </button>
+
+    </div>
+
+</div>

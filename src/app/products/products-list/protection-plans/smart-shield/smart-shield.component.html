@@ -1,0 +1,214 @@
+<form
+  class="PremiumCalculatorWrapper"
+  name="smartShieldForm"
+  id="smartShieldForm"
+  [formGroup]="smartShieldForm"
+  (ngSubmit)="validatForm()"
+>
+  <!-- staff disocunt -->
+  <div class="animate__animated animate__zoomIn" id="divStaffDiscount">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Staff Discount</div>
+      <div class="form-group radiogrup w-75">
+        <label class="radiolabel ex">
+          <input
+            type="radio"
+            name="staffDiscount"
+            formControlName="staffDiscount"
+            value="true"
+          />
+          <span class="checkmark shadow"></span>Staff
+        </label>
+        <label class="radiolabel ex float-end">
+          <input
+            type="radio"
+            name="staffDiscount"
+            formControlName="staffDiscount"
+            value="false"
+            checked
+          />
+          <span class="checkmark shadow"></span>Non-Staff
+        </label>
+      </div>
+    </div>
+  </div>
+  <!-- Smoker non smoker -->
+  <div class="animate__animated animate__zoomIn" id="divStaffDiscount">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Smoker/Non-Smoker</div>
+      <div class="form-group radiogrup w-75">
+        <label class="radiolabel ex">
+          <input
+            type="radio"
+            name="smoker"
+            formControlName="smoker"
+            value="Smoker"
+          />
+          <span class="checkmark shadow"></span>Yes
+        </label>
+        <label class="radiolabel ex float-end">
+          <input
+            type="radio"
+            name="smoker"
+            formControlName="smoker"
+            value="Non-smokar"
+            checked
+          />
+          <span class="checkmark shadow"></span>No
+        </label>
+      </div>
+    </div>
+  </div>
+  <!-- Gender -->
+  <div class="Box White-shadowBox1 mb-3">
+    <div class="he">Gender</div>
+    <div class="form-group radiogrup">
+      <label class="radiolabel">
+        <input type="radio" formControlName="gender" value="Male" />
+        <span class="checkmark shadow"></span>Male</label
+      >
+      <label class="radiolabel">
+        <input type="radio" formControlName="gender" value="Female" />
+        <span class="checkmark shadow"></span>Female</label
+      >
+      <label class="radiolabel">
+        <input type="radio" formControlName="gender" value="Third Gender" />
+        <span class="checkmark shadow"></span>Third Gender</label
+      >
+    </div>
+  </div>
+
+  <!-- Date of birth -->
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Date of Birth</div>
+      <div class="form-group">
+        <app-date-input
+          [label]="''"
+          [name]="'dob'"
+          [isFormControl]="true"
+          [formGroup]="smartShieldForm"
+          [control]="smartShieldForm.controls.dob"
+          [datePlaceHolder]="'DD/MM/YYYY'"
+          [blurdatePlaceHolder]="'DD/MM/YYYY'"
+          [maxDate]="moment()"
+        ></app-date-input>
+      </div>
+
+      <div class="errColor">
+        @if (this.smartShieldForm.controls.dob.touched) {
+          @if (this.smartShieldForm.controls.dob.errors?.["required"]) {
+            Please enter dob.
+          }
+          {{ this.smartShieldForm.controls.dob.errors?.["minageErr"] }}
+          {{ this.smartShieldForm.controls.dob.errors?.["maxageErr"] }}
+        }
+      </div>
+    </div>
+  </div>
+  <!-- Plan -->
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Plan*</div>
+      <div class="form-group radiogrup planDiv">
+        <label class="radiolabel ex">
+          <input
+            type="radio"
+            formControlName="plan"
+            value="Level Term Assurance"
+            checked
+          />
+          <span class="checkmark shadow"> </span>
+          Level Term Assurance</label
+        >
+        <label class="radiolabel ex float-end">
+          <input
+            type="radio"
+            formControlName="plan"
+            value="Increasing Term Assurance"
+          />
+          <span class="checkmark shadow"> </span>
+          Increasing Term Assurance</label
+        >
+      </div>
+    </div>
+  </div>
+  <!-- policy term -->
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Policy Term*</div>
+      <div class="form-group">
+        <select
+          class="form-control select defult"
+          name="policyTerm"
+          formControlName="policyTerm"
+        >
+          @for (item of policyTermList; track $index) {
+            <option [value]="item">
+              {{ item }}
+            </option>
+          }
+        </select>
+      </div>
+    </div>
+  </div>
+  <!-- premium payment mode -->
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Premium Payment Mode*</div>
+      <div class="form-group">
+        <select
+          name="frequency"
+          formControlName="frequency"
+          class="form-control select defult"
+        >
+          @for (freq of freqList(); track freq) {
+            <option [value]="freq">
+              {{ freq }}
+            </option>
+          }
+        </select>
+      </div>
+    </div>
+  </div>
+  <!-- Sum assured -->
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Sum Assured*</div>
+      <div class="Term sumas">
+        <input
+          type="number"
+          class="input SumAssuredAmount ComaSep NumberOnly"
+          name="sumAssured"
+          formControlName="sumAssured"
+        />
+      </div>
+      <div class="errColor">
+        {{ this.smartShieldForm.controls.sumAssured.errors?.["sumAssuredErr"] }}
+      </div>
+      <div class="Slider annPremiumSlider">
+        <input
+          class="Slider annPremiumSlider ui-slider ui-corner-all ui-slider-horizontal ui-widget ui-widget-content ui-slider-pips ui-slider-float"
+          name="saSlider"
+          formControlName="sumAssuredSldr"
+          style="width: 100%"
+          type="range"
+          min="2500000"
+          step="100000"
+          max="1000000000"
+        />
+        <app-slider-range
+          [minSALimit]="2500000"
+          [maxSALimit]="1000000000"
+        ></app-slider-range>
+      </div>
+    </div>
+  </div>
+
+  <div class="row" style="justify-content: center">
+    <a class="btn-default-w arrow" onclick="window.history.go(-1);">Back</a>
+    <a class="btn-default arrow" value="Submit" (click)="validatForm()"
+      >Proceed</a
+    >
+  </div>
+</form>

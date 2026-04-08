@@ -1,0 +1,185 @@
+@if (!callnextcomp) {
+  <div class="page-container ">
+    <div class="desktop-box">
+      <div class="mobile-container">
+        <!-- Tabs -->
+        <div class="tabs-scroll-wrapper tab-nav  px-2 bg-white">
+          <ul class="nav nav-pills gap-2  custom-pills " id="pills-tab" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active custom-tab" id="pills-home-tab" data-bs-toggle="pill"
+                data-bs-target="#pills-home" type="button" role="tab">
+                Smart Platina Plus<br><small>No. IGS089002</small>
+              </button>
+            </li>
+          </ul>
+        </div>
+        <div class="tab-content mt-3">
+          <div class="tab-pane fade show active" id="pills-home" role="tabpanel" aria-labelledby="pills-home-tab">
+            <!-- Content -->
+            <div class="content">
+              <div class="date-box">
+                <div class="container">
+                  <div class=" border-0">
+                    <div class="d-flex justify-content-between align-items-start flex-wrap">
+                      <div class="d-flex flex-column align-items-start gap-2 gap-md-2">
+                        <div
+                          class="badge bg-warning text-dark d-flex align-items-center gap-2 px-3 py-2 rounded-pill">
+                          SAVINGS PLAN
+                        </div>
+                        <h5 class="mb-0" style="color:#2A2076">Smart Platina Plus</h5>
+                        <div class="d-flex align-items-center gap-3 mt-md-0">
+                          <span class="text-muted small">POLICY NUMBER:
+                            <strong>1223458922</strong></span>
+                          </div>
+                        </div>
+                        <span class="badge pill-active px-3 py-2 rounded-pill">Active</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="card p-4 shadow-sm premium-card mb-2">
+                  <!-- NEXT PAYMENT DATE -->
+                  <div class="mb-4 d-flex justify-content-between align-items-center">
+                    <div class="">
+                      <p class="label-title">TOTAL FUND VALUE</p>
+                      <p class="mb-0 fw-semibold card-font-w">133,914</p>
+                    </div>
+                    <div class="text-end">
+                      <p class="label-title">Policy Type</p>
+                      <p class="mb-0 fw-semibold card-font-w text-start">ULIP</p>
+                    </div>
+                  </div>
+                  <!-- NEXT DUE DATE -->
+                  <div class="mb-4">
+                    <p class="label-title">NEXT DUE DATE</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                      <p class="mb-0 fw-semibold card-font-w">10 Sept 2025</p>
+                      <!-- <span class="day-tag">90 DAYS</span> -->
+                    </div>
+                  </div>
+                  <div class="container p-3 border-box text-center">
+                    <p class="" style="font-size: 15px;">
+                      Do you wish to do fund switch?
+                    </p>
+                    <div class="btn-group gap-3" role="group">
+                      <input type="radio" class="btn-check" name="switch" id="switchYes"
+                        autocomplete="off">
+                        <label class="btn container-border px-4 form-btn-small" for="switchYes"
+                        (click)="callnext()">Yes</label>
+                        <input type="radio" class="btn-check" name="switch" id="switchNo"
+                          autocomplete="off">
+                          <label class="btn container-border px-4 form-btn-small" for="switchNo">No</label>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="tab-pane fade" id="pills-profile" role="tabpanel" aria-labelledby="pills-profile-tab">
+                  <!-- Content -->
+                  <div class="content">
+                    Tab2
+                  </div>
+                </div>
+                <div class="tab-pane fade" id="pills-contact" role="tabpanel" aria-labelledby="pills-contact-tab">
+                  <!-- Content -->
+                  <div class="content">
+                    Tab3
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="modal fade" id="getOTP" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-fullscreen-sm-down modal-dialog-bottom">
+              <div class="modal-content">
+                <div class="modal-body position-relative p-4">
+                  <!-- Close Button -->
+                  <button type="button" class="btn-close position-absolute top-0 end-0 m-3" data-bs-dismiss="modal"
+                    aria-label="Close">
+                  </button>
+                  <!-- Content -->
+                  <div class="w-100">
+                    <div class=" mt-5 d-flex flex-row justify-content-between">
+                      <label class="form-label d-block mb-2">Nationality</label>
+                      <div>
+                        <div class="form-check form-check-inline">
+                          <input class="form-check-input custom-radio" type="radio" name="nationality"
+                            id="indian" value="Indian" checked>
+                            <label class="form-check-label" for="indian">Indian</label>
+                          </div>
+                          <div class="form-check form-check-inline">
+                            <input class="form-check-input custom-radio" type="radio" name="nationality"
+                              id="nri" value="NRI">
+                              <label class="form-check-label" for="nri">NRI</label>
+                            </div>
+                          </div>
+                        </div>
+                        <!-- Continue Button fixed at bottom -->
+                        <div class="mt-2">
+                          <button type="button" class="sbi-btn btn-lg w-100" data-bs-toggle="modal"
+                          data-bs-target="#otpModal">Generate OTP</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="modal fade" id="otpModal" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered modal-fullscreen-sm-down modal-dialog-bottom">
+                  <div class="modal-content">
+                    <div class="modal-body position-relative p-4">
+                      <!-- Close Button -->
+                      <button type="button" class="btn-close position-absolute top-0 end-0 m-3" data-bs-dismiss="modal"
+                      aria-label="Close"></button>
+                      <!-- Content -->
+                      <div class=" d-flex flex-column">
+                        <h4 class="mb-3">
+                          <span class="gradient-text ">Verify</span> with OTP
+                        </h4>
+                        <div class="text-center mb-4 flex-shrink-0">
+                          <p class="text-muted text-start">
+                            We’ve sent an <span class="otp-text">OTP on your registered mobile number:
+                          ********88,</span> Please enter it here to continue.
+                        </p>
+                      </div>
+                      <div class="container py-2 flex-grow-1 overflow-auto">
+                        <h5>Enter OTP</h5>
+                        <!-- OTP Input Boxes -->
+                        <form class="d-flex flex-column h-100">
+                          <div class="d-flex justify-content-center gap-2 mb-3">
+                            <input type="text" maxlength="1" class="form-control otp-input text-center"
+                              required>
+                              <input type="text" maxlength="1" class="form-control otp-input text-center"
+                                required>
+                                <input type="text" maxlength="1" class="form-control otp-input text-center"
+                                  required>
+                                  <input type="text" maxlength="1" class="form-control otp-input text-center"
+                                    required>
+                                    <input type="text" maxlength="1" class="form-control otp-input text-center"
+                                      required>
+                                    </div>
+                                    <!-- Timer and Resend -->
+                                    <div class="d-flex justify-content-between align-items-center mb-4">
+                                      <span class="text-danger fw-semibold me-3" id="otp-timer">00:10</span>
+                                      <a href="#" class="text-primary text-decoration-none">Resend OTP</a>
+                                    </div>
+                                    <!-- Continue Button fixed at bottom -->
+                                    <div class="">
+                                      <button type="button" class="sbi-btn btn-lg w-100"
+                                      onclick="window.location.href='../fund-switch/fund-switch-success.html'">Continue</button>
+                                    </div>
+                                  </form>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  }
+
+                  @if (callnextcomp) {
+                    <div>
+                      <app-fund-switch-next></app-fund-switch-next>
+                    </div>
+                  }

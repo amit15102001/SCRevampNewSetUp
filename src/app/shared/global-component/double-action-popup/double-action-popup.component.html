@@ -1,0 +1,17 @@
+@if (show) {
+  <div id="popupDialogId" class="popupWrapper text-center animate__animated animate__fadeIn">
+    <div class="animate__animated animate__fadeIn ">
+      <div class="popupbox">
+        <div class="animate__animated animate__zoomIn animate__delay-1s  ">
+          <div class="otpadd">
+            <p id="alerttextParaId" [innerHTML]="popUpMsgg"></p>
+            <div id="popupOkButtonDivId" class="form-group row">
+              <a class="btn-default pulse submit smallBtn" (click)="firstAction()">{{action1}}</a>
+              <a class="btn-default pulse submit smallBtn" (click)="secondAction()">{{action2}}</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+}

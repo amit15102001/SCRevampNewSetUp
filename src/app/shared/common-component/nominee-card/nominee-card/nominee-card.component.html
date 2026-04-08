@@ -1,0 +1,186 @@
+<div class="tab-content mt-3">
+
+  <!-- ========== NOMINEE SECTION ========== -->
+  <ng-container *ngIf="policyWiseNomineeAppointees[policySelected]?.nominees?.length > 0; else noNominee">
+    <div
+      *ngFor="
+        let nominee of policyWiseNomineeAppointees[policySelected]?.nominees;
+        let i = index
+      "
+      class="tab-pane fade show active"
+      role="tabpanel"
+      aria-labelledby="pills-one-tab"
+    >
+
+      <!-- Header once -->
+      <div *ngIf="i === 0" style="max-width: 600px; margin: 0 auto;">
+        <h6 class="text-muted text-uppercase mb-3">Nominee Details</h6>
+      </div>
+
+      <div class="content mb-3 p-3" style="max-width: 600px; margin: 0 auto;">
+        <div class="section-header w-100">
+          <h6 class="font-blue">Nominee {{ i + 1 }}</h6>
+          <!-- <img src="assets/images/bluPen.svg" class="edit-btn" width="16" /> -->
+        </div>
+
+        <div class="nominee-card w-100">
+          <div class="row">
+            <div class="col-6">
+              <label class="field-label">Name</label>
+              <div class="field-value">
+                {{ nominee.NOMINEE_APPOINTEE_NAME || '—' }}
+              </div>
+            </div>
+            <div class="col-6 text-end">
+              <label class="field-label">Relation</label>
+              <div class="field-value">
+                {{ nominee.RELATIONSHIP || '—' }}
+              </div>
+            </div>
+          </div>
+
+          <div class="row mt-3">
+            <div class="col-6">
+              <label class="field-label">Allocation %</label>
+              <div class="field-value">
+                {{ nominee.SHAREPERCENT || '—' }}%
+              </div>
+            </div>
+            <div class="col-6 text-end">
+              <label class="field-label">Date of Birth</label>
+              <div class="field-value">
+                {{ nominee.DOB || '—' }}
+              </div>
+            </div>
+          </div>
+          <div class="row mt-3">
+            <div class="col-6">
+              <label class="field-label">Mobile No.</label>
+              <div class="field-value">
+                {{ nominee.MOBILE_NUMBER || '—' }}
+              </div>
+            </div>
+            <div class="col-6 text-end">
+              <label class="field-label">Email Id</label>
+              <div class="field-value">
+                {{ nominee.EMAILID || '—' }}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </ng-container>
+
+  <!-- ========== NO NOMINEE BLOCK ========== -->
+  <ng-template #noNominee>
+    <div
+      *ngIf="policySelected"
+      class="noNominee text-center mt-3"
+    >
+      No Nominees added for this policy
+      <!--
+      <div style="margin-top: 20px">
+        <a (click)="updateNominee()" class="btn-default arrow ChangeDATE">Add New Nominee</a>
+      </div>
+      -->
+    </div>
+  </ng-template>
+
+  <!-- ========== APPOINTEE SECTION ========== -->
+  <ng-container
+    *ngIf="
+      policyWiseNomineeAppointees[policySelected]?.appointees?.length > 0
+    "
+  >
+    <div style="max-width: 600px; margin: 0 auto;">
+      <h6 class="text-muted text-uppercase mb-3">Appointee Details</h6>
+    </div>
+
+    <div
+      *ngFor="
+        let appointee of policyWiseNomineeAppointees[policySelected]?.appointees;
+        let i = index
+      "
+      class="content mb-3 p-3"
+      style="max-width: 600px; margin: 0 auto;"
+    >
+      <div class="nominee-card w-100">
+        <div class="row">
+          <div class="col-6">
+            <label class="field-label">Name</label>
+            <div class="field-value">
+              {{ appointee.NOMINEE_APPOINTEE_NAME || '—' }}
+            </div>
+          </div>
+          <div class="col-6 text-end">
+            <label class="field-label">Relation</label>
+            <div class="field-value">
+              {{ appointee.RELATIONSHIP || '—' }}
+            </div>
+          </div>
+        </div>
+
+        <div class="row mt-3" *ngIf="appointee.MOBILE_NUMBER?.trim()">
+          <div class="col-12">
+            <label class="field-label">Mobile</label>
+            <div class="field-value">
+              {{ appointee.MOBILE_NUMBER }}
+            </div>
+          </div>
+        </div>
+
+        <div class="row mt-2" *ngIf="appointee.EMAILID?.trim()">
+          <div class="col-12">
+            <label class="field-label">Email</label>
+            <div class="field-value">
+              {{ appointee.EMAILID }}
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </ng-container>
+
+  <!-- ========== NOTE BOX ========== -->
+  <div class="note-box p-2 mt-2" style="max-width: 600px; margin: 0 auto;">
+    <p class="note-text mb-0 d-flex justify-content-center">
+      <span class="me-1">
+        <img src="assets/images/exclaim.svg" />
+      </span>
+      We are happy to see that you are aware of the importance of having
+      nominee/s updated against a policy. It always helps to keep nominee
+      updated! Please read the below instructions carefully.
+    </p>
+
+    <a
+      class="see-more text-center fw-semibold text-decoration-none font-blue collapsed note-text ms-3"
+      role="button"
+      (click)="toggleContent()"
+    >
+      {{ isExpanded ? 'Read Less' : 'Read More' }}
+    </a>
+
+    <p *ngIf="isExpanded" class="mt-2 note-text ms-3">
+      1. Please keep your Aadhar number ready for completing KYC during
+      nomination. <br />
+      2. Nomination updation can happen only for beneficial nominee relationship
+      like Father / Mother / Spouse / Children. <br />
+      3. Only one nominee may be added with 100% share. <br />
+      4. All previous nomination and / or Appointee shall be automatically
+      cancelled. <br />
+      5. For making multiple nomination, visit SBI Life. <br />
+      6. If nomination is in favor of a minor, an appointee who is a major must
+      be named. <br />
+      7. The company expresses no opinion as to the validity of the
+      nomination. <br />
+      8. It takes up to 1 business day for the Nominee details to reflect
+      against your policy. <br />
+      9. Nominee Change through Smart Care is allowed only for Inforce/Active
+      policies. For other you may approach SBI Life office.
+    </p>
+  </div>
+
+</div>

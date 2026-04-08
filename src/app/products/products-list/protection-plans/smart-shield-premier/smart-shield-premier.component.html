@@ -1,0 +1,578 @@
+<form
+  class="PremiumCalculatorWrapper mt-3"
+  [formGroup]="smartShieldPremierForm"
+>
+  <div class="animate__animated animate__zoomIn" id="divStaffDiscount">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Staff Discount</div>
+      <div class="form-group radiogrup w-75">
+        <label class="radiolabel ex">
+          <input
+            type="radio"
+            id="yes1"
+            formControlName="staffDiscount"
+            value="true"
+          />
+          <span class="checkmark shadow"></span>Yes</label
+        >
+        <label class="radiolabel ex float-end">
+          <input
+            type="radio"
+            id="no1"
+            formControlName="staffDiscount"
+            value="false"
+          />
+          <span class="checkmark shadow"></span>No</label
+        >
+      </div>
+    </div>
+  </div>
+
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Smoker Status</div>
+      <div class="form-group radiogrup w-75">
+        <label class="radiolabel ex">
+          <input
+            type="radio"
+            id="true"
+            formControlName="isSmoker"
+            value="Smoker"
+          />
+          <span class="checkmark shadow"></span>
+          Yes</label
+        >
+        <label class="radiolabel ex float-end">
+          <input
+            type="radio"
+            id="false"
+            formControlName="isSmoker"
+            value="Non-Smoker"
+          />
+          <span class="checkmark shadow"></span>No</label
+        >
+      </div>
+      <div class="errColor" id="smokerErrId"></div>
+    </div>
+  </div>
+
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Gender</div>
+      <div class="form-group radiogrup">
+        <label class="radiolabel">
+          <input type="radio" id="male" formControlName="gender" value="Male" />
+          <span class="checkmark shadow"></span>Male</label
+        >
+
+        <label class="radiolabel">
+          <input
+            type="radio"
+            id="female"
+            formControlName="gender"
+            value="Female"
+          />
+          <span class="checkmark shadow"></span>Female</label
+        >
+
+        <label class="radiolabel">
+          <input
+            type="radio"
+            id="transgender"
+            formControlName="gender"
+            value="Third Gender"
+          />
+          <span class="checkmark shadow"></span>Third Gender</label
+        >
+      </div>
+
+      <div class="errColor" id="genderErrId"></div>
+    </div>
+  </div>
+
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Date of Birth</div>
+      <div class="form-group">
+        <app-date-input
+          [label]="''"
+          [name]="'dob'"
+          [isFormControl]="true"
+          [formGroup]="smartShieldPremierForm"
+          [control]="smartShieldPremierForm.controls.dob"
+          [datePlaceHolder]="'DD/MM/YYYY'"
+          [blurdatePlaceHolder]="'DD/MM/YYYY'"
+          [maxDate]="moment()"
+        ></app-date-input>
+      </div>
+      <div
+        class="errColor"
+        *ngIf="
+          (smartShieldPremierForm.controls.dob.hasError('required') ||
+            smartShieldPremierForm.controls.dob.hasError('dobErr')) &&
+          smartShieldPremierForm.controls.dob.touched
+        "
+      >
+        Age should be between
+        {{ minAgeLimit }} and
+        {{ maxAgeLimit }}
+      </div>
+    </div>
+  </div>
+
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Plan</div>
+      <div class="form-group">
+        <select
+          class="form-control select defult"
+          formControlName="plan"
+          required
+        >
+          <option value="">Select</option>
+          <option value="{{ item }}" *ngFor="let item of planList">
+            {{ item }}
+          </option>
+        </select>
+      </div>
+      <div
+        class="errColor"
+        *ngIf="
+          smartShieldPremierForm.controls.plan.touched &&
+          smartShieldPremierForm.controls.plan.hasError('required')
+        "
+      >
+        Please select plan
+      </div>
+    </div>
+  </div>
+
+  <!-- <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+              <div style="width: 100%; display: inline-block">
+                <div class="he">Whole life/Other than whole life</div>
+                <div class="form-group">
+                  <select
+                    class="form-control select defult"
+                    formControlName="wholeLifeOption"
+                    required
+                  >
+                    <option value="">Select</option>
+                    <option
+                      value="{{ item }}"
+                      *ngFor="let item of wholeLifeOptionList"
+                    >
+                      {{ item }}
+                    </option>
+                  </select>
+                </div>
+                <div
+                  class="errColor"
+                  *ngIf="
+                    smartShieldPremierForm.controls.wholeLifeOption.touched &&
+                    smartShieldPremierForm.controls.wholeLifeOption.hasError(
+                      'required'
+                    )
+                  "
+                >
+                  Please select whole life option
+                </div>
+              </div>
+            </div>
+          </div> -->
+
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div style="width: 100%; display: inline-block">
+        <div class="he">Policy Term</div>
+        <div class="form-group">
+          <select
+            class="form-control select defult"
+            formControlName="policyTerm"
+            required
+          >
+            <option value="">Select</option>
+            <option *ngFor="let item of policyTermList">
+              {{ item }}
+            </option>
+          </select>
+        </div>
+        <div
+          class="errColor"
+          *ngIf="smartShieldPremierForm.errors?.['policyTermErr']"
+        >
+          Please enter Policy Term between {{ minPTLimit }} and
+          {{ maxPTLimit }}
+        </div>
+        <div
+          class="errColor"
+          *ngIf="
+            smartShieldPremierForm.controls.policyTerm.touched &&
+            smartShieldPremierForm.controls.policyTerm.hasError('required')
+          "
+        >
+          Please Enter policy term
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div style="width: 100%; display: inline-block">
+        <div class="he">Premium Payment Option</div>
+        <div class="form-group">
+          <select
+            class="form-control select defult"
+            formControlName="PPO"
+            required
+          >
+            <option value="">Select</option>
+            <option value="{{ item }}" *ngFor="let item of PPOList">
+              {{ item }}
+            </option>
+          </select>
+        </div>
+        <div
+          class="errColor"
+          *ngIf="
+            smartShieldPremierForm.controls.PPO.touched &&
+            smartShieldPremierForm.controls.PPO.hasError('required')
+          "
+        >
+          Please select Premium Payment Option
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="Box White-shadowBox1 mb-3">
+    <div class="he">Premium Payment Term</div>
+    <div class="form-group">
+      <select class="form-control select defult" formControlName="PPT">
+        <option value="0" selected>Select</option>
+        <option value="{{ item }}" *ngFor="let item of premiumPaymentTermList">
+          {{ item }}
+        </option>
+      </select>
+    </div>
+    <div
+      class="errColor"
+      *ngIf="
+        (smartShieldPremierForm.controls.PPT.touched &&
+          smartShieldPremierForm.controls.PPT.hasError('required')) ||
+        (smartShieldPremierForm.controls.PPT.touched &&
+          smartShieldPremierForm.controls.PPT.value == 0)
+      "
+    >
+      Please select Premium Payment Term
+    </div>
+  </div>
+
+  <div
+    class="animate__animated animate__zoomIn"
+    id="premium_frequency_div"
+    *ngIf="
+      smartShieldPremierForm.value.PPO == 'Regular' ||
+      smartShieldPremierForm.value.PPO == 'LPPT'
+    "
+  >
+    <div class="Box White-shadowBox1 mb-3">
+      <div style="width: 100%; display: inline-block">
+        <div class="he">Premium Frequency</div>
+        <div class="form-group">
+          <select
+            class="form-control select defult"
+            formControlName="premiumFrequency"
+          >
+            <option value="">Select</option>
+            <option
+              value="{{ item }}"
+              *ngFor="let item of premiumFrequencyList"
+            >
+              {{ item }}
+            </option>
+          </select>
+        </div>
+        <div
+          class="errColor"
+          *ngIf="
+            smartShieldPremierForm.controls.premiumFrequency.touched &&
+            smartShieldPremierForm.controls.premiumFrequency.hasError(
+              'required'
+            )
+          "
+        >
+          Please select Premium Frequency
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Sum Assured*</div>
+      <div class="Term sumas">
+        <input
+          type="text"
+          class="input SumAssuredAmount ComaSep NumberOnly"
+          formControlName="sumAssuredText"
+          #val
+          (blur)="minmax(val.value)"
+          style="width: 137px"
+          value="{{ OnlyNumber }}"
+        />
+      </div>
+      <div class="Slider annPremiumSlider">
+        <!-- Slider annPremiumSlider ui-slider ui-corner-all ui-slider-horizontal ui-widget ui-widget-content ui-slider-pips ui-slider-float -->
+        <input
+          class="Slider annPremiumSlider ui-slider ui-corner-all ui-slider-horizontal ui-widget ui-widget-content ui-slider-pips ui-slider-float"
+          formControlName="sumAssured"
+          value="{{ sum }}"
+          style="width: 100%"
+          type="range"
+          min="{{ minSALimit }}"
+          step="1000"
+          max="{{ maxSALimit }}"
+          #val1
+          (input)="showText(val1.value)"
+        />
+
+        <app-slider-range
+          [minSALimit]="minSALimit"
+          [maxSALimit]="maxSALimit"
+        ></app-slider-range>
+      </div>
+      <div
+        class="errColor"
+        id="sumAssuredErrId"
+        *ngIf="
+          smartShieldPremierForm.controls.sumAssuredText?.hasError(
+            'multipleErr'
+          ) &&
+          (smartShieldPremierForm.controls.sumAssuredText?.dirty ||
+            smartShieldPremierForm.controls.sumAssured.dirty)
+        "
+      >
+        Sum Assured should be multiple of 100000
+      </div>
+      <div
+        class="errColor"
+        id="sumAssuredErrId"
+        *ngIf="
+          smartShieldPremierForm.controls.sumAssuredText?.hasError(
+            'invalidInput'
+          ) &&
+          (smartShieldPremierForm.controls.sumAssuredText?.dirty ||
+            smartShieldPremierForm.controls.sumAssured.dirty)
+        "
+      >
+        Please enter valid Sum Assured.
+      </div>
+
+      <div
+        class="errColor"
+        id="sumAssuredErrId"
+        *ngIf="
+          smartShieldPremierForm?.errors?.['minSAErr'] &&
+          (smartShieldPremierForm.controls.sumAssuredText?.dirty ||
+            smartShieldPremierForm.controls.sumAssured.dirty)
+        "
+      >
+        Sum assured should be greater than or equal to
+        {{ minSALimit }}
+      </div>
+
+      <div
+        class="errColor"
+        id="sumAssuredErrId"
+        *ngIf="
+          smartShieldPremierForm?.errors?.['maxSAErr'] &&
+          (smartShieldPremierForm.controls.sumAssuredText?.dirty ||
+            smartShieldPremierForm.controls.sumAssured.dirty)
+        "
+      >
+        Sum assured should not be greater than
+        {{ smokerMaxSumAssured }}
+      </div>
+    </div>
+  </div>
+  <div class="errColor" *ngIf="smartShieldPremierForm.errors?.['maturityErr']">
+    Maximum maturity age should be 85 Years
+  </div>
+  <div class="animate__animated animate__zoomIn" id="isToADBShowRider">
+    <h4 style="padding-bottom: 10px">SBI Life - Accident Benefit Rider (111B041V01)</h4>
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="form-group-checkbox">
+        <div class="checkboxWrap">
+          <input
+            type="checkbox"
+            class="checkbox"
+            formControlName="isADB"
+            id="isADB"
+          />
+          <label for="isADB">
+            <div class="check"></div>
+           Option A : Accidental Death Benefit (ADB)			
+         </label>
+        </div>
+      </div>
+      <br />
+      <div
+        class="col6 exmar adbRiderChecked"
+        style="width: 40%"
+        *ngIf="smartShieldPremierForm.value.isADB"
+      >
+        <div class="he">Term For ADB Rider</div>
+        <div class="form-group">
+          <select
+            class="form-control select defult"
+            formControlName="adbRiderTerm"
+            style="width: 100%"
+          >
+            <option value="">Select</option>
+            <option value="{{ item }}" *ngFor="let item of riderTermList">
+              {{ item }}
+            </option>
+          </select>
+        </div>
+      </div>
+      <div
+        class="col6 adbRiderChecked"
+        style="width: 56%"
+        *ngIf="smartShieldPremierForm.value.isADB"
+      >
+        <div class="form-group">
+          <div class="he">ADB Sum Assured</div>
+          <input
+            type="number"
+            formControlName="adbSumAssured"
+            class="form-control input"
+            title="Only numbers allowed"
+          />
+          <div
+            class="errColor"
+            *ngIf="
+              smartShieldPremierForm.errors?.['ADBSAErr'] &&
+              smartShieldPremierForm.controls.adbSumAssured.touched
+            "
+          >
+            Enter Sum assured for Accidental Death Benefit Rider between
+            {{ minADBSALimit }}
+            and
+            {{ maxADBSALimit }}
+          </div>
+          <!-- <div
+            class="errColor"
+            *ngIf="
+              smartShieldPremierForm.errors?.['ADBSAMultipleErr'] &&
+              smartShieldPremierForm.controls.adbSumAssured.dirty
+            "
+          >
+            Sum assured should be multiple of 1,000
+          </div> -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="animate__animated animate__zoomIn" id="isToShowATPDBRider">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="form-group-checkbox">
+        <div class="checkboxWrap">
+          <input
+            type="checkbox"
+            class="checkbox"
+            formControlName="isATPDB"
+            id="isATPDB"
+          />
+          <label for="isATPDB">
+            <div class="check"></div>
+            Option B : Accidental Partial Permanent Disability Benefit (APPD)			
+          </label>
+        </div>
+      </div>
+      <br />
+      <div
+        class="col6 exmar atpdbRiderChecked"
+        style="width: 40%"
+        *ngIf="smartShieldPremierForm.value.isATPDB"
+      >
+        <div class="he">Term For APPD Rider</div>
+        <div class="form-group">
+          <select
+            class="form-control select defult"
+            formControlName="atpdbRiderTerm"
+            style="width: 100%"
+          >
+            <option value="">Select</option>
+            <option value="{{ item }}" *ngFor="let item of riderTermList">
+              {{ item }}
+            </option>
+          </select>
+        </div>
+      </div>
+      <div
+        class="col6 atpdbRiderChecked"
+        style="width: 56%"
+        *ngIf="smartShieldPremierForm.value.isATPDB"
+      >
+        <div class="form-group">
+          <div class="he">APPD Rider Sum Assured</div>
+          <input
+            type="number"
+            formControlName="atpdbSumAssured"
+            class="form-control input"
+            title="Only numbers allowed"
+          />
+          <div
+            class="errColor"
+            *ngIf="
+              smartShieldPremierForm.controls.atpdbSumAssured.errors?.[
+                'ATPDBSAErr'
+              ] && smartShieldPremierForm.controls.atpdbSumAssured.touched
+            "
+          >
+            Enter Sum assured for Accidental Partial and Permenent Disability
+            Benefit Rider between
+            {{ minATPDBSALimit }}
+            and
+            {{ this.maxATPDBSALimit }}
+          </div>
+          <div
+            class="errColor"
+            *ngIf="
+              smartShieldPremierForm.errors?.['ATPDBSAMultipleErr'] &&
+              smartShieldPremierForm.controls.atpdbSumAssured.dirty
+            "
+          >
+            Sum assured should be multiple of 1,000
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div
+    class="errColor"
+    *ngIf="smartShieldPremierForm.errors?.['riderMaturityErr']"
+  >
+    Maximum rider maturity age should be 75 Years
+  </div>
+  <!-- @if(this.smartShieldPremierForm.errors?.['totalRiderPrem'])
+          {
+            <div class="errColor">
+              Total of Rider Premiums should not be greater than 100% of the Base Premium.
+            </div>
+          } -->
+  <div class="row errColor" id="maturityAgeErrId"></div>
+  <div class="row" style="justify-content: center">
+    <a
+      class="btn-default-w arrow"
+      onclick="window.history.go(-1); return false;"
+      >Back</a
+    >
+    <a class="btn-default arrow" value="Submit" (click)="validateForm()"
+      >Proceed</a
+    >
+  </div>
+</form>

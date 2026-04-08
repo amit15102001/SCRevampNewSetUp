@@ -1,0 +1,404 @@
+<form class="PremiumCalculatorWrapper mt-3" [formGroup]="smartMoneyBackPlusForm">
+  <div class="animate__animated animate__zoomIn" id="divStaffDiscount">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Staff Discount</div>
+      <div class="form-group radiogrup w-75">
+        <label class="radiolabel ex">
+          <input type="radio" id="yes1" formControlName="staffDiscount" value="true" />
+          <span class="checkmark shadow"></span>Yes</label>
+        <label class="radiolabel ex float-end">
+          <input type="radio" id="no1" formControlName="staffDiscount" value="false" />
+          <span class="checkmark shadow"></span>No</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Gender</div>
+      <div class="form-group radiogrup">
+        <label class="radiolabel">
+          <input type="radio" id="male" formControlName="gender" value="Male" />
+          <span class="checkmark shadow"></span>Male</label>
+
+        <label class="radiolabel">
+          <input type="radio" id="female" formControlName="gender" value="Female" />
+          <span class="checkmark shadow"></span>Female</label>
+
+        <label class="radiolabel">
+          <input type="radio" id="transgender" formControlName="gender" value="Third Gender" />
+          <span class="checkmark shadow"></span>Third Gender</label>
+      </div>
+
+      <div class="errColor" id="genderErrId"></div>
+    </div>
+  </div>
+
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Date of Birth</div>
+      <div class="form-group">
+        <app-date-input [label]="''" [name]="'dob'" [isFormControl]="true" [formGroup]="smartMoneyBackPlusForm"
+          [control]="smartMoneyBackPlusForm.controls.dob" [datePlaceHolder]="'DD/MM/YYYY'"
+          [blurdatePlaceHolder]="'DD/MM/YYYY'" [maxDate]="moment()"></app-date-input>
+      </div>
+      <div class="errColor" *ngIf="
+          (smartMoneyBackPlusForm.controls.dob.hasError('required') ||
+            smartMoneyBackPlusForm.controls.dob.hasError('dobErr')) &&
+         (smartMoneyBackPlusForm.controls.dob.touched) 
+        ">
+
+        <!-- || smartMoneyBackPlusForm.controls.dob.dirty -->
+        Age should be between
+        {{ minAgeLimit }} Days and
+        {{ maxAgeLimit }} Years
+      </div>
+    </div>
+  </div>
+
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Channel Type</div>
+      <div class="form-group">
+        <select class="form-control select defult" formControlName="channelDetails" style="width: 100%">
+          <option [value]="items" *ngFor="let items of channelDetailsList">
+            {{ items }}
+          </option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+
+
+
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div style="width: 100%; display: inline-block">
+        <div class="he">Premium Payment Option</div>
+        <div class="form-group">
+          <select class="form-control select defult" formControlName="PPO" required>
+            <option value="">Select</option>
+            <option [value]="item" *ngFor="let item of PPOList">
+              {{ item }}
+            </option>
+          </select>
+        </div>
+        <div class="errColor" *ngIf="
+            smartMoneyBackPlusForm.controls.PPO.touched &&
+            smartMoneyBackPlusForm.controls.PPO.hasError('required')
+          ">
+          Please select Premium Payment Option
+        </div>
+      </div>
+    </div>
+  </div>
+  <div *ngIf="isLAMinor" id="isToShowProposerDetails">
+    <h4 style="padding-bottom: 10px">Personal Details of Proposer</h4>
+    <div class="animate__animated animate__zoomIn">
+      <div class="Box White-shadowBox1 mb-3">
+        <div class="he">Gender</div>
+        <div class="form-group radiogrup">
+          <label class="radiolabel">
+            <input type="radio" id="male_proposer_gender" name="proposerGender" formControlName="proposerGender"
+              value="Male" checked />
+            <span class="checkmark shadow"></span>Male</label>
+          <label class="radiolabel">
+            <input type="radio" id="female_proposer_gender" name="proposerGender" formControlName="proposerGender"
+              value="Female" />
+            <span class="checkmark shadow"></span>Female</label>
+          <label class="radiolabel">
+            <input type="radio" id="transgender_proposer_gender" name="proposerGender" formControlName="proposerGender"
+              value="Third Gender" />
+            <span class="checkmark shadow"></span>Third Gender</label>
+        </div>
+        <div class="errColor" id="proposerGenderErrorId"></div>
+      </div>
+    </div>
+    <div class="animate__animated animate__zoomIn">
+      <div class="Box White-shadowBox1 mb-3">
+        <div class="he">Date of Birth</div>
+        <div class="form-group">
+          <app-date-input [label]="''" [name]="'proposerDOB'" [isFormControl]="true"
+            [formGroup]="smartMoneyBackPlusForm" [control]="smartMoneyBackPlusForm.controls.proposerDOB"
+            [datePlaceHolder]="'DD/MM/YYYY'" [blurdatePlaceHolder]="'DD/MM/YYYY'" [maxDate]="moment()"></app-date-input>
+        </div>
+        <div class="errColor" *ngIf="
+        (smartMoneyBackPlusForm.controls.proposerDOB.hasError('required') ||
+         smartMoneyBackPlusForm.controls.proposerDOB.hasError('dobErrp')) &&
+         (smartMoneyBackPlusForm.controls.proposerDOB.touched ) 
+      ">
+      <!-- || smartMoneyBackPlusForm.controls.proposerDOB.dirty -->
+          Age should be greater than or equal to 18 years.
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+
+
+
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div style="width: 100%; display: inline-block">
+        <div class="he">Policy Term</div>
+        <div class="form-group">
+          <select class="form-control select defult" formControlName="policyTerm" required>
+            <option value="">Select</option>
+            <option *ngFor="let item of policyTermList">
+              {{ item }}
+            </option>
+          </select>
+        </div>
+        <div class="errColor" *ngIf="smartMoneyBackPlusForm.errors?.['policyTermErr']">
+          Please enter Policy Term between {{ minPTLimit }} and
+          {{ maxPTLimit }}
+        </div>
+        <div class="errColor" *ngIf="
+            smartMoneyBackPlusForm.controls.policyTerm.touched &&
+            smartMoneyBackPlusForm.controls.policyTerm.hasError('required')
+          ">
+          Please Enter policy term
+        </div>
+
+        <div class="row errColor" id="maturityAgeErrId" *ngIf="smartMoneyBackPlusForm.errors?.['maturityAgeErrId']">
+          Minimum Maturity age is 18 years & Maximum Maturity age is 70 years
+        </div>
+
+
+
+      </div>
+    </div>
+  </div>
+
+  <div class="Box White-shadowBox1 mb-3">
+    <div class="he">Premium Payment Term</div>
+    <div class="form-group">
+      <select class="form-control select defult" formControlName="PPT">
+        <option value="0" selected>Select</option>
+        <option [value]="item" *ngFor="let item of premiumPaymentTermList">
+          {{ item }}
+        </option>
+      </select>
+    </div>
+    <div class="errColor" *ngIf="
+        (smartMoneyBackPlusForm.controls.PPT.touched &&
+          smartMoneyBackPlusForm.controls.PPT.hasError('required')) ||
+        (smartMoneyBackPlusForm.controls.PPT.touched &&
+          smartMoneyBackPlusForm.controls.PPT.value == 0)
+      ">
+      Please select Premium Payment Term
+    </div>
+  </div>
+
+  <div class="animate__animated animate__zoomIn" id="premium_frequency_div" *ngIf="
+    
+      smartMoneyBackPlusForm.value.PPO == 'LPPT'
+    ">
+    <!-- smartMoneyBackPlusForm.value.PPO == 'Regular' || -->
+    <div class="Box White-shadowBox1 mb-3">
+      <div style="width: 100%; display: inline-block">
+        <div class="he">Premium Frequency</div>
+        <div class="form-group">
+          <select class="form-control select defult" formControlName="premiumFrequency">
+            <option value="">Select</option>
+            <option value="{{ item }}" *ngFor="let item of premiumFrequencyList">
+              {{ item }}
+            </option>
+          </select>
+        </div>
+        <div class="errColor" *ngIf="
+            smartMoneyBackPlusForm.controls.premiumFrequency.touched &&
+            smartMoneyBackPlusForm.controls.premiumFrequency.hasError(
+              'required'
+            )
+          ">
+          Please select Premium Frequency
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Sum Assured*</div>
+      <div class="Term sumas">
+        <input type="text" class="input SumAssuredAmount ComaSep NumberOnly" formControlName="sumAssuredText" #val
+          (blur)="minmax(val.value)" style="width: 137px" value="{{ OnlyNumber }}" />
+      </div>
+      <div class="Slider annPremiumSlider">
+        <!-- Slider annPremiumSlider ui-slider ui-corner-all ui-slider-horizontal ui-widget ui-widget-content ui-slider-pips ui-slider-float -->
+        <input
+          class="Slider annPremiumSlider ui-slider ui-corner-all ui-slider-horizontal ui-widget ui-widget-content ui-slider-pips ui-slider-float"
+          formControlName="sumAssured" value="{{ sum }}" style="width: 100%" type="range" min="{{ minSALimit }}"
+          step="1000" max="{{ maxSALimit }}" #val1 (input)="showText(val1.value)" />
+
+        <app-slider-range [minSALimit]="minSALimit" [maxSALimit]="maxSALimit"></app-slider-range>
+      </div>
+      <!-- <div
+  *ngIf="
+    smartMoneyBackPlusForm.controls.sumAssuredText.hasError('invalidInput') &&
+    (smartMoneyBackPlusForm.controls.sumAssuredText.touched ||
+     smartMoneyBackPlusForm.controls.sumAssuredText.dirty)
+  "
+  class="errColor"
+>
+        Minimum premium is {{
+          smartMoneyBackPlusForm.get('PPO')?.value === 'LPPT' ? '2L' : '3L'
+        }} and maximum premium is 1000cr.
+      </div> -->
+      <div *ngIf="
+  smartMoneyBackPlusForm.controls.sumAssuredText.hasError('invalidInput') &&
+  (smartMoneyBackPlusForm.controls.sumAssuredText.touched || 
+   smartMoneyBackPlusForm.controls.sumAssuredText.dirty) &&
+  smartMoneyBackPlusForm.get('PPO')?.value === 'LPPT'
+" class="errColor">
+        Minimum Sum assured is 2L and maximum assured is 1000cr.
+      </div>
+
+      <div class="errColor" id="sumAssuredErrId" *ngIf="
+          smartMoneyBackPlusForm.controls.sumAssuredText?.hasError(
+            'multipleErr'
+          ) &&
+          (smartMoneyBackPlusForm.controls.sumAssuredText?.dirty ||
+            smartMoneyBackPlusForm.controls.sumAssured.dirty)
+        ">
+        Sum Assured should be multiple of 100000
+      </div>
+
+      <div class="errColor" id="sumAssuredErrId" *ngIf="
+          smartMoneyBackPlusForm?.errors?.['minSAErr'] &&
+          (smartMoneyBackPlusForm.controls.sumAssuredText?.dirty ||
+            smartMoneyBackPlusForm.controls.sumAssured.dirty)
+        ">
+        Sum assured should be greater than or equal to
+        {{ minSALimit }}
+      </div>
+
+      <div class="errColor" id="sumAssuredErrId" *ngIf="
+          smartMoneyBackPlusForm?.errors?.['maxSAErr'] &&
+          (smartMoneyBackPlusForm.controls.sumAssuredText?.dirty ||
+            smartMoneyBackPlusForm.controls.sumAssured.dirty)
+        ">
+        Sum assured should not be greater than
+        {{ smokerMaxSumAssured }}
+      </div>
+    </div>
+  </div>
+
+  <div class="errColor" *ngIf="smartMoneyBackPlusForm.errors?.['maturityErr']">
+    Maximum maturity age should be 85 Years
+  </div>
+  <div class="animate__animated animate__zoomIn" *ngIf="!isLAMinor" id="isToADBShowRider">
+    <h4 style="padding-bottom: 10px">SBI Life - Accident Benefit Rider (111B041V01)</h4>
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="form-group-checkbox">
+        <div class="checkboxWrap">
+          <input type="checkbox" (change)="onADBChange($event)"  class="checkbox" formControlName="isADB" id="isADB" />
+          <label for="isADB">
+            <div class="check"></div>
+            Option A : Accidental Death Benefit (ADB)
+          </label>
+        </div>
+      </div>
+      <br />
+      <div class="col6 exmar adbRiderChecked" style="width: 40%" *ngIf="smartMoneyBackPlusForm.value.isADB">
+        <div class="he">Term For ADB</div>
+        <div class="form-group">
+          <select class="form-control select defult" formControlName="adbRiderTerm" style="width: 100%">
+            <option value="">Select</option>
+            <option value="{{ item }}" *ngFor="let item of riderTermList">
+              {{ item }}
+              
+            </option>
+          </select>
+        </div>
+        <div class="errColor"
+          *ngIf="smartMoneyBackPlusForm.get('adbRiderTerm')?.touched && smartMoneyBackPlusForm.get('adbRiderTerm')?.invalid && smartMoneyBackPlusForm.value.isADB"
+          class="text-danger">
+          Please select Term For ADB Rider
+        </div>
+      </div>
+      <div class="col6 adbRiderChecked" style="width: 56%" *ngIf="smartMoneyBackPlusForm.value.isADB">
+        <div class="form-group">
+          <div class="he">ADB Sum Assured</div>
+          <input type="number" formControlName="adbSumAssured" class="form-control input"
+            title="Only numbers allowed" />
+          <div class="errColor" *ngIf="
+              smartMoneyBackPlusForm.errors?.['ADBSAErr'] &&
+              smartMoneyBackPlusForm.controls.adbSumAssured.touched
+            ">
+            Enter Sum assured for Accidental Death Benefit between
+            {{ minADBSALimit }}
+            and
+            {{ maxADBSALimitd }}
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="animate__animated animate__zoomIn" *ngIf="!isLAMinor" id="isToShowATPDBRider">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="form-group-checkbox">
+        <div class="checkboxWrap">
+          <input type="checkbox" class="checkbox" (change)="onAPPDChange($event)" formControlName="isATPDB" id="isATPDB" />
+          <label for="isATPDB">
+            <div class="check"></div>
+            Option B : Accidental Partial Permanent Disability Benefit (APPD)
+          </label>
+        </div>
+      </div>
+      <br />
+      <div class="col6 exmar atpdbRiderChecked" style="width: 40%" *ngIf="smartMoneyBackPlusForm.value.isATPDB">
+        <div class="he">Term For APPD</div>
+        <div class="form-group">
+          <select class="form-control select defult" formControlName="atpdbRiderTerm" style="width: 100%">
+            <option value="">Select</option>
+            <option value="{{ item }}" *ngFor="let item of riderTermList">
+              {{ item }}
+            </option>
+          </select>
+        </div>
+        <div class="errColor"
+          *ngIf="smartMoneyBackPlusForm.get('atpdbRiderTerm')?.touched && smartMoneyBackPlusForm.get('atpdbRiderTerm')?.invalid && smartMoneyBackPlusForm.value.isADB"
+          class="text-danger">
+          Please select Term For APPD Rider
+        </div>
+      </div>
+      <div class="col6 atpdbRiderChecked" style="width: 56%" *ngIf="smartMoneyBackPlusForm.value.isATPDB">
+        <div class="form-group">
+          <div class="he">APPD Sum Assured</div>
+          <input type="number" formControlName="atpdbSumAssured" class="form-control input"
+            title="Only numbers allowed" />
+
+          <div class="errColor" *ngIf="smartMoneyBackPlusForm.errors?.['ATPDBSAErr'] &&
+              smartMoneyBackPlusForm.controls.atpdbSumAssured.touched">
+            Enter Sum assured for Accidental Partial and Permenent Disability
+            Benefit between
+            {{ minATPDBSALimit }}
+            and
+            {{ maxATPDBSALimitd }}
+          </div>
+          <div class="errColor" *ngIf="
+              smartMoneyBackPlusForm.errors?.['ATPDBSAMultipleErr'] &&
+              smartMoneyBackPlusForm.controls.atpdbSumAssured.dirty
+            ">
+            Sum assured should be multiple of 1,000
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="errColor" *ngIf="smartMoneyBackPlusForm.errors?.['riderMaturityErr']">
+    Maximum rider maturity age should be 75 Years
+  </div>
+
+  <div class="row errColor" id="maturityAgeErrId"></div>
+  <div class="row" style="justify-content: center">
+    <a class="btn-default-w arrow" onclick="window.history.go(-1); return false;">Back</a>
+    <a class="btn-default arrow" value="Submit" (click)="validateForm()">Proceed</a>
+  </div>
+</form>

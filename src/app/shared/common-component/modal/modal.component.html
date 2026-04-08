@@ -1,0 +1,37 @@
+<div class="modal-backdrop show" style="display: none"></div>
+<div class="modal-open">
+  <div
+    class="modal"
+    id="disclaimer_modal"
+    role="dialog"
+    data-bs-backdrop="true"
+  >
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header text-center">
+          <h4 class="modal-title">
+            {{ header }}
+            <br />
+          </h4>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            (click)="closeModal()"
+          ></button>
+        </div>
+        <div class="modal-body" [innerHTML]="mainContent"></div>
+        <div class="modal-footer">
+          <button
+            type="button"
+            class="btn-default arrow"
+            data-bs-dismiss="modal"
+            (click)="closeModal()"
+          >
+            {{ submitBtnName }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

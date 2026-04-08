@@ -1,0 +1,346 @@
+<form
+  class="PremiumCalculatorWrapper mt-3"
+  name="smartFutureStarForm"
+  id="smartFutureStarForm"
+  [formGroup]="smartFutureStarForm"
+  (ngSubmit)="onSubmit()"
+>
+  <div class="animate__animated animate__zoomIn" id="divStaffDiscount">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Staff Discount</div>
+      <div class="form-group radiogrup w-75">
+        <label class="radiolabel ex">
+          <input
+            type="radio"
+            formControlName="staffDiscount"
+            id="yes1"
+            name="staffDiscount"
+            value="Yes"
+          />
+          <span class="checkmark shadow"></span>
+          Yes</label
+        >
+        <label class="radiolabel ex float-end">
+          <input
+            type="radio"
+            id="no1"
+            formControlName="staffDiscount"
+            name="staffDiscount"
+            value="No"
+            checked
+          />
+          <span class="checkmark shadow"></span>No</label
+        >
+      </div>
+    </div>
+  </div>
+
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Gender</div>
+      <div class="form-group radiogrup">
+        <label class="radiolabel">
+          <input
+            type="radio"
+            id="male"
+            name="gender"
+            value="Male"
+            checked
+            formControlName="gender"
+          />
+          <span class="checkmark shadow"></span>Male</label
+        >
+        <label class="radiolabel">
+          <input
+            type="radio"
+            id="female"
+            name="gender"
+            value="Female"
+            formControlName="gender"
+          />
+          <span class="checkmark shadow"></span>Female</label
+        >
+        <label class="radiolabel">
+          <input
+            type="radio"
+            id="transgender"
+            name="gender"
+            formControlName="gender"
+            value="Third Gender"
+          />
+          <span class="checkmark shadow"></span>Third Gender</label
+        >
+      </div>
+      <div class="errColor" id="genderErrId"></div>
+    </div>
+  </div>
+
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">Date of Birth</div>
+      <div class="form-group">
+        <app-date-input
+          [label]="''"
+          [name]="'dob'"
+          [isFormControl]="true"
+          [formGroup]="smartFutureStarForm"
+          [control]="smartFutureStarForm.controls.dob"
+          [datePlaceHolder]="'DD/MM/YYYY'"
+          [blurdatePlaceHolder]="'DD/MM/YYYY'"
+          [maxDate]="moment()"
+        ></app-date-input>
+      </div>
+      <!-- <div *ngIf="form.dob?.dirty && form.dob?.invalid"> -->
+        <!-- <div
+          class="errColor"
+          *ngIf="form.dob.errors?.['ageErr1'] || form.dob.dirty "
+        >
+          Age should be between
+          {{ 18 }}
+          and
+          {{ 65 }}.
+        </div> -->
+        <div
+        class="errColor"
+        id="proposerAgeErrId"
+        *ngIf="
+          (this.smartFutureStarForm.controls.dob.errors?.['ageErr1'] &&
+            this.smartFutureStarForm.controls.dob.touched &&
+            this.smartFutureStarForm.controls.dob) ||
+          (this.smartFutureStarForm.controls.dob.touched &&
+            form.dob.hasError('required'))
+        "
+      >
+      Age should be between
+      {{ 18 }}
+      and
+      {{ 65 }}.
+      </div>
+      </div>
+    <!-- </div> -->
+  </div>
+
+  <div class="isToShowProposerDetails" id="isToShowProposerDetails">
+    <div class="animate__animated animate__zoomIn">
+      <h4 style="padding-bottom: 10px; font-size: 17px">
+        Please Enter Life Assured's Details:
+      </h4>
+    </div>
+
+    <div class="animate__animated animate__zoomIn">
+      <div class="Box White-shadowBox1 mb-3">
+        <div class="he">Date of Birth</div>
+        <div class="form-group">
+          <app-date-input
+            [label]="''"
+            [name]="'lifeAssured_dob'"
+            [isFormControl]="true"
+            [formGroup]="smartFutureStarForm"
+            [control]="smartFutureStarForm.controls.lifeAssured_dob"
+            [datePlaceHolder]="'DD/MM/YYYY'"
+            [blurdatePlaceHolder]="'DD/MM/YYYY'"
+            [maxDate]="moment()"
+          ></app-date-input>
+        </div>
+        
+    
+        <div
+        class="errColor"
+        id="proposerAgeErrId"
+        *ngIf="
+          (this.smartFutureStarForm.controls.lifeAssured_dob.errors?.['pAge'] &&
+            this.smartFutureStarForm.controls.lifeAssured_dob.touched &&
+            this.smartFutureStarForm.controls.lifeAssured_dob) ||
+          (this.smartFutureStarForm.controls.lifeAssured_dob.touched &&
+            form.lifeAssured_dob.hasError('required'))
+        "
+      >
+
+      
+          Age should be between  0 (30 days) to
+          15 years.
+        </div>
+     
+      </div>
+    </div>
+ 
+
+    <div class="animate__animated animate__zoomIn">
+      <div class="Box White-shadowBox1 mb-3">
+        <div class="he">Gender</div>
+        <div class="form-group radiogrup">
+          <label class="radiolabel">
+            <input
+              type="radio"
+              id="lamale"
+              name="la_gender"
+              value="Male"
+              checked
+              formControlName="lifeAssured_gender"
+            />
+            <span class="checkmark shadow"></span>Male</label
+          >
+          <label class="radiolabel">
+            <input
+              type="radio"
+              id="lafemale"
+              name="la_gender"
+              value="Female"
+              formControlName="lifeAssured_gender"
+            />
+            <span class="checkmark shadow"></span>Female</label
+          >
+          <label class="radiolabel">
+            <input
+              type="radio"
+              id="latransgender"
+              name="la_gender"
+              formControlName="lifeAssured_gender"
+              value="Third Gender"
+            />
+            <span class="checkmark shadow"></span>Third Gender</label
+          >
+        </div>
+        <div class="errColor" id="genderErrId"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div style="width: 100%; display: inline-block">
+        <div class="he">Premium Paying Term</div>
+        <div class="form-group">
+          <select
+            class="form-control select defult"
+            name="PPT"
+            formControlName="PPT"
+          >
+            <option *ngFor="let term of PPTList" value="{{ term }}">
+              {{ term }}
+            </option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div style="width: 100%; display: inline-block">
+        <div class="he">
+          Policy Term*
+          <span></span>
+        </div>
+        <div class="form-group">
+          <select
+            class="form-control select defult"
+            name="policyTerm"
+            formControlName="policyTerm"
+            required
+          >
+            <option *ngFor="let term of policyTermList" value="{{ term }}">
+              {{ term }}
+            </option>
+          </select>
+        </div>
+        <div
+          class="errColor"
+          id="maturityAgeErrId"
+          *ngIf="smartFutureStarForm.errors?.['matError']"
+        >
+          Maturity Age of Life Assured should be between 18 years and 35 years. 
+          (Life Assured's Age + Policy Term)
+        </div>
+
+        <div
+          class="errColor"
+          id="policyTermErrId"
+          *ngIf="form.policyTerm.errors?.['policyTermError']"
+        >
+          Enter Policy Term between
+          {{ 15 }} and
+          {{ 25 }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div style="width: 100%; display: inline-block">
+        <div class="he">Premium Frequency</div>
+        <div class="form-group">
+          <select
+            class="form-control select defult"
+            name="premiumFreq"
+            formControlName="premiumFreq"
+          >
+            <option *ngFor="let term of premiumFreqList" value="{{ term }}">
+              {{ term }}
+            </option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="animate__animated animate__zoomIn">
+    <div class="Box White-shadowBox1 mb-3">
+      <div class="he">
+        Sum Assured <br /><small>(Min. Rs. {{ minPremiumAmount }})</small>
+      </div>
+      <div class="Term sumas">
+        <input
+          type="text"
+          class="input SumAssuredAmount ComaSep NumberOnly"
+          name="minmax"
+          formControlName="premiumAmountTxt"
+          #val
+          (change)="minmax(val.value)"
+          style="width: 137px"
+          style="width: 137px"
+          required
+        />
+      </div>
+
+      <div class="Slider annPremiumSlider">
+        <input
+          class="Slider annPremiumSlider ui-slider ui-corner-all ui-slider-horizontal ui-widget ui-widget-content ui-slider-pips ui-slider-float"
+          formControlName="premiumAmount"
+          style="width: 100%; top: -20px"
+          type="range"
+          step="1000"
+          [min]="minPremiumAmount"
+          max="999900000"
+          #val1
+          (input)="showText(val1.value)"
+        />
+        <app-slider-range
+          [minSALimit]="minPremiumAmount"
+          [maxSALimit]="999900000"
+        ></app-slider-range>
+      </div>
+      <!-- @if (
+            this.smartFutureStarForm.controls.premiumAmountTxt.hasError("premAmtErr")
+            ) {
+            <div class="errColor">
+                {{
+                this.smartFutureStarForm.controls.premiumAmountTxt.errors?.[
+                "premAmtErr"
+                ]
+                }}
+            </div>
+            } -->
+    </div>
+  </div>
+
+  <div class="row" style="justify-content: center">
+    <button
+      class="btn-default-w arrow"
+      onclick="window.history.go(-1); return false;"
+    >
+      Back</button
+    ><button type="submit" class="btn-default arrow">Proceed</button>
+  </div>
+</form>

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 24.0.3, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 34 34" style="enable-background:new 0 0 34 34;" xml:space="preserve">
+<style type="text/css">
+	.st0{fill:#2E276B;}
+	.st1{fill:url(#SVGID_1_);stroke:#FFFFFF;stroke-linecap:round;stroke-miterlimit:10;}
+	.st2{fill:url(#SVGID_2_);stroke:#FFFFFF;stroke-linecap:round;stroke-miterlimit:10;}
+	.st3{fill:#FFFFFF;stroke:#2E276B;stroke-miterlimit:10;}
+	.st4{font-family:'Roboto-BoldCondensedItalic';}
+	.st5{font-size:11.5062px;}
+	.st6{fill:#FFFFFF;}
+</style>
+<g>
+	<g>
+		<path class="st0" d="M27.1,27.3H4.4c-1.1,0-2-0.9-2-2V8.4c0-1.1,0.9-2,2-2h22.7c1.1,0,2,0.9,2,2v16.9
+			C29.1,26.4,28.2,27.3,27.1,27.3z"/>
+		<line class="st0" x1="5.7" y1="21.5" x2="6.8" y2="21.5"/>
+	</g>
+</g>
+<linearGradient id="SVGID_1_" gradientUnits="userSpaceOnUse" x1="6.5263" y1="20.4225" x2="15.8761" y2="20.4225">
+	<stop  offset="0" style="stop-color:#D50F48"/>
+	<stop  offset="8.787966e-02" style="stop-color:#B8134E"/>
+	<stop  offset="0.2317" style="stop-color:#8E1956"/>
+	<stop  offset="0.3789" style="stop-color:#6C1E5D"/>
+	<stop  offset="0.5278" style="stop-color:#512262"/>
+	<stop  offset="0.6792" style="stop-color:#3E2566"/>
+	<stop  offset="0.8345" style="stop-color:#332668"/>
+	<stop  offset="1" style="stop-color:#2F2769"/>
+</linearGradient>
+<line class="st1" x1="6.5" y1="20.4" x2="15.9" y2="20.4"/>
+<linearGradient id="SVGID_2_" gradientUnits="userSpaceOnUse" x1="6.5263" y1="23.1358" x2="13.9129" y2="23.1358">
+	<stop  offset="0" style="stop-color:#D50F48"/>
+	<stop  offset="8.787966e-02" style="stop-color:#B8134E"/>
+	<stop  offset="0.2317" style="stop-color:#8E1956"/>
+	<stop  offset="0.3789" style="stop-color:#6C1E5D"/>
+	<stop  offset="0.5278" style="stop-color:#512262"/>
+	<stop  offset="0.6792" style="stop-color:#3E2566"/>
+	<stop  offset="0.8345" style="stop-color:#332668"/>
+	<stop  offset="1" style="stop-color:#2F2769"/>
+</linearGradient>
+<line class="st2" x1="6.5" y1="23.1" x2="13.9" y2="23.1"/>
+<g>
+	<defs>
+		<circle id="SVGID_3_" cx="24.8" cy="22.3" r="6.5"/>
+	</defs>
+	<clipPath id="SVGID_4_">
+		<use xlink:href="#SVGID_3_"  style="overflow:visible;"/>
+	</clipPath>
+</g>
+<circle class="st3" cx="24.7" cy="22.8" r="6.9"/>
+<text transform="matrix(1 0 0 0.84 20.8462 26.0175)" class="st0 st4 st5">%</text>
+<path class="st6" d="M15,14.8c0,0.2-0.1,0.3-0.3,0.3h-1.8c-0.4,0-0.7,0.3-0.7,0.7v1.8c0,0.2-0.1,0.3-0.3,0.3h-2
+	c-0.2,0-0.3-0.1-0.3-0.3v-1.8c0-0.4-0.3-0.7-0.7-0.7H7.2c-0.2,0-0.3-0.1-0.3-0.3v-2c0-0.2,0.1-0.3,0.3-0.3H9c0.4,0,0.7-0.3,0.7-0.7
+	V10c0-0.2,0.1-0.3,0.3-0.3h2c0.2,0,0.3,0.1,0.3,0.3v1.8c0,0.4,0.3,0.7,0.7,0.7h1.8c0.2,0,0.3,0.1,0.3,0.3V14.8z"/>
+</svg>

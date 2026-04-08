@@ -1,0 +1,315 @@
+<app-display-pop-up></app-display-pop-up>
+
+<div class="animate__animated animate__zoomIn">
+  <div class="content-wrapper">
+    <section class="content fixedContent">
+      <div
+        class="container scrollableContent element"
+        style="width: unset; padding: 0px"
+      >
+        <form
+          class="PremiumCalculatorWrapper mt-3"
+          name="smartFutureChoice"
+          id="smartFutureChoice"
+          [formGroup]="smartFutureChoice"
+        >
+          <div class="animate__animated animate__zoomIn" id="divStaffDiscount">
+            <div class="Box White-shadowBox1 mb-3">
+              <div class="he">Staff Discount</div>
+              <div class="form-group radiogrup w-75">
+                <label class="radiolabel ex">
+                  <input
+                    type="radio"
+                    id="yes1"
+                    name="staffDiscount"
+                    value="true"
+                    formControlName="staffDiscount"
+                  />
+                  <span class="checkmark shadow"></span>
+                  Yes</label
+                >
+                <label class="radiolabel ex float-end">
+                  <input
+                    type="radio"
+                    id="no1"
+                    name="staffDiscount"
+                    value="false"
+                    formControlName="staffDiscount"
+                    checked
+                  />
+                  <span class="checkmark shadow"></span>No</label
+                >
+              </div>
+            </div>
+          </div>
+          <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+              <div class="he">Gender</div>
+              <div class="form-group radiogrup">
+                <label class="radiolabel">
+                  <input
+                    type="radio"
+                    id="male"
+                    name="gender"
+                    value="Male"
+                    checked
+                    formControlName="gender"
+                  />
+                  <span class="checkmark shadow"></span>Male</label
+                >
+
+                <label class="radiolabel">
+                  <input
+                    type="radio"
+                    id="female"
+                    name="gender"
+                    value="Female"
+                    formControlName="gender"
+                  />
+                  <span class="checkmark shadow"></span>Female</label
+                >
+
+                <label class="radiolabel">
+                  <input
+                    type="radio"
+                    id="transgender"
+                    name="gender"
+                    formControlName="gender"
+                    value="Third Gender"
+                  />
+                  <span class="checkmark shadow"></span>Third Gender</label
+                >
+              </div>
+
+              <div class="errColor" id="genderErrId"></div>
+            </div>
+          </div>
+
+          <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+              <div class="he">Date of Birth</div>
+              <div class="form-group">
+                <input
+                  [type]="isMobile ? 'text' : 'date'"
+                  appDatepicker
+                  placeholder="dd-mm-yyyy"
+                  max="{{ moment().format('YYYY-MM-DD') }}"
+                  id="dob"
+                  name="dob"
+                  class="form-control input icondob"
+                  [ngClass]="{ mobile: isMobile }"
+                  formControlName="dob"
+                />
+              </div>
+              @if (
+                smartFutureChoice.controls.age.hasError("dobErr") &&
+                smartFutureChoice.get("dob")?.touched
+              ) {
+                <div class="errColor">
+                  {{ dobErr }}
+                </div>
+              }
+              @if (
+                smartFutureChoice.controls.maturityAge.hasError(
+                  "maturityErr"
+                ) && smartFutureChoice.controls.dob.touched
+              ) {
+                <div class="errColor">
+                  Maturity Age (Life Assured Age + Policy Term) should not be
+                  greater than 70 years.
+                </div>
+              }
+            </div>
+          </div>
+          <input
+            type="text"
+            name="age"
+            value="0"
+            class="form-control input"
+            hidden
+            disabled
+          />
+          <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+              <div style="width: 100%; display: inline-block">
+                <div class="he">Benefit Option</div>
+                <div class="form-group">
+                  <select
+                    class="form-control select defult"
+                    name="benefitOption"
+                    formControlName="benefitOption"
+                  >
+                    @for (item of benefitOptionList; track item) {
+                      <option value="{{ item }}">
+                        {{ item }}
+                      </option>
+                    }
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+              <div style="width: 100%; display: inline-block">
+                <div class="he">Policy Term *</div>
+                <div class="form-group">
+                  <select
+                    class="form-control select defult"
+                    name="policyTerm"
+                    formControlName="policyTerm"
+                  >
+                    @for (item of policyTermOptionList; track item) {
+                      <option value="{{ item }}">
+                        {{ item }}
+                      </option>
+                    }
+                  </select>
+                </div>
+
+                @if (smartFutureChoice.errors?.["policyTermErrId"]) {
+                  <div class="errColor">
+                    {{ policyTermErrId }}
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+          <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+              <div style="width: 100%; display: inline-block">
+                <div class="he">Premium Paying Term*</div>
+                <div class="form-group">
+                  <select
+                    class="form-control select defult"
+                    name="PPT"
+                    formControlName="PPT"
+                  >
+                    @for (item of premiumPayingTermOptionList; track item) {
+                      <option value="{{ item }}">
+                        {{ item }}
+                      </option>
+                    }
+                  </select>
+                </div>
+
+                @if (smartFutureChoice.errors?.["policyTermErrId"]) {
+                  <div class="errColor">
+                    {{ policyTermErrId }}
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+          <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+              <div style="width: 100%; display: inline-block">
+                <div class="he">Premium Frequency</div>
+                <div class="form-group">
+                  <select
+                    class="form-control select defult"
+                    name="PPM"
+                    formControlName="PPM"
+                  >
+                    @for (item of premiumFrequencyOptionList; track item) {
+                      <option value="{{ item }}">
+                        {{ item }}
+                      </option>
+                    }
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+              <div class="he">Annualised Premium</div>
+              <div class="Term sumas">
+                <input
+                  type="text"
+                  class="input sumAssuredAmount ComaSep NumberOnly"
+                  name="AnnulisedPremiumText"
+                  formControlName="AnnulisedPremiumText"
+                  style="width: 137px"
+                />
+              </div>
+              <div class="Slider annPremiumSlider">
+                <input
+                  class="Slider annPremiumSlider ui-slider ui-corner-all ui-slider-horizontal ui-widget ui-widget-content ui-slider-pips ui-slider-float"
+                  formControlName="AnnulisedPremium"
+                  style="width: 100%"
+                  type="range"
+                  min="100000"
+                  step="1000"
+                  max="500000000"
+                  #val1
+                  (input)="ShowText(val1.value, 'sum')"
+                />
+                <app-slider-range
+                  [minSALimit]="100000"
+                  [maxSALimit]="500000000"
+                ></app-slider-range>
+              </div>
+              @if (
+                smartFutureChoice
+                  .get("AnnulisedPremiumText")
+                  ?.hasError("multipleErr") &&
+                smartFutureChoice.get("AnnulisedPremiumText")?.touched
+              ) {
+                <div class="errColor" id="AnnulisedPremiumErrId">
+                  Annulised Premium should be multiple of 1000
+                </div>
+              }
+              @if (
+                smartFutureChoice
+                  .get("AnnulisedPremiumText")
+                  ?.hasError("invalidInput") &&
+                smartFutureChoice.get("AnnulisedPremiumText")?.touched
+              ) {
+                <div class="errColor" id="AnnulisedPremiumErrId">
+                  Please enter valid Annulised Premium.
+                </div>
+              }
+            </div>
+          </div>
+
+          <div class="animate__animated animate__zoomIn">
+            <div class="Box White-shadowBox1 mb-3">
+              <div style="width: 100%; display: inline-block">
+                <div class="he">Bonus Option</div>
+                <div class="form-group">
+                  <select
+                    class="form-control select defult"
+                    name="bonusOption"
+                    formControlName="bonusOption"
+                  >
+                    @for (item of bonusOptionList; track item) {
+                      <option value="{{ item }}">
+                        {{ item }}
+                      </option>
+                    }
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row" style="justify-content: center">
+            <button
+              class="btn-default-w arrow"
+              onclick="window.history.go(-1); return false;"
+            >
+              Back</button
+            ><button
+              type="submit"
+              class="btn-default arrow"
+              (click)="validateForm()"
+            >
+              Proceed
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </div>
+</div>

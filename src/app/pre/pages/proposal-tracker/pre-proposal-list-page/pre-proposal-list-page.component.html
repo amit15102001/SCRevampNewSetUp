@@ -1,0 +1,8 @@
+<app-display-pop-up></app-display-pop-up>
+
+@if (proposalsData.isProposalsAvailable && personalData) {
+  <proposal-list
+    [allProposalList]="proposalsData.data"
+    [personalData]="personalData"
+  ></proposal-list>
+}

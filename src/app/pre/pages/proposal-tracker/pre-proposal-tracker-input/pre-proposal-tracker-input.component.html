@@ -1,0 +1,60 @@
+<app-display-pop-up></app-display-pop-up>
+
+@if (!proposalsData.isProposalsAvailable) {
+  <div class="content tracker-content">
+    <h6 class="font-blue mb-4 text-center">Track your proposal here</h6>
+    <div class="row w-100 mt-3 tracker-login">
+      <div class="col-md-12 mb-4">
+        <!-- Mobile -->
+        <div class="mobile-input-wrapper w-100">
+          <div class="mobile-input-container tele-input">
+            <div class="input-block">
+              <input type="text" id="mobileNumber" class="mobile-input"
+                placeholder="XXXXXXXXX" required maxlength="10"
+                style="margin-left: 7px;"
+                [(ngModel)]="mobileNumber"
+                (keypress)="validationService.isNumberKey($event)"
+                (input)="mobileNumber = validationService.get10DigitMobile($event)"
+                (copy)="(false)"
+                (cut)="(false)">
+                <label for="mobileNumber" class="form-label">Enter registered mobile no<span
+                class="text-danger">*</span></label>
+              </div>
+            </div>
+            <span class="helper-text">Log in with your registered mobile number</span>
+            <small class="text-danger" style="font-size: 12px;">  {{ mobileError }}</small>
+          </div>
+        </div>
+        <div class="col-md-12 mb-3">
+          <div class="mt-2 col-sm-my-4 w-100" style="margin-bottom: 2rem;">
+            <div class="mobile-input-container col-md-12">
+              <small for="formFile" class="form-label-dob text-grey mt-2">Date of Birth<span
+              class="text-danger">*</span></small>
+              <input class="form-control form-control-md input-style "
+                id="dob"
+                name="dob"
+                inputmode="numeric"
+                [(ngModel)]="dob"
+                style="padding-top: 0.2rem;"
+                placeholder="{{ datePlaceHolder }}"
+                (focus)="this.datePlaceHolder = 'DD/MM/YYYY'"
+                (blur)="this.datePlaceHolder = 'DD/MM/YYYY'"
+                (keypress)="validationService.isNumberKey($event)"
+                (keyup)="formatDates($event)"
+                maxlength="10"
+                autocomplete="off"
+                (copy)="(false)"
+                (cut)="(false)"
+                >
+              </div>
+              <!-- <span class="helper-text d-block mt-2">Please enter DOB.</span> -->
+              <small class="text-danger">{{ dobErrMsg }}</small>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-12 blue-btn">
+          <button class="sbi-btn w-100" data-bs-toggle="modal" data-bs-target="#otpModal"  (click)="onClickGenerateOTP()">Generate OTP</button>
+        </div>
+      </div>
+      <app-shared-verify-otp-popup #otpPopup (otpResult)="onOtpResult($event)"></app-shared-verify-otp-popup>
+    }

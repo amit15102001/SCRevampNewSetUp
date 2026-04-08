@@ -1,0 +1,42 @@
+.mobile-input-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.mobile-input-container {
+  display: flex;
+  align-items: center;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 0.75rem;
+  background-color: #fff;
+  position: relative;
+  width: 100%;
+}
+
+.input-block {
+  position: relative;
+  flex: 1;
+}
+
+.mobile-input-policy {
+  width: 100%;
+  border: none;
+  outline: none;
+  font-size: 1rem;
+  /* padding: 1rem 0.5rem 0.25rem; */
+  background: transparent;
+}
+
+.form-label {
+  position: absolute;
+  left: 0.5rem;
+  top: 0rem;
+  font-size: small;
+  color: #6c757d;
+  background-color: #fff;
+  padding: 0 0.25rem;
+  transition: all 0.3s ease;
+  pointer-events: none;
+}

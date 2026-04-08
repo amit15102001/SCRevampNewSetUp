@@ -1,0 +1,148 @@
+
+    <div class="mobile-container">
+
+        <h4 class="mb-3"> <span class="gradient-text ">Verify</span> yourself before setting up MPIN</h4>
+
+        <ul class="nav nav-pills custom-pills mb-4" id="pills-tab" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link index-head-link active" id="pills-home-tab" data-bs-toggle="pill"
+                    data-bs-target="#pills-home" type="button" role="tab" #mobileTabBtn><img
+                        src="assets/images/phone.png" alt="phone" class="me-2" [class.active]="activeTab === 'mobile'"
+                        (click)="activeTab='mobile'" />Mobile
+                    Number</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link index-head-link" id="pills-profile-tab" data-bs-toggle="pill"
+                    data-bs-target="#pills-profile" type="button" role="tab" #emailTabBtn><img
+                        src="assets/images/mail.png" alt="mail" class="me-2" [class.active]="activeTab === 'email'"
+                        (click)="activeTab='email'" />E-Mail</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link index-head-link" id="pills-contact-tab" data-bs-toggle="pill"
+                    data-bs-target="#pills-contact" type="button" role="tab" #policyTabBtn><img
+                        src="assets/images/scroll.png" alt="policy" class="me-2"
+                        [class.active]="activeTab === 'policy'" (click)="activeTab='policy'" />Policy
+                    Number</button>
+            </li>
+        </ul>
+
+        <div class="content">
+            <div class="tab-content mb-4 col-md-12" id="pills-tabContent">
+                <div class="tab-pane fade show active px-0 pt-2 " id="pills-home" role="tabpanel"
+                    aria-labelledby="pills-home-tab">
+                    <!-- Mobile tab -->
+                    <div class="mobile-input-wrapper mb-1">
+                        <div class="mobile-input-container tele-input">
+                            <div class="country-code-block">
+                                <img src="assets/images/flag.svg" alt="IN" class="flag-icon">
+                                <!-- <span class="dial-code">+91</span> -->
+                                <div class="d-flex justify-content-end">
+                                    <select class="form-select w-auto" id="select-ele">
+                                        <option value="+91" selected>+91</option>
+                                        <option value="+92">+92</option>
+                                        <option value="+93">+93</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="divider"></div>
+
+                            <div class="input-block">
+                                <input type="tel" id="mobileNumber" class="mobile-input" placeholder=" " required>
+                                <label for="mobileNumber" class="form-label">Enter registered mobile no.</label>
+                            </div>
+                        </div>
+                        <span class="helper-text">Log in with your registered mobile number</span>
+                    </div>
+                </div>
+
+                <!-- Email tab -->
+                <div class="tab-pane fade px-0 pt-2" id="pills-profile" role="tabpanel"
+                    aria-labelledby="pills-profile-tab">
+                    <div class="mobile-input-wrapper mb-1">
+                        <div class="mobile-input-container">
+                            <div class="country-code-block">
+                                <img src="assets/images/email.svg" alt="IN" class="flag-icon">
+                            </div>
+                            <div class="divider"></div>
+
+                            <div class="input-block">
+                                <input type="email" id="emailAddress" class="mobile-input-email" placeholder=" "
+                                    required />
+                                <label for="emailAddress" class="form-label">Enter registered email ID</label>
+                            </div>
+                        </div>
+                        <span class="helper-text">Log in with your registered Email</span>
+                    </div>
+                </div>
+
+                <!-- Policy tab -->
+                <div class="tab-pane fade px-0 pt-2" id="pills-contact" role="tabpanel"
+                    aria-labelledby="pills-contact-tab">
+                    <div class="mobile-input-wrapper mb-1">
+                        <div class="mobile-input-container">
+                            <div class="country-code-block">
+                                <img src="assets/images/policy.svg" alt="IN" class="flag-icon">
+                            </div>
+                            <div class="divider"></div>
+
+                            <div class="input-block">
+                                <input type="number" id="policy" class="mobile-input-policy" placeholder="" required />
+                                <label for="policy" class="form-label">Enter your policy number</label>
+                            </div>
+                        </div>
+                        <span class="helper-text">Log in with your policy number</span>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="mb-4 mobile-input-container col-md-6">
+                <small for="formFile" class="form-label-dob text-grey ">Date of Birth</small>
+                <input class="form-control form-control-md input-style " type="date" id="formFile">
+            </div>
+
+            <div class=" mb-4 mt-2 captcha position-relative col-md-6">
+                <small for="robotCheck" class="text-grey captcha-label">Captcha</small>
+                <div class="form-check">
+                    <div class="check-box">
+                        <div>
+                            <input class="form-check-input" type="checkbox" id="robotCheck" required>
+                            <label class="form-check-label text-muted-custom" for="robotCheck">
+                                I am not a robot
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-grid gap-2 mb-2 col-md-12 blue-btn">
+                <a class="btn sbi-btn" (click)="navigateToSetUpMpin()">Set up Mpin</a>
+            </div>
+
+
+            <div class="icon-divider">
+                <span class="divider-icon">
+                    or
+                </span>
+            </div>
+
+
+            <div class="d-grid gap-3 w-100">
+                <button class="btn mpin-btn blue-btn" type="button"><span class="me-2">|**
+                    </span>
+                    Login using MPIN</button>
+                <button class="btn mpin-btn bio-metric" type="button"><i class="bi bi-fingerprint me-2"></i>Login using
+                    Bio-metrics</button>
+
+
+                <!-- <a href="../home/home.html" class="btn sbi-btn">Home</a> -->
+
+            </div>
+        </div>
+
+        <div class="d-flex w-100 justify-content-center align-items-center  py-5 logo ">
+            <img src="assets/images/logo.svg" />
+        </div>
+
+
+    </div>

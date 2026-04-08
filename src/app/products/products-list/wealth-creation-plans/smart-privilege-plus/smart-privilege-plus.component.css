@@ -1,0 +1,7 @@
+table {
+  overflow-x: auto;
+  white-space: nowrap;
+  display: block;
+  max-width: 400px;
+  font-size: 11px;
+}

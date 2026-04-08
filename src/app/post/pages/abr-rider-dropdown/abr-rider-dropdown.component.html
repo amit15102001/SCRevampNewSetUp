@@ -1,0 +1,13 @@
+<div class="home-container mb-3" *ngIf="eligiblePolicies && eligiblePolicies.length > 0">
+  <div class="abr-collapsible" (click)="toggleList()">
+    <!-- 🎉 You have  policies eligible for ABR Rider -->
+    🎉 Great news! You have {{ eligiblePolicies.length }} policies eligible for the ABR Rider – don’t miss out!
+    <span>{{ showList ? '▲' : '▼' }}</span>
+  </div>
+  <div *ngIf="showList" class="abr-list">
+    <div *ngFor="let policy of eligiblePolicies" class="abr-list-item">
+      <span>{{ policy.policyNumber }} - {{ policy.productName }} (Due: {{ policy.dueDate }})</span>
+      <button class="abr-btn" (click)="optForABR(policy)">Check ABR Rider Eligibilty</button>
+    </div>
+  </div>
+</div>

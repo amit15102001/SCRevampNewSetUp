@@ -1,0 +1,318 @@
+<app-display-pop-up></app-display-pop-up>
+<form [formGroup]="parentForm">
+    <div class="nominee-update-lg">
+        <div class="lg-screen-view">
+
+            <div class="content mb-3">
+                <div class="section-box w-100">
+                    <div class="section-header mb-3 mb-md-4">
+                        <div class="d-flex align-items-center gap-2">
+                            <img src="assets/images/Pd.svg" width="18" />
+                            <h6 class="mb-0 fw-semibold font-blue">Nominee Details</h6>
+                        </div>
+                    </div>
+
+                    <div class="section-body mb-3" formGroupName="updateNomineeForm">
+
+                        <div class="mobile-input-wrapper w-100 mb-4">
+                            <div class="mobile-input-container tele-input">
+                                <div class="input-block">
+                                    <input type="text" formControlName="firstName" id="name" class="mobile-input"
+                                        placeholder="" value="" required (keyup)="onInputKeyup($event,'firstName')">
+                                    <label for="name" class="form-label">First Name<span
+                                            class="text-danger">*</span></label>
+                                </div>
+                            </div>
+                            <small class="text-danger" *ngIf="parentForm.get('updateNomineeForm.firstName')?.touched &&
+                       parentForm.get('updateNomineeForm.firstName')?.hasError('required')">
+                                Please enter first name.
+                            </small>
+                        </div>
+
+                        <div class="mobile-input-wrapper w-100 mb-4">
+                            <div class="mobile-input-container tele-input">
+                                <div class="input-block">
+                                    <input type="text" formControlName="middleName"
+                                        (keyup)="onInputKeyup($event,'middleName')" id="middle" class="mobile-input"
+                                        placeholder="" value="">
+                                    <label for="middle" class="form-label">Middle Name</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mobile-input-wrapper w-100 mb-4">
+                            <div class="mobile-input-container tele-input">
+                                <div class="input-block">
+                                    <input type="text" formControlName="lastName"
+                                        (keyup)="onInputKeyup($event,'lastName')" id="last" class="mobile-input"
+                                        placeholder="" value="" required>
+                                    <label for="middle" class="form-label">Last Name<span
+                                            class="text-danger">*</span></label>
+                                </div>
+                            </div>
+                            <small class="text-danger" *ngIf="parentForm.get('updateNomineeForm.lastName')?.touched &&
+                       parentForm.get('updateNomineeForm.lastName')?.hasError('required')">
+                                Please enter last name.
+                            </small>
+                        </div>
+
+                        <div class="mt-2 col-sm-my-4 w-100" style="margin-bottom: 2rem;">
+                            <div class="mobile-input-container col-md-12">
+                                <small for="dob" class="form-label-dob text-grey mt-2"
+                                    (keyup)="onInputKeyup($event,'nomineeDOB')">Date of Birth<span
+                                        class="text-danger">*</span></small>
+                                <input formControlName="nomineeDOB" class="form-control form-control-md input-style "
+                                    type="date" id="dob" value="" [max]="todayDate" (change)="validateDOB()"
+                                    (blur)="validateDOB()">
+                            </div>
+                            <small class="text-danger" *ngIf="parentForm.get('updateNomineeForm.nomineeDOB')?.touched &&
+                       parentForm.get('updateNomineeForm.nomineeDOB')?.hasError('required')">
+                                Please select DOB
+                            </small>
+                        </div>
+
+                        <div class="mobile-input-wrapper w-100 mb-4">
+                            <div class="mobile-input-container-allocation tele-input">
+                                <div class="input-block">
+                                    <input type="text" formControlName="allocation" id="last" class="mobile-input"
+                                        placeholder="" value="" readonly>
+                                    <label for="middle" class="form-label">Allocation %</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mobile-input-wrapper w-100 mb-4">
+                            <div class="mobile-input-container input-select">
+                                <div class="input-block">
+                                    <label for="relation-nominee" class="form-label-select">Relationship with Life
+                                        Assured<span class="text-danger">*</span></label>
+                                    <select class="form-select" formControlName="relationship">
+                                        <option value="">Select Relation</option>
+                                        <option *ngFor="let relation of nomineeRelationList" [value]="relation">
+                                            {{relation}}
+                                        </option>
+                                    </select>
+                                </div>
+                            </div>
+                            <small class="text-danger" *ngIf="parentForm.get('updateNomineeForm.relationship')?.touched &&
+                       parentForm.get('updateNomineeForm.relationship')?.hasError('required')">
+                                Please select relation.
+                            </small>
+                        </div>
+
+                        <div class="mobile-input-wrapper w-100 mb-4">
+                            <div class="mobile-input-container-allocation tele-input">
+                                <div class="input-block">
+                                    <label for="relation-nominee" class="form-label-select">Gender</label>
+                                    <input type="text" formControlName="nomineeGender" id="last" class="mobile-input"
+                                        placeholder="" value="" readonly>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mobile-input-wrapper w-100 mb-4">
+                            <div class="mobile-input-container tele-input">
+                                <div class="input-block">
+                                    <input type="text" pattern="^[0-9]{10}$" minlength="10" maxlength="10"
+                                        id="mobileNumber" class="mobile-input" placeholder="Phone Number" value=""
+                                        formControlName="nomineePhone">
+                                    <label for="mobileNumber" class="form-label">Enter Nominee Phone</label>
+                                </div>
+                            </div>
+                            <small class="text-danger" *ngIf="parentForm.get('updateNomineeForm.nomineePhone')?.touched &&
+                              parentForm.get('updateNomineeForm.nomineePhone')?.value &&
+                              parentForm.get('updateNomineeForm.nomineePhone')?.hasError('pattern')">
+                                Please enter a valid 10 digit phone number
+                            </small>
+                        </div>
+
+                        <div class="mobile-input-wrapper w-100 mb-1">
+                            <div class="mobile-input-container tele-input">
+                                <div class="input-block">
+                                    <input type="email" id="email" class="mobile-input" placeholder="Email" value=""
+                                        formControlName="nomineeEmail">
+                                    <label for="email" class="form-label">Enter Nominee Email Address</label>
+                                </div>
+                            </div>
+                            <small class="text-danger" *ngIf="
+                        parentForm.get('updateNomineeForm.nomineeEmail')?.touched &&
+                        parentForm.get('updateNomineeForm.nomineeEmail')?.value &&
+                        parentForm.get('updateNomineeForm.nomineeEmail')?.hasError('email')">
+                                Please enter a valid email address
+                            </small>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="content appointee-sec mb-3 w-100" formGroupName="apointeeForm" *ngIf="show">
+                <div style="background-color: #E6F7FD;" class="text-center p-2 w-100 radius-top-lg mb-3">
+                    <h6 style="color: #2A2076; font-size: 12px; font-weight: 400; text-transform: uppercase;"
+                        class="mb-0">
+                        APPOINTEE DETAILS
+                    </h6>
+                </div>
+
+                <div class="mobile-input-wrapper w-100 mb-4">
+                    <div class="mobile-input-container tele-input">
+                        <div class="input-block">
+                            <input (keyup)="onInputKeyup($event,'firstName')" type="text" formControlName="firstName"
+                                id="name" class="mobile-input" placeholder="" value="" required>
+                            <label for="name" class="form-label">First
+                                Name<span class="text-danger">*</span></label>
+                        </div>
+                    </div>
+                    <small class="text-danger" *ngIf="parentForm.get('apointeeForm.firstName')?.touched &&
+                       parentForm.get('apointeeForm.firstName')?.hasError('required')">
+                        Please enter first name.
+                    </small>
+                </div>
+
+                <div class="mobile-input-wrapper w-100 mb-4">
+                    <div class="mobile-input-container tele-input">
+                        <div class="input-block">
+                            <input type="text" formControlName="middleName" (keyup)="onInputKeyup($event,'middleName')"
+                                id="middle" class="mobile-input" placeholder="" value="">
+                            <label for="middle" class="form-label">Middle Name</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mobile-input-wrapper w-100 mb-4">
+                    <div class="mobile-input-container tele-input">
+                        <div class="input-block">
+                            <input type="text" formControlName="lastName" (keyup)="onInputKeyup($event,'lastName')"
+                                id="last" class="mobile-input" placeholder="" value="" required>
+                            <label for="middle" class="form-label">Last Name<span class="text-danger">*</span></label>
+                        </div>
+                    </div>
+                    <small class="text-danger" *ngIf="parentForm.get('apointeeForm.lastName')?.touched &&
+                       parentForm.get('apointeeForm.lastName')?.hasError('required')">
+                        Please enter last name.
+                    </small>
+                </div>
+
+                <div class="mt-2 col-sm-my-4 w-100" style="margin-bottom: 2rem;">
+                    <div class="mobile-input-container col-md-12">
+                        <small for="dob" class="form-label-dob text-grey mt-2" (keyup)="onInputKeyup($event,'dob')">Date
+                            of Birth<span class="text-danger">*</span></small>
+                        <input formControlName="dob" class="form-control form-control-md input-style " type="date"
+                            id="dob" value="">
+                    </div>
+                    <small class="text-danger" *ngIf="parentForm.get('apointeeForm.dob')?.touched &&
+                       parentForm.get('apointeeForm.dob')?.hasError('required')">
+                        Please select DOB
+                    </small>
+                    <small class="text-danger" *ngIf="
+                      parentForm.get('apointeeForm.dob')?.hasError('dobErr')
+                    ">
+                        Appointee's Age should be 18 or above
+                    </small>
+                </div>
+
+                <div class="mobile-input-wrapper w-100 mb-4">
+                    <div class="mobile-input-container input-select">
+                        <div class="input-block">
+
+                            <label for="relation" class="form-label-select">
+                                Relationship with Life Assured<span class="text-danger">*</span>
+                            </label>
+
+                            <input type="text" placeholder="Search..." class="form-control search-input select default"
+                                [formControl]="parentForm.controls.apointeeForm.controls.relationWithLifeAssured"
+                                (input)="filterOptions($event)" (keydown)="setEmpty($event)" />
+
+                            <div class="form-control" style="height:auto;border:none">
+                                <p *ngFor="let option of filteredOptions" (click)="selectOption(option)"
+                                    [ngStyle]="display">
+                                    {{ option }}
+                                </p>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <small class="text-danger" style="font-size:12px" *ngIf="
+      parentForm.get('apointeeForm.relationWithLifeAssured')?.touched &&
+      parentForm.get('apointeeForm.relationWithLifeAssured')?.hasError('required')
+    ">
+                        Please select relation
+                    </small>
+                </div>
+
+                <div class="mobile-input-wrapper w-100 mb-4">
+                    <div class="mobile-input-container input-select">
+                        <div class="input-block">
+                            <label for="relation-nominee" class="form-label-select">Relationship with
+                                Nominee<span class="text-danger">*</span></label>
+                            <select class="form-select" formControlName="relationWithNominee">
+                                <option value="">Select Relation</option>
+                                <option *ngFor="let relation of appointeeRlntWithNominee" [value]="relation">
+                                    {{relation}}
+                                </option>
+                            </select>
+                        </div>
+                    </div>
+                    <small class="text-danger" *ngIf="parentForm.get('apointeeForm.relationWithNominee')?.touched &&
+                       parentForm.get('apointeeForm.relationWithNominee')?.hasError('required')">
+                        Please select relation.
+                    </small>
+                </div>
+
+                <div class="mobile-input-wrapper w-100 mb-4">
+                    <div class="mobile-input-container-allocation tele-input">
+                        <div class="input-block">
+                            <label for="relation-nominee" class="form-label-select">Gender</label>
+                            <input type="text" formControlName="gender" id="last" class="mobile-input" placeholder=""
+                                value="" readonly>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mobile-input-wrapper w-100 mb-4">
+                    <div class="mobile-input-container tele-input">
+                        <div class="input-block">
+                            <input type="text" pattern="^[0-9]{10}$" minlength="10" maxlength="10" id="mobileNumber"
+                                class="mobile-input" placeholder="Phone Number" value="" formControlName="phone">
+                            <label for="mobileNumber" class="form-label">Appointee Phone</label>
+                        </div>
+                    </div>
+                    <small class="text-danger" *ngIf="parentForm.get('apointeeForm.phone')?.touched &&
+                              parentForm.get('apointeeForm.phone')?.value &&
+                              parentForm.get('apointeeForm.phone')?.hasError('pattern')">
+                        Please enter a valid 10 digit phone number
+                    </small>
+                </div>
+
+                <div class="mobile-input-wrapper w-100 mb-1">
+                    <div class="mobile-input-container tele-input">
+                        <div class="input-block">
+                            <input type="email" id="email" class="mobile-input" placeholder="Email" value=""
+                                formControlName="email">
+                            <label for="email" class="form-label">Appointee Email</label>
+                        </div>
+                    </div>
+                    <small class="text-danger" *ngIf="
+                        parentForm.get('apointeeForm.email')?.touched &&
+                        parentForm.get('apointeeForm.email')?.value &&
+                        parentForm.get('apointeeForm.email')?.hasError('email')">
+                        Please enter a valid email address
+                    </small>
+                </div>
+
+            </div>
+
+        </div>
+        <!-- <div class="mb-2 w-100 bottom-btn">
+            <button (click)="createPdf()" class="btn sbi-btn w-100 submit-btn mb-3">Proceed with Adhar E-sign</button>
+        </div> -->
+        <div class="mb-2 w-100 bottom-btn">
+            <button (click)="onSubmit()" type="button" class="sbi-btn btn-lg w-100">
+                Submit
+            </button>
+        </div>
+    </div>
+    <app-shared-verify-otp-popup #otpPopup (otpResult)="onOtpResult($event)">
+    </app-shared-verify-otp-popup>
+</form>
