@@ -56,6 +56,7 @@ export class UpdateDebitDateComponent {
   ngOnInit(): void { }
 
   ngOnChanges(changes: SimpleChanges): void {
+    console.log(this.policyData, 'policyData')
     if (
       changes?.["policyData"]?.currentValue?.policyNumber !==
       changes?.["policyData"]?.previousValue?.policyNumber
