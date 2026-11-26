@@ -36,7 +36,7 @@ export class UpdatePanService {
         response = this.encryptDecryptService.decryptUsingAES256(
           response?.[resultTag],
         );
-                resolve(response);
+        resolve(response);
 
         // resolve(0);
       });
@@ -86,7 +86,7 @@ export class UpdatePanService {
           response?.[resultTag],
         );
         resolve(response);
-          // resolve(0)
+        // resolve(0)
       });
     });
   }
@@ -111,7 +111,7 @@ export class UpdatePanService {
                                          </${serviceName}>`;
       this.apiService
         .makePostRequestPOS(serviceName, requestBody)
-        .subscribe((response : any) => {
+        .subscribe((response: any) => {
           //  response = this.encryptDecryptService.decryptUsingAES256(response?.[resultTag]);
           resolve(response?.[resultTag]);
         });

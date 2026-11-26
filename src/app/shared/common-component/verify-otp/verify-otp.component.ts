@@ -15,7 +15,7 @@ export class VerifyOtpComponent implements OnInit, AfterViewInit, OnDestroy, OnC
   otp: string[] = ["", "", "", "", "", ""];
   otpErrorMsg: any;
   // @ViewChildren('otpInput') otpInputs: any;
-@ViewChildren('otpInput') otpInputs!: QueryList<ElementRef>;
+  @ViewChildren('otpInput') otpInputs!: QueryList<ElementRef>;
   @Input() data: any;
   @Input() loading: boolean = false;
   @Input() triggerTimer: boolean = false;
@@ -30,7 +30,7 @@ export class VerifyOtpComponent implements OnInit, AfterViewInit, OnDestroy, OnC
   maskedEmail: any;
   maskedMobile: any;
 
-  constructor(private fb: FormBuilder,private sessionStorageService:SessionStorageService) {
+  constructor(private fb: FormBuilder, private sessionStorageService: SessionStorageService) {
     this.otpForm = this.fb.group({
       otp: ['', [Validators.required, Validators.min(6)]]
     })
@@ -67,39 +67,37 @@ export class VerifyOtpComponent implements OnInit, AfterViewInit, OnDestroy, OnC
     }
   }
 
-  onOtpInput(event: any, index: number) {
-    const val = event.target.value;
+  // onOtpInput(event: any, index: number) {
+  //   const val = event.target.value;
 
-    if (val.length > 1) {
-      const otpDigits = val.replace(/\D/g, '').slice(0, 6).split('');
+  //   if (val.length > 1) {
+  //     const otpDigits = val.replace(/\D/g, '').slice(0, 6).split('');
 
-      otpDigits.forEach((digit: any, i: any) => {
-        this.otp[i] = digit;
+  //     otpDigits.forEach((digit: any, i: any) => {
+  //       this.otp[i] = digit;
 
-        const input = this.otpInputs.toArray()[i]?.nativeElement;
-        if (input) {
-          input.value = digit;
-        }
-      });
+  //       const input = this.otpInputs.toArray()[i]?.nativeElement;
+  //       if (input) {
+  //         input.value = digit;
+  //       }
+  //     });
 
-      this.otpForm.get('otp')?.setValue(this.otp.join(''));
-      return;
-    }
-    if (!/^\d$/.test(val)) {
-      event.target.value = '';
-      return;
-    }
+  //     this.otpForm.get('otp')?.setValue(this.otp.join(''));
+  //     return;
+  //   }
+  //   if (!/^\d$/.test(val)) {
+  //     event.target.value = '';
+  //     return;
+  //   }
 
-    this.otp[index] = val;
+  //   this.otp[index] = val;
 
-    // Move to next
-    if (index < 5) {
-      this.otpInputs.toArray()[index + 1].nativeElement.focus();
-    }
+  //   if (index < 5) {
+  //     this.otpInputs.toArray()[index + 1].nativeElement.focus();
+  //   }
 
-    // Update your existing formControl
-    this.otpForm.get('otp')?.setValue(this.otp.join(''));
-  }
+  //   this.otpForm.get('otp')?.setValue(this.otp.join(''));
+  // }
 
   // onOtpKeyDown(event: KeyboardEvent, index: number) {
   //   if (event.key === 'Backspace' && this.otp[index] === '' && index > 0) {
@@ -115,6 +113,51 @@ export class VerifyOtpComponent implements OnInit, AfterViewInit, OnDestroy, OnC
   //     this.otpInputs.toArray()[index - 1].nativeElement.focus();
   //   }
   // }
+
+  onOtpInput(event: any, index: number) {
+    const val = event.target.value;
+
+    //  Handle paste (multiple digits)
+    if (val.length > 1) {
+      const otpDigits = val.replace(/\D/g, '').slice(0, 6).split('');
+      const inputs = this.otpInputs.toArray();
+
+      otpDigits.forEach((digit: any, i: any) => {
+        this.otp[i] = digit;
+
+        const input = inputs[i]?.nativeElement;
+        if (input) {
+          input.value = digit;
+        }
+      });
+
+      //  Move cursor to last filled digit
+      const lastIndex = otpDigits.length - 1;
+
+      setTimeout(() => {
+        inputs[lastIndex]?.nativeElement.focus();
+      });
+
+      this.otpForm.get('otp')?.setValue(this.otp.join(''));
+      return;
+    }
+
+    //  Allow only single digit
+    if (!/^\d$/.test(val)) {
+      event.target.value = '';
+      return;
+    }
+
+    this.otp[index] = val;
+
+    //  Move to next input
+    if (index < 5) {
+      this.otpInputs.toArray()[index + 1].nativeElement.focus();
+    }
+
+    //  Update form control
+    this.otpForm.get('otp')?.setValue(this.otp.join(''));
+  }
 
   validateOTP() {
     console.log(this.otpForm.value)

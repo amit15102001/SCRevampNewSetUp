@@ -255,12 +255,22 @@ export class LtrUploadDocumentComponent
   uploadDoc(docData: any) {
     return new Promise((resolve, reject) => {
       this.fileUploadService
+        // .uploadFilePayoutService(
+        //   docData.base64,
+        //   docData.newFileName,
+        //   this.serviceRequest.policyNumber,
+        //   docData.ext,
+        //   this.loginType,
+        // )
         .uploadFilePayoutService(
           docData.base64,
           docData.newFileName,
           this.serviceRequest.policyNumber,
+          this.sessionStorageService.getCustomerId(),
+          "",
           docData.ext,
           this.loginType,
+          ""
         )
         .then((data: any) => {
           if (data == '1') {

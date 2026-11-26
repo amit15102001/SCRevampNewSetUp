@@ -1,0 +1,126 @@
+// .disclaimer {
+//   margin-top: -6%;
+//   margin-left: 6%;
+//   font-size: 16px;
+//   line-height: 16px;
+//   height: 32px;
+// }
+
+.show {
+  overflow: visible;
+  height: auto;
+}
+
+.errColor {
+  padding: 5px 0px 0px 0px;
+}
+
+input[type="checkbox"] {
+  width: 19px;
+  height: 20px;
+}
+
+.pointerCursor {
+  cursor: pointer;
+}
+
+.disabled {
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
+.mobileDeclaration {
+  background: transparent;
+  border: 0;
+  translate: 6% -25%;
+  width: 95%;
+  overflow-y: scroll;
+  height: 100px;
+}
+
+#otpNotReceivedId {
+  font-weight: bold;
+}
+
+#timerId {
+  font-size: 17px;
+  color: var(--pink);
+}
+
+
+/* .MainPageWrapper .form-group {
+    min-height: auto!important;
+
+} */
+
+
+#whatsappDivId {
+  float: none !important;
+  margin: auto;
+}
+
+.consent-container {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 0;
+  width: 100%;
+}
+
+.checkbox-wrapper {
+  flex: 0 0 auto;
+  margin-top: 3px;
+}
+
+.checkbox-wrapper input {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+.text-section {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 14px;
+  color: #2d1e5f;
+  white-space: normal;
+  word-break: break-word;
+}
+
+// .disclaimer {
+//   margin: 0;
+//   line-height: 1.5;
+//   font-size: 14px;
+//   display: block;
+//   white-space: normal;
+// }
+
+.disclaimer {
+  // background-color: #e6f7fd;
+  background-color: #fcecff;
+  padding: 20px;
+}
+
+.read-link {
+  display: block;
+  text-align: right;
+  // margin-top: -14px;
+  color: #2e276b;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline !important;
+  margin-left: -21px !important;
+}
+
+.expanded-text {
+  margin-top: 6px;
+  font-size: 14px;
+  color: #2d1e5f;
+  line-height: 1.5;
+}
+
+.disclaimer {
+    background-color: #fcecff;
+    width: 100%;
+    padding: 0px 20px;
+  }

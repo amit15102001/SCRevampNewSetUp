@@ -32,8 +32,6 @@ export class FundRedirectionComponent implements OnInit, OnChanges {
   currenetFundAllocation = new Array();
   totalNewAllocation = 100;
   fundTo: any[] = [];
-  // private bsModal!: Modal;
-  // @ViewChild('otpModal') otpModal!: ElementRef;
   @ViewChild(DisplayPopUpComponent)
   displayPopUpComponent: DisplayPopUpComponent;
   @ViewChild(WhatsappCheckBoxComponent)
@@ -58,10 +56,6 @@ export class FundRedirectionComponent implements OnInit, OnChanges {
 
   }
 
-  ngAfterViewInit() {
-    // this.bsModal = new Modal(this.otpModal.nativeElement);
-  }
-
 
   ngOnChanges(changes: SimpleChanges): void {
     if (
@@ -84,26 +78,21 @@ export class FundRedirectionComponent implements OnInit, OnChanges {
 
 
   getFundRedirectionData() {
-    console.log("personalDatails,", this.personalDatails)
     // this.policyData.loginType="campaign"
     let policyPipe: string;
     if (["post", "chatbot", "campaign"].includes(this.policyData.loginType)) {
       policyPipe = this.policyData.polObject.PROPOSALNUMBER;
     } else {
-      ;
       policyPipe = `${this.policyData.polObject.PROPOSALNUMBER}|${this.policyData.polObject.dob}|${this.policyData.otp}`;
     }
-    console.log("ppppppppp", this.policyData, policyPipe);
-    ;
     this.fundRedirectionService
       .getFundRedirectDetails(
         policyPipe,
         this.policyData.polObject.POLICYNO,
         this.policyData.loginType,
         this.policyData.polObject.dob,
-        // this.personalDatails.dob
       )
-      .pipe(take(1)) // Take only the first emission and complete
+      .pipe(take(1))
       .subscribe({
         next: (response: any) => {
           if (response !== undefined && response !== null && response != "0") {
@@ -135,9 +124,9 @@ export class FundRedirectionComponent implements OnInit, OnChanges {
               this.displayPopUpComponent.showPopUp(
                 this.stringConstantService.notAllowedForFR
                 ,
-                  this.policyData.loginType == "post"
-                ? this.goBack
-                : this.routeParamsService.redirectToHome
+                this.policyData.loginType == "post"
+                  ? this.goBack
+                  : this.routeParamsService.redirectToHome
 
               );
             }
@@ -200,22 +189,10 @@ export class FundRedirectionComponent implements OnInit, OnChanges {
     if (fundPercent?.length <= 3) return this.validationService.numberOnly(e);
     else return fundPercent.slice(0, 3);
   }
-  // onFundChange(event: any, index: number) {
-  //   let value = parseInt(event.target.value);
 
-  //   if (value > 100) {
-  //     this.displayPopUpComponent.showPopUp("Total desired composition cannot exceed 100%.");
-  //     this.fundTo[index] = 100;
-  //     return;
-  //   }
-
-  //   this.fundTo[index] = this.validateFundPercent(event);
-  //   this.addAllocation();
-  // }
   onFundChange(event: any, index: number) {
     let value = parseInt(event.target.value) || 0;
 
-    // Calculate total except current index
     let totalWithoutCurrent = this.fundTo.reduce((sum: number, val: number, i: number) => {
       return i !== index ? sum + (val || 0) : sum;
     }, 0);
@@ -238,11 +215,8 @@ export class FundRedirectionComponent implements OnInit, OnChanges {
     var total = 0;
     var currentAllocation: any = new Array(),
       requiredAllocation: any = new Array();
-
     for (var i = 0; i < this.currenetFundAllocation.length; i++) {
       var requiredAllocationPercentage: any = parseInt(this.fundTo[i]);
-
-
       if (
         requiredAllocationPercentage != null &&
         requiredAllocationPercentage !== "" &&
@@ -252,14 +226,12 @@ export class FundRedirectionComponent implements OnInit, OnChanges {
       } else {
         total = total + 0;
       }
-
       if (
         requiredAllocationPercentage == null ||
         requiredAllocationPercentage === ""
       ) {
         requiredAllocationPercentage = 0;
       }
-
       if (i != this.currenetFundAllocation.length - 1) {
         currentAllocation =
           currentAllocation + this.currenetFundAllocation[i].FundID + ",";
@@ -272,11 +244,9 @@ export class FundRedirectionComponent implements OnInit, OnChanges {
       }
     }
     if (total != 100) {
-      // alert("hi")
       this.displayPopUpComponent.showPopUp(
         this.stringConstantService.totalAllocation100,
       );
-
       return { status: false };
     }
 
@@ -300,7 +270,6 @@ export class FundRedirectionComponent implements OnInit, OnChanges {
           policynumber: this.policyData.policyNumber,
           // dob: inputs.dob
         });
-        // this.validateAndGenerateOTP();
       }
     }
 
@@ -344,12 +313,6 @@ export class FundRedirectionComponent implements OnInit, OnChanges {
   showOTPDiv() {
     this.isOTPSent = true;
     this.isOTPVerified = false;
-    // this.otpVerificationService.disableOTPBtn(
-    //   this.generateOTPBtn,
-    //   this.otpTimerComponent,
-    //   "anchor",
-    //   this.onSubmit,
-    // );
   }
 
   hideOTPDiv() {
@@ -378,7 +341,6 @@ export class FundRedirectionComponent implements OnInit, OnChanges {
               this.displayPopUpComponent.showPopUp(
                 this.stringConstantService
                   .fundredirectionrequestsensuccessfully,
-                // this.routeParamsService.redirectToHome,
                 this.routeParamsService.redirectToPostLoginHome
               );
             } else {
@@ -416,14 +378,15 @@ export class FundRedirectionComponent implements OnInit, OnChanges {
       return null;
     }
   }
-  /// new
 
   onOtpResult(event: { success: boolean; otp?: string }) {
     if (event.success) {
       console.log('OTP validated successfully:', event.otp);
       this.sendFundRedirectionReq();
     } else {
-      console.log('OTP validation failed');
+      this.displayPopUpComponent.showPopUp(
+        "'OTP validation failed'"
+      );
     }
   }
 }

@@ -9,12 +9,11 @@
           <div class=" border-0">
             <div class="d-flex justify-content-between align-items-start flex-wrap">
               <div class="d-flex flex-column align-items-start gap-2 gap-md-2">
-                <!-- {{selectedPolicy?.policyType}}---{{selectedPolicy?.policySubType}} -->
                 <div
                   class="badge bg-warning text-dark d-flex align-items-center gap-2 px-3 py-2 rounded-pill">
                   {{ selectedPolicy?.policyType | policyCategory: selectedPolicy?.policySubType}}
                 </div>
-                <h5 class="mb-0" style="color:#2A2076">{{selectedPolicy.productName }}</h5>
+                <h5 class="mb-0" style="color:#2A2076">{{selectedPolicy.productName | uppercase}}</h5>
                 <div class="d-flex align-items-center gap-3 mt-md-0">
                   <span class="text-muted small">POLICY NUMBER:
                     <strong>{{ selectedPolicy.policyNumber }}</strong></span>
@@ -31,11 +30,11 @@
           <div class="mb-4 d-flex justify-content-between align-items-center">
             <div class="">
               <p class="label-title">TOTAL FUND VALUE</p>
-              <p class="mb-0 fw-semibold card-font-w">   {{ selectedPolicy?.fundValue ? (selectedPolicy.fundValue | currency:'INR') : '-' }}</p>
+              <p class="mb-0  card-font-w">   {{ selectedPolicy?.fundValue ? (selectedPolicy.fundValue | currency:'INR') : '-' }}</p>
             </div>
             <div class="text-end">
               <p class="label-title">Policy Type</p>
-              <p class="mb-0 fw-semibold card-font-w text-start"> {{ selectedPolicy.policyType }}
+              <p class="mb-0  card-font-w text-start"> {{ selectedPolicy.policyType }}
               </p>
             </div>
           </div>
@@ -43,12 +42,8 @@
           <div class="mb-4">
             <p class="label-title">NEXT DUE DATE</p>
             <div class="d-flex justify-content-between align-items-center">
-              <p class="mb-0 fw-semibold card-font-w">{{ selectedPolicy.fup ? selectedPolicy.fup :
+              <p class="mb-0  card-font-w">{{ selectedPolicy.fup ? selectedPolicy.fup :
               "-" }}</p>
-              <!-- <span class="day-tag">90 DAYS</span> -->
-              <!-- <span class="day-tag" *ngIf="daysRemaining !== null">
-              {{ daysRemaining }} DAY
-            </span> -->
           </div>
         </div>
         @if (apiservice.showyesNoswitch) {
@@ -70,8 +65,6 @@
   </div>
 }
 
-<!-- </div>
-</div> -->
 
 <div class="modal fade" id="getOTP" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered modal-fullscreen-sm-down modal-dialog-bottom">
@@ -123,7 +116,7 @@
                           class="badge bg-warning text-dark d-flex align-items-center gap-2 px-3 py-2 rounded-pill">
                           {{ policyType }}
                         </div>
-                        <h5 class="mb-0" style="color:#2A2076">{{selectedPolicy.productName }}</h5>
+                        <h5 class="mb-0" style="color:#2A2076">{{selectedPolicy.productName | uppercase}}</h5>
                         <div class="d-flex align-items-center gap-3 mt-md-0">
                           <span class="text-muted small">POLICY NUMBER:
                             <strong>{{ policyNumber }}</strong></span>
@@ -137,10 +130,10 @@
                 <div class="container mt-3 mb-2 p-3"
                   style="    box-shadow: 1px 0rem 1rem 2px rgba(0, 0, 0, 0.075); border-radius: 10px;">
                   <div class="row fw-semibold text-muted mb-3 align-items-center table-head">
-                    <div class="col-3 fw-bold ">Fund Name</div>
-                    <div class="col-3 fw-bold text-center px-1">NAV</div>
-                    <div class="col-3 fw-bold text-center px-1">Units</div>
-                    <div class="col-3 fw-bold text-center px-1">Fund Value* (₹)</div>
+                    <div class="col-3 fw-bold label-title">Fund Name</div>
+                    <div class="col-3 fw-bold text-center px-1 label-title">NAV</div>
+                    <div class="col-3 fw-bold text-center px-1 label-title">Units</div>
+                    <div class="col-3 fw-bold text-center px-1 label-title">Fund Value* (₹)</div>
                   </div>
                   @for (fund of fundValuesList; track fund) {
                     @if (fund.VALUE > 0) {
@@ -157,10 +150,10 @@
                   <h6 class="section-title mb-3">Fill Required Composition (Till Total 100%)</h6>
                   <!-- Header Row -->
                   <div class="row fw-semibold text-muted mb-3 align-items-center table-head">
-                    <div class="col-3">Fund Name</div>
-                    <div class="col-3">Current Composition</div>
-                    <div class="col-3">Desired Composition</div>
-                    <div class="col-3">Desired Fund Value (₹)</div>
+                    <div class="col-3 txt-color">Fund Name</div>
+                    <div class="col-3 txt-color">Current Composition</div>
+                    <div class="col-3 txt-color">Desired Composition</div>
+                    <div class="col-3 txt-color">Desired Fund Value (₹)</div>
                   </div>
                   <!-- Row Item -->
                   @for (fund of fundList; let i = $index; track fund) {
@@ -172,18 +165,8 @@
                         class="form-control form-control-sm bg-light"
                           value="{{ getCurrentFundPercentage(fund.FundValue) }} %" disabled>
                         </div>
-                        <!-- <div class="col-3">
-                        <input type="number" class="form-control form-control-sm bg-white" [(ngModel)]="edtValTo[i]"
-                          (keyup)="edtValTo[i] = validateFundPercent($event); onChangeFundPercent()"
-                          placeholder="0">
-                        </div> -->
                         <div class="col-3">
                           <div class="percent-box">
-                            <!-- <input type="text"  class="form-control form-control-sm bg-white"
-                                    [(ngModel)]="edtValTo[i]" (keyup)="
-                    edtValTo[i] = validateFundPercent($event);
-                    onChangeFundPercent()
-                  " placeholder="0" /> -->
                             <input
                               type="text"
                               class="form-control form-control-sm bg-white"

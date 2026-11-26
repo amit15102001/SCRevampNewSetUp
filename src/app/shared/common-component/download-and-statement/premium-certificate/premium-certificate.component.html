@@ -10,7 +10,7 @@
                 <div class="badge bg-warning text-dark d-flex align-items-center gap-2 px-3 py-2 rounded-pill">
                   {{policyInfo?.POLICYTYPE}}
                 </div>
-                <h5 class="mb-0" style="color:#2A2076">{{policyInfo?.PRODUCT}}</h5>
+                <h5 class="mb-0" style="color:#2A2076;font-size: 1rem;">{{policyInfo?.PRODUCT | uppercase}}</h5>
                 <div class="d-flex align-items-center gap-3 mt-md-0">
                   <span class="text-muted small">POLICY NUMBER:
                     <strong>{{policyInfo?.POLICYNUMBER}}</strong></span>

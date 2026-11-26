@@ -1,0 +1,163 @@
+<app-display-pop-up></app-display-pop-up>
+<div class="home-container mb-5 p-2" *ngIf="showSurrenderForm()">
+  <div class="tab-content">
+    <ng-container>
+      <!-- POLICY CARD -->
+      <div class="policy-card border rounded p-4 shadow-sm mb-4">
+        <div class="d-flex justify-content-between align-items-start gap-3">
+          <div>
+            <div class="d-flex align-items-center gap-2">
+              <h5 class="fw-bold mb-0 font-blue">
+                {{ policyDetails?.productName | uppercase }}
+              </h5>
+
+              <span
+                style="
+                  background-color: #523c9f;
+                  font-size: 0.875rem;
+                  font-weight: 550 !important;
+                "
+                class="badge rounded-pill fw-light px-3 py-2"
+              >
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="policy-wrapper">
+          <div class="v-line"></div>
+
+          <div class="policy-row">
+            <div class="policy-cell">
+              <small class="title">Policy Holder Name</small>
+              <div>{{ holderDetail.HOLDER_FIRSTNAME + " " +
+                  (holderDetail?.HOLDER_MIDDLENAME == undefined ? holderDetail.HOLDER_MIDDLENAME
+                  :holderDetail.HOLDER_MIDDLENAME)
+                  + " " + holderDetail.HOLDER_LASTNAME }}</div>
+            </div>
+            <div class="policy-cell text-end">
+              <small class="title">Date of Commencement</small>
+              <div>{{ policyDetails?.dateOfCommencement }}</div>
+            </div>
+          </div>
+
+          <div class="policy-row">
+            <div class="policy-cell">
+              <small class="title">FUP</small>
+              <div>
+                <!-- {{ fundData.fup }} -->
+                  {{fupValue}}
+              </div>
+            </div>
+            <div class="policy-cell text-end">
+              <small class="title">Status</small>
+              <div>
+                {{ policyDetails?.status }}
+              </div>
+            </div>
+          </div>
+
+          <div class="policy-row">
+            <div class="policy-cell">
+              <span class="title">Date of Maturity</span>
+              <div>
+                {{ policyDetails?.maturityDate }}
+              </div>
+            </div>
+            <div class="policy-cell text-end" *ngIf="isUlipPolicy">
+              <small class="title">Total Fund Value</small>
+              <div>
+                {{
+                  totalFundValue
+                    | currency: "INR" : "symbol" : "1.2-2" : "en-IN"
+                }}
+              </div>
+            </div>
+            <div class="policy-cell text-end" *ngIf="!isUlipPolicy">
+              <small class="title">Total Bonus</small>
+              <div>
+                {{
+                  totalBonus | currency: "INR" : "symbol" : "1.2-2" : "en-IN"
+                }}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="btn-default" (click)="genereateQuote()">
+        Generate Surrender Quote
+      </button>
+    </ng-container>
+  </div>
+</div>
+
+<div class="modal-backdrop show" *ngIf="IsGenerate()"></div>
+<div class="modal-open" *ngIf="IsGenerate()">
+  <div
+    class="modal"
+    id="disclaimer_modal"
+    role="dialog"
+    data-bs-backdrop="true"
+  >
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header text-center">
+          <h4 class="modal-title">
+            Surrender Generate Quote preview
+            <br />
+          </h4>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            (click)="IsGenerate.set(false)"
+          ></button>
+        </div>
+
+        <div class="modal-body">
+          <!-- {{surrenderValue | json}} -->
+          <h6 class="fw-bold mb-3">Value Summary</h6>
+
+          <div class="list-group">
+            <div
+              class="list-group-item d-flex justify-content-between align-items-center"
+            >
+              <span class="text-muted">Available Value</span>
+              <span class="fw-bold"
+                >₹ {{ surrenderValue?.MIR_DV_TOT_PAY }}</span
+              >
+            </div>
+
+            <div
+              class="list-group-item d-flex justify-content-between align-items-center"
+            >
+              <span class="text-muted">Deduction</span>
+              <span class="fw-bold text-danger"
+                >₹ {{ surrenderValue?.MIR_DV_TOT_DED }}</span
+              >
+            </div>
+
+            <div
+              class="list-group-item d-flex justify-content-between align-items-center"
+            >
+              <span class="text-muted">Surrender Value</span>
+              <span class="fw-bold text-success"
+                >₹ {{ surrenderValue?.MIR_DV_NET_AMT_PAY }}</span
+              >
+            </div>
+          </div>
+        </div>
+        <!-- <div class="modal-footer">
+          <button
+            type="button"
+            class="btn-default arrow"
+            data-bs-dismiss="modal"
+            (click)="confirmbtn()"
+          >
+            {{ "test" }}
+          </button>
+        </div> -->
+      </div>
+    </div>
+  </div>
+</div>

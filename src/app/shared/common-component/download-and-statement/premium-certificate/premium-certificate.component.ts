@@ -14,6 +14,7 @@ import { SessionStorageService } from '../../../services/web-storage/session-sto
   templateUrl: './premium-certificate.component.html',
   styleUrl: './premium-certificate.component.scss',
 })
+
 export class PremiumCertificateComponent {
 
   @ViewChild(DisplayPopUpComponent) displayPopUpComponent: DisplayPopUpComponent;
@@ -59,10 +60,9 @@ export class PremiumCertificateComponent {
   }
 
   initializeDropdowns() {
-    // set year drop down for PPC document
     var today = new Date();
     var currentYear = today.getFullYear();
-    var currentMonth = today.getMonth(); // + 2;
+    var currentMonth = today.getMonth();
 
     if (currentMonth > 2) {
       var nextYear = currentYear + 1;
@@ -76,19 +76,15 @@ export class PremiumCertificateComponent {
       this.yearList.push(befPrevYear + "-" + prevYear.toString().substring(2));
     }
     this.selectedYear = this.yearList[0];
-    // console.log('YearList', this.yearList);
 
     if (this.yearList?.length > 3) {
-      // console.log("llll", this.yearList?.length);
       this.updateVisibleYearsPPC();
     } else {
-      // console.log("llleeel", this.yearList?.length, this.yearList);
       this.visibleYears = this.yearList;
     }
   }
 
   loadDetails() {
-    // console.log(this.inputData?.policyNumber);
     let customerDetails = this.sessionStorageServices.getCustomerDetails();
     var encryptedPolicyList: any =
       this.sessionStorageServices.getUserPolicies();
@@ -104,8 +100,6 @@ export class PremiumCertificateComponent {
         const issueDate = matchedPolicy.policyIssueDate;
         console.log("Matched Policy Issue Date:", issueDate);
 
-        // Assign to your variable
-        // this.policyIssueDate = issueDate;
         this.generateYearList(issueDate);
       } else {
         console.log(
@@ -116,22 +110,19 @@ export class PremiumCertificateComponent {
     } else {
       console.log("Invalid policy list format:", encryptedPolicyList);
     }
-    console.log(this.inputData?.policyNumber);
 
-    console.log(customerDetails, "customerDetails", encryptedPolicyList);
   }
 
   generateYearList(issueDateStr: string) {
-    this.yearList = []; // clear old values
+    this.yearList = [];
 
-    // convert DD-MM-YYYY or YYYY-MM-DD to date safely
     let parts = issueDateStr.includes("-")
       ? issueDateStr.split("-")
       : [issueDateStr];
     let year =
       parts[2]?.length === 4
-        ? parseInt(parts[2]) // if DD-MM-YYYY
-        : parseInt(parts[0]); // if YYYY-MM-DD
+        ? parseInt(parts[2])
+        : parseInt(parts[0]);
 
     const today = new Date();
     const currentYear = today.getMonth() >= 3 ? today.getFullYear() : today.getFullYear() - 1;
@@ -142,16 +133,13 @@ export class PremiumCertificateComponent {
     }
     this.yearList.reverse();
 
-    // set latest year by default
     this.selectedYear = this.yearList[0];
     console.log('genYearList', this.yearList);
 
     if (this.yearList?.length > 3) {
-      console.log("llll", this.yearList?.length);
 
       this.updateVisibleYearsPPC();
     } else {
-      console.log("llleeel", this.yearList?.length);
 
       this.visibleYears = this.yearList;
     }
@@ -184,105 +172,6 @@ export class PremiumCertificateComponent {
     this.proceedForStatement(action, input1, input2);
   }
 
-  // proceedForStatement(action: any, inputValue: any, toDate: any) {
-
-  //   // DOB formates
-  //   if (this.inputData?.policyNumber !== undefined) {
-  //     if (!this.isLogin) {
-  //       this.formattedDOB = formatDate(
-  //         this.inputData.dob,
-  //         "dd-MMM-yyyy",
-  //         "en-US"
-  //       );
-  //       this.dob = moment(this.inputData.dob, "YYYY-MM-DD").format(
-  //         "MM/DD/YYYY"
-  //       );
-  //     } else
-  //       this.dob = moment(
-  //         this.inputData.dob,
-  //         "MM-DD-YYYY"
-  //       ).format("MM/DD/YYYY");
-  //   }
-
-  //   if (action === "PPC") {
-  //     var policyNo =
-  //       this.loginType == "pre"
-  //         ? this.inputData.policyNumber +
-  //         "|" +
-  //         this.dob +
-  //         "|" +
-  //         "12345"
-  //         : this.inputData.policyNumber;
-  //     const dobFormatted = this.formatDOBtoMMDDYYYY(this.dob);
-
-  //     if (!dobFormatted) {
-  //       console.error("Invalid DOB. Cannot proceed with PDF download.");
-  //       return; // Stop execution if DOB is invalid
-  //     }
-
-  //     this.premiumCertificateService
-  //       .downloadPPCPDF(
-  //         policyNo,
-  //         inputValue,
-  //         this.formattedDOB,
-  //         this.loginType,
-  //         this.isSendOnMail,
-  //         dobFormatted
-  //       )!
-  //       .then((data: any) => {
-  //         console.log(data,'data')
-  //         if (this.isSendOnMail) {
-  //           var dob =
-  //             this.loginType == "post"
-  //               ? moment(
-  //                 this.inputData.dob
-  //               ).format("YYYY-MM-DD")
-  //               : this.inputData.dob;
-  //           this.apiService
-  //             .getUserEmail(
-  //               "PolicyNo",
-  //               this.inputData?.policyNumber,
-  //               this.loginType,
-  //               dob
-  //             )
-  //             .then((result: any) => {
-  //               this.personalData = {
-  //                 customerMobile: result.mobile,
-  //                 customerEmail: result.data,
-  //               };
-  //           console.log(this.personalData,'this.personalData1')
-
-  //             });
-  //           // this.cd.detectChanges()
-  //           console.log(this.personalData,'this.personalData2')
-  //           this.sendMailService
-  //             .sendMail(
-  //               data,
-  //               `${this.inputData.policyNumber}_PPC.pdf`,
-  //               this.personalData.customerEmail,
-  //               "PC",
-  //               "",
-  //               this.inputData.policyNumber,
-  //               this.dob
-  //             )
-  //             .then((response) => {
-  //               if (response == "1")
-  //                 this.displayPopUpComponent.showPopUp(
-  //                   this.stringsService.sendStatementOnEmailSuccess(
-  //                     this.personalData.customerEmail,
-  //                   )
-  //                 );
-  //               else this.emailFailureMsg("Premium Paid Certificate");
-  //             });
-  //         }
-  //       })
-  //       .catch((err: any) => {
-  //         this.displayPopUpComponent.showPopUp(err);
-  //         this.cd.detectChanges();
-  //       });
-  //   }
-  // }
-
   async proceedForStatement(action: any, inputValue: any, toDate: any) {
     try {
       // ---------- DOB FORMATTING ----------
@@ -310,7 +199,7 @@ export class PremiumCertificateComponent {
 
       const policyNo =
         this.loginType === 'pre'
-          ? `${this.inputData.policyNumber}|${this.dob}|12345`
+          ? `${this.inputData.policyNumber}|${this.dob}|${this.inputData.otp}`
           : this.inputData.policyNumber;
 
       const dobFormatted = this.formatDOBtoMMDDYYYY(this.dob);

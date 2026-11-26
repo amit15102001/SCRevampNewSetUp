@@ -27,7 +27,6 @@ export class UnitStatementComponent {
   @Input() inputData: any;
   @Input() loginType: string;
   @Input() personalData: any;
-
   @ViewChild(DisplayPopUpComponent)
   displayPopUpComponent: DisplayPopUpComponent;
   isLogin: boolean = false;
@@ -47,7 +46,6 @@ export class UnitStatementComponent {
   doubleActionPopUpComponent: DoubleActionPopupComponent;
   @Output() validateEmitter = new EventEmitter<boolean>();
   isUlipPolicy: boolean = false;
-
   unitStatementForm = new FormGroup({
     unitFromDate: new FormControl(),
     unitToDate: new FormControl(),
@@ -70,14 +68,9 @@ export class UnitStatementComponent {
     this.setYesterDay();
   }
   ngOnInit(): void {
-
-    console.log('inputData is', this.inputData)
-
-    console.log("policyData", this.policyData)
     this.isLogin = this.loginType == "post" ? true : false;
     if (this.loginType != "post") {
     }
-
   }
   ngOnChanges(changes: SimpleChanges): void {
     if (
@@ -105,85 +98,13 @@ export class UnitStatementComponent {
     const year = d.getFullYear();
     return `${day}/${month}/${year}`;
   }
-
-  // isUnitStatementInputsValidated(): boolean {
-  //   ;
-  //   this.getPolicyInfo()
-  //   const doc = sessionStorage.getItem('DATEOFCOMMENCEMENT');
-  //   const policyDOC = this.policyDataDOC;
-  //   const effectiveDOC = doc || policyDOC;
-  //   console.log("docdocdocdoc", doc)
-  //   const fromDateStr = this.unitStatementForm.value.unitFromDate;
-  //   const toDateStr = this.unitStatementForm.value.unitToDate;
-  //   if (fromDateStr == undefined || fromDateStr == null || fromDateStr?.trim() === "") {
-  //     this.validationErr = this.stringsService.fromDateErr;
-  //     return false;
-  //   } else if (toDateStr == undefined || toDateStr == null || toDateStr?.trim() === "") {
-  //     this.validationErr = this.stringsService.toDateErr;
-  //     return false;
-  //   }
-  //   const parseDDMMYYYY = (dateStr: string): Date => {
-  //     const [dd, mm, yyyy] = dateStr.split('/');
-  //     return new Date(+yyyy, +mm - 1, +dd);
-  //   };
-  //   const fromDate = parseDDMMYYYY(fromDateStr);
-  //   const toDate = parseDDMMYYYY(toDateStr);
-  //   if (effectiveDOC) {
-  //     const docDate = this.getDDMMYYYY(effectiveDOC);
-  //     const docDates = parseDDMMYYYY(docDate);
-  //     console.log("const, docDatessss", docDates)
-  //     if (fromDate < docDates || toDate < docDates) {
-  //       this.validationErr = "From Date and To Date cannot be earlier than Date of Commencement";
-  //       return false;
-  //     }
-  //   }
-
-  //   if (toDate < fromDate) {
-  //     this.validationErr = "To Date cannot be earlier than From Date";
-  //     return false;
-  //   }
-
-  //   const diffDays =
-  //     (toDate.getTime() - fromDate.getTime()) /
-  //     (1000 * 60 * 60 * 24);
-
-  //   if (diffDays > 180) {
-  //     this.validationErr = this.stringsService.unitStatementMaxErr;
-  //     return false;
-  //   }
-
-  //   const today = new Date(this.yesterday);
-  //   today.setHours(0, 0, 0, 0);
-
-  //   if (fromDate > today || toDate > today) {
-  //     this.validationErr = "Future dates are not allowed";
-  //     return false;
-  //   }
-  //   this.validationErr = "";
-  //   return true;
-  // }
-
-  // getPolicyInfo() {
-  //   ;
-  //   this.unitstatmentSer
-  //     .getPolicyDetails(this.inputData)
-  //     .then((policyData: any) => {
-  //       if (policyData.CustDls != undefined) {
-  //         this.policyDataDOC = policyData.CustDls.CustomerPolicyDetails.DOC;
-  //         console.log("policyData", policyData)
-  //       }
-  //     });
-  // }
   isValidDDMMYYYY(dateStr: string): boolean {
     if (!dateStr) return false;
-
     // Must be exactly DD/MM/YYYY
     const regex = /^(\d{2})\/(\d{2})\/(\d{4})$/;
     if (!regex.test(dateStr)) return false;
-
     const [dd, mm, yyyy] = dateStr.split('/').map(Number);
     const date = new Date(yyyy, mm - 1, dd);
-
     return (
       date.getFullYear() === yyyy &&
       date.getMonth() === mm - 1 &&
@@ -191,19 +112,16 @@ export class UnitStatementComponent {
     );
   }
 
-
   async isUnitStatementInputsValidated(): Promise<boolean> {
     await this.getPolicyInfo();
     const policyDOC = this.policyDataDOC;
     const effectiveDOC = policyDOC;
-
     const fromDateStr = this.unitStatementForm.value.unitFromDate;
     const toDateStr = this.unitStatementForm.value.unitToDate;
     if (!this.isValidDDMMYYYY(fromDateStr)) {
       this.validationErr = 'Please enter a valid From Date (DD/MM/YYYY)';
       return false;
     }
-
     if (!this.isValidDDMMYYYY(toDateStr)) {
       this.validationErr = 'Please enter a valid To Date (DD/MM/YYYY)';
       return false;
@@ -212,16 +130,10 @@ export class UnitStatementComponent {
       this.validationErr = this.stringsService.fromDateErr;
       return false;
     }
-
     if (!toDateStr?.trim()) {
       this.validationErr = this.stringsService.toDateErr;
       return false;
     }
-
-    // const parseDDMMYYYY = (dateStr: string): Date => {
-    //   const [dd, mm, yyyy] = dateStr.split('/');
-    //   return new Date(+yyyy, +mm - 1, +dd);
-    // };
     const parseDDMMYYYY = (dateStr: string): Date => {
       const parts = dateStr.includes('/')
         ? dateStr.split('/')
@@ -230,8 +142,6 @@ export class UnitStatementComponent {
       const [dd, mm, yyyy] = parts;
       return new Date(+yyyy, +mm - 1, +dd);
     };
-
-
     const fromDate = parseDDMMYYYY(fromDateStr);
     const toDate = parseDDMMYYYY(toDateStr);
 
@@ -299,13 +209,9 @@ export class UnitStatementComponent {
       this.validationErr = "To Date cannot be a future date.";
       return false;
     }
-
-
     this.validationErr = "";
     return true;
   }
-
-
 
   getPolicyInfo(): Promise<void> {
     return new Promise((resolve, reject) => {
@@ -330,9 +236,9 @@ export class UnitStatementComponent {
   }
 
 
-// sss uat
- proceedForStatement(action: any, inputData: any, toDate: any) {
-    
+  // sss uat
+  proceedForStatement(action: any, inputData: any, toDate: any) {
+
     if (this.isLogin) {
       this.unitstatmentSer
         .generateUnitStatement(
@@ -357,7 +263,7 @@ export class UnitStatementComponent {
         )
         .then((myPolicyData: any) => {
           console.log("myPolicyDatamyPolicyDatamyPolicyData", myPolicyData)
-          
+
           this.policyData = {
 
             policySubType: myPolicyData?.CustDls?.CustomerPolicyDetails?.POLICYTYPE
@@ -395,7 +301,7 @@ export class UnitStatementComponent {
 
   }
 
-///sssprod
+  ///sssprod
   // proceedForStatement(action: any, inputData: any, toDate: any) {
 
   //   if (this.isLogin) {
@@ -481,6 +387,9 @@ export class UnitStatementComponent {
   //           this.unitstatmentSer.generateUnitStatement2(inputData,
   //             toDate, this.inputObj.policypipe, this.isSendOnMail).then((response: any) => {
   //               let unitStatementURL = response;
+  // if (this.inputData.dob !== "") this.inputData.dob = this.dateService.getDDMMFromYYYYMMDDFormat(this.inputData.dob);
+
+
   //               if (this.isSendOnMail) {
   //                 this.sendMailService
   //                   .sendMail(
@@ -489,8 +398,8 @@ export class UnitStatementComponent {
   //                     this.personalData.customerEmail,
   //                     "US",
   //                     unitStatementURL,
-  //                     this.inputObj.policyNumber,
-  //                     this.dob,
+  // this.inputData.policyNumber, 
+  //                  this.inputData.dob,
   //                   )
   //                   .then((response) => {
   //                     if (response == "1") {
@@ -542,7 +451,6 @@ export class UnitStatementComponent {
           this.policyData?.policyNumber,
           this.loginType,
           dob
-
         )
         .then((result: any) => {
           if (
@@ -576,34 +484,34 @@ export class UnitStatementComponent {
         });
     });
   }
-  loadDetails() {
-    console.log(this.inputObj?.policyNumber);
-    let customerDetails = this.sessionStorageServices.getCustomerDetails();
-    var encryptedPolicyList: any =
-      this.sessionStorageServices.getUserPolicies();
-    if (typeof encryptedPolicyList === "string") {
-      encryptedPolicyList = JSON.parse(encryptedPolicyList);
-    }
-    if (Array.isArray(encryptedPolicyList)) {
-      const matchedPolicy = encryptedPolicyList.find(
-        (policy: any) => policy.policyNumber === this.inputObj?.policyNumber
-      );
-      if (matchedPolicy) {
-        const issueDate = matchedPolicy.policyIssueDate;
-        console.log("Matched Policy Issue Date:", issueDate);
-      } else {
-        console.log(
-          "No matching policy found for policyNo:",
-          this.inputObj?.policyNumber
-        );
-      }
-    } else {
-      console.log("Invalid policy list format:", encryptedPolicyList);
-    }
-    console.log(this.inputObj?.policyNumber);
+  // loadDetails() {
+  //   console.log(this.inputObj?.policyNumber);
+  //   let customerDetails = this.sessionStorageServices.getCustomerDetails();
+  //   var encryptedPolicyList: any =
+  //     this.sessionStorageServices.getUserPolicies();
+  //   if (typeof encryptedPolicyList === "string") {
+  //     encryptedPolicyList = JSON.parse(encryptedPolicyList);
+  //   }
+  //   if (Array.isArray(encryptedPolicyList)) {
+  //     const matchedPolicy = encryptedPolicyList.find(
+  //       (policy: any) => policy.policyNumber === this.inputObj?.policyNumber
+  //     );
+  //     if (matchedPolicy) {
+  //       const issueDate = matchedPolicy.policyIssueDate;
+  //       console.log("Matched Policy Issue Date:", issueDate);
+  //     } else {
+  //       console.log(
+  //         "No matching policy found for policyNo:",
+  //         this.inputObj?.policyNumber
+  //       );
+  //     }
+  //   } else {
+  //     console.log("Invalid policy list format:", encryptedPolicyList);
+  //   }
+  //   console.log(this.inputObj?.policyNumber);
 
-    console.log(customerDetails, "customerDetails", encryptedPolicyList);
-  }
+  //   console.log(customerDetails, "customerDetails", encryptedPolicyList);
+  // }
   updateEmailAction() {
     if (this.loginType == 'post') this.route.navigate([`post/update-email`]);
     else this.route.navigate(['/pre/login']); //change the route

@@ -3,10 +3,6 @@
 
 @if (policyData?.isPolicyEligible) {
 <div class="tab-content px-2">
-  <!-- iterate over tabs (your TS provides a `tabs` array) -->
-  <!-- @for (tab of tabs; track tab) { -->
-  <!-- <div class="tab-pane fade" [class.show]="tab.active" [class.active]="tab.active"
-        id="{{ tab.id }}" role="tabpanel" [attr.aria-labelledby]="tab.id + '-tab'"> -->
   <div class="content">
     <h6 class="mb-3 cont">Need to change your payment frequency?</h6>
     <!-- Policy summary (shows per-tab values, updated by TS in getFrequencyQuotation) -->
@@ -17,7 +13,7 @@
       </div>
       <div class="date-item">
         <p>SUM ASSURED</p>
-        <!-- <h6>{{ tab.sumassured }}</h6> -->
+       
         <h6>{{ getSumAssured(selectedQuotationData?.sumassured) }}</h6>
       </div>
     </div>
@@ -31,17 +27,12 @@
         <h6>{{ selectedQuotationData.PremiumAmount }}</h6>
       </div>
     </div>
-    <!-- <div class="date-box">
-          <div class="date-item">
-            <p>Proposal Number</p>
-            <h6>{{ tab.PolicyProposalNumber }}</h6>
-          </div>
-        </div> -->
+   
     <!-- If policy is eligible and freq list is available show selection area -->
     @if (policyData?.isPolicyEligible) {
     <div class="Box White-shadowBox1 ps-3 pe-3 mt-3">
       <form [formGroup]="freqChangeForm" class="pt-3">
-        <p class="fw-semibold mb-2">Select a new payment frequency as per your perference. </p>
+        <p  class="fw-semibold mb-2 pxtclc">Select a new payment frequency as per your perference. </p>
         <!-- Show available frequencies (from frequencyList built in TS) -->
         @if (frequencyList.length! > 0) {
         <div>
@@ -56,9 +47,6 @@
             <span class="text-muted">
               {{ getFrequencyLabel(freq.frequency) }}
             </span>
-            <!-- <div class="small text-muted">
-                        <div>Instalment: {{ freq.totalPrem | currency: 'INR':'symbol':'1.2-2':'en-IN' }}</div>
-                      </div> -->
           </div>
           }
           <!-- Display selected frequency totals -->
@@ -67,17 +55,11 @@
             <p class="ptetx2 text-center">
               Your new {{ freqChangeForm.controls['frequency'].value.frequency }} installment premium will be
             </p>
-            <!-- <p class="ptetx3 text-center">
-                      {{
-                      freqChangeForm.controls['frequency'].value.totalPrem
-                      | currency: 'INR' : 'symbol' : '1.2-2' : 'en-IN'
-                      }}
-                    </p> -->
           </div>
           }
           <!-- Manual premium override input if desired (keeps your UI) -->
-          <div class="mb-3 w-100">
-            <input class="w-100 input-style p-2" placeholder="₹" [value]="freqChangeForm.controls['frequency']?.value?.totalPrem 
+          <div  class="mb-3 w-100">
+            <input class="w-100 input-style p-2 disabled-inputss" placeholder="₹" [value]="freqChangeForm.controls['frequency']?.value?.totalPrem 
                | currency:'INR':'symbol':'1.2-2':'en-IN'" readonly />
           </div>
           <!-- Proceed: call openOtpModal() which will open nationality/OTP flow in TS -->
@@ -94,15 +76,6 @@
       </form>
     </div>
     }
-    <!-- Info box (unchanged) -->
-    <!-- <div class="info-box mt-3">
-        <ul>
-          <li>Pay Monthly: Choose any day between 2nd - 13th of the month.</li>
-          <li>
-            Pay Yearly, Half-Yearly or Quarterly: Choose any day between 2nd - 28th of the month.
-          </li>
-        </ul>
-      </div> -->
     <!-- After request placed show new frequency (as in your old template) -->
     @if (isRequestPlaced) {
     <div class="Box White-shadowBox1 ps-3 pe-3 mt-3">

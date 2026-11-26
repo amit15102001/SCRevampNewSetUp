@@ -34,6 +34,7 @@ export class PolicyDocumentSerService {
     inputData: any,
     loginType: string,
     isSendOnMail: boolean = true,
+    CISTag: string = "",
   ) {
 
     return new Promise((resolve, reject) => {
@@ -71,7 +72,9 @@ export class PolicyDocumentSerService {
         }
 
         this.apiService.callServiceHits(
-          serviceName,
+          // serviceName,
+          serviceName + CISTag,
+
           inputData.policyNumber,
           "",
         );

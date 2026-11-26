@@ -34,6 +34,7 @@ export class RightNavComponent {
   displayPopUpComponent: DisplayPopUpComponent;
   biometricEnabled = false;
   isMobileDevice: boolean = false;
+  biometricOtpHide:boolean=false;
   constructor(
     private router: Router,
     private as: ApiServiceService,
@@ -74,13 +75,23 @@ export class RightNavComponent {
     if (userData) {
       this.navmenu.setUser(JSON.parse(userData));
     }
-    if (Capacitor.isNativePlatform()) {
-      this.isMobileDevice = true;
-      this.checkAuth();
-    }
+    // if (Capacitor.isNativePlatform()) {
+    //   this.isMobileDevice = true;
+    //   this.checkAuth();
+    // }
     // this.checkAuth();
     this.biometricService.biometricState.subscribe((value) => {
       this.biometricEnabled = value;
+    });
+    this.biometricService.biomatricHideForOTP.subscribe((value) => {
+      // window.alert(value);
+      this.biometricOtpHide = value;
+      if (Capacitor.isNativePlatform()) {
+      if (this.biometricOtpHide) {
+        this.isMobileDevice = true;
+        this.checkAuth();
+      }
+    }
     });
 
     this.location.subscribe(() => {

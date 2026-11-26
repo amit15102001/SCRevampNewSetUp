@@ -25,6 +25,7 @@ export class PremiumCertificateComponent {
   policyList: any[] = [];
   selectedPolicy: any = "";
   policyData: any;
+  otp: string | undefined;
 
   constructor(private errMsgServiceList: StringConstantService) { }
 
@@ -51,6 +52,7 @@ export class PremiumCertificateComponent {
 
   onOtpResult(event: { success: boolean; otp?: string }) {
     if (event.success) {
+      this.otp = event.otp;
       if (this.policyData.mobileNumber) {
         this.isShow = true;
       } else if (this.policyData.policyNumber) {
@@ -59,6 +61,7 @@ export class PremiumCertificateComponent {
         this.inputData = this.PolicyInputWithDob.getData();
         this.inputData.loginType = this.loginType;
         this.inputData.mobileNumber = this.policyData.mobileNumber;
+        this.inputData.otp = event.otp;
         this.isShow = true;
       }
     } else {
@@ -74,7 +77,7 @@ export class PremiumCertificateComponent {
         mobileNumber: this.policyData.mobileNumber,
         dob: this.policyData.dob,
         loginType: this.loginType,
-        otp: "",
+        otp: this.otp,
       };
     }
     else {

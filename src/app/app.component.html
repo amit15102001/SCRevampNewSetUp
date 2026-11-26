@@ -6,6 +6,4 @@
 </main>
 <app-right-nav></app-right-nav>
 <!-- <app-footer *ngIf="showFooter"></app-footer> -->
-@if (isPostLogin) {
-<app-footer></app-footer>
-}
+<app-footer [isPostLogin]="isPostLogin"></app-footer>

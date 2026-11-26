@@ -14,8 +14,6 @@ import { AutoPayDetailsComponent } from './common-component/set-auto-debit-detai
 import { EmailUpdateComponent } from './common-component/email-update/email-update.component';
 import { EmailUpadateSuccessComponent } from './common-component/email-update/email-upadate-success/email-upadate-success.component';
 import { PanUpdateComponent } from './common-component/pan-update/pan-update.component';
-import { NewPanUpdateComponent } from './common-component/pan-update/new-pan-update/new-pan-update.component';
-import { PanUpdateSuccessComponent } from './common-component/pan-update/pan-update-success/pan-update-success.component';
 import { AddressUpdateComponent } from './common-component/address-update/address-update.component';
 import { ResidenceAddressComponent } from './common-component/address-update/residence-address/residence-address.component';
 import { AddressUpdateSuccessComponent } from './common-component/address-update/address-update-success/address-update-success.component';
@@ -112,6 +110,12 @@ import { LoanDetailsComponent } from './common-component/addition-loan/loan-deta
 import { LoanUpgradeComponent } from './common-component/addition-loan/loan-upgrade/loan-upgrade.component';
 import { LoanOverviewComponent } from './common-component/addition-loan/loan-overview/loan-overview.component';
 import { ToolCalculatorSharedComponent } from './common-component/tool-calculator-shared/tool-calculator-shared.component';
+import { TitleCaseCustomPipe } from './pipe/title-case/title-case-custom.pipe';
+import { SurrenderQuoteDetailsComponent } from './common-component/surrender-quote-details/surrender-quote-details.component';
+import { UpdateContactDetailsComponent } from './common-component/update-contact-details/update-contact-details.component';
+import { ManualUpdateComponent } from './common-component/update-contact-details/manual-update/manual-update.component';
+import { EKycUCComponent } from './common-component/update-contact-details/e-kyc/e-kyc.component';
+import { PremiumHolidayComponent } from './common-component/premium-holiday/premium-holiday.component';
 
 export const MY_FORMATS = {
   parse: {
@@ -136,8 +140,7 @@ export const MY_FORMATS = {
     EmailUpdateComponent,
     EmailUpadateSuccessComponent,
     PanUpdateComponent,
-    NewPanUpdateComponent,
-    PanUpdateSuccessComponent,
+
     AddressUpdateComponent,
     ResidenceAddressComponent,
     AddressUpdateSuccessComponent,
@@ -227,7 +230,13 @@ export const MY_FORMATS = {
     LoanOverviewComponent,
     LoanUpgradeComponent,
     LoanDetailsComponent,
-    ToolCalculatorSharedComponent
+    ToolCalculatorSharedComponent,
+    TitleCaseCustomPipe,
+    SurrenderQuoteDetailsComponent,
+    UpdateContactDetailsComponent,
+    ManualUpdateComponent,
+    EKycUCComponent,
+    PremiumHolidayComponent
   ],
   imports: [
     CommonModule,
@@ -258,8 +267,6 @@ export const MY_FORMATS = {
     EmailUpdateComponent,
     EmailUpadateSuccessComponent,
     PanUpdateComponent,
-    NewPanUpdateComponent,
-    PanUpdateSuccessComponent,
     AddressUpdateComponent,
     ResidenceAddressComponent,
     AddressUpdateSuccessComponent,
@@ -337,7 +344,11 @@ export const MY_FORMATS = {
     LoanOverviewComponent,
     LoanUpgradeComponent,
     LoanDetailsComponent,
-    ToolCalculatorSharedComponent
+    ToolCalculatorSharedComponent,
+    TitleCaseCustomPipe,
+    SurrenderQuoteDetailsComponent,
+    UpdateContactDetailsComponent,
+    PremiumHolidayComponent,
   ],
   providers: [provideMomentDateAdapter(MY_FORMATS)],
 

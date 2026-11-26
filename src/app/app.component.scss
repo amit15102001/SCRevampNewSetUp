@@ -1,6 +1,14 @@
 .page-content {
   padding-top: 4.0625rem;
   // padding-bottom: 4.0625rem;
-padding-bottom: 5rem;
+// padding-bottom: 5rem;  // 16/04/2026
+}
+
+@media (max-width: 756px) {
+  .page-content {
+  padding-top: 4.0625rem;
+    // padding-bottom: 4.0625rem;
+  padding-bottom: 5rem;  // 16/04/2026
+  }
 }
 

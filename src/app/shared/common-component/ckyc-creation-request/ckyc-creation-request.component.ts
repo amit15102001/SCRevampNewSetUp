@@ -14,6 +14,7 @@ import { DoubleActionPopupComponent } from "../../global-component/double-action
 import { CkycCreationRequestService } from "./ckyc-creation-request.service";
 import { DocumentDataModel } from "../proposal-tracker/proposal-document-upload/document-data-model/document-data.model";
 import { EiaServiceService } from "../../services/eia-service/eia-service.service";
+import moment from "moment";
 
 @Component({
   selector: 'app-ckyc-creation-request',
@@ -328,13 +329,24 @@ export class CkycCreationRequestComponent {
               const responses = await Promise.all(
                 this.documentList.map(async (id) => {
                   return await this.fileUploadSerivce
+                    // .uploadFilePayoutService(
+                    //   id.base64,
+                    //   id.newFileName,
+                    //   this.policyDetails.policyNumber,
+                    //   id.ext,
+                    //   this.loginType,
+                    // )
                     .uploadFilePayoutService(
                       id.base64,
                       id.newFileName,
                       this.policyDetails.policyNumber,
+                      this.policyDetails.custId,
+                      this.policyDetails.mobileNo,
                       id.ext,
                       this.loginType,
-                    )
+                      moment(this.policyDetails.dob, 'MM-DD-YYYY').format(
+                        'DD-MMM-YYYY',
+                      ),)
                     // 4. hit save data async api
                     .then((response: any) => {
                       return response;

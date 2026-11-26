@@ -7,9 +7,7 @@ import { PostLoginHomeComponent } from './pages/post-login-home/post-login-home.
 import { SetAutoDebitComponent } from './pages/set-auto-debit/set-auto-debit.component';
 import { PaymentFrequencyComponent } from './pages/payment-frequency/payment-frequency.component';
 import { PremiumReceiptDownloadComponent } from './pages/premium-receipt-download/premium-receipt-download.component';
-import { AutoPayDetailsComponent } from './pages/pay-renewal/auto-pay-details/auto-pay-details.component';
 import { PayPremiumComponent } from './pages/pay-renewal/pay-premium/pay-premium.component';
-import { PremiumConfirmationComponent } from './pages/pay-renewal/premium-confirmation/premium-confirmation.component';
 import { UpdateAddressComponent } from './pages/update-address/update-address.component';
 import { EKycComponent } from './pages/update-address/e-kyc/e-kyc.component';
 import { ResidenceAddressComponent } from './pages/update-address/residence-address/residence-address.component';
@@ -19,8 +17,6 @@ import { SuccessEmailUpdatedComponent } from './pages/update-email/success-email
 import { BankAccountUpdateComponent } from './pages/bank-account-update/bank-account-update.component';
 import { SuccessUpdatedBankAccComponent } from './pages/bank-account-update/success-updated-bank-acc/success-updated-bank-acc.component';
 import { UpdatePanComponent } from './pages/update-pan/update-pan.component';
-import { NewUploadPanComponent } from './pages/update-pan/new-upload-pan/new-upload-pan.component';
-import { SuccessUpdatePanComponent } from './pages/update-pan/success-update-pan/success-update-pan.component';
 import { SuccessSetAutoDebitComponent } from './pages/set-auto-debit/success-set-auto-debit/success-set-auto-debit.component';
 import { SuccessPaymentFrequencyComponent } from './pages/payment-frequency/success-payment-frequency/success-payment-frequency.component';
 import { MyPolicyComponent } from './pages/my-policy/my-policy.component';
@@ -71,6 +67,9 @@ import { UpdateNomineeComponent } from './pages/nominee-details/update-nominee/u
 import { LoanLedgerComponent } from './pages/loan-ledger/loan-ledger.component';
 import { LoanAdditionComponent } from './pages/loan-addition/loan-addition.component';
 import { ToolCalculatorPostComponent } from './pages/tool-calculator-post/tool-calculator-post.component';
+import { SurrenderQuoteComponent } from './pages/surrender-quote/surrender-quote.component';
+import { UpdateContactDetailsComponent } from './pages/update-contact-details/update-contact-details.component';
+import { PremiumHolidayComponent } from './pages/premium-holiday/premium-holiday.component';
 
 @NgModule({
   declarations: [
@@ -79,9 +78,9 @@ import { ToolCalculatorPostComponent } from './pages/tool-calculator-post/tool-c
     SetAutoDebitComponent,
     PaymentFrequencyComponent,
     PremiumReceiptDownloadComponent,
-    AutoPayDetailsComponent,
+   
     PayPremiumComponent,
-    PremiumConfirmationComponent,
+
     UpdateAddressComponent,
     EKycComponent,
     ResidenceAddressComponent,
@@ -91,8 +90,7 @@ import { ToolCalculatorPostComponent } from './pages/tool-calculator-post/tool-c
     BankAccountUpdateComponent,
     SuccessUpdatedBankAccComponent,
     UpdatePanComponent,
-    NewUploadPanComponent,
-    SuccessUpdatePanComponent,
+
     SuccessSetAutoDebitComponent,
     SuccessPaymentFrequencyComponent,
     MyPolicyComponent,
@@ -140,7 +138,10 @@ import { ToolCalculatorPostComponent } from './pages/tool-calculator-post/tool-c
     UpdateNomineeComponent,
     LoanLedgerComponent,
     LoanAdditionComponent,
-    ToolCalculatorPostComponent
+    ToolCalculatorPostComponent,
+    SurrenderQuoteComponent,
+    UpdateContactDetailsComponent,
+    PremiumHolidayComponent
   ],
   imports: [
     CommonModule,

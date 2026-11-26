@@ -1,15 +1,13 @@
 <app-display-pop-up></app-display-pop-up>
-
 <div class="content mt-3">
   <div class="card w-100 p-2 p-md-4 shadow-sm premium-card mb-2">
     <div class="mb-3">
-      <ul class="nav nav-pills inner-switch" id="inner-tab">
+      <ul class="nav nav-pills inner-switch justify-content-center" id="inner-tab">
         <li class="nav-item" role="presentation">
           <button class="nav-link" [class.active]="showpolicynumber" type="button" (click)="showPolicy()">
             Policy Number
           </button>
         </li>
-
         <li class="nav-item" role="presentation">
           <button class="nav-link" [class.active]="showsrnumber" type="button" (click)="showSR()">
             SR Number
@@ -17,20 +15,6 @@
         </li>
       </ul>
     </div>
-
-    <!-- <ul class="nav nav-pills inner-switch" id="inner-tab">
-    <li class="nav-item" role="presentation">
-      <button class="nav-link active" id="policy-tab" (click)="showPolicy()" type="button" role="tab">
-        Policy Number
-      </button>
-    </li>
-    <li class="nav-item" role="presentation">
-      <button class="nav-link" id="sr-tab" type="button" (click)="showSR()" role="tab">
-        SR Number
-      </button>
-    </li>
-  </ul> -->
-
     @if (showpolicynumber) {
     <div class="tab-content mt-3">
       <!-- for Policy Number -->
@@ -64,13 +48,10 @@
                 <div class="mobile-input-container col-md-12">
                   <small for="formFile" class="form-label-date text-grey mt-2">From
                     Date<span class="text-danger">*</span></small>
-                  <!-- <input class="form-control form-control-md input-style " type="date"
-                      id="fromDate"> -->
                   <app-date-input [label]="''" [name]="'FromDate'" [isFormControl]="true"
                     [formGroup]="myTransactionForm" [control]="myTransactionForm.controls.FromDate"
                     [datePlaceHolder]="'DD/MM/YYYY'" [blurdatePlaceHolder]="'DD/MM/YYYY'"></app-date-input>
                 </div>
-
               </div>
             </div>
           </div>
@@ -81,19 +62,15 @@
                 <div class="mobile-input-container col-md-12">
                   <small for="formFile" class="form-label-date text-grey mt-2">To
                     Date<span class="text-danger">*</span></small>
-                  <!-- <input class="form-control form-control-md input-style " type="date"
-                        id="toDate"> -->
                   <app-date-input [label]="''" [name]="'ToDate'" [isFormControl]="true" [formGroup]="myTransactionForm"
                     [control]="myTransactionForm.controls.ToDate" [datePlaceHolder]="'DD/MM/YYYY'"
                     [blurdatePlaceHolder]="'DD/MM/YYYY'"></app-date-input>
                 </div>
-
               </div>
             </div>
           </div>
           <div class="col-12 d-flex justify-content-center mb-1">
             <div class="errColor">{{ validationErr }}</div>
-
           </div>
         </div>
         <button class="btn sbi-btn w-100 mb-4" (click)="onClickSubmit()">Proceed</button>
@@ -116,7 +93,6 @@
                 @for (item of policydata; track item; let i = $index) {
                 <tr>
                   <td>{{ (currentPage - 1) * pageSize + i + 1 }}</td>
-                  <!-- <td>{{ item.Policy_Number }}</td> -->
                   <td>{{ item.SR_Number || "-" }}</td>
                   <td>{{ item.SR_CreatedOn || "-" }}</td>
                   <td>{{ item.SR_LastUpdateDate || "-" }}</td>

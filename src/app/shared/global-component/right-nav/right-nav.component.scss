@@ -229,3 +229,18 @@ input:checked + .slider:before {
     margin-top: 40px !important;
   }
 }
+
+@media (max-width: 576px) {
+  // .profile-container{
+  //   padding-top: 2rem;
+  // }
+  //  .btn-close {
+  //   margin-top: 55px !important;
+  // }
+  .profile-header{
+    padding-top: 3rem !important;
+  }
+   .btn-close {
+    margin-top: 3rem !important;
+  }
+}

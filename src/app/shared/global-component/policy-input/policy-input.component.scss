@@ -3,6 +3,13 @@
     display: flex;
 }
 
+.flag-icon {
+  width: 20px !important;
+  height: 20px !important;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
 .custom-pills .nav-item {
     flex: 1;
     /* Each item takes equal width */

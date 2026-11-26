@@ -38,7 +38,6 @@ export class FundRedirectionService {
   }
 
   getFundRedirectDetails(
-
     proposalNumber: string,
     policyNumber: string,
     loginType: string,
@@ -47,7 +46,6 @@ export class FundRedirectionService {
     const serviceName = (
       this.serviceList.apiNameList.getFundsForFundRedirection as any
     )?.[loginType];
-    ;
     if (!serviceName) {
       return throwError(
         () => new Error(`Service name not found for login type: ${loginType}`),
@@ -58,7 +56,6 @@ export class FundRedirectionService {
     this.apiService.callServiceHits(serviceName, policyNumber, "");
     const csrfTokenValue = this.apiService.get104AuthKey();
     let requestBody: string;
-
     if (loginType == "post" || loginType == "campaign") {
       requestBody = `
         <${serviceName} xmlns="http://tempuri.org/">
@@ -86,9 +83,7 @@ export class FundRedirectionService {
     }
 
     return this.apiService.makePostRequestPOS(serviceName, requestBody).pipe(
-      map((response: any) => {
-        console.log("responsegetFundRedirectDetails",response);
-        
+      map((response: any) => {        
         let processedResponse = response;
         if (!["post","campaign"].includes(loginType)) {
           const encryptedData = response?.[resultTag];
@@ -100,9 +95,6 @@ export class FundRedirectionService {
                 `<${resultTag}>${decryptedData}</${resultTag}>`,
                 resultTag,
               );
-
-              console.log("decryptedData",decryptedData);
-              
             } catch (error) {
               console.error("Error decrypting or parsing response:", error);
               throw new Error("Failed to process the response.");

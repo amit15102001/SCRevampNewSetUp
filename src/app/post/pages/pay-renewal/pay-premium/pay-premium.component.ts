@@ -1,13 +1,7 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
-import { ActivatedRoute, Router } from '@angular/router';
+import { Router } from '@angular/router';
 import { DisplayPopUpComponent } from '../../../../shared/global-component/display-pop-up/display-pop-up.component';
-import { ApiServiceService } from '../../../../shared/services/api-service/api-service.service';
 import { StringConstantService } from '../../../../shared/app-string/string-constant.service';
-import { SessionStorageService } from '../../../../shared/services/web-storage/session-storage.service';
-import { PolicyDetailsService } from '../../../../shared/services/policy-details/policy-details.service';
-import moment from 'moment';
-import { UserDetailsService } from '../../../../shared/services/user-detail/user-details.service';
-import { PolicyService } from '../../../../shared/services/user-policies/policy.service';
 import { DoubleActionPopupComponent } from '../../../../shared/global-component/double-action-popup/double-action-popup.component';
 import { BasePostComponent } from '../../base-post/base-post.component';
 
@@ -22,8 +16,8 @@ export class PayPremiumComponent
   implements OnInit {
   policyData: any;
   policyNumber: any;
-  dob: any;
-  selectedPolicy: any;
+  sumAssured: any;
+  policynum : any = '';
 
   @ViewChild(DisplayPopUpComponent)
   displayPopUpComponent: DisplayPopUpComponent;
@@ -31,34 +25,21 @@ export class PayPremiumComponent
   @ViewChild(DoubleActionPopupComponent)
   doubleActionPopupComponent: DoubleActionPopupComponent;
 
-  policyObj: any;
-  policyNo = "Select Policy Number";
-  mobileNumber: string = "";
-  sumAssured: any;
-  policynum : any = '';
-
   constructor(
     private router: Router,
-    private apiservice: ApiServiceService,
     private errMsgserviceList: StringConstantService,
-    private sessionStorageService: SessionStorageService,
-    private userDetailsService: UserDetailsService,
-    private route: ActivatedRoute,
   ) {
     super();
   }
 
   override ngOnInit(): void {
-    console.log(history.state.policyData)
-      const policyNumberhistory = history.state.policyData;
-      if(policyNumberhistory){
-      console.log('PayPremiumComponentpolicyNumber', policyNumberhistory);
+    const policyNumberhistory = history.state.policyData;
+    if(policyNumberhistory){
       this.policynum = policyNumberhistory.policy;
     }
   }
 
   onPolicySelect(policy: any) { 
-    this.selectedPolicy = policy.policyNumber;
     this.policyNumber = policy.policyNumber;
     if (policy.policyNumber != undefined) {
       this.policyNumber = policy?.policyNumber;

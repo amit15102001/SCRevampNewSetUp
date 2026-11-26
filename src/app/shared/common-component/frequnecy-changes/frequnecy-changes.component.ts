@@ -38,7 +38,6 @@ export class FrequnecyChangesComponent {
 
   otpErrorMsg: string = '';
   otpArray = new Array(5);
-  // showSuccess:boolean=false
   @Input() policyData: any;
   isRequestPlaced = true;
   @Output() showSuccessPage = new EventEmitter<boolean>();
@@ -68,7 +67,6 @@ export class FrequnecyChangesComponent {
   ngOnInit(): void {
     console.log('policyData', this.policyData);
     this.productName = this.policyData?.productName;
-    // this.getFrequencyQuotation();
   }
   ngOnChanges(changes: SimpleChanges): void {
     if (
@@ -79,9 +77,6 @@ export class FrequnecyChangesComponent {
       this.frequencyList = [];
       this.frequencyList = [];
       this.isRequestPlaced = false;
-
-      // check policy eligibility and proceed to fetch data
-      // this.checkPolicyEligibility(changes["policyData"]?.currentValue);
       this.getFrequencyQuotation();
     }
   }
@@ -96,11 +91,6 @@ export class FrequnecyChangesComponent {
 
 
   isgenerateOTP: boolean = false;
-
-  onClick() {
-    // this.showSuccessPage.emit(true);
-    // this.router.navigate(['/postLogin/success-payment-frequency']);
-  }
 
   moveToNext(event: any, index: number) {
     const input = event.target;
@@ -129,8 +119,6 @@ export class FrequnecyChangesComponent {
   }
   onActiveTabChanged(tab: any) {
     console.log('Parent got active tab:', tab);
-
-    //  you can now update parent data or trigger logic
   }
 
   getFrequencyQuotation() {
@@ -209,10 +197,6 @@ export class FrequnecyChangesComponent {
                 this.policyData.unpaidPremium = quotationData.unpaidPremium;
                 this.policyData.fup = quotationData.fup;
                 this.policyData.doc = quotationData.doc;
-                // this.policyData.premiumAmount =
-                //   quotationData.premiumAmount == ""
-                //     ? this.policyData.premiumAmount
-                //     : quotationData.premiumAmount;
                 this.policyData.premiumAmount = quotationData.premiumAmount;
                 this.checkPolicyEligibility(this.policyData);
               }
@@ -262,10 +246,7 @@ export class FrequnecyChangesComponent {
       .then((policyData: any) => {
         if (policyData == '0') {
           // failure
-
           this.displayNotAllowedForModeChangeMsg(true);
-
-          // this.displayPopUpComponent?.showPopUp('"Unable to process your request. Please refer policy conditions to check eligibility";')
         } else if (policyData !== undefined) {
           // success
 
@@ -275,9 +256,6 @@ export class FrequnecyChangesComponent {
           var premiumForAvailableFrequencyList =
             policyData?.PolicyDetail?.TableMIR_POL_MPREM_AMT_T
               ?.MIR_POL_MPREM_AMT_T;
-
-          // var isShowavailableFrequencyList = policyData?.PolicyDetail?.TableMIR_POL_MOD_ALO_IND_T?.MIR_POL_MOD_ALO_IND_T
-
           var taxForAvailableFrequencyList =
             policyData?.PolicyDetail?.TableMIR_SERV_TAX_AMT_T
               ?.MIR_SERV_TAX_AMT_T;
@@ -324,13 +302,9 @@ export class FrequnecyChangesComponent {
             this.policyData.isPolicyEligible = false;
             this.displayPopUpComponent?.showPopUp(
               'Frequency change is not allowed for this product.',
-              // "   No alternate frequency available for this policy"
-
             );
           }
         } else {
-          // failure
-          // this.displayPopUpComponent?.showPopUp('"Unable to process your request. Please refer policy conditions to check eligibility";')
           this.displayNotAllowedForModeChangeMsg(true);
         }
       });
@@ -401,7 +375,7 @@ export class FrequnecyChangesComponent {
             localStorage.setItem(policyKey, new Date().toISOString());
             this.displayPopUpComponent?.showPopUp(
               `Request submitted successfully. It will take 3 working days to process the request. New Frequency shall be effective from ${this.policyData.unpaidPremium}`,
-              // this.routeParamsService.redirectToHome,
+              
             );
             this.showSuccessPage.emit(true);
           } else {
@@ -426,45 +400,7 @@ export class FrequnecyChangesComponent {
       );
     }
   }
-  // updateFrequencyAPI() {
-  //   var frequency = this.freqChangeForm.value.frequency.frequency;
-  //   var frequencyCode = this.getFrequencyByCode(frequency)?.code;
-
-  //   // save frequency change request
-  //   this.frequencyChangeService
-  //     .saveFrequencyChangeRequest(
-  //       this.policyData.policyProposalNumber,
-  //       frequencyCode,
-  //       this.policyData.doc,
-  //     )
-  //     .then((result: any) => {
-  //       try {
-  //         if (result?.includes('Errors')) {
-  //           this.displayNotAllowedForModeChangeMsg();
-  //         } else {
-  //           this.closeModalManually();
-  //           // this.showSuccessPage.emit(true);
-
-  //           // this.showSuccess=true
-
-  //           // success
-  //           this.routeParamsService.loginType = this.policyData.loginType;
-  //           this.displayPopUpComponent.showPopUp(
-  //             result,
-  //             this.routeParamsService.redirectToHome,
-  //           );
-  //         }
-
-  //         this.policyData.newFrequency =
-  //           this.freqChangeForm.controls['frequency']?.value.frequency;
-  //         this.isRequestPlaced = true;
-  //       } catch (error) {
-  //         this.displayPopUpComponent?.showPopUp(
-  //           'We are unable to process your request. Kindly approach nearest SBI Life branch executive to submit offline request',
-  //         );
-  //       }
-  //     });
-  // }
+  
   updateFrequencyAPI() {
     var frequency = this.freqChangeForm.value.frequency.frequency;
     var frequencyCode = this.getFrequencyByCode(frequency)?.code;
@@ -485,17 +421,6 @@ export class FrequnecyChangesComponent {
             this.closeModalManually();
 
             this.routeParamsService.loginType = this.policyData.loginType;
-
-            // Show success message
-            // this.displayPopUpComponent.showPopUp(
-            //   'Request Submitted successfully.',
-            //   this.routeParamsService.redirectToHome,
-            // );
-            
-
-
-
-
             this.displayPopUpComponent.showPopUp(
             'Request Submitted successfully.',
             () => this.routeParamsService.redirectToHome( this.routeParamsService.loginType)
@@ -504,17 +429,6 @@ export class FrequnecyChangesComponent {
           }
           else {
             this.closeModalManually();
-            // this.showSuccessPage.emit(true);
-
-            // this.showSuccess=true
-
-            // success
-            // this.routeParamsService.loginType = this.policyData.loginType;
-            // this.displayPopUpComponent.showPopUp(
-            //   result,
-            //   this.routeParamsService.redirectToHome,
-            // );
-
             this.displayPopUpComponent.showPopUp(
             result,
             () => this.routeParamsService.redirectToHome(this.policyData.loginType)

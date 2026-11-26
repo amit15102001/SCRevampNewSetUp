@@ -15,9 +15,7 @@ export class UpdatePanComponent {
   showPanSuccessMSG: any;
 
   constructor(private sessionStorageService: SessionStorageService) { }
-  ngOnInit(): void { 
-    // const customerDetails = this.sessionStorageService.getCustomerDetails();
-
+  ngOnInit(): void {
     var panStatusObj: any = this.sessionStorageService.getCustomerPANStatus();
     console.log('this.sessionStorageService.getCustomerPAN()', this.sessionStorageService.getCustomerDOB())
     // pass required data to shared component of Email Update
@@ -36,11 +34,11 @@ export class UpdatePanComponent {
   }
 
   onShowPanSuccess(event: boolean) {
-    this.showPanSuccess = event; // show page4
+    this.showPanSuccess = event; 
   }
 
   onShowPanSuccessMSG(event: any) {
-    this.showPanSuccessMSG = event; // show page4
+    this.showPanSuccessMSG = event; 
     console.log('showPanSuccessMSG', this.showPanSuccessMSG)
   }
 }

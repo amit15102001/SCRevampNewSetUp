@@ -1,8 +1,5 @@
 <div *ngIf="showMenu">
-  <div
-    class="menu-header text-center text-white px-1 py-1"
-    (click)="hideMenu()"
-  >
+  <div class="menu-header text-center text-white px-1 py-1" (click)="hideMenu()">
     <div class="text-start">
       <h5 class="main-menu-title mt-3 mb-1 fw-semibold ps-3">Main Menu</h5>
     </div>
@@ -11,45 +8,35 @@
     <div class="menu-link">
       <div class="d-flex justify-content-start menu-link-a gap-2">
         <!-- <div class="icon-box"> -->
-        <img
-          style="width: 30px"
-          src="assets/updated-icons/Premium quotes and Buy Online.svg"
-          alt=""
-        />
+        <img style="width: 30px" src="assets/updated-icons/Generate Quote.svg" alt="" />
         <!-- </div> -->
-        <a (click)="navigateToHomepage()">Generate Quote</a>
+        <a (click)="navigateToProductpage()">Generate Quote</a>
       </div>
     </div>
     <div class="menu-link">
       <div class="d-flex justify-content-start menu-link-a gap-2">
         <!-- <div class="icon-box"> -->
-        <img
-          style="width: 30px"
-          src="assets/updated-icons/Tools and calculators.svg"
-          alt=""
-        />
+        <img style="width: 30px" src="assets/updated-icons/Tools and calculators.svg" alt="" />
         <!-- </div> -->
-        <a (click)="navigateToHomepage()">Tools & Calculator</a>
+        <a (click)="navigateToTS()">Tools & Calculator</a>
       </div>
     </div>
+    <!-- <div class="menu-link">
+      <div class="d-flex justify-content-start menu-link-a gap-2">
+        <img
+          style="width: 30px"
+          src="assets/updated-icons/Generate Quote.svg"
+          alt=""
+        />
+        <a (click)="navigateToProductpage()">Buy Online</a>
+      </div>
+    </div> -->
     <div class="menu-link">
       <div class="d-flex justify-content-start menu-link-a gap-2">
         <!-- <div class="icon-box"> -->
-        <img
-          style="width: 30px"
-          src="assets/updated-icons/Premium quotes and Buy Online.svg"
-          alt=""
-        />
+        <img style="width: 28px" src="assets/updated-icons/Online Services.svg" alt="" />
         <!-- </div> -->
-        <a (click)="navigateToHomepage()">Buy Online</a>
-      </div>
-    </div>
-    <div class="menu-link">
-      <div class="d-flex justify-content-start menu-link-a gap-2">
-        <!-- <div class="icon-box"> -->
-        <img style="width: 30px" src="" alt="" />
-        <!-- </div> -->
-        <a (click)="navigateToHomepage()">Online Services</a>
+        <a (click)="navigateToTransactpage()">Online Services</a>
       </div>
     </div>
 
@@ -57,22 +44,12 @@
       <h2 class="accordion-header">
         <div class="d-flex justify-content-start menu-link-a gap-2">
           <!-- <div class="icon-box"> -->
-          <img
-            style="width: 30px"
-            src="assets/updated-icons/Knowledge Centre.svg"
-            alt=""
-          />
-          <button
-            class="accordion-button menu-btn"
-            type="button"
-            [class.collapsed]="!isKnowledgeOpen"
-            style="
+          <img style="width: 30px" src="assets/updated-icons/Knowledge Centre.svg" alt="" />
+          <button class="accordion-button menu-btn" type="button" [class.collapsed]="!isKnowledgeOpen" style="
               box-shadow: none !important;
               padding: 0%;
               background-color: transparent !important;
-            "
-            (click)="toggleKnowledge()"
-          >
+            " (click)="toggleKnowledge()">
             Knowledge Center
           </button>
         </div>
@@ -80,12 +57,8 @@
       <div [class.collapse]="!isKnowledgeOpen" [class.show]="isKnowledgeOpen">
         <div class="accordion-body p-0">
           <div class="d-flex submenu-link-a gap-2">
-            <img style="width: 25px" src="" alt="" />
-            <a
-              href="https://www.sbilife.co.in/en/faq/most-popular-questions"
-              class="submenu-link-text"
-              >Popular FAQs</a
-            >
+            <img style="width: 25px" src="assets/updated-icons/FAQs.svg" alt="" />
+            <a href="https://www.sbilife.co.in/en/faq/most-popular-questions" class="submenu-link-text">Popular FAQs</a>
           </div>
         </div>
       </div>
@@ -130,74 +103,37 @@
       <h2 class="accordion-header">
         <div class="d-flex justify-content-start menu-link-a gap-2">
           <!-- <div class="icon-box"> -->
-          <img
-            style="width: 30px"
-            src="assets/updated-icons/Useful links.svg"
-            alt=""
-          />
-          <button
-            class="accordion-button menu-btn"
-            [class.collapsed]="!isUsefulLinksOpen"
-            style="
+          <img style="width: 30px" src="assets/updated-icons/Useful links.svg" alt="" />
+          <button class="accordion-button menu-btn" [class.collapsed]="!isUsefulLinksOpen" style="
               box-shadow: none !important;
               padding: 0%;
               background-color: transparent !important;
-            "
-            (click)="toggleUsefulLinks()"
-          >
+            " (click)="toggleUsefulLinks()">
             Useful Links
           </button>
         </div>
       </h2>
-      <div
-        class="accordion-collapse"
-        [class.collapse]="!isUsefulLinksOpen"
-        [class.show]="isUsefulLinksOpen"
-      >
+      <div class="accordion-collapse" [class.collapse]="!isUsefulLinksOpen" [class.show]="isUsefulLinksOpen">
         <div class="accordion-body p-0">
           <div class="d-flex submenu-link-a gap-2">
-            <img
-              style="width: 25px"
-              src="assets/updated-icons/Paisa Genie.svg"
-              alt=""
-            />
+            <img style="width: 25px" src="assets/updated-icons/Paisa Genie.svg" alt="" />
             <a (click)="navigateToPaisaGenie()">PaisaGenie App</a>
           </div>
           <div class="d-flex submenu-link-a gap-2">
-            <img style="width: 25px" src="" alt="" />
-            <a
-              href="https://www.sbilife.co.in/services-check-nav"
-              class="submenu-link-text"
-              >Daily Nav</a
-            >
+            <img style="width: 25px" src="assets/updated-icons/Daily NAV icon.svg" alt="" />
+            <a href="https://www.sbilife.co.in/services-check-nav" class="submenu-link-text">Daily Nav</a>
           </div>
           <div class="d-flex submenu-link-a gap-2">
-            <img style="width: 25px" src="" alt="" />
-            <a
-              href="https://www.sbilife.co.in/en/services"
-              class="submenu-link-text"
-              >SMS Services</a
-            >
+            <img style="width: 25px" src="assets/updated-icons/SMS Service.svg" alt="" />
+            <a href="https://www.sbilife.co.in/en/services" class="submenu-link-text">SMS Services</a>
           </div>
           <div class="d-flex submenu-link-a gap-2">
-            <img style="width: 25px" src="" alt="" />
-            <a
-              href="https://www.sbilife.co.in/en/services/nri-corner"
-              class="submenu-link-text"
-              >NRI Corner</a
-            >
+            <img style="width: 25px" src="assets/updated-icons/NRI Corner.svg" alt="" />
+            <a href="https://www.sbilife.co.in/en/services/nri-corner" class="submenu-link-text">NRI Corner</a>
           </div>
           <div class="d-flex submenu-link-a gap-2">
-            <img
-              style="width: 25px"
-              src="assets/updated-icons/Bonus Rates.svg"
-              alt=""
-            />
-            <a
-              href="http://www.sbilife.co.in/en/services#bonus-rates"
-              class="submenu-link-text"
-              >Bonus Rates</a
-            >
+            <img style="width: 25px" src="assets/updated-icons/icons_Bonus Rates.svg" alt="" />
+            <a href="http://www.sbilife.co.in/en/services#bonus-rates" class="submenu-link-text">Bonus Rates</a>
           </div>
           <!-- <a href="https://www.sbilife.co.in/services-check-nav" class="submenu-link">NAV snapshot</a> -->
           <!-- <a (click)="navigateToPolicyGuidence()" class="submenu-link">Policy Holder Guide</a> -->
@@ -207,11 +143,7 @@
     <div class="menu-link">
       <div class="d-flex justify-content-start menu-link-a gap-2">
         <!-- <div class="icon-box"> -->
-        <img
-          style="width: 30px"
-          src="assets/updated-icons/Refer a Friend or a Family.svg"
-          alt=""
-        />
+        <img style="width: 30px" src="assets/updated-icons/Refer a Friend or a Family.svg" alt="" />
         <!-- </div> -->
         <a (click)="navigateToReferFriend()">Refer A Friend</a>
       </div>
@@ -220,15 +152,9 @@
     <div class="menu-link">
       <div class="d-flex justify-content-start menu-link-a gap-2">
         <!-- <div class="icon-box"> -->
-        <img
-          style="width: 30px"
-          src="assets/updated-icons/Locate us.svg"
-          alt=""
-        />
+        <img style="width: 30px" src="assets/updated-icons/Locate us.svg" alt="" />
         <!-- </div> -->
-        <a href="https://www.sbilife.co.in/contact-us" class="menu-link-text"
-          >Locate Us</a
-        >
+        <a href="https://www.sbilife.co.in/contact-us" class="menu-link-text">Branch Locator</a>
       </div>
     </div>
   </div>

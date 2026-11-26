@@ -37,9 +37,6 @@ export class ServiceTrackerComponent {
   pageName: string = "";
   policies: any;
   selectedPolicy: any;
-  // @ViewChild(PolicyDropdownComponent)
-  // policyDropdownComponent!: PolicyDropdownComponent;
-
   @ViewChild(DisplayPopUpComponent)
   displayPopupComponent: DisplayPopUpComponent;
   pageSize = 5; // Number of rows per page
@@ -53,7 +50,6 @@ export class ServiceTrackerComponent {
 
   constructor(
     private policyService: PolicyService,
-
     private dateService: DateMethodsService,
     private stringsService: StringConstantService,
     private transactionService: TransactionsService,
@@ -73,38 +69,9 @@ export class ServiceTrackerComponent {
   ngOnInit() {
     this.isMobile =
       this.deviceVerificationService.getDeviceType() == "mobile" ? true : false;
-
-    let todate: any = Date.now(); // Get current timestamp
-    todate = moment().format("DD/MM/YYYY"); // Format current date to DD/MM/YYYY
-
-    let today = moment(); // Get current date using moment
-
-    // Subtract exactly 180 days from today and set the time to midnight
-    let date180DaysAgo = today.clone().startOf("day").subtract(180, "days");
-
-    // Check if the subtraction results in a time that's before today (e.g., partial day) and round up if needed
-    if (date180DaysAgo.isBefore(today)) {
-      date180DaysAgo.add(1, "days"); // Add 1 day to treat partial day as full day
-    }
-
-    // Format the date as DD/MM/YYYY
-    const formattedDate = date180DaysAgo.format("DD/MM/YYYY");
-
-    // Set the values in the form
-    this.myTransactionForm.controls.ToDate.setValue(todate); // Set today's date
-    this.myTransactionForm.controls.FromDate.setValue(formattedDate); // Set 180 (or 181) days ago date
-
-    // Get the values of FromDate and ToDate from the form
-    this.fromDate = this.myTransactionForm.controls.FromDate.value;
-    this.toDate = this.myTransactionForm.controls.ToDate.value;
+    this.dateFormat();
     this.getPoliciesNew();
-    // 
-    // this.myTransactionForm.controls['FromDate'].disable();
-
-    // this.myTransactionForm.controls['ToDate'].disable();
   }
-
-  // new code
 
   showPolicy() {
     this.showpolicynumber = true;
@@ -112,7 +79,6 @@ export class ServiceTrackerComponent {
   }
 
   showSR() {
-
     this.showpolicynumber = false;
     this.showsrnumber = true;
   }
@@ -122,17 +88,10 @@ export class ServiceTrackerComponent {
         this.policies = policies;
         this.doc = this.policies[0].dateOfCommencement
         this.formatedoc = moment(this.doc).format("DD/MM/YYYY")
-        console.log("this.formatedoc", this.formatedoc)
-        console.log(this.doc)
-        console.log("testing", this.policies)
-        // this.selectedPolicy = this.policies[0].policyNumber;
-        //   this.getData();
-        // }
+        this.onSelectOfPolicy(this.policies[0].policyNumber);
       });
   }
   get pages(): number[] {
-    // console.log("pages", this.totalItems, this.pageSize);
-
     const totalPages = Math.ceil(this.totalItems / this.pageSize);
     return Array.from({ length: totalPages }, (_, i) => i + 1);
   }
@@ -142,8 +101,8 @@ export class ServiceTrackerComponent {
   }
 
   onSelectOfPolicy(policy: any) {
-
-    this.ngOnInit();
+    this.selectedPolicy = policy;
+    this.dateFormat();
     this.policyNumber = policy;
     const validationResult = this.isDatesInputsValidated(
       this.myTransactionForm,
@@ -151,11 +110,9 @@ export class ServiceTrackerComponent {
     );
     if (policy == "") {
       this.isDataNotFound = true;
-
       this.showTable = false;
       this.displayPopupComponent.showPopUp("Please select Policy Number.");
     } else {
-
       let policyNo = policy;
       this.transactionService
         .getSrDetails(policyNo, this.fromDate, this.toDate)
@@ -166,7 +123,6 @@ export class ServiceTrackerComponent {
             value == undefined
           ) {
             this.isDataNotFound = true;
-
             this.showTable = false;
             this.displayPopupComponent.showPopUp("Data Not Found.");
           } else {
@@ -178,7 +134,6 @@ export class ServiceTrackerComponent {
             this.data = Array.isArray(value)
               ? value
               : value.someNestedArray || [];
-
             const allowedSources = [
               "Email",
               "Call Center",
@@ -209,20 +164,6 @@ export class ServiceTrackerComponent {
               "Requirement Raised - External",
               "Request Process",
             ];
-            // this.data = this.data.filter(
-            //   (item) =>
-            //     allowedSources.includes(item.SR_Source.toLowerCase()) &&
-            //     allowedStatus.includes(item.SR_Status)
-            // );
-            // this.data = this.data.filter((item) => {
-            //   if (item.SR_Type.toLowerCase() === "service request") {
-            //     return (
-            //       allowedSources.includes(item.SR_Source.toLowerCase()) &&
-            //       allowedStatus.includes(item.SR_Status)
-            //     );
-            //   }
-            //   return false;
-            // });
             this.data = this.data.filter((item) => {
               if (item.SR_Type?.toLowerCase() === "service request") {
                 const source = typeof item.SR_Source === 'string' ? item.SR_Source.toLowerCase() : '';
@@ -237,11 +178,9 @@ export class ServiceTrackerComponent {
 
             if (this.data.length == 0) {
               this.isDataNotFound = true;
-
               this.showTable = false;
               this.displayPopupComponent.showPopUp("Data Not Found");
             }
-
             this.data.forEach((val: any, index: any) => {
               if (
                 val.SR_Status == "Invalid" ||
@@ -260,7 +199,6 @@ export class ServiceTrackerComponent {
               } else {
                 this.sr_status = "In Process";
               }
-
               val.SR_Status = this.sr_status;
             });
           }
@@ -268,8 +206,6 @@ export class ServiceTrackerComponent {
           this.data = this.data.map((val: any, index: any) => {
             return {
               ...val,
-
-              // Spread the original object to retain other properties
               SR_CreatedOn: val.SR_CreatedOn.split(" ")[0],
               SR_LastUpdateDate: val.SR_LastUpdateDate.split(" ")[0],
             };
@@ -289,23 +225,15 @@ export class ServiceTrackerComponent {
 
   pagesToShow(): (number | string)[] {
     let pages: (number | string)[] = [];
-
-    // Always include the previous page (if possible)
     if (this.currentPage > 1) {
-      pages.push(this.currentPage - 1); // The page before current page
+      pages.push(this.currentPage - 1);
     }
-
-    // Add the current page
     pages.push(this.currentPage);
 
-    // Check if the last page is far enough to be displayed with an ellipsis
     if (this.totalPages > 1) {
       if (this.totalPages - this.currentPage > 2) {
-        // Add an ellipsis before the last page
         pages.push("...");
       }
-
-      // Always include the last page if it's not already included
       if (!pages.includes(this.totalPages)) {
         pages.push(this.totalPages);
       }
@@ -315,15 +243,6 @@ export class ServiceTrackerComponent {
   }
 
   updatePaginatedData(data: any) {
-    // this.totalItems = data.length;
-    // console.log("dataaa", data);
-
-    // const filteredData = data.filter(
-    //   (val: any) => val.SR_Type.toLowerCase() === "service request"
-    // );
-
-    // console.log("dataaa", filteredData);
-
     this.policydata = [];
     const startIndex = (this.currentPage - 1) * this.pageSize;
     const endIndex = startIndex + this.pageSize;
@@ -337,24 +256,16 @@ export class ServiceTrackerComponent {
   }
 
   onClickSubmit() {
-    // this.totalItems = this.data.length;
     const validationResult = this.isDatesInputsValidated(
       this.myTransactionForm,
       "SelectedDate"
     );
     if (validationResult) {
-      console.log(this.validationErr);
-      // Display the validation error
       this.isDataNotFound = true;
-
       this.showTable = false;
       return;
     }
     if (this.myTransactionForm.valid) {
-      // const policyData = this.policyDropdownComponent.getSelectedPolicyData();
-      // if (policyData.policyNumber) {
-      //   this.policyNumber = policyData?.policyNumber;
-
       this.transactionService
         .getSrDetails(this.policyNumber, this.fromDate, this.toDate)
         .then((value: any) => {
@@ -376,10 +287,6 @@ export class ServiceTrackerComponent {
             this.data = Array.isArray(value)
               ? value
               : value.someNestedArray || [];
-
-            // this.updatePaginatedData(this.data);
-            console.log("lll", this.data);
-
             const allowedSources = [
               "Email",
               "Call Center",
@@ -390,7 +297,6 @@ export class ServiceTrackerComponent {
               "WEB",
               "Website",
             ].map((source) => source.toLowerCase());
-
             const allowedStatus = [
               "New",
               "With CC",
@@ -412,12 +318,6 @@ export class ServiceTrackerComponent {
               "Request Process",
             ];
 
-            // this.data = this.data.filter(
-            //   (item) =>
-            //     allowedSources.includes(item.SR_Source.toLowerCase()) &&
-            //     allowedStatus.includes(item.SR_Status)
-            // );
-
             this.data = this.data.filter((item) => {
               if (item.SR_Type.toLowerCase() === "service request") {
                 const source = typeof item.SR_Source === 'string' ? item.SR_Source.toLowerCase() : '';
@@ -430,19 +330,14 @@ export class ServiceTrackerComponent {
               return false;
             });
 
-            // console.log("mmm", this.data);
-
             if (this.data.length == 0) {
               this.isDataNotFound = true;
-
               this.showTable = false;
               this.displayPopupComponent.showPopUp("Data Not Found");
             }
           }
 
           this.data.forEach((val: any, index: any) => {
-            // console.log("aaa", this.data, val);
-
             if (
               val.SR_Status == "Invalid" ||
               val.SR_Status == "Request Rejected"
@@ -460,27 +355,21 @@ export class ServiceTrackerComponent {
             } else {
               this.sr_status = "In Process";
             }
-
             val.SR_Status = this.sr_status;
           });
-
           this.data = this.data.map((val: any, index: any) => {
             return {
               ...val,
-              // Spread the original object to retain other properties
               SR_CreatedOn: val.SR_CreatedOn.split(" ")[0],
               SR_LastUpdateDate: val.SR_LastUpdateDate.split(" ")[0],
             };
           });
-          // console.log("ddd", this.data);
           this.totalItems = this.data.length;
-
           this.updatePaginatedData(this.data);
           this.changePage(1);
           this.currentPage = 1;
           this.pagesToShow();
         });
-      // }
     }
   }
 
@@ -489,7 +378,6 @@ export class ServiceTrackerComponent {
   }
 
   onChange(event: any) {
-    // console.log(event.target.value);
     let selectedVal = event.target.value;
     if (selectedVal == "srNumber") {
       this.srNoCard = true;
@@ -506,99 +394,79 @@ export class ServiceTrackerComponent {
   }
 
   isDatesInputsValidated(group: AbstractControl, Valdate: any) {
-
     this.fromDate = group.get("FromDate")?.value;
     this.toDate = group.get("ToDate")?.value;
-
-    // Get today's date and 6 months ago date, normalized to midnight
     const today = new Date();
-    today.setHours(0, 0, 0, 0); // Normalize to midnight
+    today.setHours(0, 0, 0, 0);
     const sixMonthsAgo = new Date();
-    sixMonthsAgo.setHours(0, 0, 0, 0); // Normalize to midnight
-    sixMonthsAgo.setMonth(today.getMonth() - 6); // Subtract 6 months
-
-    // Check if fromDate is empty
+    sixMonthsAgo.setHours(0, 0, 0, 0);
+    sixMonthsAgo.setMonth(today.getMonth() - 6);
     if (!this.fromDate || this.fromDate.trim() === "") {
       this.validationErr = this.stringsService.fromDateErr;
       return { dateRangeErr: true };
     }
-
-    // Check if toDate is empty
     if (!this.toDate || this.toDate.trim() === "") {
       this.validationErr = this.stringsService.toDateErr;
       return { dateRangeErr: true };
     }
-
-    // Convert DD/MM/YYYY to JavaScript Date objects normalized to midnight
     const [fromDay, fromMonth, fromYear] = this.fromDate.split("/").map(Number);
     const [toDay, toMonth, toYear] = this.toDate.split("/").map(Number);
-
     const fromDateObj = new Date(fromYear, fromMonth - 1, fromDay);
     const toDateObj = new Date(toYear, toMonth - 1, toDay);
-
-    fromDateObj.setHours(0, 0, 0, 0); // Normalize to midnight
-    toDateObj.setHours(0, 0, 0, 0); // Normalize to midnight
-
-    // Calculate the difference in milliseconds
+    fromDateObj.setHours(0, 0, 0, 0);
+    toDateObj.setHours(0, 0, 0, 0);
     const timeDiff = toDateObj.getTime() - fromDateObj.getTime();
-
-    // Convert milliseconds to days
-    const diffInDays = timeDiff / (1000 * 3600 * 24); // Number of days
-
-    // Log the number of days
-    console.log("Number of days between FromDate and ToDate:", diffInDays);
-
-    // Check if FromDate is in the future
+    const diffInDays = timeDiff / (1000 * 3600 * 24);
     if (fromDateObj > today) {
       this.validationErr = "Future dates are not allowed for From Date.";
       return { dateRangeErr: true };
     }
-
-    // Check if ToDate is in the future
     if (toDateObj > today) {
       this.validationErr = "Future dates are not allowed for To Date.";
       return { dateRangeErr: true };
     }
-    //   console.log(fromDateObj )
-    //   console.log(this.formatedoc)
-    //  if ( this.toDate < this.formatedoc ||this.fromDate  < this.formatedoc) {
-
-    //   this.validationErr = "The selected date range is before policy commencement.";
-    //   return { dateRangeErr: true };
-    // }
     function parseDate(dateStr: string) {
       const [day, month, year] = dateStr.split('/').map(Number);
       return new Date(year, month - 1, day);
     }
-
     const toDate = parseDate(this.toDate);
     const fromDate = parseDate(this.fromDate);
     const policyDate = parseDate(this.formatedoc);
-
     if (toDate < policyDate || fromDate < policyDate) {
       this.validationErr = "The selected date range is before policy commencement.";
       return { dateRangeErr: true };
     }
-
-    // New validation: Check if the date range is within 6 months
-    // const timeDiff = toDateObj.getTime() - fromDateObj.getTime();
-    const diffInMonths = timeDiff / (1000 * 3600 * 24 * 30); // approximate month difference
-
+    const diffInMonths = timeDiff / (1000 * 3600 * 24 * 30);
     if (diffInMonths > 6 && Valdate === "SelectedDate") {
       this.validationErr = "Date range must be within 6 months";
       return { dateRangeErr: true };
     }
-
-    // Ensure FromDate is not greater than ToDate
     if (fromDateObj > toDateObj) {
       this.validationErr = "From Date cannot be after To Date.";
       return { dateRangeErr: true };
     }
-
-    // Reset error and return null if validation passes
     this.validationErr = "";
     return null;
   }
+
+
+
+
+  dateFormat() {
+    let todate: any = Date.now();
+    todate = moment().format("DD/MM/YYYY");
+    let today = moment();
+    let date180DaysAgo = today.clone().startOf("day").subtract(180, "days");
+    if (date180DaysAgo.isBefore(today)) {
+      date180DaysAgo.add(1, "days");
+    }
+    const formattedDate = date180DaysAgo.format("DD/MM/YYYY");
+    this.myTransactionForm.controls.ToDate.setValue(todate);
+    this.myTransactionForm.controls.FromDate.setValue(formattedDate);
+    this.fromDate = this.myTransactionForm.controls.FromDate.value;
+    this.toDate = this.myTransactionForm.controls.ToDate.value;
+  }
+
 }
 
 

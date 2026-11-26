@@ -13,12 +13,76 @@ export class FileUploadService {
     private serviceListService: ServiceListService,
     private stringConstantService: StringConstantService
   ) { }
+
   uploadFilePayoutService(
     byteArray: any,
     fileName: any,
     policyNumber: any,
+    custId?: any,
+    mobileNo?: string,
+    fileExt?: any,
+    loginType = 'pre',
+    DOB?: string,
+  ) {
+    console.log(byteArray,
+      fileName,
+      policyNumber,
+      custId,
+      mobileNo,
+      fileExt,
+      loginType,
+      DOB)
+    return new Promise((resolve, reject) => {
+      debugger
+
+      var csrfTokenValue = this.apiService.get104AuthKey();
+      var serviceName = (
+        this.serviceListService.apiNameList.uploadFilePayout as any
+      )?.[loginType];
+      loginType = loginType == 'post' ? loginType : 'pre';
+      var resultTag = serviceName + 'Result';
+
+      var requestBody = `<${serviceName} xmlns="http://tempuri.org/"> 
+                                    <f>${byteArray.replace('data:application/pdf;base64,', '')}</f>
+                                    <fileName>${fileName}</fileName>
+                                    <policyno>${policyNumber}</policyno>
+                                    ${loginType == 'post'
+          ? ''
+          : `<cust_id>${custId}</cust_id>
+                                    <strMobile>${mobileNo}</strMobile>`
+        }
+                                    <filetype>${fileExt}</filetype>
+                                    <strAuthKey>${csrfTokenValue}</strAuthKey>
+                                     ${this.apiService.getSecurityParameters111(
+          DOB,
+          loginType,
+        )}
+                                    
+                                </${serviceName}>`;
+      console.log(requestBody);
+
+      if (
+        policyNumber != undefined &&
+        policyNumber != '' &&
+        policyNumber != null
+      ) {
+        this.apiService
+          .makePostRequestPOS(serviceName, requestBody)
+          .subscribe((response) => {
+            resolve(response?.[resultTag]);
+          });
+      } else resolve('0');
+
+      // });
+    });
+  }
+
+  uploadFilePayoutServiceNominee(
+    byteArray: any,
+    fileName: any,
+    policyNumber: any,
     fileExt: any,
-    loginType = "pre"
+    loginType: any = "open"
   ) {
     return new Promise((resolve, reject) => {
       var csrfTokenValue = this.apiService.get104AuthKey();
@@ -29,30 +93,69 @@ export class FileUploadService {
       var resultTag = serviceName + "Result";
 
       var requestBody = `<${serviceName} xmlns="http://tempuri.org/"> 
-                                    <f>${byteArray.replace("data:application/pdf;base64,", "")}</f>
-                                    <fileName>${fileName}</fileName>
+      <f>${byteArray.includes("data:application/pdf;base64")
+          ? byteArray.replace("data:application/pdf;base64,", "")
+          : byteArray
+        }</f>
+                <fileName>${fileName}</fileName>
                                     <policyno>${policyNumber}</policyno>
                                     <filetype>${fileExt}</filetype>
                                     <strAuthKey>${csrfTokenValue}</strAuthKey>
-                                     ${this.apiService.getSecurityParameters111(
-        "",
-        loginType
-      )}
-                                    
+                                    ${this.apiService.getSecurityParameters(
+          "",
+          loginType
+        )}
                                 </${serviceName}>`;
-
-      if (policyNumber != undefined && policyNumber != '' && policyNumber != null) {
-        this.apiService
-          .makePostRequestPOS(serviceName, requestBody)
-          .subscribe((response) => {
-            resolve(response?.[resultTag]);
-          });
-      }
-      else resolve('0')
-
+      this.apiService
+        .makePostRequestPOS(serviceName, requestBody)
+        .subscribe((response) => {
+          resolve(response?.[resultTag]);
+          // resolve(1)
+        });
       // });
     });
   }
+
+  // uploadFilePayoutService(
+  //   byteArray: any,
+  //   fileName: any,
+  //   policyNumber: any,
+  //   fileExt: any,
+  //   loginType = "pre"
+  // ) {
+  //   return new Promise((resolve, reject) => {
+  //     var csrfTokenValue = this.apiService.get104AuthKey();
+  //     var serviceName = (
+  //       this.serviceListService.apiNameList.uploadFilePayout as any
+  //     )?.[loginType];
+
+  //     var resultTag = serviceName + "Result";
+
+  //     var requestBody = `<${serviceName} xmlns="http://tempuri.org/"> 
+  //                                   <f>${byteArray.replace("data:application/pdf;base64,", "")}</f>
+  //                                   <fileName>${fileName}</fileName>
+  //                                   <policyno>${policyNumber}</policyno>
+  //                                   <filetype>${fileExt}</filetype>
+  //                                   <strAuthKey>${csrfTokenValue}</strAuthKey>
+  //                                    ${this.apiService.getSecurityParameters111(
+  //       "",
+  //       loginType
+  //     )}
+
+  //                               </${serviceName}>`;
+
+  //     if (policyNumber != undefined && policyNumber != '' && policyNumber != null) {
+  //       this.apiService
+  //         .makePostRequestPOS(serviceName, requestBody)
+  //         .subscribe((response) => {
+  //           resolve(response?.[resultTag]);
+  //         });
+  //     }
+  //     else resolve('0')
+
+  //     // });
+  //   });
+  // }
   // uploadFilePayoutService(
   //   byteArray: any,
   //   fileName: any,

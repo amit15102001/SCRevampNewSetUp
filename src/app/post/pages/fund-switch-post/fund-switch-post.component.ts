@@ -27,36 +27,6 @@ export class FundSwitchPostComponent {
   showSuccess: boolean = false;
   personalData:any
   policyData:any
-
-  tabs = [
-    {
-      id: '1',
-      name: 'Smart Platina Plus',
-      number: 'IGS089002',
-      policyNumber: '1223458922',
-      status: 'Active',
-      type: 'SAVINGS PLAN',
-      active: true,
-      frequency: "Yearly",
-      sumassured: "₹12,000,000",
-      FUP: '10 Apr 2026',
-      PremiumAmount: '₹19,612'
-    },
-
-    {
-      id: '2',
-      name: 'Smart Fortune Plus',
-      number: 'IGS089002',
-      policyNumber: '4567890111',
-      status: 'Inactive',
-      type: 'INVESTMENT PLAN',
-      active: false,
-      frequency: "Yearly",
-      sumassured: "₹15,000,000",
-      FUP: '10 Jun 2028',
-      PremiumAmount: '₹19,000',
-    }
-  ];
   isgenerateOTP: boolean = false;
   policyObj: any;
   openLoginType='post'

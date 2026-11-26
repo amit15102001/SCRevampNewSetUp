@@ -79,7 +79,7 @@ export class DisplayPopUpComponent {
 
   closeModal() {
     this.show = false;
-    // if (this.nextActions) this.nextActions();
+    if (this.nextActions) this.nextActions();
     // this.nextActions = undefined;
   }
 }

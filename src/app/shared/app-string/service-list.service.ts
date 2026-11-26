@@ -5,7 +5,7 @@ import { Injectable } from '@angular/core';
 })
 export class ServiceListService {
   apiService: any;
-  constructor() { }
+  constructor() {}
 
   apiNameList = {
     // get captcha for APIs
@@ -41,6 +41,7 @@ export class ServiceListService {
       post: 'showAllPolicyDtls_scr_updated',
       pre: 'showAllPolicyDtls',
       open: 'showAllPolicyDtls',
+      campaign: 'shpoldo_scr',
     },
 
     // get policy details from policy number
@@ -66,8 +67,8 @@ export class ServiceListService {
 
     // geteMandateProposalStatus: 'geteMandateProposalStatus_sc',
     geteMandateProposalStatus: {
-      pre: "geteMandateProposalStatus_scr",
-      post: "geteMandateProposalStatus_sc",
+      pre: 'geteMandateProposalStatus_scr',
+      post: 'geteMandateProposalStatus_sc',
     },
 
     getAccountDetails: 'getAccDetail_sc',
@@ -138,10 +139,13 @@ export class ServiceListService {
     //   chatbot: "GetPremiumDetailsHotPayment_css_sc"
     // },
     getPremiumDetail: {
-      post: "GetPremiumDetailCSS_sc_newscr",
-      pre: "GetPremiumDetailsHotPayment_scr",
-      campaign: "GetPremiumDetailsHotPayment_sc",
-      chatbot: "GetPremiumDetailsHotPayment_css_sc",
+      post: 'GetPremiumDetailCSS_sc_newscr',
+      //sssprod
+      // pre: "GetPremiumDetailsHotPayment_scr",
+      //sssprod
+      pre: 'GetPremiumDetailsHotPayment_sc',
+      campaign: 'GetPremiumDetailsHotPayment_sc',
+      chatbot: 'GetPremiumDetailsHotPayment_css_sc',
     },
 
     checkpaymentStatus: {
@@ -194,13 +198,16 @@ export class ServiceListService {
       open: 'GetPolicyHitday_sc',
     },
     // getUpdatedHitPolicy: 'PolicyHitUpdate_sc',
-    getUpdatedHitPolicy: "PolicyHitUpdate_sc_scr",
+    getUpdatedHitPolicy: 'PolicyHitUpdate_sc_scr',
 
     //Bank account update
     uploadFilePayout: {
-      pre: 'UploadFilePayout_sc',
-      open: 'UploadFilePayout_sc',
-      post: 'UploadFile_sc_newscr',
+      // pre: 'UploadFilePayout_sc',
+      // open: 'UploadFilePayout_sc',
+      // post: 'UploadFile_sc_newscr',
+      pre: 'UploadFilePayout_sc_scr',
+      open: 'UploadFilePayout_sc_scr',
+      post: 'UploadFilePayout_sc_newscr',
     },
     saveRequest: 'saveRequest_sc',
 
@@ -259,7 +266,7 @@ export class ServiceListService {
       core: 'GenerateOTP_EasyAccess_sc_reg_updt',
       login: 'GenerateOTP_EasyAccess_sc_login_updt',
       coe: 'GenerateOTP_EasyAccess_sc_coe_updt',
-      sahara: "GenerateOTP_EasyAccess_sc_reg_updt_sh",
+      sahara: 'GenerateOTP_EasyAccess_sc_reg_updt_sh',
     },
 
     validateOTPAPIs: {
@@ -364,11 +371,11 @@ export class ServiceListService {
       open: 'getClaimStatus_sc',
     },
 
-      claimTrackerprod: {
-      post: "getClaimStatus_sc_newscr",
-      open: "getClaimStatus_sc",
-      pre: "getClaimStatus_sc_newscrpre_scr",
-      chatbot: "getClaimStatus_sc_upc",
+    claimTrackerprod: {
+      post: 'getClaimStatus_sc_newscr',
+      open: 'getClaimStatus_sc',
+      pre: 'getClaimStatus_sc_newscrpre_scr',
+      chatbot: 'getClaimStatus_sc_upc',
     },
     verifyPolicy: 'verifyPolicy_scr',
 
@@ -404,12 +411,11 @@ export class ServiceListService {
     //   pre: 'getPolicyDetail_smrt_sc',
     // },
 
-
     // Added by Sanidhya
     getPolicyDetailsmrtsc: {
-      post: "getPolicyDetail_smrt_sc_newscr",
+      post: 'getPolicyDetail_smrt_sc_newscr',
       // pre: "getPolicyDetail_smrt_sc",
-      pre: "getPolicyDetail_smrt_sc_scr",
+      pre: 'getPolicyDetail_smrt_sc_scr',
     },
 
     getdhghDetails: 'getdghdetail_sc',
@@ -504,7 +510,7 @@ export class ServiceListService {
       pre: 'CheckAssignPresent_sc',
       open: 'CheckAssignPresent_sc',
     },
-    checkNominee: "checkNominee",
+    checkNominee: 'checkNominee',
     getAssigneName: {
       post: 'GetAssigneName_sc_newscr',
       pre: 'GetAssigneName_sc',
@@ -571,12 +577,22 @@ export class ServiceListService {
     },
     // ccr: 'ccr_sc',
     ccr: {
-      open: "ccr_sc",
-      post: "ccr_scr",
+      open: 'ccr_sc',
+      post: 'ccr_scr',
     },
     getRvlstScr: 'getrvlst_scr',
 
     // new API
+
+      isDuplicationMobile: {
+      open: "checkMobileNumber_sc",
+      post: "checkMobileNumber_scr"
+    },
+
+      isekyc_UpdateMobileAadharlinked: {
+      open: "ekyc_UpdateMobile_sc",
+      post: "ekyc_UpdateMobile"
+    },
 
     updateEmail: 'getemidupDetail',
     checkEmail: 'checkEL_scr',
@@ -585,10 +601,10 @@ export class ServiceListService {
     moneyBackGold: 'getPremiumSmartMoneyBackGold',
     smartIncomeProtect: 'getPremiumSmartIncomeProtect',
     smartChamp: 'getPremiumSmartChamp',
-    smartMoneyBackSaver: "getPremiumSmartMoneyBackSaver",
+    smartMoneyBackSaver: 'getPremiumSmartMoneyBackSaver',
     // saralPension: "getPremiumSaralPensionNext",
     saralPension: 'getPremiumSaralPensionNext',
-    smartPlatinaAdvantage: "getPremiumSmartPlatinaAdvantage",
+    smartPlatinaAdvantage: 'getPremiumSmartPlatinaAdvantage',
     wealthBuilder: 'getPremiumSmartWealthBuilder',
     smartInsureWealthPlus: 'getPremiumSmartInsureWealthPlus',
     smartPowerInsurance: 'getPremiumSmartPowerInsurance',

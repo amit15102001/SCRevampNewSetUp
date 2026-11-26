@@ -29,7 +29,7 @@
   </div>
 }
 @if (isShow && inputData.mobileNumber) {
-  <div>
+  <div class="tab-content mt-3">
     <app-policy-tab-headers (policyNumber)="onPolicySelect($event)" [preLogin]='loginType' [policyData]="inputData"></app-policy-tab-headers>
   </div>
 }

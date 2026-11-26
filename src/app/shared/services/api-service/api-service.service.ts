@@ -1,6 +1,6 @@
 import { Injectable } from "@angular/core";
 import { Router } from "@angular/router";
-import { HttpClient, HttpHeaders, HttpParams } from "@angular/common/http";
+import { HttpClient, HttpHeaders, HttpParams, HttpResponse } from "@angular/common/http";
 import { map, catchError, throwError, Subject, Observable, of } from 'rxjs';
 import * as converter from "xml-js";
 import { SessionStorageService } from "../web-storage/session-storage.service";
@@ -38,22 +38,25 @@ export class ApiServiceService {
   public sharedOTp: any;
   public loanAmtCamp: any;
   public HolderPolicy: any;
+   public sharedcustIDupload:any
+
   // fromCampaign:boolean=false
   Chars = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
-  baseUrlLive = "https://sbiluatposservices.sbilife.co.in/service.asmx?wsdl/"; 
-  baseUrlproduction ="https://sbilposservices.sbilife.co.in/service.asmx?wsdl/";
+  baseUrlLive = "https://sbiluatposservices.sbilife.co.in/service.asmx?wsdl/";
+  baseUrlproduction = "https://sbilposservices.sbilife.co.in/service.asmx?wsdl/";
   baseUrlPosuat = "https://sbiluatposservices.sbilife.co.in/SmartCare_PosService/service.asmx?wsdl/";
 
   ///sssprod
-  // baseUrlLive = "https://smartcareservices.sbilife.co.in/SmartCareServices/Service.asmx?wsdl/"; 
-  // baseUrlproduction ="https://smartcareservices.sbilife.co.in/SmartCareServices/Service.asmx?wsdl/";
-  // baseUrlPosuat ="https://smartcareservices.sbilife.co.in/SmartCareServices/Service.asmx?wsdl/";
+  // baseUrlLive = "https://smartcareservices.sbilife.co.in/SmartCareServicesCUG/service.asmx?wsdl/";
+  // baseUrlproduction = "https://smartcareservices.sbilife.co.in/SmartCareServicesCUG/service.asmx?wsdl/";
+  // baseUrlPosuat = "https://smartcareservices.sbilife.co.in/SmartCareServicesCUG/service.asmx?wsdl/";
   ///sssprod
 
   requestOptions: Object = {
     headers: new HttpHeaders().append("Content-Type", "text/xml"),
     responseType: "text",
   };
+  correlationId: any;
 
   constructor(
     private http: HttpClient,
@@ -71,24 +74,44 @@ export class ApiServiceService {
   public hideHeaderObservable = this.hideMainHeader.asObservable();
 
   // ------------------------ REST API's ------------------------------
+
+
+  generateCorrelationId(): string {
+    sessionStorage.removeItem('correlationId');
+    return 'xxxxxxxx'.replace(/[xy]/g, function (c) {
+      const r = Math.floor(Math.random() * 10); // 0–9 only
+      const v = c === 'x' ? r : (r % 4 + 8);
+      return v.toString(); // base 10 → only numbers
+    });
+  }
+
   getHeders() {
     const customeToken = TokenGenerator.generateCustomeToken();
+
     const token = this.cs.encryptKey(customeToken, environment.key, environment.iv);
     return {
       headers: new HttpHeaders({
         "Content-Type": "application/json",
-        "Auth_Token": token
+        "Auth_Token": token,
+
       })
     }
   }
 
   getPostHeaders() {
     const tokenDate = TokenGenerator.generateTokenDate();
+    this.correlationId = this.generateCorrelationId();
+    const encCorrelationID = this.encryptionService.encryptUsingAES256(
+      this.correlationId
+    );
+    sessionStorage.setItem('correlationId', encCorrelationID);
+    console.log(encCorrelationID, "correlationId")
     return {
       headers: new HttpHeaders({
         "Content-Type": "application/json",
         "HashValue": tokenDate,
-        responseType: 'text'
+        responseType: 'text',
+        'X-Correlation-ID': this.correlationId,
       })
     }
   }
@@ -112,22 +135,76 @@ export class ApiServiceService {
     return this.http.get<T>(`${environment.baseUrl}${endpoint}`, params);
   }
 
+  // post<T>(endpoint: string, body: any): Observable<any> {
+  //   let headers;
+
+  //   if (endpoint == 'token') {
+  //     headers = this.getHeders();
+  //   } else {
+  //     headers = this.getPostHeaders();
+  //   }
+  //   return this.http.post<T>(`${environment.baseUrl}${endpoint}`, { strRequest: this.encryptData(body) }, headers);
+  // }
+
+  ///sssprod
+
   post<T>(endpoint: string, body: any): Observable<any> {
     let headers;
-    // let isWithLoader: boolean = true;
-    // const uniqueLoaderId = String(Math.random());
-    // if (isWithLoader) this.showLoader(uniqueLoaderId);
 
     if (endpoint == 'token') {
       headers = this.getHeders();
     } else {
       headers = this.getPostHeaders();
     }
-    // setTimeout(() => {
-    //   this.hideLoader(uniqueLoaderId)
-    // }, 2000)
-    return this.http.post<T>(`${environment.baseUrl}${endpoint}`, { strRequest: this.encryptData(body) }, headers);
+
+    if (endpoint == 'token') {
+      return this.http.post<T>(`${environment.baseUrl}${endpoint}`, { strRequest: this.encryptData(body) }, headers);
+
+    } else {
+
+      return this.http.post<T>(`${environment.baseUrl}${endpoint}`, { strRequest: this.encryptData(body) }, {
+        ...headers,               // 👈 keep your headers
+        observe: 'response'       // 👈 IMPORTANT
+      }).pipe(map((res: HttpResponse<any>) => {
+        let decryptedData: any = this.cs.decryptKey(
+          res?.body?.response,
+          environment.key,
+          environment.iv
+        );
+        console.log(decryptedData, "decrypteddatafromAPI")
+        if (typeof decryptedData === 'string') {
+          decryptedData = JSON.parse(decryptedData);
+        }
+        console.log(typeof decryptedData, decryptedData);
+        const parsedData = decryptedData?.Desc?.[0];
+        console.log(parsedData, "ALLparsedDataBE");
+
+        const correlationIdfromBE = decryptedData?.Desc?.[0]?.x_correlation_id;
+        console.log(correlationIdfromBE, "correlationIdBE");
+        console.log(this.correlationId, "correlationIdFE");
+        if (correlationIdfromBE == "" || correlationIdfromBE == null || correlationIdfromBE == undefined) {
+          console.error("NO CORRELATIONID FOUND");
+        }
+
+        if (this.correlationId != correlationIdfromBE) {
+          this.badRequest()
+        }
+        return res.body;
+      }));
+    }
   }
+
+  ///sssprod
+
+  badRequest() {
+    alert("Bad request");
+    localStorage.clear();
+    sessionStorage.clear();
+
+    window.location.reload();
+    this.route.navigate(['/']);
+  }
+
 
 
   postFormData<T>(
@@ -925,7 +1002,7 @@ export class ApiServiceService {
     );
   }
 
-getUserEmail(type: any, code: any, loginType: string, dob?: string) {
+  getUserEmail(type: any, code: any, loginType: string, dob?: string) {
     console.log("getUserEmaildob", dob);
 
     const formattedDob =

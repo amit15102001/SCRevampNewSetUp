@@ -40,6 +40,7 @@ implements OnInit  {
     "Other",
   ];
   customerId: string;
+  pancard:any;
   maxFamilyMemberCount: number = 3;
   familyMembers: FamilyDetails[] = new Array();
   today = new Date().toISOString().split("T")[0];
@@ -66,13 +67,14 @@ implements OnInit  {
     public stringConstantService: StringConstantService
   ) {
     super();
+    this.pancard =this.sessionStorageService.getCustomerPANStatus();
+
     this.customerId = this.sessionStorageService.getCustomerId();
     // Get empty models for family member
     for (let index = 0; index < this.maxFamilyMemberCount; index++) {
       this.familyMembers.push(new FamilyDetails());
     }
   }
-
   override ngOnInit(): void {
     this.addressListService.getNRIUser("", this.loginType).then((response) => {
       this.nriFlag = response;

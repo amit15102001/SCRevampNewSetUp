@@ -19,7 +19,7 @@
                     <div class="badge bg-warning text-dark d-flex align-items-center gap-2 px-3 py-2 rounded-pill">
                       <i class="bi bi-award-fill"></i> {{ selectedPolicy.policyType }}
                     </div>
-                    <h5 class="mb-0" style="color:#2A2076"> {{ selectedPolicy.productName }}</h5>
+                    <h5 class="mb-0" style="color:#2A2076"> {{ selectedPolicy.productName | uppercase}}</h5>
                     <div class="d-flex align-items-center gap-3 mt-md-0">
                       <span class="text-muted small">POLICY NUMBER:
                         <strong>{{ selectedPolicy.policyNumber }}</strong></span>
@@ -2119,10 +2119,10 @@
 
 
             <div class="container d-flex align-items-baseline gap-2 px-2 py-1 mt-3 justify-content-center"
-              style="background-color: #E6F7FD; font-size: 12px;">
+              style="background-color: #fcecff; font-size: 12px;">
               <img src="assets/images/exclaim.svg" class="w-10" />
 
-              <ul class="font-blue my-1 text-uppercase" style="padding-left: 20px">
+              <ul class="font-blue my-1" style="padding-left: 20px">
                 <li>
                   Click "Start Camera" to capture your live image.
                 </li>
@@ -2224,12 +2224,10 @@
             </div>
             <div class="container p-0 pt-1 bg-white">
               <div class="container d-flex align-items-baseline gap-2 p-2 justify-content-center mb-3"
-                style="background-color: #E6F7FD; font-size: 12px; border-radius: 10px;">
+                style="background-color: #fcecff; font-size: 12px; border-radius: 10px;">
                 <img src="assets/images/exclaim.svg" class="w-10" />
-                <p class="font-blue mb-0 text-uppercase">
-                  DECLARATION WHEN THE DGH IS FILLED BY A PERSON OTHER THAN THE PROPOSER
-                  /POLICYHOLDER / MEMBER INSURED IN VERNACULAR
-                  LANGUAGE/ PROPOSER /POLICYHOLDER / MEMBER INSURED IS ILLITERATE
+                <p class="font-blue mb-0 ">
+                  Declaration when the DGH is filled by a person other than the proposer/policyholder/member insured, in a vernacular language, or when the proposer/policyholder/member insured is illiterate.
                 </p>
               </div>
 

@@ -12,8 +12,8 @@
       <!-- <img src="assets/images/bluPen.svg" class="edit-btn" width="16"
             /> -->
     </div>
-    <div class="section-body">
-      <p><b>Name : </b> <span>{{
+    <!-- <div class="section-body">
+      <p><b>Name :  </b>       <span style="margin-left: 5px;">       {{
           holderDetail.HOLDER_FIRSTNAME +
           " " +
           (holderDetail?.HOLDER_MIDDLENAME == undefined
@@ -22,20 +22,77 @@
           " " +
           holderDetail.HOLDER_LASTNAME
           }}</span></p>
-      <p><b>DOB : </b> <span>{{
+      <p><b>DOB :  </b> <span style="margin-left: 5px;">{{
           moment(holderDetail.HOLDERPERSONDOB, "MM/DD/yyyy").format(
           "DD-MM-yyyy"
           )
           }}</span></p>
-      <p><b>Mobile : </b> <span>{{
+      <p><b>Mobile :  </b> <span style="margin-left: 5px;">{{
           holderDetail.HOLDER_MOBILE
           }}</span></p>
-      <p><b>Email : </b><span>{{
+      <p><b>Email :  </b><span style="margin-left: 5px;">{{
           holderDetail.HOLDER_EMAILID
           }}</span></p>
-      <p><b>Gender : </b> <span>{{
+      <p><b>Gender :  </b> <span style="margin-left: 5px;">{{
           holderDetail.HOLDERPERSONGENDER
           }}</span></p>
+    </div> -->
+
+    <div class="section-body">
+      <div class="row">
+        <div class="col">
+          <p><b>Name : </b> <span style="margin-left: 5px;"> {{
+              holderDetail.HOLDER_FIRSTNAME +
+              " " +
+              (holderDetail?.HOLDER_MIDDLENAME == undefined
+              ? holderDetail.HOLDER_MIDDLENAME
+              : holderDetail.HOLDER_MIDDLENAME) +
+              " " +
+              holderDetail.HOLDER_LASTNAME
+              }}</span></p>
+        </div>
+      </div>
+      <div class="row mt-2">
+        <div class="col-5">
+          <p><b>DOB </b> </p>
+          <p>{{
+            moment(holderDetail.HOLDERPERSONDOB, "MM/DD/yyyy").format(
+            "DD-MM-yyyy"
+            )
+            }}</p>
+        </div>
+        <div class="col-7">
+          <p><b>Gender</b></p>
+          <p>{{
+            holderDetail.HOLDERPERSONGENDER
+            }}</p>
+        </div>
+      </div>
+      <div class="row mt-2">
+        <div class="col-5">
+          <p><b>Mobile</b> </p>
+          <p><span>{{
+              holderDetail.HOLDER_MOBILE
+              }}</span> <span class="ms-2"> <img src="assets/images/bluPen.svg" class="edit-btn" width="16 " /></span>
+          </p>
+        </div>
+        <div class="col-7">
+          <p><b>Email</b></p>
+          <!-- <p><span>{{
+              holderDetail.HOLDER_EMAILID
+              }}</span><span> <img src="assets/images/bluPen.svg" class="edit-btn mx-2" width="16"
+                routerLink="/post/update-email" /></span> </p> -->
+          <p class="d-flex align-items-center flex-nowrap mb-0">
+            <!-- class="text-truncate" -->
+            <span>
+              {{ holderDetail.HOLDER_EMAILID }}
+            </span>
+<!-- class="edit-btn ms-2 flex-shrink-0" -->
+            <img src="assets/images/bluPen.svg" class="edit-btn ms-2 flex-shrink-0"  width="16"
+              routerLink="/post/update-email" />
+          </p>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -151,3 +208,16 @@
           </div>
         </div> -->
 </div>
+<!-- <div class="content">
+  <div class="section-box w-100 mb-3">
+    <div class="section-header">
+      <div class="d-flex align-items-center gap-2">
+        <img src="assets/images/Pd.svg" width="18" />
+        <h6 class="mb-0 fw-semibold font-blue">PAN <span> <img src="assets/images/bluPen.svg" class="edit-btn mx-2"
+              width="16" routerLink="/post/update-pan" />
+          </span></h6>
+        {{pancard |json}}
+      </div>
+    </div>
+  </div>
+</div> -->

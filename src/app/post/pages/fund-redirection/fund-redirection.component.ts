@@ -25,8 +25,6 @@ export class FundRedirectionComponent {
   policyNumber: any;
   loginType = "post";
   daysRemaining: number | null = null;
-
-
   dob: any;
   pageName: string = "";
   policies: any;
@@ -42,11 +40,8 @@ export class FundRedirectionComponent {
   personalData: any = {};
   policyData: any = { isPolicyObjAvailable: false, polObject: {} };
   Data: any = { policyNumber: '' };
-      policynum: any = '';
-
-
+  policynum: any = '';
   isgenerateOTP: boolean = false;
-
   @ViewChild(DisplayPopUpComponent)
   displayPopUpComponent: DisplayPopUpComponent;
 
@@ -60,8 +55,6 @@ export class FundRedirectionComponent {
     private Router: Router,
     private sessionStorageService: SessionStorageService,
     private stringConstantService: StringConstantService,
-
-
   ) { }
 
   ngOnInit() {
@@ -81,11 +74,6 @@ export class FundRedirectionComponent {
     this.getPoliciesForFundRedirection();
     console.log("this.policyNumber", this.policyNumber);
   }
-
-  // onShowSuccess(event: boolean) {
-  //   this.isShow = false;
-  //   this.showSuccess = true;
-  // }
 
   onShowSuccess(value: boolean) {
     this.showSuccess = value;
@@ -145,21 +133,10 @@ export class FundRedirectionComponent {
         });
     }
   }
-  // onClick() {
-  //   this.router.navigate(['/postLogin/success-payment-frequency']);
-  // }
-  // onActiveTabChanged(tab: any) {
-  //   console.log('Parent got active tab:', tab);
-  // }
-
 
   onPolicySelect(policy: any) {
-     this.policynum = policy.policyNumber;
-    // ;
-    // if (!this.policyList || this.policyList.length === 0) {
-    //   console.warn("Policy list not ready yet");
-    //   return;
-    // }
+    this.policynum = policy.policyNumber;
+
     console.log("policy", policy, this.policyList);
 
     this.policyDetails = this.policyList.find(val => {
@@ -170,11 +147,7 @@ export class FundRedirectionComponent {
 
     this.selectedPolicy = policy.policyNumber;
     this.policyNumber = policy.policyNumber;
-    if (this.policyDetails?.FUP) {
-      this.calculateDaysFromFUP(this.policyDetails.FUP);
-    } else {
-      this.daysRemaining = null;
-    }
+
     this.getData();
     if (this.policyDetails !== 0) {
       var validationData =
@@ -199,18 +172,14 @@ export class FundRedirectionComponent {
   }
   // get policies for Fund Redirection
   getPoliciesForFundRedirection() {
-
     this.fundRedirectionPostService
       .getPoliciesForFR(this.loginType)
       .then((response: any) => {
-        console.log("response", response)
-
         try {
           var valError = response?.NewDataSet?.ScreenData;
           if (valError != undefined) {
           } else {
             this.policyList = response?.NewDataSet?.Table;
-
             if (this.policyList == undefined) {
               this.displayPopUpComponent.showPopUp(
                 "No Policy is eligible for Fund Redirection.",
@@ -236,25 +205,13 @@ export class FundRedirectionComponent {
       polObject: this.policyDetails,
       loginType: this.loginType,
     };
-    console.log("policyData", this.policyData)
   }
 
   redirectToFalse(event: any) {
-     this.policynum = this.policyNumber;
+    this.policynum = this.policyNumber;
     this.policyData = { isPolicyObjAvailable: false, polObject: {} };
   }
-  calculateDaysFromFUP(fupDate: string) {
-    if (!fupDate) {
-      this.daysRemaining = null;
-      return;
-    }
-    const today = moment().startOf('day');
-    const fup = moment(fupDate).startOf('day');
 
-    this.daysRemaining = fup.diff(today, 'days');
-    console.log("daysRemaining", this.daysRemaining)
-
-  }
   getFormattedValue(value: number): string {
     return (value || 0).toFixed(2).replace(/,/g, '');
   }

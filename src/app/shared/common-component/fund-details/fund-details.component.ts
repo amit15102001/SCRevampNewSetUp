@@ -12,10 +12,9 @@ import { PolicyService } from '../../services/user-policies/policy.service';
 
 export class FundDetailsComponent {
   @Input() inputData: any;
-
   @Input() policyNumber: any;
   @Input() loginType: string;
-  @Input() displayFundSwitchLink: boolean = false; // display fund switch link if parent component id policy details
+  @Input() displayFundSwitchLink: boolean = false;
   @Output() getTotalFundValue = new EventEmitter();
   totalFundValue: any = 0;
   fundData: any = {
@@ -28,14 +27,8 @@ export class FundDetailsComponent {
     private fundValuedetailsService: FundValuedetailsService,
   ) { }
 
-  ngOnInit(): void {
-
-  }
 
   ngOnChanges(changes: SimpleChanges): void {
-
-
-
     if (
       // check for any changes from parent component
       changes["policyNumber"]["currentValue"] !==
@@ -43,9 +36,7 @@ export class FundDetailsComponent {
 
 
     ) {
-      // changes found then follow below steps
-      this.resetAll(); // reset previous data
-      // fetch new funds
+      this.resetAll();
       this.fetchFunValueDetails(changes["policyNumber"]["currentValue"]);
     }
   }
@@ -62,7 +53,6 @@ export class FundDetailsComponent {
       .then((response: any) => {
         if (response) {
 
-          console.log("responseresponseresponseresponse", response)
           // 2.
           this.fundValuedetailsService
             .getMyPolicyDetailsIndigo(policyNumber, this.loginType)
@@ -90,19 +80,13 @@ export class FundDetailsComponent {
         isFundAvailable: true,
         data: response.fundData.sort((a: any, b: any) => b.VALUE - a.VALUE),
         productName: response.productName,
-        totalFundValue :response.totalFundValue
+        totalFundValue: response.totalFundValue
       };
-      console.log("testing", this.fundData)
-      // this.totalFundValue =
-      //   this.fundData.data[this.fundData.data.length - 1].totalFundValue;
-      // this.getTotalFundValue.emit(this.totalFundValue);
-      console.log("totalFundValuetotalFundValuetotalFundValue", this.totalFundValue)
     } else {
-      this.resetAll(); // reset in failure
+      this.resetAll();
     }
   }
 
-  // reset all
   resetAll() {
     this.fundData = {
       isFundAvailable: false,
@@ -110,7 +94,6 @@ export class FundDetailsComponent {
     };
     this.totalFundValue = 0;
   }
-  // new code
   getFormattedValue(value: number): string {
     return (value || 0).toFixed(2).replace(/,/g, '');
   }

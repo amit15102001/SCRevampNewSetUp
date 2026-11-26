@@ -16,6 +16,7 @@ import moment from 'moment';
 import { StringConstantService } from '../../../shared/app-string/string-constant.service';
 import { EncryptionService } from '../../../shared/services/encryption/encryption.service';
 import { SecureStoragePlugin } from 'capacitor-secure-storage-plugin';
+import { Preferences } from '@capacitor/preferences';
 
 @Component({
   selector: 'app-setup-mpin',
@@ -231,6 +232,10 @@ export class SetupMpinComponent {
                 this.encryptDecryptService.encryptUsingAES256(
                   JSON.stringify(mpin!),
                 );
+                await Preferences.set({
+                key: 'mpin',
+                value: 'true',
+              }); 
               // console.log(this.generateSessionID());
               // this.sessionStorageService.setSessionId(this.generateSessionID());
               // console.log( this.sessionStorageService.setSessionId(this.generateSessionID()))

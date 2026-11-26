@@ -175,7 +175,7 @@ export class BankUpdateSharedComponent {
       try {
         const response: any =
           await this.updateemailpanservice.getCustomerDetails_sc(
-            this.contactObj?.custId,
+            this.contactObj?.custID,
             this.loginType
           );
 
@@ -559,11 +559,10 @@ export class BankUpdateSharedComponent {
                 "Proceed with this Bank";
               this.doubleActionPopupComponent.action2 = "Change Bank Details";
               this.doubleActionPopupComponent.show = true;
-
               this.reasonfork2 = "Name Mismatch, Less than 95%";
             }
             // });
-          } else if (apiResponse?.toString().replace(/"/g, '').trim() === "Failed") {
+          } else if (apiResponse?.response === "Failed") {
             this.displayPopUp.showPopUp(this.stringConstantService.serviceFailureMsg,
               this.reloadCurrentPage
             )
@@ -885,7 +884,7 @@ export class BankUpdateSharedComponent {
         );
         const result = JSON.parse(generateIMPS)
 
-        if (result === "0" || result == 0) {
+        if (result?.Response === "0" || result?.Response == 0) {
 
           this.bankAccUpdateForm.controls.holderName.setValue("");
           this.bankAccUpdateForm.controls.holderName.disable();

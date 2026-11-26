@@ -303,7 +303,7 @@
 }
 
 .disclaimer {
-  background-color: #e6f7fd;
+  // background-color: #e6f7fd;
   padding: 20px;
 }
 
@@ -500,3 +500,61 @@
   padding: 0rem 0.75rem!important;
   box-shadow: none!important;
 }
+
+
+// new css
+
+#EditEmail {
+  margin-top: 15%;
+}
+
+otp-timer {
+  margin: auto;
+  width: fit-content;
+  display: block;
+}
+/* new css
+ */
+
+ .consent-container {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 4px;
+}
+
+.checkbox-section {
+  margin-top: 3px;
+}
+
+.text-section {
+  flex: 1;
+  font-size: 14px;
+  color: #2d1e5f; /* dark purple text */
+}
+
+.disclaimer {
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.read-link {
+  display: block;
+  width: 100%;
+  text-align: right;
+  margin-top: 2px;
+  color: #2e276b;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline !important; 
+  margin-left: -21px !important;
+}
+
+.expanded-text {
+  margin-top: 5px;
+  font-size: 14px;
+}
+/* .read-underline{
+  text-decoration: underline;
+} */

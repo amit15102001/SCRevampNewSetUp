@@ -864,4 +864,8 @@ export const AbrRiderList = [
   "Accidental Partial Permanent Disability Benefit",
   "Accidental Death Benefit (ADB)",
   "Accidental Partial Permanent Disability Benefit (APPD)",
+  "RAD12A",
+  "RAT1DB",
+  "RAD121",
+  "RAT121",
 ]

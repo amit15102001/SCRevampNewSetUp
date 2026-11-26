@@ -111,7 +111,14 @@ export class EkycAddressComponent implements OnInit {
     "the Company to obtain necessary details like Name, DOB, Address, Mobile Number, Email, Photograph through the copy of Aadhar card/QR code available on my Aadhar/XML file shared using the offline verification process of UIDAI or Aadhar Number/Virtual ID, Name, Date of Birth, Fingerprint/Iris and my Aadhar details used for authentication either through Yes/No authentication facility or e-KYC facility in accordance with the Aadhar (Target Delivery of Financial and other Subsidies, Benefits and Services) Act, 2016 and all other applicable laws/ regulations. I understand that this information shall be used by SBI Life only for KYC purpose. I have duly been made aware that I can also use alternative KYC documents like Passport, Voter's Identity Card, Driving License, Identity Card with Applicant photograph issued by State/Central Govt. Dept./Statutory/Regulatory Authorities, Public Sector Undertakings, Scheduled Commercial Banks and Public Financial Institutions and other similar documents in lieu of Aadhar for the purpose of completing my KYC formalities. I understand and agree that the details so obtained shall be stored with SBI Life and shared solely for the purpose of carrying out necessary due diligence for appointment as an Insurance Agent and to meet regulatory requirement. Further I understand, my biometrics will not be stored/shared by SBI Life. I will not hold SBI Life or any of its authorized officials responsible in case any incorrect information is provided by me.";
   declarationTxt = this.declarationTxt1 + this.declarationTxt2;
   mobileNumber: any;
-  isShowDeclaration = false;
+  // NEW Declaration
+  declarationTxt3 =
+    'I hereby give my consent to the Company to consider the data furnished  ';
+  declarationTxt4 =
+    'specified above and in this declaration for the purpose of retrieving KYC identifier from the Central KYC Registry (CKYCR) and to provide/update my KYC details to the CKYCR (i.e. the Central Registry of Securitisation Asset Reconstruction and Security Interest) and vice versa (in case CKYCR informs the Company about an update in data) in the prescribed KYC templates. I hereby further consent to receive information from CKYCR through SMS/email on the above registered number/email address.';
+  isShowDeclaration: boolean = false;
+  cb_ckycDeclaration: boolean = true;
+  isShowCKYCDeclaration: boolean = false;
   poa: any;
   poi: any;
   addressObj: any;
@@ -912,6 +919,11 @@ export class EkycAddressComponent implements OnInit {
     this.resetOtp();
   }
   getTokenAndGenerateOtp() {
+    if (!this.cb_ckycDeclaration) {
+      return this.displayPopUpComponent.showPopUp(
+        'Please select the declaration to proceed further'
+      );
+    }
     // this.bsModal.show();
     this.otp = '';
     this.errMsg = "";
@@ -2602,7 +2614,7 @@ export class EkycAddressComponent implements OnInit {
       'stateCode': this.addressObj?.state ? this.addressObj?.state?.trim() : "",
       'district': this.addressObj?.dist,
       'Country': 'India',
-      'source':this.checkINGINIUMandhAdvisor ? 'Ingenium':'SmartAdvisor'
+      'source': this.checkINGINIUMandhAdvisor ? 'Ingenium' : 'SmartAdvisor'
     }
     console.log("strRequest", strRequest)
     const uniqueLoaderId = String(Math.random());
@@ -2634,14 +2646,14 @@ export class EkycAddressComponent implements OnInit {
 
             if (this.loginType !== "post") {
               if (this.checkINGINIUMandhAdvisor) {
-                 // Inginium
+                // Inginium
                 this.displayPopUpComponent.showPopUp(
                   "Request submitted Successfully",
                   this.routeParamsService.redirectToPreLoginHome,
                   false
                 );
               } else {
-                 // Advisor
+                // Advisor
                 this.displayPopUpComponent.showPopUp(
                   this.stringConstantService.requestSubmitedtoAdvisor,
                   this.routeParamsService.redirectToPreLoginHome,
@@ -2651,14 +2663,14 @@ export class EkycAddressComponent implements OnInit {
 
             } else {
               if (this.checkINGINIUMandhAdvisor) {
-                 // Inginium
+                // Inginium
                 this.displayPopUpComponent.showPopUp(
                   "Request submitted Successfully",
                   this.routeParamsService.redirectToPostLoginHome,
                   false
                 );
               } else {
-                 // Advisor
+                // Advisor
                 this.displayPopUpComponent.showPopUp(
                   this.stringConstantService.requestSubmitedtoAdvisor,
                   this.routeParamsService.redirectToPostLoginHome,

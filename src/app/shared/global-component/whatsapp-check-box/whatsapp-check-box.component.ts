@@ -16,6 +16,8 @@ export class WhatsappCheckBoxComponent {
   @Input() loginType: any;
   @Input() loginvalue:any;
   @Output() whatsappData = new EventEmitter();
+      @Input() pageName: any;
+
   showWhatsup: any = true;
   flag = false; // for checking status of registerfor whatsup
   isOptIn!: boolean;
@@ -35,7 +37,10 @@ export class WhatsappCheckBoxComponent {
     console.log("aaaaaaaaa",this.mobileNumber,this.loginType,this.loginvalue);
     
 
-     this.getwhatsuppStatusCheck();
+     if (this.pageName == "updatecontact") {
+    } else {
+      this.getwhatsuppStatusCheck();
+    }
 
     if (this.loginType == "post" && this.session.isAlreadyOptInForWhatsapp()) {
       console.log("postandwhtsup1");
@@ -137,7 +142,19 @@ export class WhatsappCheckBoxComponent {
     });
   }
 
-
+    onChangeWhatsappOptUpdateMobile() {
+    return new Promise((resolve, reject) => {
+      console.log("isOptInonChangeWhatsappOptUpdateMobile", this.isOptIn);
+      if (this.isOptIn) {
+        console.log("this.isOptIntrue", this.isOptIn, this.mobileNumber);
+        // resolve(this.registerForWhatsapp());
+        resolve(true);
+      } else {
+        console.log("this.isOptInfalse", this.isOptIn);
+        resolve(false);
+      }
+    });
+  }
   getwhatsuppStatusCheck() {
   this.loginDatavalue = sessionStorage.getItem("ServiceHitWhatsup");
 

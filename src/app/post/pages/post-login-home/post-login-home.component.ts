@@ -103,35 +103,53 @@ export class PostLoginHomeComponent
   ///smartcareRevampTesting all modules enabled
   mostAccessed = [
     {
-      label: 'Online Services',
-      icon: 'assets/images/purse.png',
+      label: 'Online <br> Services',
+      icon: 'assets/updated-icons/Online Services.svg',
       route: 'transact-now',
     },
     {
-      label: 'Premium Quote',
+      label: 'Payments',
       icon: 'assets/updated-icons/Premium quotes and Buy Online.svg',
       // icon: 'assets/images/coins.png',
-      route: 'bi',
+      route: 'transact-now',
     },
     {
-      label: 'Tools & Calculator',
-      icon: 'assets/updated-icons/Tools and calculators.svg',
+      label: 'Downloads',
+      icon: 'assets/updated-icons/Renewal premium receipt.svg',
       // icon: 'assets/images/quote.png',
-      route:'tools-and-calculator',
+      route: 'transact-now',
     },
+    // {
+    //   label: 'Premium <br> Quote',
+    //   icon: 'assets/updated-icons/Premium quotes and Buy Online.svg',
+    //   // icon: 'assets/images/coins.png',
+    //   route: 'bi',
+    // },
+    // {
+    //   label: 'Tools &<br>  Calculator',
+    //   icon: 'assets/updated-icons/Tools and calculators.svg',
+    //   // icon: 'assets/images/quote.png',
+    //   route:'tools-and-calculator',
+    // },
     //   {
     //   icon: 'assets/images/unit.png',
     //   label: 'Online Loan Repayment',
     //   route: 'loan-repayment',
     // },
     {
-      icon: 'assets/updated-icons/Branch Locator.svg',
+      icon: 'assets/updated-icons/icons_SBIL Branch Locator.svg',
       // icon: 'assets/images/unit.png',
-      label: 'Branch Locator',
-      action: () =>
-      (window.location.href =
-        'https://www.sbilife.co.in/contact-us'),
+      label: 'Track',
+      route: 'transact-now',
     },
+    // {
+    //   icon: 'assets/updated-icons/icons_SBIL Branch Locator.svg',
+    //   // icon: 'assets/images/unit.png',
+    //   label: 'Branch <br> Locator',
+    //   action: () =>
+    //   (window.location.href =
+    //     'https://www.sbilife.co.in/contact-us'),
+    // },
   ];
 
   kyclist = [
@@ -229,11 +247,8 @@ export class PostLoginHomeComponent
   chunkSize = 3;
   currentIndex3 = 0;
   intervalId: any;
-
-
   @ViewChild('mainCarousel') carouselRef!: ElementRef;
   @ViewChildren('slideBox') slideBoxes!: QueryList<ElementRef>;
-
   carouselInstance: Carousel | null = null;
   policyDetailsinforcebanner: any;
   intervalIdCong: any;
@@ -243,7 +258,7 @@ export class PostLoginHomeComponent
   chunkIndexMap: { [key: string]: number } = {};
   chunkIntervalMap: { [key: string]: any } = {};
   chunkSizenext = 3;
-    allpolicy: any;
+  allpolicy: any;
 
   constructor(
     private router: Router,
@@ -320,8 +335,54 @@ export class PostLoginHomeComponent
   //   }
   // }
 
+  // getUpdatedQuickLinks() {
+  //   let allUserQuickLinksStored: any = localStorage.getItem("quickLinksServices");
+  //   try {
+  //     allUserQuickLinksStored = allUserQuickLinksStored
+  //       ? JSON.parse(allUserQuickLinksStored)
+  //       : {};
+  //   } catch {
+  //     allUserQuickLinksStored = {};
+  //   }
+  //   let custMob: any = this.sessionStorageService.getCustomerMobile();
+  //   if (!custMob) {
+  //     const keys = Object.keys(allUserQuickLinksStored);
+  //     custMob = keys.length > 0 ? keys[0] : null;
+  //   }
+  //   let quickLinks = allUserQuickLinksStored?.[custMob];
+  //   if (quickLinks && Array.isArray(quickLinks) && quickLinks.length > 0) {
+  //     return quickLinks;
+  //   }
+  //   if (quickLinks?.services && quickLinks.services.length > 0) {
+  //     return quickLinks.services;
+  //   }
+  //   return [];
+  // }
   getUpdatedQuickLinks() {
-    let allUserQuickLinksStored: any = localStorage.getItem("quickLinksServices");
+    const defaultQuickLinks = [
+      {
+        label: "Payment <br>History",
+        icon: "assets/updated-icons/payment History-2.svg",
+        route: "payment-history"
+      },
+      {
+        label: "Frequency<br> Change",
+        icon: "assets/updated-icons/Frequency Change.svg",
+        route: "update-frequency"
+      },
+      {
+        label: "Update<br> PAN",
+        icon: "assets/updated-icons/Update PAN.svg",
+        route: "update-pan"
+      },
+      {
+        label: "Renewal<br> Receipt",
+        icon: "assets/updated-icons/Renewal premium receipt.svg",
+        route: "renewal-premium-receipt"
+      }
+    ];
+    let allUserQuickLinksStored: any =
+      localStorage.getItem("quickLinksServices");
     try {
       allUserQuickLinksStored = allUserQuickLinksStored
         ? JSON.parse(allUserQuickLinksStored)
@@ -329,16 +390,34 @@ export class PostLoginHomeComponent
     } catch {
       allUserQuickLinksStored = {};
     }
-    let custMob: any = this.sessionStorageService.getCustomerMobile();
+
+    let custMob: any =
+      this.sessionStorageService.getCustomerMobile();
     if (!custMob) {
       const keys = Object.keys(allUserQuickLinksStored);
       custMob = keys.length > 0 ? keys[0] : null;
     }
-    let quickLinks = allUserQuickLinksStored?.[custMob];
-    if (quickLinks && Array.isArray(quickLinks) && quickLinks.length > 0) {
+
+    // First time set default data
+    if (!allUserQuickLinksStored[custMob]) {
+      allUserQuickLinksStored[custMob] = defaultQuickLinks;
+      localStorage.setItem(
+        "quickLinksServices",
+        JSON.stringify(allUserQuickLinksStored)
+      );
+    }
+    let quickLinks = allUserQuickLinksStored[custMob];
+    if (
+      quickLinks &&
+      Array.isArray(quickLinks) &&
+      quickLinks.length > 0
+    ) {
       return quickLinks;
     }
-    if (quickLinks?.services && quickLinks.services.length > 0) {
+    if (
+      quickLinks?.services &&
+      quickLinks.services.length > 0
+    ) {
       return quickLinks.services;
     }
     return [];
@@ -377,9 +456,181 @@ export class PostLoginHomeComponent
     }).catch(() => ({ value: null }));
 
     if (value === 'true') return;
-    // Show modal
-    this.showBiometricModal = true;
+    // Show modal 
+    // this.showBiometricModal = true;
+    if (this.sessionStorageService.getLoginType() == 'M') {
+      this.biometricService.biomatricHideForOTP.next(true);
+      this.showBiometricModal = true;
+    }
   }
+
+  policydata(DOC: any, PAYMENT_TERM: any, FUP_DATE: any, MATURITYDATE?: any) {
+    const dobStr = this.userDetail.Table[0].HOLDERPERSONDOB;
+    const paymentTerm = Number(PAYMENT_TERM);
+
+    // Parse DOB (MM-DD-YYYY)
+    const [month, day, year] = dobStr.split('-');
+    const dob = new Date(+year, +month - 1, +day);
+
+    // Parse DOC
+    const doc = new Date(DOC);
+
+    // Last payment date
+    const lastPaymentDate = new Date(doc);
+    lastPaymentDate.setFullYear(
+      lastPaymentDate.getFullYear() + paymentTerm
+    );
+
+    // Age calculation
+    let ageAtLastPayment =
+      lastPaymentDate.getFullYear() - dob.getFullYear();
+
+    const birthdayOccurred =
+      lastPaymentDate.getMonth() > dob.getMonth() ||
+      (lastPaymentDate.getMonth() === dob.getMonth() &&
+        lastPaymentDate.getDate() >= dob.getDate());
+
+    if (!birthdayOccurred) {
+      ageAtLastPayment--;
+    }
+
+    // Call FUP calculation
+    const { paymentDueText, diffinDays } = this.calculateFUP(FUP_DATE);
+    const isFullyPaid = !FUP_DATE; // or FUP_DATE == null
+
+    let fullyPaidYear: number | null = null;
+
+    if (isFullyPaid) {
+      const doc = new Date(DOC);
+      const lastPaymentDate = new Date(doc);
+      lastPaymentDate.setFullYear(
+        lastPaymentDate.getFullYear() + Number(PAYMENT_TERM)
+      );
+
+      fullyPaidYear = lastPaymentDate.getFullYear();
+    }
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    let isMatured = false;
+
+    if (MATURITYDATE) {
+      const maturityDate = new Date(MATURITYDATE);
+      maturityDate.setHours(0, 0, 0, 0);
+
+      isMatured = maturityDate <= today;
+    }
+    return {
+      tillageAtLastPayment: ageAtLastPayment,
+      paymentDueText,
+      diffinDays,
+      fullyPaidYear,
+      isMatured
+    };
+  }
+
+  calculateFUP(isFUP: any) {
+    if (!isFUP) {
+      return {
+        paymentDueText: null,
+        diffinDays: null
+      };
+    }
+
+    const today = new Date();
+    const fupDate = new Date(isFUP);
+
+    today.setHours(0, 0, 0, 0);
+    fupDate.setHours(0, 0, 0, 0);
+
+    const diffInMs = fupDate.getTime() - today.getTime();
+    const diffInDays = Math.ceil(diffInMs / (1000 * 60 * 60 * 24));
+
+    let paymentDueText = '';
+
+    if (diffInDays > 0) {
+      if (diffInDays < 365) {
+        paymentDueText = `In ${diffInDays} days`;
+      }
+    } else {
+      if (diffInDays > -180) {
+        paymentDueText = `Overdue by ${Math.abs(diffInDays)} days`;
+      }
+    }
+
+    return {
+      paymentDueText,
+      diffinDays: diffInDays
+    };
+  }
+
+  formatDate(date: Date): string {
+    return date.toLocaleDateString('en-GB', {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric',
+    });
+  }
+
+  // policydata(DOC:any,PAYMENT_TERM:any,FUP_DATE:any) {
+  //   const dobStr = this.userDetail.HOLDERPERSONDOB;
+  //   const docStr = DOC;
+  //   const paymentTerm = Number(PAYMENT_TERM);
+  //   const isFUP = FUP_DATE;
+  //   this.calculateFUP(isFUP);
+  //   //  Parse DOB (MM-DD-YYYY)
+  //   const [month, day, year] = dobStr.split('-');
+  //   const dob = new Date(year, month - 1, day);
+  //   // Parse DOC
+  //   const doc = new Date(docStr);
+  //   // Calculate last payment date
+  //   const lastPaymentDate = new Date(doc);
+  //   lastPaymentDate.setFullYear(
+  //     lastPaymentDate.getFullYear() + paymentTerm,
+  //   );
+  //   // Calculate age at last payment date
+  //   let ageAtLastPayment =
+  //     lastPaymentDate.getFullYear() - dob.getFullYear();
+  //   const birthdayOccurred =
+  //     lastPaymentDate.getMonth() > dob.getMonth() ||
+  //     (lastPaymentDate.getMonth() === dob.getMonth() &&
+  //       lastPaymentDate.getDate() >= dob.getDate());
+  //   if (!birthdayOccurred) {
+  //     ageAtLastPayment--;
+  //   }
+  //   this.tillageAtLastPayment = ageAtLastPayment;
+  //   console.log('Customer will pay till age:', ageAtLastPayment);
+  // }
+
+  // calculateFUP(isFUP : any) {
+  //   if (!isFUP) {
+  //     // No due pending / fully paid
+  //     this.paymentDueText = null;
+  //     return;
+  //   }
+
+  //   const today = new Date();
+  //   const fupDate = new Date(isFUP);
+
+  //   // Remove time for accurate day diff
+  //   today.setHours(0, 0, 0, 0);
+  //   fupDate.setHours(0, 0, 0, 0);
+
+  //   console.log('ffffffff', fupDate, isFUP);
+
+  //   const diffInMs = fupDate.getTime() - today.getTime();
+  //   const diffInDays = Math.ceil(diffInMs / (1000 * 60 * 60 * 24));
+
+  //   if (diffInDays > 0) {
+  //     // Future FUP
+  //     this.paymentDueText = `${diffInDays} Days Left`;
+  //   } else {
+  //     // Overdue
+  //     this.paymentDueText = `${this.formatDate(fupDate)} [Over due]`;
+  //   }
+  //   console.log('diffInDays', diffInDays);
+  //   this.diffinDays = diffInDays
+  // }
 
   resetCarouselTimer() {
     const carousel = this.carouselInstance;
@@ -506,7 +757,7 @@ export class PostLoginHomeComponent
   };
 
   goToPolicy(policyNo: string) {
-    this.router.navigate(['/post/my-policy'], {
+    this.router.navigate(['post/my-policy'], {
       queryParams: { policyNo },
     });
   }
@@ -529,7 +780,9 @@ export class PostLoginHomeComponent
     // if (item.route === 'bi') {
     //   this.router.navigateByUrl(item.route);
     // } else {
-    this.router.navigateByUrl(`/post/${item.route}`);
+    this.router.navigateByUrl(`/post/${item.route}`, {
+      state: { data: item }
+    });
     // }
   }
 
@@ -572,15 +825,23 @@ export class PostLoginHomeComponent
           );
           this.policyDetails = JSON.parse(pData);
           console.log('policydetails', this.policyDetails);
+
+          this.policyDetails.Table = this.policyDetails.Table
+            .filter((item: any) => item.POLICYNO); // remove null/invalid policies
+          console.log('valid policydetails', this.policyDetails);
           this.policyDetails.Table = this.sortPolicies(
             this.policyDetails.Table,
           );
-          console.log('sortPolicies', this.policyDetails);
           this.allpolicy = this.policyDetails?.Table?.length;
           //  Filter only valid POLICYNO records
           this.policyDetails.Table = this.policyDetails.Table.filter(
             (p: any) => !!p.POLICYNO,
           );
+
+          this.policyDetails.Table = this.policyDetails.Table.map((p: any) => ({
+            ...p,
+            computed: this.policydata(p.DATEOFCOMMENCEMENT, p.PAYMENT_TERM, p.UNPAIDPREMIUM, p.MATURITYDATE)
+          }));
           // this.policyDetails.Table.forEach((policy: any) => {
           //   policy.showFund = false;
           //   policy.showBonus = false;
@@ -601,7 +862,7 @@ export class PostLoginHomeComponent
           console.log(this.policyListForAbr);
 
           this.policyDetailsbanner = this.policyDetails.Table.filter((p: any) =>
-            this.isWithinValidDays(p.LASTPAYMENT, p.FREQUENCY , p.STATUS),
+            this.isWithinValidDays(p.LASTPAYMENT, p.FREQUENCY, p.STATUS),
           );
           if (this.policyDetailsbanner?.length) {
             this.currentPolicy = this.policyDetailsbanner[0];
@@ -614,9 +875,9 @@ export class PostLoginHomeComponent
           this.thirdBannerRevival(this.policyDetails);
           this.thirdBannerAutoDebit(this.policyDetails);
           this.buildSlides();
-           this.startChunkAutoScroll('renewal', this.policybanner);
-this.startChunkAutoScroll('revival', this.policybannerRevival);
-this.startChunkAutoScroll('autodebit', this.policyBannerAutoPay);
+          this.startChunkAutoScroll('renewal', this.policybanner);
+          this.startChunkAutoScroll('revival', this.policybannerRevival);
+          this.startChunkAutoScroll('autodebit', this.policyBannerAutoPay);
           // Build dynamic slides now
           // this.dynamicSlides = [
           //   ...(this.policybanner || []).map((p: any) => ({ type: 'renewal', data: p })),
@@ -690,7 +951,9 @@ this.startChunkAutoScroll('autodebit', this.policyBannerAutoPay);
       status.includes('surrender') ||
       status.includes('claim') ||
       status.includes('free look cancellation') ||
-      status.includes('withdrawal')
+      status.includes('withdrawal') ||
+      status.includes('cancel') ||
+      status.includes('dishonour')
     ) {
       return 'policy-ribbon-golden';
     }
@@ -793,17 +1056,17 @@ this.startChunkAutoScroll('autodebit', this.policyBannerAutoPay);
   }
 
 
-  isWithinValidDays(dateStr: string, frequency: string,status :string): boolean {
+  isWithinValidDays(dateStr: string, frequency: string, status: string): boolean {
     // console.log('aaaaaa', dateStr, frequency);
     // dateStr="2026-03-03T00:00:00"
 
     if (!dateStr) return false;
 
-      const statusStr = status?.toLowerCase() || '';
+    const statusStr = status?.toLowerCase() || '';
 
-if (statusStr.includes('lapse')) {
-  return false;
-}
+    if (statusStr.includes('lapse')) {
+      return false;
+    }
 
     const today = new Date();
     today.setHours(0, 0, 0, 0);
@@ -951,21 +1214,23 @@ if (statusStr.includes('lapse')) {
     const data = policyDetails?.Table?.filter((p: any) => {
       const isEligible = this.inforcetechlapseorrenewal(p, 'payprenewal');
       const isWithinRange = this.isPayPremiumSet(p);
-      return isEligible && isWithinRange && p?.POLICYPAYMENTMECHANISM?.toLowerCase() === 'direct bill';
+      const hasUnpaidPremium = p?.UNPAIDPREMIUM != null;
+
+      return isEligible && isWithinRange && hasUnpaidPremium && p?.POLICYPAYMENTMECHANISM?.toLowerCase() === 'direct bill';
     });
 
     console.log('data', data);
 
     if (!data?.length) return;
     data.sort((a: any, b: any) => {
-      const dateA = moment(a.PREMIUMDUEDATE, 'DD-MMM-YYYY');
+      const dateA = moment(a.UNPAIDPREMIUMUNPAIDPREMIUM, 'DD-MMM-YYYY');
       const dateB = moment(b.PREMIUMDUEDATE, 'DD-MMM-YYYY');
       return dateA.diff(dateB); // ascending order
     });
     const policyList = data.map((p: any) => ({
       POLICYNO: p.POLICYNO,
       premium: p.PREMIUMAMOUNT,
-      dueDate: p.PREMIUMDUEDATE
+      dueDate: p.UNPAIDPREMIUM
     }));
     // const policyNames = data.map((p: any) => p.POLICYNO);
 
@@ -997,14 +1262,14 @@ if (statusStr.includes('lapse')) {
 
     if (!filteredPolicies?.length) return;
     filteredPolicies.sort((a: any, b: any) => {
-      const dateA = moment(a.PREMIUMDUEDATE, 'DD-MMM-YYYY');
-      const dateB = moment(b.PREMIUMDUEDATE, 'DD-MMM-YYYY');
+      const dateA = moment(a.UNPAIDPREMIUM, 'DD-MMM-YYYY');
+      const dateB = moment(b.UNPAIDPREMIUM, 'DD-MMM-YYYY');
       return dateA.diff(dateB); // ascending order
     });
     const policyList = filteredPolicies.map((p: any) => ({
       POLICYNO: p.POLICYNO,
       premium: p.PREMIUMAMOUNT,
-      dueDate: p.PREMIUMDUEDATE
+      dueDate: p.UNPAIDPREMIUM
     }));
 
     this.carouselItems.push({
@@ -1026,14 +1291,14 @@ if (statusStr.includes('lapse')) {
 
     if (!data?.length) return;
     data.sort((a: any, b: any) => {
-      const dateA = moment(a.PREMIUMDUEDATE, 'DD-MMM-YYYY');
-      const dateB = moment(b.PREMIUMDUEDATE, 'DD-MMM-YYYY');
+      const dateA = moment(a.UNPAIDPREMIUM, 'DD-MMM-YYYY');
+      const dateB = moment(b.UNPAIDPREMIUM, 'DD-MMM-YYYY');
       return dateA.diff(dateB); // ascending order
     });
     const policyList = data.map((p: any) => ({
       POLICYNO: p.POLICYNO,
       premium: p.PREMIUMAMOUNT,
-      dueDate: p.PREMIUMDUEDATE
+      dueDate: p.UNPAIDPREMIUM
     }));
 
     this.carouselItems.push({
@@ -1281,31 +1546,31 @@ if (statusStr.includes('lapse')) {
     }
 
     // Renewal (single slide)
-if (this.policybanner?.length) {
-  this.slides.push({
-    type: 'renewal',
-    data: this.policybanner, 
-    image: 'assets/images/slide3Full.png',
-  });
-}
+    if (this.policybanner?.length) {
+      this.slides.push({
+        type: 'renewal',
+        data: this.policybanner,
+        image: 'assets/images/slide3Full.png',
+      });
+    }
 
-// Revival (single slide)
-if (this.policybannerRevival?.length) {
-  this.slides.push({
-    type: 'revival',
-    data: this.policybannerRevival,
-    image: 'assets/images/slide3Full.png',
-  });
-}
+    // Revival (single slide)
+    if (this.policybannerRevival?.length) {
+      this.slides.push({
+        type: 'revival',
+        data: this.policybannerRevival,
+        image: 'assets/images/slide3Full.png',
+      });
+    }
 
-// Auto debit (single slide)
-if (this.policyBannerAutoPay?.length) {
-  this.slides.push({
-    type: 'autodebit',
-    data: this.policyBannerAutoPay,
-    image: 'assets/images/slide3Full.png',
-  });
-}
+    // Auto debit (single slide)
+    if (this.policyBannerAutoPay?.length) {
+      this.slides.push({
+        type: 'autodebit',
+        data: this.policyBannerAutoPay,
+        image: 'assets/images/slide3Full.png',
+      });
+    }
     // });
 
     console.log('slides', this.slides);

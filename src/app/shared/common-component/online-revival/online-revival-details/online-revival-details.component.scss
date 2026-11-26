@@ -429,14 +429,15 @@ select {
 }
 
 .label {
-  font-size: 10px;
-  color: #6c757d;
+  font-size: 13px;
+  font-weight: bold;
+  color: #000;
   margin-bottom: 2px;
   text-transform: uppercase;
 }
 
 .value {
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 400;
   color: #000;
   margin: 0;

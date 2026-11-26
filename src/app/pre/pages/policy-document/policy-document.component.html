@@ -20,8 +20,9 @@
 <app-shared-verify-otp-popup #otpPopup (otpResult)="onOtpResult($event)">
 </app-shared-verify-otp-popup>
 @if (isShow && policyData.mobileNumber) {
-  <div>
-    <app-policy-tab-headers (policyNumber)="onPolicySelect($event)" [preLogin]='loginType'
+<div class="tab-content mt-3">
+
+    <app-policy-tab-headers  (policyNumber)="onPolicySelect($event)" [preLogin]='loginType'
     [policyData]="policyData"></app-policy-tab-headers>
   </div>
 }

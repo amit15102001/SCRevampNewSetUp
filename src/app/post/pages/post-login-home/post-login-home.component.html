@@ -9,9 +9,9 @@
           <div class="carousel-box-content">
             <!-- SLIDE 1 -->
             <ng-container *ngIf="slide.type === 'activePolicies'">
-              <h1 class="text-white carousel-head px-2" style="font-size: 2.5rem;">
-                <span *ngIf="policyCount > 0">Well done </span>
-                <span [innerHTML]="formatName(userDetail.Table[0].PR_FULL_NM)"></span>!
+              <h1 class="text-white carousel-head px-2">
+                <span *ngIf="policyCount > 0">Well done </span><br>
+                <span [innerHTML]="userDetail.Table[0].PR_FULL_NM"></span>!
               </h1>
 
               <p class="text-white  px-2">
@@ -30,9 +30,9 @@
 
             <!-- SLIDE 2 -->
             <ng-container *ngIf="slide.type === 'recentRenewals'">
-              <h1 class="text-white carousel-head px-2" style="font-size: 2.1rem;">
-                Congratulations
-                <span [innerHTML]="formatNameSingle(userDetail.Table[0].PR_FULL_NM)"></span> !
+              <h1 class="text-white carousel-head px-2">
+                Congratulations<br>
+                <span [innerHTML]="userDetail.Table[0].PR_FULL_NM"></span> !
               </h1>
 
               <p class="text-white px-2 text-center" *ngIf="policyDetailsbanner?.length">
@@ -173,7 +173,7 @@
   <div class="home-container mb-4">
     <div class="d-flex justify-content-between align-items-center pb-3">
       <div class="active-policies d-flex align-items-center gap-2">
-        <span class="head-title">YOUR POLICIES</span>
+        <span class="head-title">Your Policies</span>
         <span class="dot"></span>
         <!-- <i class="bi bi-dot"></i> -->
         <span class="fs-xs">{{ policyCount }} active</span>
@@ -192,9 +192,9 @@
       <div class="d-flex gap-4 flex-nowrap w-100">
         @for (policy of policyDetails?.Table; let i = $index; track i) {
         @if (policy.POLICYNO && policy.POLICYNO.trim() !== "") {
-        <div class="policy-card rounded-4 shadow-sm bg-white mb-4 col-sm-12">
+        <div class="policy-card rounded-4 shadow-sm bg-white col-sm-12">
           <!-- Top Ribbon -->
-          <div class="d-flex align-items-center justify-content-between mb-3 w-100">
+          <div class="d-flex align-items-center justify-content-between w-100">
             <!-- <span class="policy-ribbon text-uppercase w-100">
                             {{ policy.POLICYTYPE }} <span class="dot"></span> {{policy.STATUS}}
                         </span> -->
@@ -206,8 +206,8 @@
 
           <div class="p-3">
             <!-- Title -->
-            <div class="d-flex justify-content-between align-content-start mb-4">
-              <h5 class="fw-semibold">
+            <div class="d-flex justify-content-between align-content-start">
+              <h5 style="font-weight: 600 !important;color: #000" class="fw-semibold">
                 {{ getDisplayProductName(policy.PRODUCTNAME) }}
               </h5>
               <img src="assets/images/arrowUpRight.svg" alt="arrow" (click)="goToPolicy(policy.POLICYNO)"
@@ -227,7 +227,7 @@
                   <p class="mb-1 text-muted small">Sum Assured</p>
                   <div class="d-flex align-items-center gap-2">
                     <p class="fw-semibold mb-0">
-                      ₹{{ policy.POLICYSUMASSURED }}
+                      ₹{{ policy.POLICYSUMASSURED | number:'1.2-2':'en-IN' }}
                     </p>
                     <span class="{{ policy.sumTagClass }}">{{
                       policy.sumTag
@@ -248,28 +248,6 @@
                   </div>
                 } -->
 
-            <!-- Maturity Section (conditional) -->
-            <!-- @if (policy.showMaturity) {
-                  <div class="mb-3">
-                    <p class="mb-1 text-muted small">Maturity Date</p>
-                    <div class="d-flex align-items-center gap-2">
-                      <p class="fw-semibold mb-0">{{ policy.MATURITYDATE }}</p>
-                      <span class="{{ policy.renewalTagClass }}">{{
-                        policy.renewalTag
-                      }}</span>
-                    </div>
-                  </div>
-
-                  <div class="mb-3">
-                    <p class="mb-1 text-muted small">Premiums</p>
-                    <div class="d-flex align-items-center gap-2">
-                      <p class="fw-semibold mb-0">{{ policy.premiumText }}</p>
-                      <span class="{{ policy.premiumTagClass }}">{{
-                        policy.premiumTag
-                      }}</span>
-                    </div>
-                  </div>
-                } -->
 
             <!-- Renewal Date (common) -->
             <!-- <div class="mb-3">
@@ -297,7 +275,7 @@
                     </div>
                   </div>
                 } -->
-            <div class="policy-details-grid mt-3">
+            <div class="policy-details-grid mt-3 p-0">
 
               <!-- Policy Number -->
               @if (policy.POLICYNO) {
@@ -316,15 +294,25 @@
               }
 
               <!-- Sum Assured -->
-              @if (policy.POLICYSUMASSURED) {
+
               <div>
-                <p class="mb-1 text-muted small">Sum Assured</p>
+                <p class="mb-1 text-muted small">
+                  Sum Assured
+                </p>
                 <div class="value-row">
-                  <p class="fw-semibold mb-0">₹{{ policy.POLICYSUMASSURED }}</p>
+                  <p class="fw-semibold mb-0">
+                    {{ policy.POLICYSUMASSURED == 0 ? '' : ' ₹'}}{{ policy.POLICYSUMASSURED == 0 ? '-' : ''+
+                    policy.POLICYSUMASSURED | number:'1.0-2':'en-IN' }}
+
+                    <span *ngIf="policy.POLICYSUMASSURED > 0 && policy?.STATUS?.toUpperCase() === 'INFORCE'"
+                      class="fup-pill age mx-1">
+                      Up to age {{policy?.computed?.tillageAtLastPayment}}
+                    </span>
+                  </p>
                   <!-- <span class="{{ policy.sumTagClass }}">{{ policy.sumTag }}</span> -->
                 </div>
               </div>
-              }
+
 
               <!-- Fund Value -->
               <!-- @if (policy.showFund && policy.fundValue) {
@@ -346,50 +334,17 @@
               </div>
               } -->
 
-              <!-- Maturity Date -->
-              @if (policy.MATURITYDATE) {
-              <div>
-                <p class="mb-1 text-muted small">Maturity Date</p>
-                <div class="value-row">
-                  <p class="fw-semibold mb-0">
-                    {{ policy.MATURITYDATE | date: "dd MMM yyyy" }}
-                  </p>
-                  <span class="{{ policy.renewalTagClass }}">{{ policy.renewalTag }}</span>
-                </div>
-              </div>
-              }
-
               <!-- Premium -->
               @if (policy.PREMIUMAMOUNT) {
               <div>
-                <p class="mb-1 text-muted small">Premium Amount</p>
+                <p class="mb-1 text-muted small">Premium</p>
                 <div class="value-row">
                   <p class="fw-semibold mb-0">
-                    ₹{{ policy.PREMIUMAMOUNT }}
+
+                    ₹{{ policy.PREMIUMAMOUNT | number:'1.2-2':'en-IN' }}
                   </p>
                   <span class="{{ policy.premiumTagClass }}">{{ policy.premiumTag }}</span>
                 </div>
-              </div>
-              }
-
-              <!-- Renewal Date (ULIP only) -->
-              <!-- @if (policy.POLICYTYPE == 'ULIP' && policy.RENEWALDATE) {
-              <div>
-                <p class="mb-1 text-muted small">Renewal Date</p>
-                <div class="value-row">
-                  <p class="fw-semibold mb-0">
-                    {{ policy.RENEWALDATE | date: "dd MMM yyyy" }}
-                  </p>
-                  <span class="{{ policy.renewalTagClass }}">{{ policy.renewalTag }}</span>
-                </div>
-              </div>
-              } -->
-
-              <!-- Termination -->
-              @if (policy.termination) {
-              <div>
-                <p class="mb-1 text-muted small">Time to Policy Termination</p>
-                <p class="fw-semibold mb-0">{{ policy.termination }}</p>
               </div>
               }
 
@@ -428,6 +383,44 @@
               </div>
               }
 
+              <!-- Maturity Date -->
+              @if (policy.MATURITYDATE) {
+              <div>
+                <p class="mb-1 text-muted small">Maturity Date</p>
+                <div class="value-row">
+                  <p class="fw-semibold mb-0">
+                    {{ policy.MATURITYDATE | date: "dd MMM yyyy" }}
+                    <span class="fup-pill age mx-1" *ngIf="policy?.computed?.isMatured">
+                      Maturity Completed
+                    </span>
+                  </p>
+                  <span class="{{ policy.renewalTagClass }}">{{ policy.renewalTag }}</span>
+                </div>
+              </div>
+              }
+
+
+
+              <!-- Renewal Date (ULIP only) -->
+              <!-- @if (policy.POLICYTYPE == 'ULIP' && policy.RENEWALDATE) {
+              <div>
+                <p class="mb-1 text-muted small">Renewal Date</p>
+                <div class="value-row">
+                  <p class="fw-semibold mb-0">
+                    {{ policy.RENEWALDATE | date: "dd MMM yyyy" }}
+                  </p>
+                  <span class="{{ policy.renewalTagClass }}">{{ policy.renewalTag }}</span>
+                </div>
+              </div>
+              } -->
+
+              <!-- Termination -->
+              @if (policy.termination) {
+              <div>
+                <p class="mb-1 text-muted small">Time to Policy Termination</p>
+                <p class="fw-semibold mb-0">{{ policy.termination }}</p>
+              </div>
+              }
               <!-- FUP -->
               @if (policy.PREMIUMDUEDATE) {
               <!-- <div>
@@ -437,10 +430,30 @@
                       </p>
                     </div> -->
               <div>
-                <p class="mb-1 text-muted small">FUP</p>
+                <p class="mb-1 text-muted small">
+                  Due date
+                </p>
                 <div class="value-row">
                   <p class="fw-semibold mb-0">
-                    {{ policy.PREMIUMDUEDATE | date: "dd MMM yyyy" }}
+
+                    <!--  Fully Paid -->
+                    <ng-container *ngIf="policy?.UNPAIDPREMIUM == null; else showDueDate">
+                      Fully Paid
+                      <span class="fup-pill upcoming mx-1">
+                        {{ policy?.computed?.fullyPaidYear }}
+                      </span>
+                    </ng-container>
+
+                    <!-- Normal Case -->
+                    <ng-template #showDueDate>
+                      {{ policy.UNPAIDPREMIUM | date: "dd MMM yyyy" }}
+
+                      <span class="fup-pill mx-1" *ngIf="policy?.computed?.paymentDueText"
+                        [ngClass]="policy?.computed?.diffinDays > 0 ? 'upcoming' : 'overdue'">
+                        {{ policy?.computed?.paymentDueText }}
+                      </span>
+                    </ng-template>
+
                   </p>
                   <!-- <span class="{{ policy.sumTagClass }}">{{ policy.sumTag }}</span> -->
                 </div>
@@ -455,8 +468,7 @@
       </div>
     </div>
   </div>
-  <!-- <div class="home-container mb-3" *ngIf="policyListForAbr && Object.keys(policyListForAbr).length > 0">
-">
+  <!-- <div class="home-container mb-3" *ngIf="policyListForAbr && Object.keys(policyListForAbr).length > 0">">
     <app-abr-rider-dropdown
       *ngIf="policyListForAbr.length > 0"
       [policyList]="policyListForAbr"
@@ -467,8 +479,8 @@
   <app-abr-rider-dropdown *ngIf="policyListForAbr.length > 0" [policyList]="policyListForAbr"></app-abr-rider-dropdown>
   <!-- </div> -->
 
-  <div class="home-container mb-3">
-    <span class="d-flex align-items-end gap-2" *ngIf="carouselItems?.length">
+  <div class="home-container mb-3" *ngIf="carouselItems?.length">
+    <span class="d-flex align-items-end gap-2">
       <img style="width: 30px;" src="assets/updated-icons/Next Step for you.svg" alt="">
       <span class="head-title">Next step for you </span>
       <!-- <i class="bi bi-dot"></i> -->
@@ -476,9 +488,9 @@
     </span>
 
     <div class="carousel-container position-relative">
-      <div class="auto-play-card p-3 mb-2 px-4" *ngFor="let item of carouselItems; let i = index"
-        [class.active]="i === currentIndex" [hidden]="i !== currentIndex"
-        [ngStyle]="{ height: !item.policyNames?.length ? '10rem' : 'auto' }">
+      <div class="auto-play-card  mb-2 px-4" [ngClass]="item.policyNames?.length ? 'p-3' : 'p-5'"
+        *ngFor="let item of carouselItems; let i = index" [class.active]="i === currentIndex"
+        [hidden]="i !== currentIndex" [ngStyle]="{ height: !item.policyNames?.length ? '10rem' : 'auto' }">
         <div class="d-flex flex-align-start justify-content-start flex-column text-light h-100 w-60"
           style="position: relative;align-items: center;">
           <span class="h3 text-white">{{ item.title }}</span>
@@ -519,7 +531,12 @@
       </div>
     </div>
 
-    <!-- <div class="d-flex justify-content-between align-items-center pb-3">
+
+
+
+  </div>
+  <div class="home-container customclass mb-3 ">
+    <div class="d-flex justify-content-between align-items-center pb-3">
       <span [style.visibility]="quickLinksServices?.length > 0 ? 'visible' : 'hidden'" class="head-title">
         Quick Link
       </span>
@@ -527,32 +544,30 @@
         <i class="fa fa-heart"></i>
         <span>Set your Favourites here</span>
       </a>
-    </div> -->
-    <div class="d-flex flex-wrap mb-4 align-items-start justify-content-center gap-3 py-3 home-section"
+    </div>
+    <div class="d-flex flex-wrap mb-3 align-items-start justify-content-center gap-3 py-3 home-section"
       *ngIf="quickLinksServices?.length > 0">
       <div class="home-icon-container active" *ngFor="let item of quickLinksServices" (click)="navigate(item)">
         <div class="home-icons active">
-          <img [src]="item.icon || item.img" />
+          <img class="imgsize" [src]="item.icon || item.img" />
         </div>
-
-        <span class="home-icon-lable">
-          {{ item.label || item.title }}
-        </span>
+        <span class="home-icon-lable" [innerHTML]="item.label  || item.title "></span>
       </div>
     </div>
-
+  </div>
+  <div class="home-container customclass mb-3 ">
     <div class="d-flex justify-content-between align-items-center pb-3">
       <span class="head-title">Services</span>
     </div>
-    <div class="d-flex flex-wrap mb-4 align-items-start justify-content-center gap-3 py-3 home-section">
+    <div class="d-flex flex-wrap  align-items-start justify-content-center gap-3 py-3 home-section" style="">
       <div class="home-icon-container active" *ngFor="let item of mostAccessed" (click)="navigate(item)">
         <div class="home-icons active">
-          <img [src]="item.icon" />
+          <img [src]="item.icon" class="size-icon" [class.payments-icon]="item.label === 'Payments'" />
         </div>
-        <span class="home-icon-lable">{{ item.label }}</span>
+
+        <span class="home-icon-lable" [innerHTML]="item.label"></span>
       </div>
     </div>
-
   </div>
   <br />
   <div class="d-flex justify-content-center">

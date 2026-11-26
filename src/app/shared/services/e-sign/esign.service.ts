@@ -22,6 +22,10 @@ export class EsignService{
       var email:any = this.apiService.emailCamp
       var mobile :any= this.apiService.custMobileNumber
       }else{
+        sessionStorage.setItem('emailesign',"komal.mahale@nusummit.com")
+      sessionStorage.setItem('fnameesign',"Komal")
+      sessionStorage.setItem('lnameesign',"Mahale")
+      sessionStorage.setItem('mobesign',"8975100409")
       var details= this.sessionStorageService.getCustomerDetails();
    var name = details?.HOLDER_FIRSTNAME
     var fname = details?.HOLDER_FIRSTNAME
@@ -67,23 +71,14 @@ var email :any= this.sessionStorageService.getCustomerEmail();
           Firstname: policyObj?.witnessDetails?.formValues?.fname,
           LastName: policyObj?.witnessDetails?.formValues?.lname,
         };
-      } else if (policyObj.isRider) {
-        Request = {
-          ProposalNo: policyObj.policy?.policyNumber,
-          Quotation: policyObj.policy?.policyNumber,
-          PolicyNo: policyObj.policy?.policyNumber,
-          source: "SMARTCARE",
-          isSequentialSign: "false",
-          isSignAllPages: "true",
-          module: "Rider",
-          pdf: policyObj.pdf,
-          email: "komal.mahale@nusummit.com",
-          MobileNo: "9769443223",
-          Firstname: "Komal",
-          LastName: "mahale",
-        };
-      } else {
+      } 
+     
+       else {
          ///sss change 16/10/25 
+         var emailesign = sessionStorage.getItem('emailesign')
+        var fnameesign = sessionStorage.getItem('fnameesign')
+        var lnameesign = sessionStorage.getItem('lnameesign')
+        var mobesign = sessionStorage.getItem('mobesign')
         var loanpdf = sessionStorage.getItem("loanPDF") ?? "";
         var Request: any = {
           ProposalNo: policyObj.policy?.policyNumber,
@@ -101,10 +96,10 @@ var email :any= this.sessionStorageService.getCustomerEmail();
           //   LastName: "",
           // },
           Sign1: {
-            email: "komal.mahale@nusummit.com",
-            MobileNo: '9769443223',
-             Firstname: 'Komal',
-            LastName: "mahale",
+            email:emailesign,
+            MobileNo: mobesign,
+             Firstname: fnameesign,
+            LastName: lnameesign,
           },
           Sign2: {
             email: policyObj.witnessDetails?.formValues?.email,

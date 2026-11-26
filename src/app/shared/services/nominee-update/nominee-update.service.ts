@@ -171,10 +171,23 @@ export class NomineeUpdateService {
     console.log(nomineeData, 'nomineeData')
     var loginType = this.sessionStorageService.getLoginType();
     return new Promise((resolve, reject) => {
+
+      const relationCodeMap: any = {
+        Son: '02',
+        Daughter: '03',
+        Father: '04',
+        Husband: '07',
+        Mother: '08',
+        Wife: '10'
+      };
+
+      const relation = nomineeData.updateNomineeForm.relationship;
+      const relationCode = relationCodeMap[relation] || '';
+
       const serviceName: any = this.serviceListService.apiNameList.saveNominee;
       const authkey = this.apiService.get104AuthKey();
 
-      const dob = moment(nomineeData.updateNomineeForm.nomineeDOB, "YYYY-MM-DD").format("DD/MM/YYYY");
+      const dob = moment(nomineeData.updateNomineeForm.nomineeDOB, ["YYYY-MM-DD", "DD/MM/YYYY"]).format("DD/MM/YYYY");
 
       const requestBody = `<${serviceName} xmlns="http://tempuri.org/">
       
@@ -201,6 +214,7 @@ export class NomineeUpdateService {
 
       <Relationship_with_LA>${nomineeData.updateNomineeForm.relationship}</Relationship_with_LA>
       <nomineeType>Nominee</nomineeType>
+      <Relationship_with_nominee_Code>${relationCode}</Relationship_with_nominee_Code>
 
     </${serviceName}>`;
 
@@ -218,12 +232,54 @@ export class NomineeUpdateService {
   }
 
   saveAppointeeDetails(nomineeData: any, proposalNumber: string) {
+    const relationCodeMap: any = {
+      'Brother': '01',
+      'Son': '02',
+      'Daughter': '03',
+      'Father': '04',
+      'Grand Father': '05',
+      'Grand Mother': '06',
+      'Husband': '07',
+      'Mother': '08',
+      'Sister': '09',
+      'Wife': '10',
+      'Others': '11',
+      'Adopted heirs': '12',
+      'Aunt': '13',
+      'Brother-in-law': '14',
+      'Brother in law': '14',
+      'Cousin': '15',
+      'Daughter-in-law': '16',
+      'Daughter in law': '16',
+      'Father-in-law': '17',
+      'Father in law': '17',
+      'Grand Daughter': '18',
+      'Grand Son': '19',
+      'Legal Guardian': '20',
+      'Mother-in-law': '21',
+      'Mother in law': '21',
+      'Nephew': '22',
+      'Niece': '23',
+      'Sister-in-law': '24',
+      'Sister in law': '24',
+      'Son-in-law': '25',
+      'Son in law': '25',
+      'Spouse': '26',
+      'Uncle': '27',
+      'Trustee': '28',
+      'Friend': '29',
+      'Unrelated': '30'
+    };
+
+    const relationName = nomineeData.apointeeForm.relationWithLifeAssured || '';
+    const relationCode = relationCodeMap[relationName] || '';
     var loginType = this.sessionStorageService.getLoginType();
     return new Promise((resolve, reject) => {
+
       const serviceName: any = this.serviceListService.apiNameList.saveNominee;
       const authkey = this.apiService.get104AuthKey();
 
-      const dob = moment(nomineeData.apointeeForm.dob, "YYYY-MM-DD").format("DD/MM/YYYY");
+      const dob = moment(nomineeData.apointeeForm.dob, ["YYYY-MM-DD", "DD/MM/YYYY"]).format("DD/MM/YYYY");
 
       const requestBody = `<${serviceName} xmlns="http://tempuri.org/">
       
@@ -248,8 +304,9 @@ export class NomineeUpdateService {
       <Mobile_no>${nomineeData.apointeeForm.phone}</Mobile_no>
       <EmailId>${nomineeData.apointeeForm.email}</EmailId>
 
-      <Relationship_with_LA>${nomineeData.apointeeForm.relationWithLifeAssured}</Relationship_with_LA>
+      <Relationship_with_LA>${relationName}</Relationship_with_LA>
       <nomineeType>Appointee</nomineeType>
+      <Relationship_with_LA_Code>${relationCode}</Relationship_with_LA_Code>
 
     </${serviceName}>`;
 
@@ -282,7 +339,12 @@ export class NomineeUpdateService {
       this.apiService.makePostRequestPOS(serviceName, requestBody)
         .subscribe((response) => {
           if (response) {
-            resolve(response?.[resultTag]);
+            // resolve(response?.[resultTag]);
+            response = this.encryptDecryptService.decryptUsingAES256(
+              response?.[resultTag],)
+            response = `<${resultTag}>${response}</${resultTag}>`
+            response = this.apiService.xmlToJson(response, resultTag);
+            resolve(response?.[resultTag])
           } else {
             reject('No response');
           }

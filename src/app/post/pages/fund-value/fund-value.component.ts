@@ -31,11 +31,8 @@ export class FundValueComponent {
   totalFundValue: any = 0;
   policyDetails: any = {};
   number = Number;
-
-
   @ViewChild(DisplayPopUpComponent)
   displayPopUpComponent: DisplayPopUpComponent;
-
 
   constructor(
     private sessionStorageService: SessionStorageService,
@@ -52,7 +49,6 @@ export class FundValueComponent {
     let data = this.userDetailsService.getPersonalDetailsData(
       "post",
     );
-
     // this.dob = moment(data.HOLDERPERSONDOB).format("YYYY-MM-DD")
     this.dob = data.HOLDERPERSONDOB;
     this.getPoliciesNew();
@@ -62,21 +58,15 @@ export class FundValueComponent {
     this.policyService.getAllPolicies(this.pageName, "post")
       .then((policies: any) => {
         this.policies = policies;
-        // if (this.policies?.length > 0) {
         this.selectedPolicy = this.policies[0].policyNumber;
-        //   this.getData();
-        // }
       });
   }
 
   onPolicySelect(policy: any) {
     this.selectedPolicy = policy.policyNumber;
-    // this.policyNumber = policy.policyNumber;
     this.policyNumber = this.selectedPolicy;
     this.getData();
   }
-
-
 
   getData() {
     if (this.policyNumber) {
@@ -138,15 +128,10 @@ export class FundValueComponent {
                 this.stringsService.unitStatementExcErr
               );
             }
-
-
             this.personalData = {
               customerMobile: response.mobile,
               customerEmail: response.data,
             };
-
-            console.log('personalDatails are', this.policyData,)
-
           }
           else {
             this.displayPopUpComponent.showPopUp(
@@ -154,11 +139,9 @@ export class FundValueComponent {
             );
           }
         })
-
     }
   }
   getTotalFundValue(event: any) {
     this.totalFundValue = event;
   }
-
 }

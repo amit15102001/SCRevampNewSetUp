@@ -11,13 +11,13 @@
                   class="badge bg-warning text-dark d-flex align-items-center gap-2 px-3 py-2 rounded-pill">
                   {{ policyType }}
                 </div>
-                <h5 class="mb-0" style="color:#2A2076">{{productName}}</h5>
+                <h5 class="mb-0" style="color:#2A2076">{{productName | uppercase}}</h5>
                 <div class="d-flex align-items-center gap-3 mt-md-0">
                   <span class="text-muted small">POLICY NUMBER:
                     <strong>{{policyNumber}}</strong></span>
                   </div>
                 </div>
-                <span class="badge pill-active px-3 py-2 rounded-pill">Active</span>
+                <span class="badge pill-active px-3 py-2 rounded-pill">{{status}}</span>
               </div>
             </div>
           </div>
@@ -26,9 +26,9 @@
         <div class="container px-0">
           <div class="card p-4 shadow-sm premium-card">
             <div class="container d-flex align-items-baseline gap-2 p-2 justify-content-center mb-3"
-              style="background-color: #E6F7FD; font-size: 12px; border-radius: 10px;">
+              style="background-color: #fcecff; font-size: 12px; border-radius: 10px;">
               <img src="assets/images/exclaim.svg" class="w-10" />
-              <p class="font-blue mb-0 text-uppercase">
+              <p class="mb-0">
                 You can withdraw a part of your fund value if you meet the policy's
                 criteria. Select a policy to find out your partial withdrawal quote.
               </p>
@@ -84,17 +84,17 @@
             }
 
             <div class="container d-flex align-items-baseline gap-2 p-2 justify-content-center mb-3"
-              style="background-color: #E6F7FD; font-size: 12px; border-radius: 10px;">
+              style="background-color: #fcecff; font-size: 12px; border-radius: 10px;">
               <img src="assets/images/exclaim.svg" class="w-10" />
               <div>
-                <p class="font-blue mb-0 text-uppercase">
+                <p class="mb-0">
                   Please note:
-                  Please note that for partial withdrawal requests submitted before 3.00
+                  that for partial withdrawal requests submitted before 3.00
                   pm,
                   the Net Asset Value (NAV) of the same day** shall be applicable and post
                   3:00 pm, NAV of the next day** will be applicable.
                 </p>
-                <p class="font-blue mb-0 text-uppercase">**Day refers to the working days
+                <p class="mb-0">**Day refers to the working days
                   when
                   the stock market is functioning.
                 </p>

@@ -569,10 +569,10 @@ export class SetMpinComponent {
               JSON.stringify(plcdtls),
             ),
           });
-          await Preferences.set({
-            key: 'mpin',
-            value: 'true',
-          });
+          // await Preferences.set({
+          //   key: 'mpin',
+          //   value: 'true',
+          // });
           console.log(userData);
           this.router.navigate(['setup-mpin']);
         } else {

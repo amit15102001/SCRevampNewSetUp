@@ -77,10 +77,7 @@ export class PaymentFrequencyComponent {
     // this.getData()
   }
 
-  // onShowSuccess(event: boolean) {
-  //   this.isShow = false;
-  //   this.showSuccess = true;
-  // }
+
   
   onShowSuccess(value: boolean) {
     this.showSuccess = value;

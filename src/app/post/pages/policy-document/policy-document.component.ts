@@ -28,11 +28,9 @@ export class PolicyDocumentComponent {
   policies: any;
   selectedPolicy: any;
   isUlipPolicy: boolean = false;
-
   @ViewChild(DisplayPopUpComponent)
   displayPopUpComponent: DisplayPopUpComponent;
   policynum: any ='';
-
 
   constructor(
     private sessionStorageService: SessionStorageService,
@@ -126,13 +124,10 @@ export class PolicyDocumentComponent {
               otp: "",
             }
             this.policyData.POLICYTYPE = this.policyData.policyType;
-
-
             this.personalData = {
               customerMobile: response.mobile,
               customerEmail: response.data,
             };
-
             this.cdr.detectChanges();
             console.log('personalDatails are', this.policyData,)
 
@@ -143,7 +138,6 @@ export class PolicyDocumentComponent {
             );
           }
         })
-
     }
   }
 }

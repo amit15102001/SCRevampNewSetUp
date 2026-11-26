@@ -24,6 +24,7 @@ export class PaymentHistoryComponent implements OnInit {
 visibleCount: number = 7;
 maxRows: number = 7;
 isExpanded: boolean = false;
+isPaymentReceved : boolean = true;
 
   constructor(
     private paymentHistoryService: PaymentHistoryServiceService,
@@ -32,6 +33,10 @@ isExpanded: boolean = false;
   ngOnInit(): void {
     this.setRowLimit();
    }
+
+  toggleOpen(value:boolean){
+    this.isPaymentReceved = value;
+  }
 
   // ngAfterViewInit(): void {
   //   console.log("this.formInputs",this.formInputs);
@@ -244,6 +249,8 @@ toggleRows() {
 
   this.isExpanded = !this.isExpanded;
 }
+
+
 setRowLimit() {
   const width = window.innerWidth;
 

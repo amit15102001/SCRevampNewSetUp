@@ -39,6 +39,8 @@ import { NpsCornerComponent } from './pages/nps-corner/nps-corner.component';
 import { CampaignFundValueComponent } from './pages/campaign-fund-value/campaign-fund-value.component';
 import { OnlineRevivalDghComponent } from './pages/online-revival/online-revival-dgh/online-revival-dgh.component';
 import { CampaignPayRenewalComponent } from './pages/campaign-pay-renewal/campaign-pay-renewal.component';
+import { CampaignSurrenderQuoteComponent } from './pages/campaign-surrender-quote/campaign-surrender-quote.component';
+import { CampaignUpdateContactDetailsComponent } from './pages/campaign-update-contact-details/campaign-update-contact-details.component';
 @NgModule({
   declarations: [
     CampaignComponent,
@@ -76,7 +78,9 @@ import { CampaignPayRenewalComponent } from './pages/campaign-pay-renewal/campai
     NpsCornerComponent,
     CampaignFundValueComponent,
     OnlineRevivalDghComponent,
-    CampaignPayRenewalComponent
+    CampaignPayRenewalComponent,
+    CampaignSurrenderQuoteComponent,
+    CampaignUpdateContactDetailsComponent
   ],
   imports: [
     CommonModule,

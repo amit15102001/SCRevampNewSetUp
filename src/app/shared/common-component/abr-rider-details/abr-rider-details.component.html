@@ -318,26 +318,6 @@
               <div class="divider-line"></div>
               <div class="value table-data">0</div>
             </div>
-
-            <!-- <div class="table-row">
-              <div class="label table-data">
-                Total Rider Premium Payable (Rs.)
-              </div>
-              <div class="divider-line"></div>
-              <div class="value table-data">₹14,802</div>
-            </div>
-
-            <div class="table-row">
-              <div class="label table-data">Base Premium Payable (Rs.)</div>
-              <div class="divider-line"></div>
-              <div class="value table-data">75,00,000</div>
-            </div>
-
-            <div class="table-row">
-              <div class="label table-data">Total Amount Payable (Rs.)</div>
-              <div class="divider-line"></div>
-              <div class="value table-data">75,00,000</div>
-            </div> -->
           </div>
 
           <small class="text-muted mb-3"
@@ -345,40 +325,7 @@
             time to time.
           </small>
 
-          <!-- <div class="container bg-white p-3 border-box my-4">
-          <p class="" style="font-size: 15px">
-            Is there any change in Nationality & Occupdation?
-          </p>
-
-          <div class="btn-group gap-3" role="group">
-            <input
-              type="radio"
-              class="btn-check"
-              name="change"
-              id="changeYes"
-              autocomplete="off"
-            />
-            <label
-              class="btn container-border px-4 form-btn-small"
-              for="changeYes"
-              >Yes</label
-            >
-
-            <input
-              type="radio"
-              class="btn-check"
-              name="change"
-              id="changeNo"
-              autocomplete="off"
-              checked
-            />
-            <label
-              class="btn container-border px-4 form-btn-small"
-              for="changeNo"
-              >No</label
-            >
-          </div>
-        </div> -->
+         
           <div class="container bg-white p-3 border-box my-4">
             <p style="font-size: 15px">
               Is there any change in Nationality & Occupation?
@@ -422,7 +369,7 @@
 
           <!-- Confirmation -->
 
-          <div class="mb-3 mt-3 od-checkbox" *ngIf="isOccupationOpen">
+          <div class="mb-3 mt-3 od-checkbox" *ngIf="isOccupationOpen || policyForm.get('occupationCategory')?.value === 'Others'">
             <div class="container-border">
               <div
                 style="
@@ -899,10 +846,6 @@
         </form>
 
         <div class="form-check tnc p-2 mb-3">
-          <!-- <input class="form-check-input me-2" type="checkbox" id="confirm1" />
-          <label class="form-check-label" for="confirm1">
-            I agree to the <a href="#">Terms & Conditions</a>
-          </label> -->
           <div
             #tooltipDiv
             class="radiolabel"
@@ -934,7 +877,7 @@
         <div
           class="container d-flex align-items-baseline gap-2 p-2 justify-content-center mb-3"
           style="
-            background-color: #e6f7fd;
+            background-color: #fcecff;
             font-size: 12px;
             border-radius: 10px;
             max-width: 600px;
@@ -1035,8 +978,7 @@
   (onCloseModal)="onCloseModalPreview($event)"
 >
 </app-abr-modal>
-<!-- <app-mandate-configuration></app-mandate-configuration> -->
-<!-- <app-mandate-configuration></app-mandate-configuration> -->
+
 
 <app-shared-verify-otp-popup #otpPopup (otpResult)="onOtpResult($event)">
 </app-shared-verify-otp-popup>

@@ -98,7 +98,7 @@ export class FundValuedetailsService {
       this.apiService
         .makePostRequestPOS(serviceName, requestBody)
         .subscribe((Data) => {
-          if (Data[resultTag] !== 0) {
+          if (Data[resultTag] != 0) {
             try {
               Data = Data?.[resultTag];
               const fundResponse = this.handleFundsAPIResponse(Data, false);
@@ -112,6 +112,62 @@ export class FundValuedetailsService {
         });
     });
   }
+  // handleFundsAPIResponse(response: any, isIndigoPolicy: boolean) {
+  //   var Data: any;
+  //   if (isIndigoPolicy) {
+  //     Data = response?.NewDataSet?.Table;
+  //   } else {
+  //     Data = response?.Dataset?.FundValueDT;
+  //   }
+  //   var jsonData = new Array();
+
+  //   if (!Array.isArray(Data)) jsonData.push(Data);
+  //   else jsonData = Data;
+
+  //   var totalFundValue = 0;
+  //   var fundData = new Array();
+
+  //   for (var i = 0; i < jsonData.length; i++) {
+  //     var FUNDNAME, VALUE, NAV, UNITS;
+
+  //     FUNDNAME = jsonData[i].FUNDNAME;
+  //     if (FUNDNAME == undefined) {
+  //       FUNDNAME = "";
+  //     }
+  //     try {
+  //       FUNDNAME = FUNDNAME.substring(8);
+  //     } catch (error) { }
+
+  //     VALUE = Math.round(jsonData[i].VALUE * 100) / 100;
+  //     if (VALUE == undefined) {
+  //       VALUE = 0;
+  //     }
+  //     totalFundValue = totalFundValue + VALUE;
+
+  //     NAV = Math.round(jsonData[i].NAV * 100) / 100;
+  //     if (NAV == undefined) {
+  //       NAV = 0;
+  //     }
+
+  //     UNITS = Math.round(jsonData[i].UNITS * 100) / 100;
+  //     if (UNITS == undefined) {
+  //       UNITS = 0;
+  //     }
+
+  //     fundData.push({
+  //       FUNDNAME: FUNDNAME,
+  //       VALUE: VALUE,
+  //       NAV: NAV,
+  //       UNITS: UNITS,
+  //       totalFundValue: totalFundValue,
+  //     });
+  //   }
+  //   return {
+  //     productName: response?.Dataset?.CustomerPolicyDetails?.PRODUCT,
+  //     fundData,
+  //     totalFundValue
+  //   };
+  // }
   handleFundsAPIResponse(response: any, isIndigoPolicy: boolean) {
     var Data: any;
     if (isIndigoPolicy) {
@@ -119,10 +175,14 @@ export class FundValuedetailsService {
     } else {
       Data = response?.Dataset?.FundValueDT;
     }
-    var jsonData = new Array();
+    // var jsonData = new Array();
+  // let jsonData = Array.isArray(Data) ? Data : [Data];
+  //   if (!Array.isArray(Data)) jsonData.push(Data);
+  //   else jsonData = Data;
+  let jsonData = Data
+  ? (Array.isArray(Data) ? Data : [Data])
+  : [];
 
-    if (!Array.isArray(Data)) jsonData.push(Data);
-    else jsonData = Data;
 
     var totalFundValue = 0;
     var fundData = new Array();
@@ -165,7 +225,9 @@ export class FundValuedetailsService {
     return {
       productName: response?.Dataset?.CustomerPolicyDetails?.PRODUCT,
       fundData,
-      totalFundValue
+      totalFundValue,
+      holderName: response?.Dataset?.CustomerPolicyDetails?.POLICYHOLDER,
+      fup:response?.Dataset?.CustomerPolicyDetails?.FUP_DATE,
     };
   }
 }

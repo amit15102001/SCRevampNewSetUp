@@ -440,7 +440,7 @@ select {
 }
 
 .bg-checkbox {
-  background-color: #e6f7fd;
+  background-color: #fcecff;
 }
 
 .form-check .form-check-input:checked {
@@ -463,9 +463,14 @@ select {
 .label-title {
   font-size: 11px;
   font-weight: 600;
-  color: #9aa0ad;
+  // color: #9aa0ad;
+  color: #2A2076;
   margin-bottom: 4px;
   text-transform: uppercase;
+}
+
+.txt-color{
+  color: #2A2076;
 }
 
 .card-font-w {

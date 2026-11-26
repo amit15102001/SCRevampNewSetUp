@@ -1,16 +1,9 @@
 <app-display-pop-up></app-display-pop-up>
-
-<!-- <div class="page-container">
-<div class="desktop-box">
-  <div class="mobile-container"> -->
-    <app-policy-tab-headers (policyNumber)="onPolicySelect($event)" pageName="pwq" [particularpolicy]="policynum"></app-policy-tab-headers>
-    @if (policyData  && isUlipPolicy) {
-      <div>
-        <!-- <share-unit-statement [formInputs]="policyData"></share-unit-statement> -->
-        <share-unit-statement [inputData]="policyData" [loginType]="loginType"
-        [personalData]="personalData"></share-unit-statement>
-      </div>
-    }
-  <!-- </div>
+<app-policy-tab-headers (policyNumber)="onPolicySelect($event)" pageName="pwq"
+  [particularpolicy]="policynum"></app-policy-tab-headers>
+@if (policyData && isUlipPolicy) {
+<div>
+  <share-unit-statement [inputData]="policyData" [loginType]="loginType"
+    [personalData]="personalData"></share-unit-statement>
 </div>
-</div> -->
+}

@@ -26,16 +26,11 @@ export class PremiumCertificateComponent {
     this.policyNumber = sessionStorage.getItem('loginBy');
     let data = this.userDetailsService.getPersonalDetailsData(this.loginType);
     this.dob = data.HOLDERPERSONDOB;
-     console.log(history.state.policyData)
 
-  const policyNumberhistory = history.state.policyData;
-  if(policyNumberhistory){
-   console.log('ssssssetautodebitpolicyNumber', policyNumberhistory);
-  this.policynum = policyNumberhistory.policy;
-}
-  }
-
-  onClick() {
+    const policyNumberhistory = history.state.policyData;
+    if (policyNumberhistory) {
+      this.policynum = policyNumberhistory.policy;
+    }
   }
 
   onPolicySelect(policy: any) {

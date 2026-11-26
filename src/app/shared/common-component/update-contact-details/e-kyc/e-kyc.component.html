@@ -1,0 +1,92 @@
+<app-display-pop-up></app-display-pop-up>
+<div class="animate__animated animate__fadeInUp animate__delay-1s home-container mb-3 p-2" >
+
+  <!-- AAdhar otp start -->
+
+  <div class="Addressbox-form">
+    <div class="">
+      <input class="form-control" autocomplete="off" type="text" name="edtAadharNumber" id="edtAadharNumber"
+        placeholder="Aadhar Numbere/VID Number" [(ngModel)]="edtAadharNumber"
+        (keyup)="errMsg = '';edtAadharNumber = regx()" maxlength="12" [disabled]="!isDataNotShow" />
+      <div class="errColor">{{ errMsg }}</div>
+    </div>
+  </div>
+
+ <!-- AAdhar otp end -->
+
+  <div class="whatsapp-container">
+    <app-whatsapp-check-box (whatsappData)="onChangeWhatsappOpt()" [mobileNumber]="newMobileNo"
+      [loginType]="holderPersonalDetails?.loginType" [pageName]="'updatecontact'"></app-whatsapp-check-box>
+  </div>
+
+  <!-- Concent check -->
+
+
+
+  <div class="consent-container">
+
+   <div class="disclaimer">
+  <div class="consent-container">
+    
+    <label class="checkbox-wrapper">
+      <input type="checkbox" [(ngModel)]="cb_delaration" />
+    </label>
+
+    <div class="text-section">
+      {{ declarationTxt1 }}
+      @if(!isShowDeclaration){<span>...</span>}
+      @if(isShowDeclaration){<span> {{ declarationTxt2 }}</span>}
+
+      <a class="read-link" (click)="isShowDeclaration = !isShowDeclaration">
+        @if(!isShowDeclaration){<span>Read More</span>}
+        @else{<span>Read Less</span>}
+      </a>
+    </div>
+
+  </div>
+</div>
+
+    <!-- <div id="Concent" class="text-section">
+      <div class="disclaimer pointerCursor">
+        {{ declarationTxt1 }}
+      </div>
+
+      <a (click)="showDeclaration()" class="read-link">
+        <span *ngIf="!isShowDeclaration">Read More</span>
+      </a>
+
+      <div *ngIf="isShowDeclaration" class="expanded-text">
+        {{ declarationTxt2 }}
+        <a (click)="showDeclaration()" class="read-link">
+          <span *ngIf="isShowDeclaration">Read Less</span>
+        </a>
+      </div>
+    </div> -->
+
+  </div>
+
+  <!-- OTP verification -->
+  <!-- <div class="form-group mb-3" *ngIf="isOTPSent">
+    <otp-input></otp-input>
+  </div> -->
+  <!-- <div class="clearfix"></div> -->
+  <div *ngIf="!isOTPSent && !isOTPVerified" style="margin-top: 20px">
+    <a (click)="generateOTP()" class="btn-default arrow ChangeDATE text-center">Submit</a>
+  </div>
+  <!-- <div *ngIf="isOTPSent">
+    <a (click)="validateOTP()" class="btn-default arrow ChangeDATE">Validate & Proceed</a>
+
+
+  </div> -->
+
+  <!-- <div class="form-group text-center" id="whatsappDivId">
+    <otp-timer [resendAction]="generateOTP" *ngIf="!isOTPVerified"></otp-timer>
+  </div> -->
+
+  <!-- end -->
+
+
+</div>
+
+   <app-shared-verify-otp-popup #otpPopup (otpResult)="onOtpResult($event)">
+  </app-shared-verify-otp-popup>

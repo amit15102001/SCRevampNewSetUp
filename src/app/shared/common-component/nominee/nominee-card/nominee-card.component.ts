@@ -65,8 +65,8 @@ export class NomineeCardComponent {
         let policyNos = policies;
         if (policyNos == 0) {
           this.displayPopUpComponent.showPopUp(
-            "No policy is eligible for Nominee change",
-            this.routerParamService.redirectToHome,
+            "Policy is not eligible for Nomination change",
+            this.routerParamService.redirectToPostLoginHome,
           );
         }
       })

@@ -28,10 +28,9 @@ export class UnitStatementComponent {
   policies: any;
   selectedPolicy: any;
   isUlipPolicy: boolean = false;
-
   @ViewChild(DisplayPopUpComponent)
   displayPopUpComponent: DisplayPopUpComponent;
-  policynum: any ='';
+  policynum: any = '';
 
 
   constructor(
@@ -53,11 +52,11 @@ export class UnitStatementComponent {
     this.dob = data.HOLDERPERSONDOB
     console.log(history.state.policyData)
 
-  const policyNumberhistory = history.state.policyData;
-  if(policyNumberhistory){
-   console.log('ssssssetautodebitpolicyNumber', policyNumberhistory);
-  this.policynum = policyNumberhistory.policy;
-}
+    const policyNumberhistory = history.state.policyData;
+    if (policyNumberhistory) {
+      console.log('ssssssetautodebitpolicyNumber', policyNumberhistory);
+      this.policynum = policyNumberhistory.policy;
+    }
     this.getPoliciesNew();
   }
 
@@ -77,38 +76,6 @@ export class UnitStatementComponent {
     this.policyNumber = policy.policyNumber;
     this.getData();
   }
-
-
-  // getData() { 
-  //   if (this.policyNumber) {
-  //     this.apiservice
-  //       .getUserEmail(
-  //         this.policyType,
-  //         this.policyNumber,
-  //         "post",
-  //         this.dob,
-  //       )
-  //       .then((response: any) => {
-  //         console.log(response, 'response')
-  //         if (
-  //           response?.mobile != undefined &&
-  //           response?.mobile != null &&
-  //           response?.mobile?.trim() != ""
-  //         ) {
-  //           this.policyData = {
-  //             policyNumber: this.policyNumber,
-  //             customerMobile: response.mobile,
-  //             customerEmail: response.data,
-  //             policyProposalNumber: response?.otherData?.POLICYPROPOSALNUMBER,
-  //             customerId: response?.otherData?.HOLDERID,
-  //             productName: response[0]?.CustDls?.Table?.PRODUCTNAME,
-  //             loginType:'post'
-  //           }
-  //           this.cdr.detectChanges();
-  //         }
-  //       });
-  //   }
-  // }
   getData() {
     if (this.policyNumber) {
       this.apiservice
@@ -180,14 +147,13 @@ export class UnitStatementComponent {
             console.log('personalDatails are', this.policyData,)
 
           }
-           else {
+          else {
             this.displayPopUpComponent.showPopUp(
               this.stringsService.validateInputDetailsMsg,
             );
           }
         })
-        
     }
-    this.cdr.detectChanges();
+    // this.cdr.detectChanges();
   }
 }

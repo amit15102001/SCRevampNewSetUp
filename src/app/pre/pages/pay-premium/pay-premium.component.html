@@ -18,9 +18,12 @@
     </div>
 </div>
 <app-shared-verify-otp-popup #otpPopup (otpResult)="onOtpResult($event)" (withoutOTP)="handledWithoutOTP($event)"></app-shared-verify-otp-popup>
+<div class="tab-content mt-3">
 <div *ngIf="isShow && policyData.mobileNumber">
     <app-policy-tab-headers (policyNumber)="onPolicySelect($event)" [preLogin]='loginType' [policyData]="policyData"></app-policy-tab-headers>
 </div>
+
 <div *ngIf="isShow && policyObj">
     <app-pay-premium-shared (errorMsgg)="showPopups($event)" [formInputs]="policyObj" [isFromCampaign]="false"></app-pay-premium-shared>
+</div>
 </div>

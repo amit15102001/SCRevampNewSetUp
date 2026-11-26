@@ -6,17 +6,17 @@
 
             <div
                 class="alert outstanding-banner mb-3 d-flex align-items-baseline gap-md-3 gap-2 flex-column flex-md-row">
-                <div class="small font-blue">
+                <div class="font-blue"  style="font-weight: 500;">
                     Total Outstanding (Principal + Interest) as on {{ this.todayDate }} :
                 </div>
-                <div class="fs-6 font-blue" style="font-weight: 500;">
+                <div class="font-blue">
                     {{ apiData.Overall_Outstanding | currency:"INR"}}
                 </div>
             </div>
 
             <div class="card loan-card mb-3">
                 <div class="card-body">
-                    <h6 class="text-uppercase text-muted mb-3">Loan Details</h6>
+                    <h6 class="text-uppercase font-blue mb-3">Loan Details</h6>
                     <hr>
 
                     <div class="row g-3">
@@ -37,7 +37,7 @@
 
                         <div class="col-6">
                             <div class="label">Overall Outstanding :</div>
-                            <div class="value fw-semibold">{{ apiData.Overall_Outstanding | currency:"INR"}}</div>
+                            <div class="value">{{ apiData.Overall_Outstanding | currency:"INR"}}</div>
                         </div>
                     </div>
                 </div>

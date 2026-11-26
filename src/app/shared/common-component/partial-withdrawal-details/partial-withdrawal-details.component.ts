@@ -22,6 +22,7 @@ export class PartialWithdrawalDetailsComponent {
   policyNumber: any;
   productName: any;
   policyType: any;
+  status: any;
 
   pwQuote: PwQuoteModel = new PwQuoteModel();
 
@@ -61,7 +62,7 @@ export class PartialWithdrawalDetailsComponent {
 
       this.pwQuote = new PwQuoteModel();
 
-      const status = data.status?.toLowerCase();
+      this.status = data.status?.toLowerCase();
       const policyType = data.policyType?.toLowerCase();
 
       if (

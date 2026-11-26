@@ -1,30 +1,23 @@
-<div
-  class="animate__animated animate__fadeInUp animate__delay-1s"
-  id="addressDivId"
->
-  <input
-    type="checkbox"
-    checked="checked"
-    
-    [(ngModel)]="cb_delaration"
-    (change)="onConsentChange()"
-  />
+<app-display-pop-up></app-display-pop-up>
+<div class="animate__animated animate__fadeInUp animate__delay-1s" id="addressDivId">
+  <input type="checkbox" checked="checked" [(ngModel)]="cb_delaration" (change)="onConsentChange()" />
   <span class="checkmark"></span>
   <!-- randeep -->
-  @if(isMobile){
+  <!-- @if(isMobile){
   <div id="Concent Mobile">
     <textarea class="mobileDeclaration" rows="5" cols="41" disabled>
                {{ declarationTxt }}
                </textarea
     >
   </div>
-  }@else{
+  }@else{ -->
   <div id="Concent">
     <div class="disclaimer pointerCursor mb-3" style="margin-top: -2.75rem; cursor: pointer;">
-      {{ declarationTxt1 }}@if(!isShowDeclaration){<span>...</span>} @if(isShowDeclaration){<span> {{ declarationTxt2 }}</span>}
-      <a style="float: right" (click)="isShowDeclaration = !isShowDeclaration">
-        @if(!isShowDeclaration){<span class="">Read More</span>}@else{<span>Read Less</span>}</a
-      >
+      {{ declarationTxt1 }}@if(!isShowDeclaration){<span>...</span>} @if(isShowDeclaration){<span> {{ declarationTxt2
+        }}</span>}
+      <a style="float: right; color: #2a2076; text-decoration: underline;"
+        (click)="isShowDeclaration = !isShowDeclaration">
+        @if(!isShowDeclaration){<span class="">Read More</span>}@else{<span>Read Less</span>}</a>
     </div>
     <!-- @if(isShowDeclaration){
     <div style="font-size: 16px">
@@ -34,15 +27,42 @@
     </div>
     } -->
   </div>
-  }
+  <!-- } -->
+
+  <!-- NEW Consent -->
+  <!-- <div class="consent-wrapper mb-3">
+    <input type="checkbox" [(ngModel)]="cb_ckycDeclaration" (change)="onCKYCConsentChange()" />
+    <span class="checkmark"></span>
+
+    <div class="disclaimer pointerCursor" style="margin-top: -2.75rem; cursor: pointer">
+      {{ declarationTxt3 }}
+
+      @if(!isShowCKYCDeclaration){
+      <span>...</span>
+      }
+
+      @if(isShowCKYCDeclaration){
+      <span>{{ declarationTxt4 }}</span>
+      }
+
+      <a style="
+        float: right;
+        color: #2a2076;
+        text-decoration: underline;
+      " (click)="isShowCKYCDeclaration = !isShowCKYCDeclaration">
+        @if(!isShowCKYCDeclaration){
+        <span>Read More</span>
+        } @else{
+        <span>Read Less</span>
+        }
+      </a>
+    </div>
+  </div> -->
+
+
   <div class="form-group mb-3">
     <label for="languageSelect">Select Language</label>
-    <select
-      id="languageSelect"
-      class="form-control"
-      [(ngModel)]="selectedLanguage"
-      (change)="onLanguageChange()"
-    >
+    <select id="languageSelect" class="form-control" [(ngModel)]="selectedLanguage" (change)="onLanguageChange()">
       @for(lang of languages;track lang.label){
       <option [value]="lang.code">
         {{ lang.label }}
@@ -59,15 +79,9 @@
       declaration.
     </span>
   </div>
-  @if(audioSrc){<audio
-    #audioPlayer
-    [attr.key]="selectedLanguage"
-    controls
-    controlsList="nodownload"
-    (play)="onAudioPlay()"
-    preload="auto"
-  >
+  @if(audioSrc){<audio #audioPlayer [attr.key]="selectedLanguage" controls controlsList="nodownload"
+    (play)="onAudioPlay()" preload="auto">
     <source [src]="audioSrc" type="audio/wav" />
-    Your browser does not support audio</audio
-  >}
+    Your browser does not support audio
+  </audio>}
 </div>

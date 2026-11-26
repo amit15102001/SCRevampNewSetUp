@@ -5,6 +5,7 @@ import { DateMethodsService } from '../../services/date-methods/date-methods.ser
 import moment from 'moment';
 import { EncryptionService } from '../../services/encryption/encryption.service';
 import { Observable, map } from 'rxjs';
+import { environment } from '../../../../environments/environment.prod';
 
 @Injectable({
   providedIn: 'root'
@@ -22,7 +23,7 @@ export class PayPremiumServiceService {
     DOB: string,
     loginType: "post" | "pre" | "campaign" | "chatbot",
     isFromOR: boolean,
-    otp: string='',
+    otp: string = '',
   ): Observable<any> {
     const dobFormatted = moment(DOB).format("MM/DD/yyyy");
     const serviceName =
@@ -56,7 +57,10 @@ export class PayPremiumServiceService {
                         </${serviceName}>
                       `;
     } else {
-      requestBody = `  <${serviceName} xmlns="http://tempuri.org/">
+      if (environment.production == true) {
+
+
+        requestBody = `  <${serviceName} xmlns="http://tempuri.org/">
                           <BLN>${policyNumber}</BLN>
                           <ARK>0</ARK>
                         <AYT>${dobFormatted}</AYT>
@@ -64,6 +68,25 @@ export class PayPremiumServiceService {
                         <AKY>${this.apiService.get104AuthKey()}</AKY>
                         </${serviceName}>
                       `;
+
+      } else {
+        requestBody = `
+                                <${serviceName} xmlns="http://tempuri.org/">
+                                    <strPolicyNo>${policyNumber}</strPolicyNo>
+                                    <baCode>0</baCode>
+                                ${loginType == 'pre'
+            ? `<strDob>${dobFormatted}</strDob>`
+            : this.apiService.getSecurityParameters(
+              dobFormatted,
+              loginType,
+            )
+          }
+                                <strAuthKey>${this.apiService.get104AuthKey()}</strAuthKey>
+                                </${serviceName}>
+                            `;
+      }
+
+
     }
 
     if (isFromOR) {
@@ -74,24 +97,33 @@ export class PayPremiumServiceService {
       );
     }
 
-    return this.apiService.makePostRequestPOS(serviceName, requestBody).pipe(
-      map((response: any) => {
-        const apiResponse = response?.[resultTag];
-        if (loginType === "pre" || loginType === "chatbot") {
-          let decryptedResponse =
-            this.encryptionService.decryptUsingAES256(apiResponse);
-          if (decryptedResponse && decryptedResponse !== "0") {
-            decryptedResponse = this.apiService.xmlToJson(
-              decryptedResponse,
-              "PolicyDetails",
-            );
+    // if(loginType === "post"){
+    //   return this.apiService.makePostRequestPOS(serviceName, requestBody).pipe(
+    //     map((response: any) => {
+    //       const apiResponse = response?.[resultTag];
+    //         return apiResponse;
+    //     }),
+    //   );
+    // }else{
+      return this.apiService.makePostRequestPOS(serviceName, requestBody).pipe(
+        map((response: any) => {
+          const apiResponse = response?.[resultTag];
+          if (loginType === "pre" || loginType === "chatbot") {
+            let decryptedResponse =
+              this.encryptionService.decryptUsingAES256(apiResponse);
+            if (decryptedResponse && decryptedResponse !== "0") {
+              decryptedResponse = this.apiService.xmlToJson(
+                decryptedResponse,
+                "PolicyDetails",
+              );
+            }
+            return decryptedResponse;
+          } else {
+            return apiResponse;
           }
-          return decryptedResponse;
-        } else {
-          return apiResponse;
-        }
-      }),
-    );
+        }),
+      );
+    // }
   }
 
   getPolicyPayPremiumDetails1(
@@ -112,14 +144,13 @@ export class PayPremiumServiceService {
                       <${serviceName} xmlns="http://tempuri.org/">
                           <strPolicyNo>${policyNumber}</strPolicyNo>
                           <baCode>0</baCode>
-                      ${
-                        loginType == "pre"
-                          ? `<strDob>${dobFormatted}</strDob>`
-                          : this.apiService.getSecurityParameters(
-                              dobFormatted,
-                              loginType,
-                            )
-                      }
+                      ${loginType == "pre"
+        ? `<strDob>${dobFormatted}</strDob>`
+        : this.apiService.getSecurityParameters(
+          dobFormatted,
+          loginType,
+        )
+      }
                       <strAuthKey>${this.apiService.get104AuthKey()}</strAuthKey>
                       </${serviceName}>
                   `;

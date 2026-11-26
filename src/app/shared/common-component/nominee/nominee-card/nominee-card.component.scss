@@ -221,7 +221,7 @@ select {
 }
 
 .note-box {
-    background: #e7f2ff;
+    background: #fcecff;
     border-radius: 6px;
 }
 
@@ -232,17 +232,17 @@ select {
 }
 
 .field-label {
-    font-size: 10px;
-    font-weight: 400;
-    color: #918fa3;
+    font-size: 13px;
+    font-weight: 600;
+    color: #000;
     text-transform: uppercase;
     letter-spacing: 0.5px;
 }
 
 .field-value {
     font-size: 15px;
-    font-weight: 400;
-    color: #000;
+    // font-weight: 400;
+    color: #918fa3;
 }
 
 .section-header {
