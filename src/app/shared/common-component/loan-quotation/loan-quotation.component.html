@@ -15,15 +15,15 @@
                   <div class="d-flex justify-content-between align-items-start flex-wrap">
                     <div class="d-flex flex-column align-items-start gap-2 gap-md-2">
                       <div class="badge bg-warning text-dark d-flex align-items-center gap-2 px-3 py-2 rounded-pill">
-                        <i class="bi bi-award-fill"></i>{{ this.loanData?.policyType | policyCategory: this.loanData?.policySubtype }}
+                        <i class="bi bi-award-fill"></i> SAVINGS PLAN
                       </div>
-                        
-                      <h5 class="mb-0" style="color:#2A2076">{{ loanQuote.MIR_PLAN_ID | uppercase}}</h5>
+                      <h5 class="mb-0" style="color:#2A2076">{{ loanQuote.MIR_PLAN_ID }}</h5>
                       <div class="d-flex align-items-center gap-3 mt-md-0">
-                        <span class="fw-semibold small">POLICY NUMBER: {{ loanQuote.MIR_POL_EXT_ID }}</span>
+                        <span class="text-muted small">POLICY NUMBER:
+                          <strong> {{ loanQuote.MIR_POL_EXT_ID }} </strong></span>
                       </div>
                     </div>
-                    <span class="badge pill-active px-3 py-2 rounded-pill">{{ this.loanData.status}}</span>
+                    <span class="badge pill-active px-3 py-2 rounded-pill">Active</span>
                   </div>
                 </div>
               </div>
@@ -41,48 +41,48 @@
                 <table class="table table-borderless align-middle mb-0">
                   <tbody>
                     <tr>
-                      <td class="fw-semibold">Policy Holder Name</td>
-                      <td class="text-end">
+                      <td class="text-muted">Policy Holder Name</td>
+                      <td class="text-end fw-semibold">
                         <div class="num-scroll" tabindex="0">
                           {{ loanQuote.MIR_DV_OWN_CLI_NM }}
                         </div>
                       </td>
                     </tr>
                     <tr>
-                      <td class="fw-semibold">Policy Number</td>
-                      <td class="text-end">
+                      <td class="text-muted">Policy Number</td>
+                      <td class="text-end fw-semibold">
                         <div class="num-scroll" tabindex="0" style="width: 7rem !important;">
                           {{ loanQuote.MIR_POL_EXT_ID }}
                         </div>
                       </td>
                     </tr>
                     <tr>
-                      <td class="fw-semibold">Type of Assignment</td>
-                      <td class="text-end">
+                      <td class="text-muted">Type of Assignment</td>
+                      <td class="text-end fw-semibold">
                         <div class="num-scroll" tabindex="0">
                           {{ loanQuote.MIR_ASSI_TYP_CD }}
                         </div>
                       </td>
                     </tr>
                     <!-- <tr >
-                          <td class="fw-semibold">Plan Name</td>
-                          <td class="text-end">
+                          <td class="text-muted">Plan Name</td>
+                          <td class="text-end fw-semibold">
                             <div class="num-scroll" tabindex="0">
                               {{ loanQuote.MIR_PLAN_ID }}
                             </div>
                           </td>
                         </tr> -->
                     <tr>
-                      <td class="fw-semibold">Assignee Name</td>
-                      <td class="text-end">
+                      <td class="text-muted">Assignee Name</td>
+                      <td class="text-end fw-semibold">
                         <div class="num-scroll" tabindex="0">
                           {{ loanQuote.MIR_DV_ASIGN_CLI_NM }}
                         </div>
                       </td>
                     </tr>
                     <tr style="border-bottom: 1px solid lightgray;">
-                      <td class="fw-semibold">Loan Effective Date</td>
-                      <td class="text-end">
+                      <td class="text-muted">Loan Effective Date</td>
+                      <td class="text-end fw-semibold">
                         <div class="num-scroll" tabindex="0">
                           {{ loanQuote.MIR_DV_EFF_DT | date:'dd-MMM-yyyy' }}
                         </div>
@@ -91,9 +91,9 @@
                   </tbody>
                 </table>
               </div>
-              <h6 class="text-center fw-semibold" style="color: #2a2076;">Approximate Loan Amount</h6>
+              <h6 class="text-center fw-semibold">Approximate Loan Amount</h6>
               <div class="container d-flex align-items-baseline gap-2 p-2 justify-content-center mb-3"
-                style="background-color: #fcecff; font-size: 12px; border-radius: 10px;">
+                style="background-color: #E6F7FD; font-size: 12px; border-radius: 10px;">
                 <img src="assets/images/exclaim.svg" class="w-10" />
                 <p class="font-blue mb-0 text-uppercase">
                   You are eligible to avail a loan worth:
@@ -103,8 +103,8 @@
                 <table class="table table-borderless align-middle mb-0">
                   <tbody>
                     <tr>
-                      <td class="fw-semibold">Maximum Eligible Loan</td>
-                      <td class="text-end">
+                      <td class="text-muted">Maximum Eligible Loan</td>
+                      <td class="text-end fw-semibold">
                         <div class="num-scroll" tabindex="0">
                           {{
                           loanQuote.MIR_POL_LOAN_CV_AMT
@@ -114,8 +114,8 @@
                       </td>
                     </tr>
                     <tr>
-                      <td class="fw-semibold">Total Deductions</td>
-                      <td class="text-end">
+                      <td class="text-muted">Total Deductions</td>
+                      <td class="text-end fw-semibold">
                         <div class="num-scroll" tabindex="0">
                           {{
                           loanQuote.MIR_LOAN_DED_AMT
@@ -125,8 +125,8 @@
                       </td>
                     </tr>
                     <tr>
-                      <td class="fw-semibold">Unpaid Previous Shortages</td>
-                      <td class="text-end">
+                      <td class="text-muted">Unpaid Previous Shortages</td>
+                      <td class="text-end fw-semibold">
                         <div class="num-scroll" tabindex="0">
                           {{
                           loanQuote.MIR_DV_PRV_SHRTG
@@ -136,8 +136,8 @@
                       </td>
                     </tr>
                     <tr>
-                      <td class="fw-semibold">Current Outstanding Loan</td>
-                      <td class="text-end">
+                      <td class="text-muted">Current Outstanding Loan</td>
+                      <td class="text-end fw-semibold">
                         <div class="num-scroll" tabindex="0">
                           {{
                           loanQuote.MIR_OS_LOAN_AMT
@@ -147,8 +147,8 @@
                       </td>
                     </tr>
                     <tr>
-                      <td class="fw-semibold">Outstanding Capitalized Interest</td>
-                      <td class="text-end">
+                      <td class="text-muted">Outstanding Capitalized Interest</td>
+                      <td class="text-end fw-semibold">
                         <div class="num-scroll" tabindex="0">
                           {{
                           loanQuote.MIR_OS_CAP_INT_AMT
@@ -158,8 +158,8 @@
                       </td>
                     </tr>
                     <tr>
-                      <td class="fw-semibold">Due Interest</td>
-                      <td class="text-end">
+                      <td class="text-muted">Due Interest</td>
+                      <td class="text-end fw-semibold">
                         <div class="num-scroll" tabindex="0">
                           {{
                           loanQuote.MIR_OS_DUE_INT_AMT
@@ -169,8 +169,8 @@
                       </td>
                     </tr>
                     <tr>
-                      <td class="fw-semibold">Total Payables</td>
-                      <td class="text-end">
+                      <td class="text-muted">Total Payables</td>
+                      <td class="text-end fw-semibold">
                         <div class="num-scroll" tabindex="0">
                           {{
                           loanQuote.MIR_LOAN_PAY_AMT
@@ -180,8 +180,8 @@
                       </td>
                     </tr>
                     <tr>
-                      <td class="fw-semibold">Accrued Interest Payable</td>
-                      <td class="text-end">
+                      <td class="text-muted">Accrued Interest Payable</td>
+                      <td class="text-end fw-semibold">
                         <div class="num-scroll" tabindex="0">
                           {{
                           loanQuote.MIR_ACC_INT_AMT
@@ -192,7 +192,7 @@
                     </tr>
                     <tr style="border-top: 1px solid lightgray; border-bottom: 1px solid lightgray;">
                       <td class="fw-semibold" style="font-size:13px;">NET AMOUNT PAYABLE</td>
-                      <td class="text-end">
+                      <td class="text-end fw-semibold">
                         <div class="num-scroll" tabindex="0">
                           {{
                           loanQuote.MIR_NET_LOAN_PAY_AMT

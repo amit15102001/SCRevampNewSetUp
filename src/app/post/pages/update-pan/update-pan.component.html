@@ -1,6 +1,11 @@
 @if (!showPanSuccess) {
-<div>
-  <app-pan-update [personalData]="personalData" (showPanSuccess)="onShowPanSuccess($event)"
+  <div>
+    <app-pan-update [personalData]="personalData" (showPanSuccess)="onShowPanSuccess($event)"
     (showPanSuccessMSG)="onShowPanSuccessMSG($event)"></app-pan-update>
-</div>
+  </div>
+}
+@if (showPanSuccess) {
+  <div>
+    <app-pan-update-success [showPanSuccessMSG]="showPanSuccessMSG"></app-pan-update-success>
+  </div>
 }

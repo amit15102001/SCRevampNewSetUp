@@ -1,23 +1,23 @@
 @if (show) {
-<div id="popupDialogId" class="popupWrapper text-center animate_animated animate_fadeIn">
-  <div class="animate_animated animate_fadeIn">
-    <div class="popupbox">
-      @if (showCloseIcon) { <button type="button" class="btn-close" style="top: 15px; position: absolute; right: 5%"
+  <div id="popupDialogId" class="popupWrapper text-center animate_animated animate_fadeIn">
+    <div class="animate_animated animate_fadeIn">
+      <div class="popupbox">
+        @if (showCloseIcon) { <button type="button" class="btn-close" style="top: 15px; position: absolute; right: 5%" data-bs-dismiss="modal"
         (click)="closeModal()"></button>}
-      <div class="animate_animated animatezoomIn animate_delay-1s">
-        <div class="otpadd">
-          <p id="alerttextParaId" style="overflow-wrap: break-word" [innerHTML]="popUpMsg"></p>
-          @if (buttonDisable) {
-          <div id="popupOkButtonDivId" class="form-group">
-            <a class="btn-default arrow pulse submit text-center" (click)="closePopup()">{{
-              buttonName
-              }}</a>
+        <div class="animate_animated animatezoomIn animate_delay-1s">
+          <div class="otpadd">
+            <p id="alerttextParaId" style="overflow-wrap: break-word" [innerHTML]="popUpMsg"></p>
+            @if (buttonDisable) {
+              <div id="popupOkButtonDivId" class="form-group">
+                <a class="btn-default arrow pulse submit" (click)="closePopup()">{{
+                  buttonName
+                }}</a>
+              </div>
+            }
+            <!-- <span *ngIf="errorCode" style="color: #9695ac;">code: {{errorCode}}</span> -->
           </div>
-          }
-          <!-- <span *ngIf="errorCode" style="color: #9695ac;">code: {{errorCode}}</span> -->
         </div>
       </div>
     </div>
   </div>
-</div>
 }

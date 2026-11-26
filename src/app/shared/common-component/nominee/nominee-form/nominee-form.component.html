@@ -61,26 +61,14 @@
                                 <small for="dob" class="form-label-dob text-grey mt-2"
                                     (keyup)="onInputKeyup($event,'nomineeDOB')">Date of Birth<span
                                         class="text-danger">*</span></small>
-                                <img style="margin-left: 4px;" class="calendar-icon" src="assets/images/Calender-01.svg"
-                                    (click)="openDatePicker('updateNomineeForm.nomineeDOB')" />
-                                <input id="nomineeDOB" inputmode="numeric" formControlName="nomineeDOB"
-                                    class="form-control form-control-md input-style"
-                                    style="padding-left: 30px; font-size: 14px;" [placeholder]="dobPlaceholder"
-                                    maxlength="10" autocomplete="off" type="text" [max]="todayDate"
-                                    (focus)="dobPlaceholder = 'DD/MM/YYYY'" (blur)="validateDOB()"
-                                    (keyup)="formatNomineeDOB($event)" (keypress)="onDateKeyPress($event)"
-                                    (paste)="onDatePaste($event)" />
+                                <input formControlName="nomineeDOB" class="form-control form-control-md input-style "
+                                    type="date" id="dob" value="" [max]="todayDate" (change)="validateDOB()"
+                                    (blur)="validateDOB()">
                             </div>
-                            <small class="text-danger"
-                                *ngIf="parentForm.get('updateNomineeForm.nomineeDOB')?.touched &&
-                       parentForm.get('updateNomineeForm.nomineeDOB')?.hasError('required') || parentForm.get('updateNomineeForm.nomineeDOB')?.hasError('pattern')">
+                            <small class="text-danger" *ngIf="parentForm.get('updateNomineeForm.nomineeDOB')?.touched &&
+                       parentForm.get('updateNomineeForm.nomineeDOB')?.hasError('required')">
                                 Please select DOB
                             </small>
-                            <small class="text-danger"
-                                *ngIf="parentForm.get('updateNomineeForm.nomineeDOB')?.hasError('futureDate')">
-                                Future DOB is not allowed
-                            </small>
-
                         </div>
 
                         <div class="mobile-input-wrapper w-100 mb-4">
@@ -98,14 +86,12 @@
                                 <div class="input-block">
                                     <label for="relation-nominee" class="form-label-select">Relationship with Life
                                         Assured<span class="text-danger">*</span></label>
-                                    <div class="select-wrapper">
-                                        <select class="select-dropdown" formControlName="relationship">
-                                            <option value="">Select Relation</option>
-                                            <option *ngFor="let relation of nomineeRelationList" [value]="relation">
-                                                {{relation}}
-                                            </option>
-                                        </select>
-                                    </div>
+                                    <select class="form-select" formControlName="relationship">
+                                        <option value="">Select Relation</option>
+                                        <option *ngFor="let relation of nomineeRelationList" [value]="relation">
+                                            {{relation}}
+                                        </option>
+                                    </select>
                                 </div>
                             </div>
                             <small class="text-danger" *ngIf="parentForm.get('updateNomineeForm.relationship')?.touched &&
@@ -127,19 +113,15 @@
                         <div class="mobile-input-wrapper w-100 mb-4">
                             <div class="mobile-input-container tele-input">
                                 <div class="input-block">
-                                    <input type="text" inputmode="numeric" pattern="^[0-9]{10}$" minlength="10"
-                                        maxlength="10" id="mobileNumber" class="mobile-input" placeholder="Phone Number"
-                                        formControlName="nomineePhone" (keypress)="onlyNumber($event)"
-                                        (input)="onPhoneInput($event)">
-                                    <label for="mobileNumber" class="form-label">
-                                        Enter Nominee Phone
-                                    </label>
+                                    <input type="text" pattern="^[0-9]{10}$" minlength="10" maxlength="10"
+                                        id="mobileNumber" class="mobile-input" placeholder="Phone Number" value=""
+                                        formControlName="nomineePhone">
+                                    <label for="mobileNumber" class="form-label">Enter Nominee Phone</label>
                                 </div>
                             </div>
-
                             <small class="text-danger" *ngIf="parentForm.get('updateNomineeForm.nomineePhone')?.touched &&
-        parentForm.get('updateNomineeForm.nomineePhone')?.value &&
-        parentForm.get('updateNomineeForm.nomineePhone')?.hasError('pattern')">
+                              parentForm.get('updateNomineeForm.nomineePhone')?.value &&
+                              parentForm.get('updateNomineeForm.nomineePhone')?.hasError('pattern')">
                                 Please enter a valid 10 digit phone number
                             </small>
                         </div>
@@ -213,35 +195,23 @@
 
                 <div class="mt-2 col-sm-my-4 w-100" style="margin-bottom: 2rem;">
                     <div class="mobile-input-container col-md-12">
-                        <small for="dob" class="form-label-dob text-grey mt-2" (keyup)="onInputKeyup($event,'dob')">
-                            Date of Birth<span class="text-danger">*</span>
-                        </small>
-                        <img style="margin-left: 4px;" class="calendar-icon" src="assets/images/Calender-01.svg"
-                            (click)="openDatePicker('apointeeForm.dob')" />
-                        <input id="dob" inputmode="numeric" formControlName="dob"
-                            class="form-control form-control-md input-style"
-                            style="padding-left: 30px; font-size: 14px;" [placeholder]="dobPlaceholder" maxlength="10"
-                            autocomplete="off" type="text" [max]="todayDate" (focus)="dobPlaceholder = 'DD/MM/YYYY'"
-                            (blur)="validateAppointeeDOB()" (keyup)="formatAppointeeDOB($event)"
-                            (keypress)="onDateKeyPress($event)" (paste)="onDatePaste($event)" />
+                        <small for="dob" class="form-label-dob text-grey mt-2" (keyup)="onInputKeyup($event,'dob')">Date
+                            of Birth<span class="text-danger">*</span></small>
+                        <input formControlName="dob" class="form-control form-control-md input-style " type="date"
+                            id="dob" value="">
                     </div>
-                    <small class="text-danger" *ngIf="parentForm.get('apointeeForm.dob')?.touched">
-                        <span *ngIf="parentForm.get('apointeeForm.dob')?.hasError('required')">
-                            Please select DOB
-                        </span>
+                    <small class="text-danger" *ngIf="parentForm.get('apointeeForm.dob')?.touched &&
+                       parentForm.get('apointeeForm.dob')?.hasError('required')">
+                        Please select DOB
                     </small>
-
-                    <small class="text-danger" *ngIf="parentForm.get('apointeeForm.dob')?.hasError('dobErr')">
+                    <small class="text-danger" *ngIf="
+                      parentForm.get('apointeeForm.dob')?.hasError('dobErr')
+                    ">
                         Appointee's Age should be 18 or above
                     </small>
-
-                    <small class="text-danger" *ngIf="parentForm.get('apointeeForm.dob')?.hasError('futureDate')">
-                        Future DOB is not allowed
-                    </small>
-
                 </div>
 
-                <!-- <div class="mobile-input-wrapper w-100 mb-4">
+                <div class="mobile-input-wrapper w-100 mb-4">
                     <div class="mobile-input-container input-select">
                         <div class="input-block">
 
@@ -269,39 +239,6 @@
     ">
                         Please select relation
                     </small>
-                </div> -->
-
-
-                <div class="mobile-input-wrapper w-100 mb-4">
-                    <div class="mobile-input-container input-select">
-                        <div class="input-block">
-
-                            <label for="relation" class="form-label-select">
-                                Relationship with Life Assured
-                                <span class="text-danger">*</span>
-                            </label>
-
-                            <div class="select-wrapper">
-                                <select class="select-dropdown" formControlName="relationWithLifeAssured">
-
-                                    <option value="">Select Relation</option>
-
-                                    <option *ngFor="let option of AppointeeRelationList" [value]="option">
-                                        {{ option }}
-                                    </option>
-
-                                </select>
-                            </div>
-
-                        </div>
-                    </div>
-
-                    <small class="text-danger" style="font-size:12px" *ngIf="
-            parentForm.get('apointeeForm.relationWithLifeAssured')?.touched &&
-            parentForm.get('apointeeForm.relationWithLifeAssured')?.hasError('required')
-        ">
-                        Please select relation
-                    </small>
                 </div>
 
                 <div class="mobile-input-wrapper w-100 mb-4">
@@ -309,14 +246,12 @@
                         <div class="input-block">
                             <label for="relation-nominee" class="form-label-select">Relationship with
                                 Nominee<span class="text-danger">*</span></label>
-                            <div class="select-wrapper">
-                                <select class="select-dropdown" formControlName="relationWithNominee">
-                                    <option value="">Select Relation</option>
-                                    <option *ngFor="let relation of appointeeRlntWithNominee" [value]="relation">
-                                        {{relation}}
-                                    </option>
-                                </select>
-                            </div>
+                            <select class="form-select" formControlName="relationWithNominee">
+                                <option value="">Select Relation</option>
+                                <option *ngFor="let relation of appointeeRlntWithNominee" [value]="relation">
+                                    {{relation}}
+                                </option>
+                            </select>
                         </div>
                     </div>
                     <small class="text-danger" *ngIf="parentForm.get('apointeeForm.relationWithNominee')?.touched &&
@@ -338,19 +273,14 @@
                 <div class="mobile-input-wrapper w-100 mb-4">
                     <div class="mobile-input-container tele-input">
                         <div class="input-block">
-                            <input type="text" inputmode="numeric" pattern="^[0-9]{10}$" minlength="10" maxlength="10"
-                                id="mobileNumber" class="mobile-input" placeholder="Phone Number"
-                                formControlName="phone" (keypress)="onlyNumber($event)" (input)="onPhoneInput($event)">
-
-                            <label for="mobileNumber" class="form-label">
-                                Appointee Phone
-                            </label>
+                            <input type="text" pattern="^[0-9]{10}$" minlength="10" maxlength="10" id="mobileNumber"
+                                class="mobile-input" placeholder="Phone Number" value="" formControlName="phone">
+                            <label for="mobileNumber" class="form-label">Appointee Phone</label>
                         </div>
                     </div>
-
                     <small class="text-danger" *ngIf="parentForm.get('apointeeForm.phone')?.touched &&
-        parentForm.get('apointeeForm.phone')?.value &&
-        parentForm.get('apointeeForm.phone')?.hasError('pattern')">
+                              parentForm.get('apointeeForm.phone')?.value &&
+                              parentForm.get('apointeeForm.phone')?.hasError('pattern')">
                         Please enter a valid 10 digit phone number
                     </small>
                 </div>
@@ -374,22 +304,15 @@
             </div>
 
         </div>
+        <!-- <div class="mb-2 w-100 bottom-btn">
+            <button (click)="createPdf()" class="btn sbi-btn w-100 submit-btn mb-3">Proceed with Adhar E-sign</button>
+        </div> -->
         <div class="mb-2 w-100 bottom-btn">
             <button (click)="onSubmit()" type="button" class="sbi-btn btn-lg w-100">
-                Generate OTP
+                Submit
             </button>
         </div>
     </div>
     <app-shared-verify-otp-popup #otpPopup (otpResult)="onOtpResult($event)">
     </app-shared-verify-otp-popup>
 </form>
-
-<div class="form-group" id="pinDivId" hidden>
-    <mat-datepicker-toggle color="primary" matPrefix class="icon" [for]="picker"><mat-icon matDatepickerToggleIcon><img
-                src="assets/images/Calender-01.svg" style="width: 30px; height: 30px" alt="" />
-        </mat-icon>
-    </mat-datepicker-toggle>
-    <mat-datepicker touchUi #picker startView="multi-year"></mat-datepicker>
-    <input matInput [max]="maxDate" [matDatepicker]="picker" [(ngModel)]="dobcalender" (ngModelChange)="assignDate()"
-        readonly />
-</div>

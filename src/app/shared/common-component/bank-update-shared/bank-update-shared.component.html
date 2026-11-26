@@ -38,7 +38,8 @@
               <div class="row g-3">
                 <div class="col-md-12">
                   <div class="mobile-input-wrapper mb-2">
-                    <div class="mobile-input-container" [class.edit-mode]="editbankbtn">
+                    <div class="mobile-input-container"
+                      [ngStyle]="{'color':!editbankbtn ? '#000000':'#198FA3','background-color':!editbankbtn ? '#ffffff':'#f5f5f5'}">
                       <div class="input-block">
                         <input type="text" id="holder" formControlName="holderName" class="mobile-input" (keyup)="
                                                 bankAccUpdateForm.controls.holderName.patchValue(
@@ -84,7 +85,8 @@
                 }
                 <div class="col-md-12">
                   <div class="mobile-input-wrapper mb-2">
-                    <div class="mobile-input-container" [class.edit-mode]="editbankbtn">
+                    <div class="mobile-input-container"
+                      [ngStyle]="{'color':!editbankbtn ? '#000000':'#198FA3','background-color':!editbankbtn ? '#ffffff':'#f5f5f5'}">
                       <div class="input-block">
                         <input type="text" id="account2" class="mobile-input" (keyup)="
                                                     bankAccUpdateForm.controls.bankAccNoRe.patchValue(
@@ -99,12 +101,14 @@
                         </label>
                       </div>
                     </div>
+                    <!-- <small class="text-danger" style="font-size: 12px;">Please re-enter bank
+                      account number</small> -->
                   </div>
                 </div>
                 <div class="col-md-12">
                   <div class="mobile-input-wrapper mb-2">
                     <!-- <div class="mobile-input-container"
-                       [class.edit-mode]="editbankbtn">
+                      [ngStyle]="{'color':!editbankbtn ? '#000000':'#198FA3','background-color':!editbankbtn ? '#ffffff':'#f5f5f5'}">
                       <div class="input-block">
                         <input type="text" id="bankIFSCCodeId" class="mobile-input"
                           (blur)='validateIFSC()' formControlName="bankIFSCCode">
@@ -114,7 +118,8 @@
                           </label>
                         </div>
                       </div> -->
-                    <div class="mobile-input-container" [class.edit-mode]="editbankbtn">
+                    <div class="mobile-input-container"
+                      [ngStyle]="{'color':!editbankbtn ? '#000000':'#198FA3','background-color':!editbankbtn ? '#ffffff':'#f5f5f5'}">
                       <div class="input-block">
                         <input type="text" id="bankIFSCCodeId" class="mobile-input" (keyup)="
                                                   bankAccUpdateForm.controls.bankIFSCCode.patchValue(
@@ -237,7 +242,7 @@
         </div>
         <div class="d-flex justify-content-center mx-0">
           @if (editbankbtn) {
-          <button type="button" class="sbi-btn my-2 col-5 text-center mx-2 edit_Button" (click)="editBankInfo()">
+          <button type="button" class="sbi-btn my-2 col-5 text-center mx-2" (click)="editBankInfo()">
             Edit Account Details
           </button>
           }

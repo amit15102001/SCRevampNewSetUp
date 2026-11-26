@@ -15,6 +15,31 @@
         <button type="button" class="btn-close" (click)="closeModal()"></button>
       </div>
 
+      <!-- Body -->
+      <!-- <div class="modal-body">
+
+        <h6 class="mb-3">Premium & Policy Details</h6>
+
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label>ADB Premium</label>
+            <input
+              class="form-control"
+              [value]="formatIndianNumberWithZero(calciPremData?.adbPremium)"
+              readonly>
+          </div>
+
+          <div class="col-md-6">
+            <label>Total Premium</label>
+            <input
+              class="form-control"
+              [value]="formatIndianNumberWithZero(calciPremData?.totalPremium)"
+              readonly>
+          </div>
+        </div>
+
+      </div> -->
+
       <div class="modal-body position-relative">
         <h6 class="section-title mb-3">Premium & Policy Details</h6>
 
@@ -353,14 +378,31 @@
         <div
           class="container d-flex align-items-baseline gap-2 p-2 justify-content-center mb-3"
           style="
-            background-color: #fcecff;
+            background-color: #e6f7fd;
             font-size: 12px;
             border-radius: 10px;
           "
         >
           <img src="assets/images/exclaim.svg" class="w-10" />
           <div>
-           
+            <!-- <p class="font-blue mb-2 text-uppercase">Terms and Conditions:</p>
+            <ul class="font-blue mb-0 text-uppercase ps-3">
+              <li class="mb-2">
+                Post acceptance of rider please ensure payment is completed
+                through successful mandate registration or online payment. Rider
+                request will be cancelled if premium is not paid or new mandate
+                is registered
+              </li>
+              <li class="mb-2">
+                Once rider is accepted, partial payment of rider premium or
+                renewal premium is not allowed. Policyholder has to ensure total
+                premium including rider premium is paid.
+              </li>
+              <li class="mb-2">
+                Rider acceptance offer will terminate if premium is not paid
+                within policy due date.
+              </li>
+            </ul> -->
             <div class="row">
               <div
                 style="text-align: justify; padding: 0rem 1rem"

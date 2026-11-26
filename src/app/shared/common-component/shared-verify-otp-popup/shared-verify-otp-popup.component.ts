@@ -112,57 +112,18 @@ export class SharedVerifyOtpPopupComponent implements OnInit, AfterViewInit, OnD
   }
 
 
-  // onOtpInput(event: any, index: number) {
-  //   const val = event.target.value;
-  //   if (!/^\d$/.test(val)) {
-  //     event.target.value = '';
-  //     return;
-  //   }
-  //   this.otp[index] = val;
-  //   if (index < 5) {
-  //     this.otpInputs.toArray()[index + 1].nativeElement.focus();
-  //   }
-  //   this.otpForm.get('otp')?.setValue(this.otp.join(''));
-  // }
-
   onOtpInput(event: any, index: number) {
     const val = event.target.value;
-    if (val.length > 1) {
-      const otpDigits = val.replace(/\D/g, '').slice(0, 6).split('');
-      const inputs = this.otpInputs.toArray();
-
-      otpDigits.forEach((digit: any, i: any) => {
-        this.otp[i] = digit;
-
-        const input = inputs[i]?.nativeElement;
-        if (input) {
-          input.value = digit;
-        }
-      });
-
-      //  Move cursor to last filled digit
-      const lastIndex = otpDigits.length - 1;
-
-      setTimeout(() => {
-        inputs[lastIndex]?.nativeElement.focus();
-      });
-
-      this.otpForm.get('otp')?.setValue(this.otp.join(''));
-      return;
-    }
     if (!/^\d$/.test(val)) {
       event.target.value = '';
       return;
     }
-
     this.otp[index] = val;
-
-    //  Move to next input
+    // Move to next
     if (index < 5) {
       this.otpInputs.toArray()[index + 1].nativeElement.focus();
     }
-
-    //  Update form control
+    // Update your existing formControl
     this.otpForm.get('otp')?.setValue(this.otp.join(''));
   }
 
@@ -360,49 +321,49 @@ export class SharedVerifyOtpPopupComponent implements OnInit, AfterViewInit, OnD
                 ?.filter((pn: any) => pn && pn.trim() !== '');
 
 
-              console.log("policyNumbers", policyNumbers);
-
+                console.log("policyNumbers",policyNumbers);
+                
               this.otpData.policynumber = policyNumbers?.[0] || null;
               // this.otpData.policynumber = response?.otherData[0]?.POLICYNUMBER;
               console.log('response.otherData', this.otpData, response);
               console.log('response.otherData', response);
               return true;
-            });
+            });            
         }
 
-        if (!this.otpData.policynumber) {
+         if(!this.otpData.policynumber){
           res = true;
         }
-
+        
         if (!res) {
           return false;
         }
-        console.log("ressssssssssss", res, this.otpData);
-        console.log("this.otpData.policynumber", this.otpData.policynumber);
-
-
-        if (this.otpData.policynumber) {
-          const response = await this.apiservice.getUserEmail(
-            'PolicyData',
-            this.otpData.policynumber,
-            this.otpData.logintype,
-            this.otpData.dob
-          ) as any; // service constraint
-          console.log(response, 'response');
-          if (!response?.mobile?.trim()) {
-            if (this.otpData.otptype == 'Sahara') {
+        console.log("ressssssssssss",res,this.otpData);
+        console.log("this.otpData.policynumber",this.otpData.policynumber);
+       
+        
+        if(this.otpData.policynumber){
+        const response = await this.apiservice.getUserEmail(
+          'PolicyData',
+          this.otpData.policynumber,
+          this.otpData.logintype,
+          this.otpData.dob
+        ) as any; // service constraint
+        console.log(response, 'response');
+        if (!response?.mobile?.trim()) {
+          if(this.otpData.otptype == 'Sahara'){
               this.withoutOTP.emit(true);
-            } else {
-              this.displayPopUpComponent.showPopUp(
-                this.stringConstantService.validateInputDetailsMsg
-              );
-              return false;
-            }
-          }
-          this.userdata = response;
-          this.contactObj.mobile = response.mobile;
-          this.contactObj.email = response?.data;
-        } else {
+            }else{
+          this.displayPopUpComponent.showPopUp(
+            this.stringConstantService.validateInputDetailsMsg
+          );
+          return false;
+        }
+        }
+        this.userdata = response;
+        this.contactObj.mobile = response.mobile;
+        this.contactObj.email = response?.data;
+        }else{
           const response = await this.apiservice.getUserEmail(
             'MobileNo',
             this.otpData.inputs.mobileNumber,
@@ -414,7 +375,7 @@ export class SharedVerifyOtpPopupComponent implements OnInit, AfterViewInit, OnD
             this.displayPopUpComponent.showPopUp(
               this.stringConstantService.validateInputDetailsMsgMobile
             );
-            return false;
+            return false; 
           }
           this.userdata = response;
           this.contactObj.mobile = this.otpData.inputs.mobileNumber;

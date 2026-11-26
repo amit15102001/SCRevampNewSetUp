@@ -185,15 +185,13 @@ body {
 
 /* Labels & values */
 .label {
-  font-size: 14px;
-  font-weight: 500;
-  // color: #8a8a8a;
+  font-size: 12px;
+  color: #8a8a8a;
 }
 
 .value {
-  font-size: 12px;
-  font-weight: 400;
-  color: #585858;
+  font-size: 14px;
+  font-weight: 500;
 }
 
 /* Radio rows */
@@ -207,8 +205,7 @@ body {
 
 .amount {
   color: #2a2076;
-  font-weight: 400;
-  // font-weight: 600;
+  font-weight: 600;
 }
 
 /* Input */
@@ -258,7 +255,6 @@ body {
   font-size: 14px;
   line-height: 135%;
   color: #918fa3;
-  font-weight: 500;
 }
 .custom-radio-wrapper {
   display: inline-flex;

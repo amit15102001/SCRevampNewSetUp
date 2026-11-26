@@ -93,9 +93,6 @@ documentData = {
   ext: '',
 };
 isBankDocumentUploaded = false;
-fileUploadMobile:any;
-customerIDupdt:any
-HolderDOBupdt:any
 
 
 
@@ -646,10 +643,6 @@ this.applyYesNoRequired('cb_pregnant', 'pregnancyMonth');
     );
     
     this.proposalNo = result?.otherData.POLICYPROPOSALNUMBER;
-    this.customerIDupdt = result?.otherData.HOLDERID;
-    this.HolderDOBupdt = result?.otherData.HOLDERPERSONDOB;
-
-
     const loginType = this.apiService.fromCampaign ? 'pre' : this.loginType;
     this.declarationService
       // .getPolicyDetails(policy, loginType)
@@ -764,7 +757,7 @@ this.applyYesNoRequired('cb_pregnant', 'pregnancyMonth');
         } else if (response == 0) {
           this.displayPopUpComponent.showPopUp(this.stringsService.policyNotEligibleMsg);
         }
-this.fileUploadMobile=response.MOBILE;
+
         console.log("Full Response", response);
         console.log("Table Data", response?.NewDataSet?.Table);
         console.log("NAME", response?.NAME);
@@ -1291,12 +1284,8 @@ onDOCSelection(base64Data: string, fileName: string, extension: string) {
       this.documentData.base64,
       finalFileName,
       this.dghFormControl.inputProposalNumber.value,
-       this.customerIDupdt,
-      this.fileUploadMobile,
       extension,
-      loginType,
-      // ""
-       moment(this.HolderDOBupdt, "MM-DD-YYYY").format("DD-MMM-YYYY")
+      loginType
     )
     .then((res: any) => {
       if (res == 1) {
@@ -1634,11 +1623,8 @@ uploadBankDocument() {
       this.documentData.base64,
       finalFileName,
       this.dghFormControl.inputProposalNumber.value,
-      this.customerIDupdt,
-      this.fileUploadMobile,
       this.documentData.ext,
-      loginType,
-      moment(this.HolderDOBupdt, "MM-DD-YYYY").format("DD-MMM-YYYY")
+      loginType
     )
     .then((res: any) => {
 

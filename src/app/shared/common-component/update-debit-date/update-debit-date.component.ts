@@ -56,6 +56,7 @@ export class UpdateDebitDateComponent {
   ngOnInit(): void { }
 
   ngOnChanges(changes: SimpleChanges): void {
+    console.log(this.policyData, 'policyData')
     if (
       changes?.["policyData"]?.currentValue?.policyNumber !==
       changes?.["policyData"]?.previousValue?.policyNumber
@@ -135,9 +136,6 @@ export class UpdateDebitDateComponent {
               );
             } else if (currentDateResponse.includes("00")) {
               // failure
-              this.suggestToSetEmandate();
-            }
-            else if (this.emandateCheck == false) {
               this.suggestToSetEmandate();
             } else {
               this.debitData.currentDebitDate = currentDateResponse;

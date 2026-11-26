@@ -1,8 +1,6 @@
 <app-display-pop-up></app-display-pop-up>
-<div class="tabs-scroll-wrapper tab-nav px-2 bg-white" [ngClass]="{'custom-pills-single-div': policies.length <= 1}"
->
-  <ul class="nav nav-pills gap-2 custom-pills" [ngClass]="{'custom-pills-single': policies.length <= 1}"
- role="tablist">
+<div class="tabs-scroll-wrapper tab-nav px-2 bg-white">
+  <ul class="nav nav-pills gap-2 custom-pills" role="tablist">
     @for (policy of policies; track policy) {
       <li class="nav-item" role="presentation">
         <button class="nav-link custom-tab" [class.active]="selectedPolicy === policy.policyNumber" type="button"

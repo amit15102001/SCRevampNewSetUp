@@ -104,11 +104,7 @@ export class EncryptDecryptAuthInterceptor implements HttpInterceptor {
     "getPaymentHistory_sc_scr",
     "geteMandateProposalStatus_scr",
     "PolicyHitUpdate_sc_scr",
-    "GetPremiumDetailsHotPayment_scr",
-    "getpoldetailabr_scr",
-    "getSRdetail_scr",
-    "getLFdetail_scr",
-    "UploadFilePayout_sc_scr"
+    "GetPremiumDetailsHotPayment_scr"
   ];
 
   intercept(req: HttpRequest<any>, next: HttpHandler) {

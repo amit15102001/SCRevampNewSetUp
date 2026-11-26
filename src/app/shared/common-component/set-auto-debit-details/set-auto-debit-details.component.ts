@@ -19,11 +19,7 @@ export class SetAutoDebitDetailsComponent {
   @Input() inputData: any;
   @Output() showAutoPayDetails = new EventEmitter<boolean>();
   @ViewChild(DisplayPopUpComponent) displayPopUpComponent: DisplayPopUpComponent;
-
   bankBranchDetails: any = new BankBranchDetails();
-  isPreferredHitDay: boolean = false;
-  selectedHitDay: any = "1";
-  hitDays: number[] = [];
 
   customerDetail: any;
   emandateRequest = `https://sbiluatposservices.sbilife.co.in/eMandateRequest.aspx?req=`;
@@ -52,22 +48,6 @@ export class SetAutoDebitDetailsComponent {
       this.getIsPolicyEligibleForMandate();
     }
     if (this.ifscCode != "") this.onChangeIFSCCode();
-    this.hitDays = Array.from({ length: 28 }, (_, i) => i + 1);
-  }
-
-  validatePreferredHitDay() {
-    if (this.isPreferredHitDay && !this.selectedHitDay) {
-      return {
-        isValid: false,
-        err: "Please select preferred hit day",
-      };
-    }
-
-
-    return {
-      isValid: true,
-      selectedHitDay: this.selectedHitDay
-    };
   }
 
   // Already Emandate set policies are not allowed to set mandate again
@@ -149,21 +129,6 @@ export class SetAutoDebitDetailsComponent {
   }
 
   onClickSubmit() {
-    const hitDayValidation = this.validatePreferredHitDay();
-    if (!hitDayValidation.isValid) {
-      this.displayPopUpComponent.showPopUp(hitDayValidation.err);
-      return;
-    }
-    const policyDetails = {
-      policyNumber: this.inputData.policyNumber,
-      loginType: this.inputData.loginType,
-      selectedHitDay: hitDayValidation.selectedHitDay,
-      policyProposalNumber: this.inputData.policyProposalNumber,
-    };
-
-    console.log(policyDetails, 'policyDetails')
-
-    sessionStorage.setItem("selectedHitDay", JSON.stringify(policyDetails));
     if (this.mandateType == "nach") {
       const validationData: any = this.validateNachDetails();
       if (validationData.isValid) {
@@ -236,6 +201,7 @@ export class SetAutoDebitDetailsComponent {
       this.ifscCode?.trim() == "" ||
       !this.bankBranchDetails.isIFSCValid
     ) {
+      console.log("this.ifscCode", this.ifscCode, "this.bankBranchDetails", this.bankBranchDetails);
 
       return {
         isValid: false,
@@ -288,6 +254,8 @@ export class SetAutoDebitDetailsComponent {
   }
 
   submitEmandateENACHRequest() {
+
+    console.log('submitEmandateENACHRequest')
 
     // Need to check this calculation to pay thorugh bank
 
@@ -347,7 +315,7 @@ export class SetAutoDebitDetailsComponent {
       finalUrl = emandateUsingAadhar + this.customerDetail?.PROPOSAL_NO;
     } else {
       // let type = this.mandateType == "card" ? "card" : "upi";
-      const dob = moment(this.inputData?.dob, ["DD-MM-YYYY", "MM-DD-YYYY"]).format("MM-DD-YYYY");
+      let dob = this.dateService.convertDate(this.inputData.dob);
       finalUrl = this.emandateCRequest +
         this.customerDetail?.POLICYNUMBER +
         "|" +

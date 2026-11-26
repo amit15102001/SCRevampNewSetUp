@@ -225,11 +225,6 @@ export class PolicyService {
             releventPolicies.push(policy);
           }
         }
-        else if (pageName == "inforce" || pageName == "nominee") {
-          if (this.policyEligibilityService.isInforcePolicy(policyStatus)) {
-            releventPolicies.push(policy);
-          }
-        }
          else {
           releventPolicies.push(policy);
         }
@@ -397,109 +392,5 @@ export class PolicyService {
     }
     displayNotificationFunction();
   }
-  getAllPoliciespre(loginType: any,dob:any,custId:any) {
-    return new Promise((resolve, reject) => {
-      // var userLoginType = sessionStorage.getItem("loginType");
-      // userLoginType = userLoginType == "O" ? "TP" : userLoginType;
-
-      var creds = this.apiService.getCreds();
-      // userLoginType == "TP"
-      //   ? (creds = creds.substr(0, creds.indexOf("|")))
-      //   : "";
-      // let custId = this.sessionStorageService.getCustomerId();
-      var authkey = this.apiService.get104AuthKey();
-      const serviceName = (
-        this.serviceListService.apiNameList.getAllPolicies as any
-      )?.[loginType];
-      const resultTag = serviceName + "Result";
-
-      try {
-        // this.apiService.callServiceHits(serviceName, custId + "_myPolicy", "");
-        // .then((logService) => {
-        let requestBody = ` <${serviceName} xmlns="http://tempuri.org/">
-                                        <strCustID>${custId}</strCustID>
-                                        <strAuthKey>${authkey}</strAuthKey>
-                                        ${this.apiService.getSecurityParameters(dob, loginType)}
-                                    </${serviceName}>`;
-
-        this.apiService
-          .makePostRequestPOS(serviceName, requestBody)
-          .subscribe((response) => {
-            var data = new Array();
-            if (!Array.isArray(response?.[resultTag]?.CustDls?.Table)) {
-              data.push(response?.[resultTag]?.CustDls?.Table);
-              // console.log("DATAPUSH", data);
-            } else {
-              data = response?.[resultTag].CustDls.Table;
-              // console.log("DATA", data);
-            }
-            var onlinePolicies = new Array();
-            let policyData = new Array();
-
-            for (let policy = 0; policy < data.length; policy++) {
-              //Assign PolicyDetails to variables.
-              let policyNumber = data[policy].POLICYNO;
-              let productName = data[policy].PRODUCTNAME;
-              let dateOfCommencement = data[policy].DATEOFCOMMENCEMENT;
-              let frequency = data[policy].FREQUENCY;
-              let premiumAmount = data[policy].PREMIUMAMOUNT;
-              let policyProposalNumber = data[policy].POLICYPROPOSALNUMBER;
-              let status = data[policy].STATUS;
-              let premiumDate = data[policy].PREMIUMDUEDATE;
-              premiumDate = premiumDate == undefined ? "" : premiumDate;
-              let unpaidPremium = data[policy].UNPAIDPREMIUM;
-              unpaidPremium = unpaidPremium == undefined ? "" : unpaidPremium;
-              let maturityDate = data[policy].MATURITYDATE;
-              let maturityFlag = data[policy].MATURITYFLAG;
-              let policyType = data[policy].POLICYTYPE;
-              let policyIssueDate = data[policy].POLICYISSUEDATE;
-              policyIssueDate =
-                policyIssueDate == undefined ? "" : policyIssueDate;
-
-              let policySumAssured = data[policy].POLICYSUMASSURED;
-              let policySubType = data[policy].POLICYTYPESUB;
-              policySubType = policySubType == undefined ? "" : policySubType;
-              let policycategory = data[policy].PROPOSALCATEGORY;
-              policycategory == undefined ? "" : policycategory;
-              let policyuin = data[policy].UIN;
-              policyuin == undefined ? "" : policyuin;
-
-             
-              policyData.push({
-                policyNumber,
-                productName,
-                dateOfCommencement,
-                frequency,
-                premiumAmount,
-                status,
-                premiumDate,
-                unpaidPremium,
-                maturityDate,
-                maturityFlag,
-                policyType,
-                policyIssueDate,
-                policyProposalNumber,
-                policySumAssured,
-                policySubType,
-                policycategory,
-                policyuin,
-              });
-
-              let pl_sys = data[policy]?.PL_SYS?.toLowerCase();
-              if (pl_sys == "online" && onlinePolicies.length == 0) {
-                onlinePolicies.push(policyNumber);
-              }
-            }
-
-            resolve(policyData);
-          });
-        // });
-      } catch (e) {
-        this.apiService.notAuthorizeUserLog(serviceName, {});
-        reject(e);
-      }
-    });
-  }
-  
   
 }

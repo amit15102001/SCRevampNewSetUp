@@ -39,14 +39,6 @@ export class NewEmailUpdateComponent {
   invalidEmailMsg: string = "";
   countdown = 0;
   timerSub?: Subscription;
-  cb_delaration: boolean = true;
-  isShowDeclaration = false;
-  declarationTxt1 =
-    "I hereby give my consent to the Company to consider the data furnished  ";
-  declarationTxt2 =
-    " specified above and in this declaration for the purpose of retrieving KYC identifier from the Central KYC Registry (CKYCR) and to provide/update my KYC details to the CKYCR (i.e. the Central Registry of Securitisation Asset Reconstruction and Security Interest) and vice versa (in case CKYCR informs the Company about an update in data) in the prescribed KYC templates. I hereby further consent to receive information from CKYCR through SMS/email on the above registered number/email address.";
-
-
 
   constructor(
     // private router: Route, 
@@ -116,104 +108,27 @@ export class NewEmailUpdateComponent {
   //   }
   // }
 
-  // onEmailOtpInput(event: Event, index: number) {
-  //   this.otpErrorMsg = '';
-
-  //   const input = event.target as HTMLInputElement;
-  //   const emailInputs = this.otpInputsmail.toArray();
-
-  //   // Allow only single digit
-  //   if (!/^\d$/.test(input.value)) {
-  //     input.value = '';
-  //     return;
-  //   }
-
-  //   // Move forward
-  //   if (index < emailInputs.length - 1) {
-  //     emailInputs[index + 1].nativeElement.focus();
-  //   }
-
-  //   // LAST email OTP → FIRST mobile OTP
-  //   if (
-  //     index === emailInputs.length - 1 &&
-  //     emailInputs.every(el => el.nativeElement.value !== '')
-  //   ) {
-  //     setTimeout(() => {
-  //       this.otpInputs.first?.nativeElement.focus();
-  //     });
-  //   }
-  // }
   onEmailOtpInput(event: Event, index: number) {
-    // this.otpErrorMsg = '';
-
-    // const input = event.target as HTMLInputElement;
-    // const emailInputs = this.otpInputsmail.toArray();
-
-    // // Allow only single digit
-    // if (!/^\d$/.test(input.value)) {
-    //   input.value = '';
-    //   return;
-    // }
-
-    // // Move forward
-    // if (index < emailInputs.length - 1) {
-    //   emailInputs[index + 1].nativeElement.focus();
-    // }
-
-    // // LAST email OTP → FIRST mobile OTP
-    // if (
-    //   index === emailInputs.length - 1 &&
-    //   emailInputs.every((el) => el.nativeElement.value !== '')
-    // ) {
-    //   setTimeout(() => {
-    //     this.otpInputs.first?.nativeElement.focus();
-    //   });
-    // }
     this.otpErrorMsg = '';
 
     const input = event.target as HTMLInputElement;
     const emailInputs = this.otpInputsmail.toArray();
-    const value = input.value;
 
-    // 👉 Handle full OTP (auto-fill / paste)
-    if (value.length > 1) {
-      const digits = value.replace(/\D/g, '').split('');
-
-      digits.forEach((digit, i) => {
-        if (emailInputs[i]) {
-          emailInputs[i].nativeElement.value = digit;
-        }
-      });
-
-      // focus last filled input
-      const lastIndex = Math.min(digits.length - 1, emailInputs.length - 1);
-      emailInputs[lastIndex]?.nativeElement.focus();
-
-      // Move to mobile OTP if all filled
-      if (digits.length >= emailInputs.length) {
-        setTimeout(() => {
-          this.otpInputs.first?.nativeElement.focus();
-        });
-      }
-
-      return;
-    }
-
-    // Single digit validation
-    if (!/^\d$/.test(value)) {
+    // Allow only single digit
+    if (!/^\d$/.test(input.value)) {
       input.value = '';
       return;
     }
 
-    //  Move forward
+    // Move forward
     if (index < emailInputs.length - 1) {
       emailInputs[index + 1].nativeElement.focus();
     }
 
-    // //  LAST email OTP → FIRST mobile OTP
+    // LAST email OTP → FIRST mobile OTP
     if (
       index === emailInputs.length - 1 &&
-      emailInputs.every((el) => el.nativeElement.value !== '')
+      emailInputs.every(el => el.nativeElement.value !== '')
     ) {
       setTimeout(() => {
         this.otpInputs.first?.nativeElement.focus();
@@ -266,50 +181,16 @@ export class NewEmailUpdateComponent {
   //   }
   // }
 
-  // onOtpInput(event: Event, index: number) {
-  //   const input = event.target as HTMLInputElement;
-
-  //   // Allow only digits
-  //   if (!/^\d$/.test(input.value)) {
-  //     input.value = '';
-  //     return;
-  //   }
-
-  //   // Move forward on valid digit
-  //   if (index < this.otpInputs.length - 1) {
-  //     this.otpInputs.toArray()[index + 1].nativeElement.focus();
-  //   }
-  // }
   onOtpInput(event: Event, index: number) {
     const input = event.target as HTMLInputElement;
-    const value = input.value;
 
-    // If multiple digits come (auto-fill or paste)
-    if (value.length > 1) {
-      const digits = value.replace(/\D/g, '').split('');
-
-      digits.forEach((digit, i) => {
-        if (this.otpInputs.toArray()[i]) {
-          this.otpInputs.toArray()[i].nativeElement.value = digit;
-        }
-      });
-
-      // focus last filled input
-      const lastIndex = digits.length - 1;
-      if (this.otpInputs.toArray()[lastIndex]) {
-        this.otpInputs.toArray()[lastIndex].nativeElement.focus();
-      }
-
-      return;
-    }
-
-    // Allow only single digit
-    if (!/^\d$/.test(value)) {
+    // Allow only digits
+    if (!/^\d$/.test(input.value)) {
       input.value = '';
       return;
     }
 
-    // Move forward
+    // Move forward on valid digit
     if (index < this.otpInputs.length - 1) {
       this.otpInputs.toArray()[index + 1].nativeElement.focus();
     }
@@ -488,7 +369,7 @@ export class NewEmailUpdateComponent {
     this.otpErrorMsg = '';
     // const finalOtp = mobileOtp + "|" + emailOtp;
     // const finalOtp = mobileOtp + emailOtp;
-    const finalOtp = emailOtp + mobileOtp;
+     const finalOtp =   emailOtp + mobileOtp;
 
     this.closeModalManually();
     // 2. Validate new email id
@@ -539,7 +420,7 @@ export class NewEmailUpdateComponent {
 
         } else {
           this.otpVerificationService.validateOTPGlobal(this.personalData.custMobile, finalOtp).then((response) => {
-            // NEW POLICY → call NEW API
+          // NEW POLICY → call NEW API
             if (response == "1") {
               this.updateEmailService
                 .updatedEmailServices(
@@ -622,11 +503,6 @@ export class NewEmailUpdateComponent {
 
   async generateOTPEMAIL() {
     console.log('the new email id is', this.newEmailId)
-    if (!this.cb_delaration) {
-      return this.displayPopUpComponent.showPopUp(
-        "Please select the declaration to proceed further"
-      );
-    }
 
     if (this.validateInputs()) {
 
@@ -753,8 +629,6 @@ export class NewEmailUpdateComponent {
       this.otpInputsmail?.first?.nativeElement.focus();
     });
   }
-  showDeclaration() {
-    this.isShowDeclaration = !this.isShowDeclaration;
-  }
+
 
 }

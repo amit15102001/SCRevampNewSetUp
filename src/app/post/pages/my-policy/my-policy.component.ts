@@ -33,9 +33,6 @@ import { SendMailService } from '../../../shared/services/send-mail/send-mail.se
 import { DeviceVerificationService } from '../../../shared/services/device-verification/device-verification.service';
 import { FundDetailsComponent } from '../../../shared/common-component/fund-details/fund-details.component';
 import { DateMethodsService } from '../../../shared/services/date-methods/date-methods.service';
-import { BankAccountService } from '../../../shared/services/bank-account/bank-account.service';
-import { UpdateDebitDateService } from '../../../shared/common-component/update-debit-date/update-debit-date.service';
-import { DebitDateModel } from '../../../shared/common-component/update-debit-date/debit-date-model/debit-date-model';
 
 @Component({
   selector: 'app-my-policy',
@@ -46,8 +43,6 @@ import { DebitDateModel } from '../../../shared/common-component/update-debit-da
 export class MyPolicyComponent implements AfterViewInit {
   @ViewChild(PayPremiumComponent)
   payPremiumComponent!: PayPremiumComponent;
-  showDebitDate = true;
-
 
   @ViewChild(DisplayPopUpComponent)
   displayPopUpComponent: DisplayPopUpComponent;
@@ -58,20 +53,12 @@ export class MyPolicyComponent implements AfterViewInit {
   selectedPolicyDetail: any;
   policyNavExtras: any;
   showAutoDebit: boolean = false;
-  showPaypremium: boolean = false;
-  showcoe: boolean = false;
-  showonlinerevival: boolean = false;
-  showemail: boolean = false;
-  showpan: boolean = false;
   yearList: any;
-  existingbankaccName: any;
-  existingbankaccNo: any;
   isSendOnMail: boolean;
   @ViewChildren('yearElement') yearElements!: QueryList<ElementRef>;
   @ViewChild(FundDetailsComponent)
   fundDetailsComponent: FundDetailsComponent;
   selectedYear: any;
-  contactObj: any;
   diffinDays: number;
   // personalData: any;
   alternateMode: any;
@@ -79,12 +66,10 @@ export class MyPolicyComponent implements AfterViewInit {
   errorDisplay(value: any) {
     this.errorMsgg.emit(value);
   }
-
   policyDetails: any;
   alerts = new Array();
   userdata: any;
   totalFundValue: any = 0;
-  customerId: any;
   fundData: any = {
     isFundAvailable: false,
     data: [],
@@ -92,10 +77,8 @@ export class MyPolicyComponent implements AfterViewInit {
   loginType = 'post';
   isUlipPolicy = false;
   tillageAtLastPayment: number;
-  nomineeName: any;
-  pHName: any;
-  riderDetails: any;
-  fullyPaidYear: number | null = null;
+  nomineename: any;
+  nomineerelation: any;
   nominees: any;
   selectedPolicyNo: string | null = null;
   policyRules = [
@@ -201,11 +184,8 @@ export class MyPolicyComponent implements AfterViewInit {
   visibleCount = 5;
   isWebView = window.innerWidth >= 992;
   thumbPosition = 0;
-  isDragging = false;
-  isSlidingDone = false;
-  debitData: DebitDateModel = new DebitDateModel();
-
-
+isDragging = false;
+isSlidingDone = false;
   constructor(
     private router: Router,
     private cs: CryptoService,
@@ -224,45 +204,37 @@ export class MyPolicyComponent implements AfterViewInit {
     private errMsgListService: StringConstantService,
     private premiumCertificateService: PremiumCertificateService,
     private sendMailService: SendMailService,
+    private cdr: ChangeDetectorRef,
     private deviceVerification: DeviceVerificationService,
     public dateMethodsService: DateMethodsService,
-    private bankAccountService: BankAccountService,
-    private updateDebitDateService: UpdateDebitDateService
-
   ) { }
 
+  // ngOnInit(): void {
+
+  //   let polData = sessionStorage.getItem('policyDetails');
+  //   let pData = this.cs.decryptKey(polData, environment.key, environment.iv);
+  //   this.policyDetails = JSON.parse(pData);
+  //        console.log("policyDetails",this.policyDetails);
+
+  //    if (this.policyDetails?.Table?.length) {
+  //   this.fetchFunValueDetails(this.policyDetails.Table[0].POLICYNO);
+  // }
+  //   let policies: any = this.sessionStorageService.getUserDetails();
+  //   console.log("polxxx",policies);
+  //   this.userdata = policies;
+
+  // }
+
   ngOnInit(): void {
-    debugger;
-
-    this.contactObj = {
-      email: this.sessionStorageService.getCustomerEmail(),
-      mobile: this.sessionStorageService.getCustomerMobile(),
-      policyNumber: this.sessionStorageService.getSinglePolicyNo(),
-      dob: "",
-    };
-    this.getAccountDetails();
-
     let polData = sessionStorage.getItem('policyDetails');
     let pData = this.cs.decryptKey(polData, environment.key, environment.iv);
     this.policyDetails = JSON.parse(pData);
     console.log('policyDetails', this.policyDetails);
 
-    // this.policyDetails.Table = this.policyDetails.Table.map((policy: any) => ({
-    //   ...policy,
-    //   isInforcePolicy: this.isinforcePolicy(policy.STATUS),
-    // }));
     this.policyDetails.Table = this.policyDetails.Table?.map((policy: any) => ({
       ...policy,
       isInforcePolicy: this.isinforcePolicy(policy.STATUS),
-    }))?.sort(
-      (a: any, b: any) => Number(b.isInforcePolicy) - Number(a.isInforcePolicy),
-    );
-
-    this.policyDetails.Table = this.sortPolicies([
-      ...(this.policyDetails.Table || [])
-    ]);
-
-    this.customerId = this.sessionStorageService.getCustomerId();
+    }));
 
     this.route.queryParams.subscribe((params) => {
       this.selectedPolicyNo = params['policyNo'] || null;
@@ -280,71 +252,39 @@ export class MyPolicyComponent implements AfterViewInit {
     window.addEventListener('resize', () => {
       this.isWebView = window.innerWidth >= 992;
     });
-
+    // const data = this.sessionStorageService.getNomineeDetails();
+    // this.nomineedetail = Array.isArray(data) ? data : data ? [data] : [];
+    //     console.log("this.nomineedetail",this.nomineedetail);
     this.isUlipPolicy =
       this.policyDetails?.Table?.[0]?.POLICYTYPE?.toLowerCase() === 'ulip' ||
       this.productCode === '1M';
     this.detectMaturityDue();
   }
 
-  ngAfterViewInit() { }
+  ngAfterViewInit() {
+    // this.yearElements.changes.subscribe(() => {
+    //   if (this.selectedYear) {
+    //     this.scrollToYear(
+    //       this.selectedYear,
+    //       this.selectedPolicyNo || this.policyDetails.Table[0].POLICYNO
+    //     );
+    //   }
+    // });
+  }
 
   onClick() {
     this.router.navigate(['/post/milestone']);
   }
 
-  getPolicyPriority(status: string): number {
-    if (!status) return 5;
-
-    const normalized = status
-      .toLowerCase()
-      .replace(/[\s\-]/g, '');
-
-    if (normalized.includes('inforce')) return 1;
-    if (normalized.includes('techlapse') || normalized.includes('tachlapse')) return 2;
-    if (normalized.includes('lapse')) return 3;
-    if (normalized.includes('matur')) return 4;
-
-    return 5;
-  }
-
-  sortPolicies(policies: any[]): any[] {
-    return [...(policies || [])].sort((a, b) => {
-
-      const priorityDiff =
-        this.getPolicyPriority(a?.STATUS) -
-        this.getPolicyPriority(b?.STATUS);
-
-      if (priorityDiff !== 0) return priorityDiff;
-
-      return (
-        this.parseDate(b?.DATEOFCOMMENCEMENT).getTime() -
-        this.parseDate(a?.DATEOFCOMMENCEMENT).getTime()
-      );
-    });
-  }
-
-  isMatured(maturityDate: string | Date): boolean {
-    if (!maturityDate) return false;
-    // console.log('maturityDate',maturityDate);
-    return new Date(maturityDate) < new Date();
-  }
-
-  dueDate(date: string | Date): number | null {
-    if (!date) return null;
-
-    const today = new Date();
-    const due = new Date(date);
-
-    const todayOnly = new Date(today.getFullYear(), today.getMonth(), today.getDate());
-    const dueOnly = new Date(due.getFullYear(), due.getMonth(), due.getDate());
-
-    const diffDays = Math.ceil((dueOnly.getTime() - todayOnly.getTime()) / (1000 * 60 * 60 * 24));
-
-    if (diffDays < 0) return null;
-
-    return diffDays;
-  }
+  // scrollTo(sectionId: string): void {
+  //   const element = document.getElementById(sectionId);
+  //   if (element) {
+  //     element.scrollIntoView({
+  //       behavior: 'smooth',
+  //       block: 'start'
+  //     });
+  //   }
+  // }
 
   detectMaturityDue() {
     const today = new Date();
@@ -360,49 +300,6 @@ export class MyPolicyComponent implements AfterViewInit {
         isPending: maturityDiff == 0 ? null : true,
       });
     }
-  }
-
-  parseDate(dateStr: string): Date {
-    if (!dateStr) {
-      return new Date(0);
-    }
-
-    const parts = dateStr.split('-');
-    if (parts.length < 3) {
-      return new Date(0);
-    }
-
-    const [day, mon, year] = parts;
-
-    const monthMap: any = {
-      JAN: 0, FEB: 1, MAR: 2, APR: 3,
-      MAY: 4, JUN: 5, JUL: 6, AUG: 7,
-      SEP: 8, OCT: 9, NOV: 10, DEC: 11
-    };
-
-    return new Date(+year, monthMap[mon?.toUpperCase()] ?? 0, +day);
-  }
-
-  formatFUPDisplay(policy: any): string | null {
-    if (!policy?.UNPAIDPREMIUM) return null;
-
-    if (!policy?.PREMIUMDUEDATE) return null;
-
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-
-    const fup = this.parseDate(policy.PREMIUMDUEDATE);
-
-    const diffDays = Math.ceil(
-      (fup.getTime() - today.getTime()) / (1000 * 60 * 60 * 24)
-    );
-
-    if (diffDays > 0) {
-      return `In ${diffDays} days`;
-    }
-
-    const overdueDays = Math.abs(diffDays);
-    return `Overdue by ${overdueDays} days`;
   }
 
   scrollTo(sectionId: string): void {
@@ -467,7 +364,8 @@ export class MyPolicyComponent implements AfterViewInit {
     console.log('responsefundvaue', response);
 
     if (response == 0) {
-      this.resetAll();
+      // failure
+      this.resetAll(); // reset in failure
     } else if (response?.fundData?.length > 0) {
       this.fundData = {
         isFundAvailable: true,
@@ -479,7 +377,7 @@ export class MyPolicyComponent implements AfterViewInit {
       this.totalFundValue =
         this.fundData.data[this.fundData.data.length - 1].totalFundValue;
     } else {
-      this.resetAll();
+      this.resetAll(); // reset in failure
     }
   }
 
@@ -496,7 +394,7 @@ export class MyPolicyComponent implements AfterViewInit {
       .getMyPolicyDetails(policyNumber, '', this.loginType)
       .then((myPolicyData: any) => {
         console.log('policydara', myPolicyData);
-
+        // Raw values
         const dobStr = this.userdata.HOLDERPERSONDOB;
         const docStr = myPolicyData?.CustDls?.CustomerPolicyDetails?.DOC;
         const paymentTerm = Number(
@@ -506,17 +404,21 @@ export class MyPolicyComponent implements AfterViewInit {
         this.policyData = myPolicyData?.CustDls?.CustomerPolicyDetails;
         this.isFUP = myPolicyData?.CustDls?.CustomerPolicyDetails?.FUP_DATE;
         this.calculateFUP();
-        this.coeactions(policyNumber);
 
+        //  Parse DOB (MM-DD-YYYY)
         const [month, day, year] = dobStr.split('-');
         const dob = new Date(year, month - 1, day);
-        const doc = new Date(docStr);
-        const lastPaymentDate = new Date(doc);
 
+        // Parse DOC
+        const doc = new Date(docStr);
+
+        // Calculate last payment date
+        const lastPaymentDate = new Date(doc);
         lastPaymentDate.setFullYear(
           lastPaymentDate.getFullYear() + paymentTerm,
         );
 
+        // Calculate age at last payment date
         let ageAtLastPayment =
           lastPaymentDate.getFullYear() - dob.getFullYear();
 
@@ -545,10 +447,11 @@ export class MyPolicyComponent implements AfterViewInit {
       const table = response?.NewDataSet?.Table;
       if (!table || !Array.isArray(table)) {
         console.warn('No nominee data available for policy', policyNumber);
-        this.nominees = [];
+        this.nominees = []; // reset
         return;
       }
 
+      // Filter all nominees for the given policy number (case-insensitive)
       this.nominees = table
         .filter(
           (val: any) =>
@@ -568,12 +471,13 @@ export class MyPolicyComponent implements AfterViewInit {
         policyNumber,
         error,
       );
-      this.nominees = [];
+      this.nominees = []; // reset on error
     }
   }
 
   getDisplayProductName(productName: string): string {
     if (!productName) return '';
+    // Remove "Life Of - " (case-insensitive) from start
     return productName.replace(/^Sbi Life -\s*/i, '');
   }
 
@@ -609,23 +513,10 @@ export class MyPolicyComponent implements AfterViewInit {
     this.getNomineeData(policyNumber);
     this.setautodebitactions(policyNumber);
     this.loadDetails(policyNumber);
-    this.paypremiumactions(policyNumber);
-    this.coeactions(policyNumber);
-    this.onlinerevivalactions(policyNumber);
-    this.emailactions(policyNumber);
-    this.panactions(policyNumber);
-
-  }
-
-  capitalizeWords(text: string): string {
-    if (!text) return '';
-    return text
-      .toLowerCase()
-      .replace(/\b\w/g, c => c.toUpperCase());
   }
 
   getPolicy(obj: any) {
-
+    // const clientid = this.userDetail?.Table[0]?.PL_PERSON_ID;
     const policynumber = obj;
     let strRequest: any = { policynumber };
 
@@ -640,42 +531,16 @@ export class MyPolicyComponent implements AfterViewInit {
         );
         console.log(response);
         this.singlePolicyDetails = JSON.parse(response);
-        console.log('[singlePolicyDetails]', this.singlePolicyDetails);
-        this.calculateTotalFund(this.singlePolicyDetails?.FundValueDetails);
+        console.log(this.singlePolicyDetails);
+        this.calculateTotalFund(this.singlePolicyDetails?.FundValueDetails)
+        console.log(
+          this.singlePolicyDetails?.CustomerPolicyDetails[0]?.NOMINEE,
+        );
+        // this.perPolicy = response;
 
-        const nominee = this.singlePolicyDetails?.CustomerPolicyDetails?.[0]?.NOMINEE;
-        this.nomineeName = nominee
-          ? (Array.isArray(nominee)
-            ? nominee.map(n => this.capitalizeWords(n)).filter(n => n?.trim())
-            : [this.capitalizeWords(nominee)]) : [];
-
-        const policy = this.singlePolicyDetails?.CustomerPolicyDetails?.[0];
-        this.pHName = this.capitalizeWords(policy?.POLICYHOLDER);
-
-        const rider_Response = this.singlePolicyDetails?.PaymentSummaryDetails;
-        this.riderDetails = rider_Response;
-        console.log('[rider_Response :]', this.riderDetails);
-
-        this.isFUP = policy?.FUP_DATE;
-        this.calculateFUP();
-
-        const doc = new Date(policy?.DOC);
-        const paymentTerm = Number(policy?.PAYMENT_TERM);
-
-        let fullyPaidYear: number | null = null;
-
-        if (!policy?.FUP_DATE) {
-          const doc = new Date(policy?.DOC);
-          const lastPaymentDate = new Date(doc);
-
-          lastPaymentDate.setFullYear(
-            lastPaymentDate.getFullYear() + Number(policy?.PAYMENT_TERM)
-          );
-
-          fullyPaidYear = lastPaymentDate.getFullYear();
-        }
-
-        policy.fullyPaidYear = fullyPaidYear;
+        // console.log(this.perPolicy);
+        // this.policyNo = policynumber;
+        // this.cdr.detectChanges();
       },
       error: (err: any) => {
         let msg = this.cs.decryptKey(
@@ -767,17 +632,17 @@ export class MyPolicyComponent implements AfterViewInit {
     return null;
   }
 
-  showPill: any;
-
   calculateFUP() {
     if (!this.isFUP) {
-      this.paymentDueText = '';
+      // No due pending / fully paid
+      this.paymentDueText = null;
       return;
     }
 
     const today = new Date();
     const fupDate = new Date(this.isFUP);
 
+    // Remove time for accurate day diff
     today.setHours(0, 0, 0, 0);
     fupDate.setHours(0, 0, 0, 0);
 
@@ -786,40 +651,26 @@ export class MyPolicyComponent implements AfterViewInit {
     const diffInMs = fupDate.getTime() - today.getTime();
     const diffInDays = Math.ceil(diffInMs / (1000 * 60 * 60 * 24));
 
-    this.diffinDays = diffInDays;
+    if (diffInDays > 0) {
+      // Future FUP
+      this.paymentDueText = `${diffInDays} Days Left`;
+    } else {
+      // Overdue
+      this.paymentDueText = `${this.formatDate(fupDate)} [Over due]`;
+    }
+    console.log('diffInDays', diffInDays);
+    this.diffinDays = diffInDays
 
-    // if (diffInDays >= 0) {
-    //   this.paymentDueText = `In ${diffInDays} days`;
-    // } else {
-    //   const overdue = Math.abs(diffInDays);
-    //   if (overdue <= 180) {
-    //     this.paymentDueText = `Overdue by ${overdue} days`;
-    //   }
-    //   else {
-    //     this.paymentDueText = `Overdue by ${Math.floor(overdue / 30)} months`;
-    //   }
-    // }
-
-    const overdue = Math.abs(diffInDays);
-
-    this.showPill = !(diffInDays < 0 && overdue > 30);
-
-    if (!this.showPill) {
-      this.paymentDueText = null;
+    if (diffInDays >= -180) {
+      this.showsSlideNaming = 'Slide to Pay Premium';
       return;
     }
 
-    if (diffInDays >= 0) {
-      this.paymentDueText = `In ${diffInDays} days`;
-    } else {
-      this.paymentDueText = `Overdue by ${overdue} days`;
+    // 2️⃣ Overdue more than 180 days → Online Revival
+    if (diffInDays < -180) {
+      this.showsSlideNaming = 'Slide to Revive Now';
+      return;
     }
-
-    this.showsSlideNaming =
-      diffInDays >= -180
-        ? 'Slide to Pay Premium'
-        : 'Slide to Revive Now';
-
   }
 
   redirectToPayPremium(policyno: any) {
@@ -837,6 +688,8 @@ export class MyPolicyComponent implements AfterViewInit {
 
     this.policypaypremium =
       policyno + '_payPrem_' + this.sessionStorageService.getCustomerId();
+
+    //////////////////////////////////////////
 
     var fupa = moment(this.selectedPolicyDetail?.UNPAIDPREMIUM);
     var advancePremAllowedBeforeDaysa =
@@ -909,6 +762,8 @@ export class MyPolicyComponent implements AfterViewInit {
         }
       });
     };
+
+    /////////////////////////////////////////
 
     this.apiService.callServiceHits(
       'PayPremiumPageLoad',
@@ -986,6 +841,21 @@ export class MyPolicyComponent implements AfterViewInit {
   }
 
   redirectToOnlineRevival(policyNumber: any) {
+    // this.showsSlideNaming = "Slide to Revive Now"
+    // this.router.navigate(['/postLogin/online-revival-quotation']);
+
+    //       var fupa = moment(this.policyData?.UNPAIDPREMIUM);
+    // var advancePremAllowedBeforeDaysa =
+    //   this.policyData?.FREQUENCY.toLowerCase() == "monthly" ? 15 : 30;
+    // if (fupa.diff(moment(), "days") > advancePremAllowedBeforeDaysa) {
+    //   var advancePremMsga = `Premium can be paid only ${advancePremAllowedBeforeDaysa} days in advance. Your next due date is ${moment(
+    //     fupa,
+    //     "DD MM YYYY hh:mm:ss",
+    //   ).format("DD-MM-YYYY")}`;
+    //   this.displayPopUpComponent.showPopUp(advancePremMsga);
+    //   return;
+    // }
+
     this.router.navigate(['/post/online-revival-quotation'], {
       queryParams: { policyNumber },
     });
@@ -1006,11 +876,14 @@ export class MyPolicyComponent implements AfterViewInit {
 
     if (checked) {
       console.log('Redirecting...');
+      // call API, navigate, etc.
+      // this.router.navigate(['/revive']);
 
       if (policyno) {
         const today = new Date();
         const fupDate = new Date(this.isFUP);
 
+        // Remove time for accurate day diff
         today.setHours(0, 0, 0, 0);
         fupDate.setHours(0, 0, 0, 0);
 
@@ -1022,15 +895,46 @@ export class MyPolicyComponent implements AfterViewInit {
 
         console.log('Diff in days:', diffInDays, this.isFUP);
 
+        // 1️⃣ Future OR overdue up to 180 days → Pay Premium
         if (diffInDays >= -180) {
           this.redirectToPayPremium(policyno);
           return;
         }
 
+        // 2️⃣ Overdue more than 180 days → Online Revival
         if (diffInDays < -180) {
           this.redirectToOnlineRevival(policyno);
           return;
         }
+
+        //   this.openpremium = true;
+
+        // //  this.payPremiumComponent.showPolicyDetails = false;
+
+        //   var fup = moment(this.policyData?.UNPAIDPREMIUM);
+        //   var advancePremAllowedBeforeDays =
+        //     this.policyData?.FREQUENCY.toLowerCase() == "monthly" ? 15 : 30;
+        //   if (fup.diff(moment(), "days") > advancePremAllowedBeforeDays) {
+        //     var advancePremMsg = `Premium can be paid only ${advancePremAllowedBeforeDays} days in advance. Your next due date is ${moment(
+        //       fup,
+        //       "DD MM YYYY hh:mm:ss",
+        //     ).format("DD-MM-YYYY")}`;
+        //     this.displayPopUpComponent.showPopUp(advancePremMsg);
+        //   } else {
+        //     // policyno = this.policyData?.policyNumber;
+        //     this.policyObj = {
+        //       policyNumber: policyno,
+        //       DOB: this.sessionStorageService.getCustomerDOB(),
+        //       loginType: this.loginType,
+        //       isFormOR: false,
+        //     };
+        //     // this.payPremiumComponent.sumAssured = this.policyData?.policySumAssured
+        //     //   ? this.policyData?.policySumAssured
+        //     //   : "";
+
+        //     this.sumAssured = this.policyData?.policySumAssured ? this.policyData?.policySumAssured : "";
+        //     // this.fetchMyPolicyDetails(this.policyNo);
+        //   }
       }
     }
   }
@@ -1072,10 +976,23 @@ export class MyPolicyComponent implements AfterViewInit {
     }
   }
 
-  onclickGetButton(isFormOr: any = false) { }
+  onclickGetButton(isFormOr: any = false) {
+    console.log('isFormOr', isFormOr);
+
+    // this.payRenewalComponent.showPolicyDetails = false;
+    // let policyData = this.policyDropdownComponent.getSelectedPolicyData();
+    // console.log("policyData",policyData);
+  }
 
   showPopup(msg: any) {
+    // if (this.errMsgserviceList.postLoginReviveMsg == msg) {
+    //   this.doubleActionComponent.action1 = "skip";
+    //   this.doubleActionComponent.action2 = "reviveNow";
+    //   this.doubleActionComponent.show = true;
+    //   this.doubleActionComponent.popUpMsgg = msg;
+    // } else {
     this.displayPopUpComponent.showPopUp(msg);
+    // }
   }
 
   getPolicyCategory(policyType: string, policyTypeSub: string): string {
@@ -1087,6 +1004,7 @@ export class MyPolicyComponent implements AfterViewInit {
         r.policyType.some((t) => pt.includes(t)) &&
         r.policyTypeSub.some((s) => pts.includes(s)),
     );
+
     return rule?.category ?? 'N/A';
   }
 
@@ -1094,10 +1012,6 @@ export class MyPolicyComponent implements AfterViewInit {
     const policy = this.policyDetails?.Table?.find(
       (p: any) => p?.POLICYNO == policyno,
     );
-    if (policy) {
-      debugger;
-      this.GetPolicyHitday(policy.POLICYPROPOSALNUMBER);
-    }
 
     if (!policy) {
       this.showAutoDebit = false;
@@ -1116,125 +1030,6 @@ export class MyPolicyComponent implements AfterViewInit {
     console.log(this.showAutoDebit, "showautodebit")
   }
 
-  shouldShowPaymentCard(): boolean {
-    const frequency = this.policyData?.FREQUENCY;
-    const daysLeft = this.diffinDays;
-
-    if (daysLeft == null || !frequency) return false;
-
-    if (frequency === 'Monthly') {
-      console.log('[frequency]', frequency);
-      return daysLeft <= 15 && daysLeft >= 0;
-    }
-
-    if (frequency === 'Quarterly' || frequency === 'Yearly') {
-      console.log('[frequency]', frequency);
-      return daysLeft <= 30 && daysLeft >= 0;
-    }
-
-    return false;
-  }
-
-  isPayPremiumSet(policyData: any) {
-    const unpaidPremium = policyData.UNPAIDPREMIUM || policyData.unpaidPremium;
-    const daysDifference = Math.abs(
-      this.dateMethodsService.getDiffInDays(new Date(), unpaidPremium),
-    );
-    if (policyData.FREQUENCY === 'Monthly' && daysDifference < 15) {
-      return true;
-    }
-    if (
-      (policyData.FREQUENCY === 'Yearly' ||
-        policyData.FREQUENCY === 'Quarterly') &&
-      daysDifference < 30
-    ) {
-      return true;
-    }
-    return false;
-  }
-
-  // coe
-  coeactions(policyno: any): void {
-    const policy = this.policyDetails?.Table?.find(
-      (p: any) => p?.POLICYNO == policyno,
-    );
-    if (!policy) {
-      this.showcoe = false;
-      return;
-    }
-    if (policy?.POLICYTYPESUB?.toLowerCase() === 'pension') {
-      this.downloadlist.push({ label: '', icon: '', route: '' });
-    }
-    this.showcoe = this.isFUP && this.diffinDays < -180 && policy?.POLICYTYPESUB?.toLowerCase() === 'pension'
-
-  }
-  // paypremium
-  paypremiumactions(policyno: any): void {
-    const policy = this.policyDetails?.Table?.find(
-      (p: any) => p?.POLICYNO == policyno,
-    );
-    if (!policy) {
-      this.showPaypremium = false;
-      return;
-    }
-    const isEligible = this.inforcetechlapseorrenewal(policy, 'payprenewal');
-    const isWithinRange = this.isPayPremiumSet(policy);
-    const hasUnpaidPremium = policy?.UNPAIDPREMIUM != null;
-    const isDirectBill =
-      policy?.POLICYPAYMENTMECHANISM?.toLowerCase() === 'direct bill';
-    this.showPaypremium =
-      isEligible && isWithinRange && hasUnpaidPremium && isDirectBill;
-    // this.showPaypremium =
-    //   isEligible && isWithinRange && hasUnpaidPremium;
-    if (this.showPaypremium) {
-      this.downloadlist.push({ label: '', icon: '', route: '' });
-    }
-  }
-
-  // online revival
-  onlinerevivalactions(policyno: any): void {
-    const policy = this.policyDetails?.Table?.find(
-      (p: any) => p?.POLICYNO == policyno,
-    );
-    if (!policy) {
-      this.showonlinerevival = false;
-      return;
-    }
-    if (policy?.POLICYTYPESUB?.toLowerCase() === 'ulip') {
-      this.downloadlist.push({ label: '', icon: '', route: '' });
-    }
-    this.showonlinerevival = this.inforcetechlapseorrenewal(policy, 'onlineRevival')
-  }
-  // email
-
-  emailactions(policyno: any): void {
-    const policy = this.policyDetails?.Table?.find(
-      (p: any) => p?.POLICYNO == policyno,
-    );
-    if (!policy) {
-      this.showemail = false;
-      return;
-    }
-    if (!this.sessionStorageService.getCustomerEmail()) {
-      this.showemail = true;
-      this.downloadlist.push({ label: '', icon: '', route: '' });
-    }
-  }
-
-  panactions(policyno: any): void {
-    const policy = this.policyDetails?.Table?.find(
-      (p: any) => p?.POLICYNO == policyno,
-    );
-    if (!policy) {
-      this.showpan = false;
-      return;
-    }
-    if (!this.sessionStorageService.getCustomerPAN()) {
-      this.showpan = true;
-      this.downloadlist.push({ label: '', icon: '', route: '' });
-    }
-  }
-
   inforcetechlapseorrenewal(policy: any, type: any): boolean {
     if (!policy?.STATUS) return false;
 
@@ -1250,6 +1045,9 @@ export class MyPolicyComponent implements AfterViewInit {
         status === 'tachlapse';
     }
 
+    // const hasRenewalDate = !!policy?.RENEWALDATE;
+
+    // return isValidStatus || hasRenewalDate;
     return isValidStatus;
   }
 
@@ -1275,18 +1073,21 @@ export class MyPolicyComponent implements AfterViewInit {
 
       console.log('matchedPolicy', matchedPolicy);
       console.log(matchedPolicy.maturityDate, "hello")
-      this.matchedStatus = matchedPolicy.status
-      console.log("theMatchedStatus", this.matchedStatus)
+      this.matchedStatus=matchedPolicy.status
+      console.log("theMatchedStatus",this.matchedStatus)
 
       if (matchedPolicy) {
         const issueDate = matchedPolicy.policyIssueDate;
         console.log('Matched Policy Issue Date:', issueDate);
 
         this.generateYearList(issueDate);
-
+        this.cdr.detectChanges();
         if (this.yearList.length) {
           this.selectedYear = this.yearList[0];
 
+          // setTimeout(() => {
+          //   this.scrollToYear(this.selectedYear,policyNo);
+          // }, 200);
         }
         console.log('helo2', matchedPolicy);
       } else {
@@ -1299,6 +1100,64 @@ export class MyPolicyComponent implements AfterViewInit {
 
     console.log(customerDetails, 'customerDetails', encryptedPolicyList);
   }
+
+  //   generateYearList(issueDateStr: string) {
+  //     this.yearList = []; // clear old values
+
+  //     // convert DD-MM-YYYY or YYYY-MM-DD to date safely
+  //     let parts = issueDateStr.includes("-")
+  //       ? issueDateStr.split("-")
+  //       : [issueDateStr];
+  //     let year =
+  //       parts[2]?.length === 4
+  //         ? parseInt(parts[2]) // if DD-MM-YYYY
+  //         : parseInt(parts[0]); // if YYYY-MM-DD
+
+  //     const today = new Date();
+  //     const currentYear = today.getMonth() >= 3 ? today.getFullYear() : today.getFullYear() - 1;
+
+  //     for (let y = year; y <= currentYear; y++) {
+  //       const nextYear = (y + 1).toString().substring(2);
+  //       this.yearList.push(`${y}-${nextYear}`);
+  //     }
+  // this.yearList.reverse();
+  // this.selectedYear = null;
+  //     // set latest year by default
+  //     // this.selectedYear = this.yearList[0];
+  //     console.log('genYearList', this.yearList);
+
+  //     setTimeout(() => {
+  //   if (this.receiptContainer) {
+  //     this.receiptContainer.nativeElement.scrollLeft = 0;
+  //   }
+  // }, 0);
+
+  //   }
+
+  // generateYearList(issueDateStr: string) {
+
+  //   this.yearList = [];
+  //   this.selectedYear = ''; // reset dropdown
+
+  //   let parts = issueDateStr.includes("-")
+  //     ? issueDateStr.split("-")
+  //     : [issueDateStr];
+
+  //   let year =
+  //     parts[2]?.length === 4
+  //       ? parseInt(parts[2])
+  //       : parseInt(parts[0]);
+
+  //   const today = new Date();
+  //   const currentYear = today.getMonth() >= 3 ? today.getFullYear() : today.getFullYear() - 1;
+
+  //   for (let y = year; y <= currentYear; y++) {
+  //     const nextYear = (y + 1).toString().substring(2);
+  //     this.yearList.push(`${y}-${nextYear}`);
+  //   }
+
+  //   this.yearList.reverse();
+  // }
 
   onClickDownload(
     policyNo: any,
@@ -1399,6 +1258,18 @@ export class MyPolicyComponent implements AfterViewInit {
     this.scrollToYear(this.selectedYear, policy);
   }
 
+  // scrollToYear(year: string, policy: any) {
+  //   const element = document.getElementById(`year-${policy}-${year}`);
+
+  //   if (element) {
+  //     element.scrollIntoView({
+  //       behavior: 'smooth',
+  //       inline: 'center',
+  //       block: 'nearest'
+  //     });
+  //   }
+  // }
+
   scrollToYear(year: string, policy: any) {
     const element = document.getElementById(`year-${policy}-${year}`);
 
@@ -1413,6 +1284,9 @@ export class MyPolicyComponent implements AfterViewInit {
     const containerWidth = container.clientWidth;
 
     let scrollPosition;
+
+    // const scrollPosition =
+    //      elementLeft - (containerWidth / 1) + (elementWidth / 2);
     if (window.innerWidth < 992) {
       // Mobile / Tablet
       scrollPosition = elementLeft - containerWidth / 2 + elementWidth / 2;
@@ -1485,114 +1359,58 @@ export class MyPolicyComponent implements AfterViewInit {
   }
 
   canShowAction(): boolean {
-    return (
-      this.isFUP &&
-      (
-        this.matchedStatus == 'Inforce' ||
-        this.matchedStatus == 'in force' ||
-        this.matchedStatus?.toLowerCase().includes('lapse')
-      )
-    );
+  return (
+    this.isFUP &&
+    (
+      this.matchedStatus == 'Inforce' ||
+      this.matchedStatus == 'in force' ||
+      this.matchedStatus?.toLowerCase().includes('lapse')
+    )
+  );
+}
+startDrag(event: any) {
+  this.isDragging = true;
+}
+
+onDrag(event: any) {
+  if (!this.isDragging) return;
+
+  const clientX = event.touches
+    ? event.touches[0].clientX
+    : event.clientX;
+
+  const track = document.querySelector('.slide-track') as HTMLElement;
+  if (!track) return;
+
+  const rect = track.getBoundingClientRect();
+
+  let position = ((clientX - rect.left) / rect.width) * 100;
+
+  if (position < 0) position = 0;
+  if (position > 100) position = 100;
+
+  this.thumbPosition = position;
+}
+
+endDrag(policyNo: any) {
+  if (!this.isDragging) return;
+
+  this.isDragging = false;
+
+  if (this.thumbPosition > 80) {
+    //  Success
+    this.thumbPosition = 100;
+    this.isSlidingDone = true;
+
+    setTimeout(() => {
+      this.onReviveSlide(null, policyNo);
+    }, 300);
+  } else {
+    //  Reset
+    this.thumbPosition = 0;
   }
-  startDrag(event: any) {
-    this.isDragging = true;
-  }
-
-  onDrag(event: any) {
-    if (!this.isDragging) return;
-
-    const clientX = event.touches
-      ? event.touches[0].clientX
-      : event.clientX;
-
-    const track = document.querySelector('.slide-track') as HTMLElement;
-    if (!track) return;
-
-    const rect = track.getBoundingClientRect();
-
-    let position = ((clientX - rect.left) / rect.width) * 100;
-
-    if (position < 0) position = 0;
-    if (position > 100) position = 100;
-
-    this.thumbPosition = position;
-  }
-
-  endDrag(policyNo: any) {
-    if (!this.isDragging) return;
-
-    this.isDragging = false;
-
-    if (this.thumbPosition > 80) {
-      //  Success
-      this.thumbPosition = 100;
-      this.isSlidingDone = true;
-
-      setTimeout(() => {
-        this.onReviveSlide(null, policyNo);
-      }, 300);
-    } else {
-      //  Reset
-      this.thumbPosition = 0;
-    }
-  }
-  isMobileDevice(): boolean {
-    return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-  }
-
-  getAccountDetails() {
-    debugger;
-    this.bankAccountService
-      .getExistingBankAccountDetails(this.loginType, this.contactObj)
-      .then((policyData: any) => {
-        console.log("policyData:", policyData, typeof policyData);
-        console.log(policyData?.existingIFSC, "sourabh");
-        // this.bankAccUpdateForm.controls.bankIFSCCode.setValue(policyData?.existingIFSC);
-        const hasValidAccountData =
-          policyData?.existingAccountNo &&
-          policyData?.existingAccType &&
-          policyData?.existingIFSC;
-        this.existingbankaccName = policyData.existingBankName;
-        this.existingbankaccNo = policyData.existingAccountNo;
-
-        if (
-          policyData !== undefined &&
-          policyData !== null &&
-          policyData !== "" &&
-          policyData !== "0" &&
-          hasValidAccountData
-        ) {
-          console.log("ijjffff", policyData?.existingAccType);
-          // this.isAccountAvailale = true
-          // this.bankAccUpdateForm.controls.bankAccNo.setValue(policyData?.existingAccountNo);
-          // this.bankAccUpdateForm.controls.bankAccNoRe.setValue(policyData?.existingAccountNo);
-          // this.bankAccUpdateForm.controls.bankAccType.setValue(policyData?.existingAccType);
-          // this.bankAccUpdateForm.controls.bankIFSCCode.setValue(policyData?.existingIFSC);
-          // this.bankAccUpdateForm.patchValue({
-          //   bankAccNo: policyData?.existingAccountNo,
-          //   bankAccNoRe: policyData?.existingIFSC,
-          //   bankAccType: policyData?.existingAccType
-          // });
-          // this.bankAccUpdateForm.controls.bankAccNoRe.disable();
-          // this.bankAccUpdateForm.controls.bankAccType.disable();
-          // this.bankAccUpdateForm.controls.bankIFSCCode.disable();
-        } else {
-          console.log("inelse");
-          // this.isAccountAvailale = false
-          // this.bankAccUpdateForm.enable()
-        }
-        // if (AccountDetails?.IFSCCODE !== undefined && AccountDetails?.IFSCCODE !== null && AccountDetails?.IFSCCODE !== "") {
-        //   // this.bankAccUpdateForm.disable()
-        // }
-      });
-  }
-  GetPolicyHitday(proposalNumber: any) {
-    debugger;
-    this.updateDebitDateService
-      .getCurrentDebitDate(proposalNumber, this.loginType)
-      .then((currentDateResponse: any) => {
-        this.debitData.currentDebitDate = currentDateResponse;
-        this.showDebitDate = currentDateResponse !== '00';
-      });
-  }
+}
+isMobileDevice(): boolean {
+  return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+}
 }

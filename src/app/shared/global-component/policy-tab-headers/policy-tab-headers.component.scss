@@ -521,21 +521,6 @@ input[type="checkbox"] {
     width: 360px;
   }
 }
-.bgsrpolicytab {
-  background: linear-gradient(
-    90deg,
-    var(--primary-pink) 0%,
-    var(--primary-purple) 100%
-  );
-}
-
-.custom-pills-single {
-  flex-wrap: wrap !important;
-  display: block !important;
-  width: fit-content !important;
-}
-
-.custom-pills-single-div {
-  display: flex !important;
-  justify-content: center !important;
+.bgsrpolicytab{
+  background: linear-gradient(90deg, var(--primary-pink) 0%, var(--primary-purple) 100%);;
 }

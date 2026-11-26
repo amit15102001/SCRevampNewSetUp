@@ -42,7 +42,7 @@
       <button (click)="onSubmit()" class="sbi-btn w-100">
         Generate OTP
       </button>
-      <div class="info-box mt-3" style="background-color: #fcecff">
+      <div class="info-box mt-3">
         Please note:
         Debit Date is a date other than your Policy Due Date.
         You can choose any Debit Date, after your Due Date and up to 2 days before the end of Grace
@@ -55,6 +55,6 @@
     </div>
   </div>
   }
-  <app-shared-verify-otp-popup #otpPopup (otpResult)=" onOtpResult($event)">
+  <app-shared-verify-otp-popup #otpPopup (otpResult)="onOtpResult($event)">
   </app-shared-verify-otp-popup>
 </div>

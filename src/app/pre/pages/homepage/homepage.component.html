@@ -1,188 +1,534 @@
 <div style="height: 100vh; margin-top: -5rem">
-  <div *ngIf="marqueeMessage" class="marquee" [style.paddingTop.px]="8 + paddingTop">
+  <div
+    *ngIf="marqueeMessage"
+    class="marquee"
+    [style.paddingTop.px]="8 + paddingTop"
+  >
     <p class="moving-text text-white">{{ marqueeMessage }}</p>
   </div>
   <div class="body px-3">
-    <div [ngClass]="marqueeMessage==''?'mt-5':'mt-1'">
+    <div class="mt-1 mb-4">
+      <!-- <div class="auto-play-card-top p-0">
+        <img
+          class="img-fluid h-100 w-100"
+          style="border-radius: 0.5rem"
+          src="assets/images/banner1.jpg"
+        />
+      </div> -->
       <div class="auto-play-card-top">
-        <img src="assets/images/banner1.jpg" alt="banner" class="img-fluid" />
-      </div>
+  <img src="assets/images/banner1.jpg" alt="banner" class="img-fluid" />
+</div>
     </div>
     <div class="home-container">
+      <div class="w-100 mt-5">
+        <!-- <h2 class="text-center icon-divider" style="color: #b2b2b2">
+          <span class="divider-icon">RENEWALS & PAYMENTS</span>
+           <a class="text-decoration-none fw-bold fs-sm font-blue viewall" 
+          *ngIf="downloads.length > 4"
+          (click)="toggleDownloads()">
+            {{ showAllDownloads ? "View Less <" : "View All >" }}</a>
+        </h2> -->
+        <!-- <div class="d-flex justify-content-between align-items-center pb-2" style="position: relative;">
+          <h2 class="text-center icon-divider" style="color: #b2b2b2">
+            <span class="divider-icon fontxs">RENEWALS & PAYMENTS</span>
+          </h2>
+          <a class="text-decoration-none fw-bold fs-sm font-blue viewall fontmt" *ngIf="quickAccessItems.length > 4"
+            (click)="toggleRnP()">
+            {{ showAllRnp ? "View Less <" : "View All >" }}</a>
+        </div> -->
+        <div class="divider-container">
+          <h2 class="icon-divider">
+            <span class="divider-icon fontxs">Renewals & Payments</span>
+          </h2>
 
-            <!-- //////////////renewals start//////////////////// -->
-
-      <div>
-        <br>
-        <br>
-        <div class="d-flex flex-wrap align-items-start justify-content-start gap-3 py-1  pb-2
-        home-section" style="height: 0px!important;">
-
-          @for (item of quickAccessItems.slice(0, 4); track item; let first = $first) {
-          <div class="home-icon-container-row position-relative">
-            @if (first) {
-            <div style="position: absolute; top: -2rem; left: 0;" class="headingmob">
-              <h2>
-                <span class="divider-icon fontxs px-0 ">Renewals</span>
-              </h2>
-            </div>
-            }
-          </div>
-          }
+          <a
+            class="viewall text-decoration-none fw-bold fs-sm font-blue"
+            *ngIf="quickAccessItems.length > 4"
+            (click)="toggleRnP()"
+          >
+            {{ showAllRnp ? "View Less <" : "View All >" }}
+          </a>
         </div>
-        <div class="d-flex flex-wrap align-items-start justify-content-start gap-3 home-section py-1">
+
+        <div
+          class="d-flex flex-wrap mb-4 align-items-start justify-content-start gap-3 py-3 home-section"
+        >
           @for (item of quickAccessItems.slice(0, 4); track item) {
-          <div class="home-icon-container-row s-box position-relative" (click)="navigate(item.route)">
-            <div class="home-icons-row">
-              <img [src]="item.icon" />
-            </div>
-            <span class="home-icon-lable-row" [innerHTML]="item.label"></span>
-          </div>
-          }
-        </div>
-      </div>
-            <!-- //////////////renewals end//////////////////// -->
-
-
-
-      <!-- //////////////payout start//////////////////// -->
-      <div class="bottommob">
-        <br>
-        <br>
-        <div class="d-flex flex-wrap align-items-start justify-content-start gap-3 py-1 pb-2
-        home-section" style="height: 0px!important;">
-
-          @for (item of claimSupport.slice(0, 4); track item; let first = $first) {
-          <div class="home-icon-container-row position-relative">
-            @if (first) {
-            <div style="position: absolute; top: -2rem; left: 0;" class="headingmob">
-              <h2>
-                <span class="divider-icon fontxs px-0 ">Claims & Payout</span>
-              </h2>
-            </div>
-            }
-          </div>
-          }
-        </div>
-        <div class="d-flex flex-wrap  align-items-start justify-content-start gap-3 home-section py-1">
-          @for (item of claimSupport.slice(0, 4); track item;) {
-          <div class="home-icon-container-row s-box position-relative" (click)="onQuickLinkClick(item)">
-            <div class="home-icons-row">
-              <img [src]="item.icon" />
-            </div>
-            <span class="home-icon-lable-row" [innerHTML]="item.label"></span>
-          </div>
-          }
-        </div>
-      </div>
-
-      <!-- //////////////payout end//////////////////// -->
-
-      <!-- //////////////downloads start//////////////////// -->
-
-        <div class="bottommob">
-          <br>
-          <br>
-          <div class="d-flex flex-wrap align-items-start justify-content-start gap-3 py-1 pb-2
-        home-section" style="height: 0px!important;">
-
-            @for (item of downloads.slice(0, 4); track item; let first = $first) {
-            <div class="home-icon-container-row position-relative">
-              @if (first) {
-              <div style="position: absolute; top: -2rem; left: 0;" class="headingmob">
-                <h2>
-                  <span class="divider-icon fontxs px-0 ">Download</span>
-                </h2>
-              </div>
-              }
-            </div>
-            }
-          </div>
-          <div class="d-flex flex-wrap  align-items-start justify-content-start gap-3 home-section py-1">
-            @for (item of downloads.slice(0, 4); track item;) {
-            <div class="home-icon-container-row s-box position-relative" (click)="onQuickLinkClick(item)">
+            <div class="home-icon-container-row" (click)="navigate(item.route)">
               <div class="home-icons-row">
                 <img [src]="item.icon" />
               </div>
+              <!-- Bind inner HTML for line breaks -->
               <span class="home-icon-lable-row" [innerHTML]="item.label"></span>
             </div>
-            }
-          </div>
+          }
         </div>
-
-        <!-- //////////////downloads end//////////////////// -->
-
-        <!-- //////////////TRACKER start//////////////////// -->
-
-          <div class="bottommob">
-
-            <br>
-            <br>
-            <div class="d-flex flex-wrap align-items-start justify-content-start gap-3 py-1 pb-2
-        home-section" style="height: 0px!important;">
-
-              @for (item of tracker.slice(0, 4); track item; let first = $first) {
-              <div class="home-icon-container-row position-relative">
-                @if (first) {
-                <div style="position: absolute; top: -2rem; left: 0;" class="headingmob">
-                  <h2>
-                    <span class="divider-icon fontxs px-0 ">Tracker</span>
-                  </h2>
-                </div>
-                }
-              </div>
-              }
-            </div>
-            <div class="d-flex flex-wrap align-items-start justify-content-start gap-3 home-section py-1">
-              @for (item of tracker.slice(0, 4); track item;) {
-              <div class="home-icon-container-row s-box position-relative" (click)="onQuickLinkClick(item)">
+        @if (showAllRnp) {
+          <div
+            class="d-flex mb-4 align-items-start justify-content-start gap-3 py-3 home-section"
+          >
+            @for (item of quickAccessItems.slice(4); track item) {
+              <div
+                class="home-icon-container-row"
+                (click)="navigate(item.route)"
+              >
                 <div class="home-icons-row">
                   <img [src]="item.icon" />
                 </div>
-                <span class="home-icon-lable-row" [innerHTML]="item.label"></span>
+                <!-- Bind inner HTML for line breaks -->
+                <span
+                  class="home-icon-lable-row"
+                  [innerHTML]="item.label"
+                ></span>
               </div>
-              }
-            </div>
+            }
+            <div class="home-icon-container-row"></div>
+            <div class="home-icon-container-row"></div>
+            <div class="home-icon-container-row"></div>
           </div>
+        }
+      </div>
 
-          <!-- //////////////TRACKER end//////////////////// -->
+      <!-- //////////////downloads start//////////////////// -->
 
-          <!-- //////////////PRODUCTS & TOOLS start//////////////////// -->
-            <div class="bottommob">
-              <br>
-              <br>
-              <div class="d-flex flex-wrap align-items-start justify-content-start gap-3 py-1 pb-2 
-        home-section" style="height: 0px!important;">
+      <div>
+        <!-- <div class="d-flex justify-content-between align-items-center pb-2" style="position: relative;">
+          <h2 class="text-center icon-divider" style="color: #b2b2b2">
+            <span class="divider-icon fontxs">DOWNLOADS</span>
+          </h2>
+          <a class="text-decoration-none fw-bold fs-sm font-blue viewall fontmt" *ngIf="downloads.length > 4"
+            (click)="toggleDownloads()">
+            {{ showAllDownloads ? "View Less <" : "View All >" }}</a>
+        </div> -->
 
-                @for (item of productSupport.slice(0, 4); track item; let first = $first) {
-                <div class="home-icon-container-row position-relative">
-                  @if (first) {
-                  <div style="position: absolute; top: -2rem; left: 0;" class="headingmob">
-                    <h2>
-                      <span class="divider-icon fontxs px-0 ">Products & Tools</span>
-                    </h2>
-                  </div>
-                  }
+        <div class="divider-container">
+          <h2 class="icon-divider">
+            <span class="divider-icon fontxs">Downloads</span>
+          </h2>
+
+          <a
+            class="viewall text-decoration-none fw-bold fs-sm font-blue"
+            *ngIf="downloads.length > 4"
+            (click)="toggleDownloads()"
+          >
+            {{ showAllDownloads ? "View Less <" : "View All >" }}
+          </a>
+        </div>
+
+        <div
+          class="d-flex flex-wrap mb-4 align-items-start justify-content-start gap-3 py-3 home-section"
+        >
+          @for (item of downloads.slice(0, 4); track item) {
+            <div class="home-icon-container-row" [routerLink]="item.route">
+              <div class="home-icons-row">
+                <img [src]="item.icon" />
+              </div>
+              <span class="home-icon-lable-row">{{ item.label }}</span>
+            </div>
+          }
+        </div>
+
+        @if (showAllDownloads) {
+          <div
+            class="d-flex mb-4 align-items-start justify-content-start gap-3 py-3 home-section"
+            style="margin-right: -9rem"
+          >
+            @for (item of downloads.slice(4); track item) {
+              <div class="home-icon-container-row" [routerLink]="item.route">
+                <div class="home-icons-row">
+                  <img [src]="item.icon" />
                 </div>
+                <span
+                  class="home-icon-lable-row"
+                  [ngStyle]="
+                    item.label.includes('Acknowledgement')
+                      ? { 'word-break': 'break-word' }
+                      : {}
+                  "
+                >
+                  {{ item.label }}
+                </span>
+              </div>
+            }
+            <div class="home-icon-container-row"></div>
+            <div class="home-icon-container-row"></div>
+            <div class="home-icon-container-row"></div>
+          </div>
+        }
+      </div>
+
+      <!-- //////////////downloads end//////////////////// -->
+
+      <!-- //////////////TRACKER start//////////////////// -->
+
+      <div>
+        <!-- <div class="d-flex justify-content-between align-items-center pb-2" style="position: relative;">
+          <h2 class="text-center icon-divider" style="color: #b2b2b2">
+            <span class="divider-icon fontxs">TRACKER</span>
+          </h2>
+          <a class="text-decoration-none fw-bold fs-sm font-blue viewall fontmt" *ngIf="tracker.length > 4"
+            (click)="toggletracker()">
+            {{ showAlltracker ? "View Less <" : "View All >" }}</a>
+        </div> -->
+        <div class="divider-container">
+          <h2 class="icon-divider">
+            <span class="divider-icon fontxs">Tracker</span>
+          </h2>
+
+          <a
+            class="viewall text-decoration-none fw-bold fs-sm font-blue"
+            *ngIf="tracker.length > 4"
+            (click)="toggletracker()"
+          >
+            {{ showAlltracker ? "View Less <" : "View All >" }}
+          </a>
+        </div>
+
+        <div
+          class="d-flex flex-wrap mb-4 align-items-start justify-content-start gap-3 py-3 home-section"
+        >
+          @for (item of tracker.slice(0, 4); track item) {
+            <div class="home-icon-container-row" [routerLink]="item.routerLink">
+              <div class="home-icons-row">
+                <img [src]="item.icon" />
+              </div>
+              <span class="home-icon-lable-row">{{ item.label }}</span>
+            </div>
+          }
+        </div>
+
+        @if (showAlltracker) {
+          <div
+            class="d-flex mb-4 align-items-start justify-content-start gap-3 py-3 home-section"
+          >
+            @for (item of tracker.slice(4); track item) {
+              <div
+                class="home-icon-container-row"
+                [routerLink]="item.routerLink"
+              >
+                <div class="home-icons-row">
+                  <img [src]="item.icon" />
+                </div>
+                <span class="home-icon-lable-row">{{ item.label }}</span>
+              </div>
+            }
+          </div>
+        }
+      </div>
+
+      <!-- //////////////TRACKER end//////////////////// -->
+
+      <!-- //////////////CLAIMS SUPPORT start//////////////////// -->
+
+      <div>
+        <!-- <div class="d-flex justify-content-between align-items-center pb-2" style="position: relative;">
+          <h2 class="text-center icon-divider" style="color: #b2b2b2">
+            <span class="divider-icon fontxs">CLAIMS SUPPORT</span>
+          </h2>
+          <a class="text-decoration-none fw-bold fs-sm font-blue viewall fontmt" *ngIf="claimSupport.length > 4"
+            (click)="toggleclaimSupport()">
+            {{ showAllclaimSupport ? "View Less <" : "View All >" }}</a>
+        </div> -->
+        <div class="divider-container">
+          <h2 class="icon-divider">
+            <span class="divider-icon fontxs">Claims Support</span>
+          </h2>
+
+          <a
+            class="viewall text-decoration-none fw-bold fs-sm font-blue"
+            *ngIf="claimSupport.length > 4"
+            (click)="toggleclaimSupport()"
+          >
+            {{ showAllclaimSupport ? "View Less <" : "View All >" }}
+          </a>
+        </div>
+
+        <div
+          class="d-flex flex-wrap mb-4 align-items-start justify-content-start gap-3 py-3 home-section"
+        >
+          @for (item of claimSupport.slice(0, 4); track item) {
+            <div
+              class="home-icon-container-row"
+              (click)="onQuickLinkClick(item)"
+            >
+              <div class="home-icons-row">
+                <img [src]="item.icon" />
+              </div>
+              <span class="home-icon-lable-row">{{ item.label }}</span>
+            </div>
+          }
+        </div>
+
+        @if (showAllclaimSupport) {
+          <div
+            class="d-flex mb-4 align-items-start justify-content-start gap-3 py-3 home-section"
+          >
+            @for (item of claimSupport.slice(4); track item) {
+              <div
+                class="home-icon-container-row"
+                (click)="onQuickLinkClick(item)"
+              >
+                <div class="home-icons-row">
+                  <img [src]="item.icon" />
+                </div>
+                <span class="home-icon-lable-row">{{ item.label }}</span>
+              </div>
+            }
+          </div>
+        }
+      </div>
+
+      <!-- //////////////CLAIMS SUPPORT end//////////////////// -->
+
+      <!-- <div>
+            <div class="d-flex justify-content-between align-items-center pb-2">
+              <span class="head-title">QUICK LINKS</span>
+              @if (quickLinks.length > 4) {
+                <a
+                  class="text-decoration-none fw-bold fs-sm font-blue"
+                  style="cursor: pointer"
+                  (click)="toggleQuickLinks()"
+                  >
+                  {{ showAllQuicklinks ? "View Less <" : "View All >" }}</a
+                  >
                 }
               </div>
-              <div class="d-flex flex-wrap align-items-start justify-content-start gap-3 home-section py-1">
-                @for (item of productSupport.slice(0, 4); track item;) {
-                <div class="home-icon-container-row s-box position-relative" (click)="onQuickLinkClick(item)">
-                  <div class="home-icons-row">
+              <div
+                class="d-flex flex-wrap mb-4 align-items-start justify-content-start gap-3 py-3 home-section"
+                >
+
+                @for (item of quickLinks.slice(0, 4); track item) {
+                  <div
+                    class="home-icon-container-row"
+                    (click)="onQuickLinkClick(item)"
+                    >
+                    <div class="home-icons-row">
+                      <img [src]="item.icon" />
+                    </div>
+                    <span class="home-icon-lable-row">{{ item.label }}</span>
+                  </div>
+                }
+
+                @if (showAllQuicklinks) {
+                  <div
+                    class="d-flex mb-4 align-items-start justify-content-start gap-3 py-3 home-section"
+                    style="    margin-right: 7rem;">
+                    @for (item of quickLinks.slice(4); track item) {
+                      <div
+                        class="home-icon-container-row"
+                        (click)="onQuickLinkClick(item)">
+                        <div class="home-icons-row">
+                          <img [src]="item.icon" />
+                        </div>
+                        <span class="home-icon-lable-row">{{ item.label }}</span>
+                      </div>
+                    }
+                    <div class="home-icon-container-row"></div>
+                    <div class="home-icon-container-row"></div>
+                    <div class="home-icon-container-row"></div>
+                  </div>
+                }
+              </div>
+                      </div> -->
+
+      <!-- <div class="w-100 mt-5">
+              <h2 class="text-center icon-divider" style="color: #B2B2B2;">
+                <span class="divider-icon">QUICK ACCESS</span>
+              </h2>
+
+              <div
+                class="d-flex flex-wrap mb-4 align-items-start justify-content-start gap-4 py-3 home-section quick-access">
+
+                <div class="home-icon-container" *ngFor="let item of quickAccessItems"
+                  (click)="navigate(item.link)">
+                  <div class="home-icons">
                     <img [src]="item.icon" />
                   </div>
-                  <span class="home-icon-lable-row" [innerHTML]="item.label"></span>
+
+                  <span class="home-icon-lable" [innerHTML]="item.label"></span>
                 </div>
+
+              </div>
+            </div> -->
+
+      <!-- <div class="w-100 mt-5">
+            <h2 class="text-center icon-divider" style="color: #B2B2B2;">
+              <span class="divider-icon">QUICK ACCESS</span>
+            </h2>
+            <div
+              class="d-flex flex-wrap mb-4 align-items-start justify-content-start gap-4 py-3 home-section quick-access">
+              <div class="home-icon-container" >
+                <div class="home-icons">
+                  <img class="" src="assets/images/QCWALLET.svg" />
+                </div>
+                <span class="home-icon-lable">PAY <br> PREMIUM</span>
+              </div>
+              <div class="home-icon-container" >
+                <div class="home-icons">
+                  <img class="" src="assets/images/QCAD.svg" />
+                </div>
+                <span class="home-icon-lable">Auto <br> Debit</span>
+              </div>
+              <div class="home-icon-container" >
+                <div class="home-icons">
+                  <img class="" src="assets/images/QCCOE.svg" />
+                </div>
+                <span class="home-icon-lable">Certificate of existence</span>
+              </div>
+            </div>
+          </div> -->
+
+      <!-- <div>
+          <div class="d-flex justify-content-between align-items-center pb-2">
+            <span class="head-title">DOWNLOADS</span>
+            <a  class="text-decoration-none fw-bold fs-sm font-blue">View All ></a>
+          </div>
+          <div class="d-flex flex-wrap mb-4 align-items-start justify-content-start gap-3 py-3 home-section">
+            <div class="home-icon-container-row" *ngFor="let item of downloadlist"
+              (click)="navigate(item.route)">
+              <div class="home-icons-row ">
+                <img [src]="item.icon" />
+              </div>
+              <span class="home-icon-lable-row">{{ item.label }}</span>
+            </div>
+          </div>
+        </div> -->
+
+      <!-- <div>
+        <div class="d-flex justify-content-between align-items-center pb-2">
+          <span class="head-title">QUICK LINKS</span>
+          <a  class="text-decoration-none fw-bold fs-sm font-blue">View All ></a>
+        </div> -->
+      <!-- <div class="d-flex flex-wrap mb-4 align-items-start justify-content-start gap-3 py-3 home-section">
+        <div class="home-icon-container-row" *ngFor="let item of quicklist" (click)="navigate(item.route)">
+          <div class=" home-icons-row ">
+            <img [src]=" item.icon" />
+
+          </div>
+          <span class="home-icon-lable-row">{{ item.label }}</span>
+
+        </div>
+
+      </div> -->
+      <!-- </div> -->
+
+      <!-- Play-Card -->
+      <!-- <span class="d-flex align-items-end gap-2">
+      <span class="head-title">Next step for you </span>
+      <span class="fs-xs">Takes 60 seconds</span>
+    </span>
+    <div class="auto-play-card p-3 mb-4">
+      <div
+        class="d-flex flex-align-start justify-content-start flex-column text-light h-100 w-60"
+        >
+        <span class="h3 text-white"> Set up Auto-Pay </span>
+        <small
+          >Set up auto-pay and avoid any lapses in premium payment</small
+          >
+          <button class="btn btn-sm w-50 mt-3 bg-white rounded-5">
+            Let's Go
+          </button>
+        </div>
+
+        <img class="w-40" src="assets/images/autpayimage.svg" />
+      </div> -->
+
+      <!-- <div>
+        <div class="d-flex justify-content-between align-items-center pb-2">
+          <span class="head-title">PRODUCTS & TOOLS</span>
+          <a class="text-decoration-none fw-bold fs-sm font-blue"
+            >View All ></a
+            >
+          </div>
+          <div class="product-scroll-wrapper">
+            <div
+              class="d-flex mb-4 align-items-start justify-content-start gap-3 py-3 home-section"
+              >
+              @for (item of purchasepolicylist; track item) {
+                <div
+                  class="home-icon-container-row-bottom"
+                  (click)="navigate(item.route)"
+                  >
+                  <div class="home-icons-row border-0">
+                    <img class="prelogin-bottom-icon" [src]="item.icon" />
+                  </div>
+                  <span class="home-icon-lable-row text-start">
+                    {{ item.label }}</span
+                    >
+                  </div>
                 }
               </div>
             </div>
+          </div> -->
 
-            <!-- //////////////PRODUCTS & TOOLS end//////////////////// -->
-          <br />
-          <div class="d-flex justify-content-center">
-            <app-terms-and-conditions [loginType]="loginType"></app-terms-and-conditions>
-          </div>
-          <br />
+      <!-- //////////////PRODUCTS & TOOLS start//////////////////// -->
+
+      <div>
+        <!-- <div class="d-flex justify-content-between align-items-center pb-2" style="position: relative;">
+          <h2 class="text-center icon-divider" style="color: #b2b2b2">
+            <span class="divider-icon fontxs">PRODUCTS & TOOLS</span>
+          </h2>
+          <a class="text-decoration-none fw-bold fs-sm font-blue viewall fontmt" *ngIf="productSupport.length > 4"
+            (click)="toggleproductSupport()">
+            {{ showAllproductSupport ? "View Less <" : "View All >" }}</a>
+        </div> -->
+        <div class="divider-container">
+          <h2 class="icon-divider">
+            <span class="divider-icon fontxs">Products & Tools</span>
+          </h2>
+
+          <a
+            class="viewall text-decoration-none fw-bold fs-sm font-blue"
+            *ngIf="productSupport.length > 4"
+            (click)="toggleproductSupport()"
+          >
+            {{ showAllproductSupport ? "View Less <" : "View All >" }}
+          </a>
         </div>
+
+        <div
+          class="d-flex flex-wrap mb-4 align-items-start justify-content-start gap-3 py-3 home-section"
+        >
+          @for (item of productSupport.slice(0, 4); track item) {
+            <div
+              class="home-icon-container-row"
+              (click)="onProductSupportLink(item)"
+            >
+              <div class="home-icons-row">
+                <img [src]="item.icon" />
+              </div>
+              <span class="home-icon-lable-row">{{ item.label }}</span>
+            </div>
+          }
+        </div>
+
+        @if (showAllproductSupport) {
+          <div
+            class="d-flex mb-4 align-items-start justify-content-start gap-3 py-3 home-section"
+          >
+            @for (item of productSupport.slice(4); track item) {
+              <div
+                class="home-icon-container-row"
+                (click)="onProductSupportLink(item)"
+              >
+                <div class="home-icons-row">
+                  <img [src]="item.icon" />
+                </div>
+                <span class="home-icon-lable-row">{{ item.label }}</span>
+              </div>
+            }
+          </div>
+        }
       </div>
+
+      <!-- //////////////PRODUCTS & TOOLS end//////////////////// -->
+    </div>
+    <br />
+    <div class="d-flex justify-content-center">
+      <app-terms-and-conditions
+        [loginType]="loginType"
+      ></app-terms-and-conditions>
+    </div>
+    <br />
+  </div>
+</div>

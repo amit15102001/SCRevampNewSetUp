@@ -38,24 +38,22 @@
 
 
 <!-- /////////////////////// -->
-<app-display-pop-up></app-display-pop-up>
 <div class="body px-3 mt-0">
-  <div class="home-container mb-4 pb-4">
-    <div class="d-flex justify-content-between align-items-center  outer-class">
+  <div class="home-container mb-3">
+    <div class="d-flex justify-content-between align-items-center pb-3">
       <span class="head-title">View Details</span>
       <a class="text-decoration-none fw-bold fs-sm font-blue" style="cursor: pointer" (click)="toggleVDetails()">
         {{ showAllVDetail ? "View Less <" : "View All >" }}</a>
     </div>
-    <div class="d-flex flex-wrap  align-items-start justify-content-start gap-3 row-gap-3 py-3 home-section">
+    <div class="d-flex flex-wrap mb-4 align-items-start justify-content-start gap-3 row-gap-3 py-3 home-section">
       <div class="home-icon-container" *ngFor="let item of ViewDetailsDownload.slice(0, 4)"
         (click)="navigate(item.route)">
         <div class="home-icons">
           <img [src]="item.icon" [ngClass]="item.label == 'View Bonus' ? 'imgage' : ''" />
         </div>
-        <!-- <span class="home-icon-lable">
+        <span class="home-icon-lable">
           {{ item.label }}
-        </span> -->
-        <span class="home-icon-lable" [innerHTML]="item.label"></span>
+        </span>
         <span class="heart heartTooltip" [ngClass]="isEditFav ? 'heartVisible' : 'heartInvisible'"
           [id]="getHeartId(item.label)">
           <i class="fa" [ngClass]="isFavourite(item) ? 'fa-heart' : 'fa-heart-o'"
@@ -67,14 +65,14 @@
         </span>
       </div>
     </div>
-    <div class="d-flex flex-wrap  align-items-start justify-content-start gap-3 row-gap-3 py-3 home-section"
+    <div class="d-flex flex-wrap mb-4 align-items-start justify-content-start gap-3 row-gap-3 py-3 home-section"
       *ngIf="showAllVDetail">
-      <div class="home-icon-container mb-4" *ngFor="let item of ViewDetailsDownload.slice(4)"
-        (click)="navigate(item.route)">
+      <div class="home-icon-container" *ngFor="let item of ViewDetailsDownload.slice(4)" (click)="navigate(item.route)">
         <div class="home-icons">
+
           <img [src]="item.icon" />
         </div>
-        <span class="home-icon-lable" [innerHTML]="item.label"></span>
+        <span class="home-icon-lable">{{ item.label }}</span>
         <span class="heart heartTooltip" [ngClass]="isEditFav ? 'heartVisible' : 'heartInvisible'"
           [id]="getHeartId(item.label)">
           <i class="fa" [ngClass]="isFavourite(item) ? 'fa-heart' : 'fa-heart-o'"
@@ -88,19 +86,22 @@
     </div>
   </div>
 </div>
-<div class="body px-3 ">
-  <div class="home-container mb-4">
-    <div class="d-flex justify-content-between align-items-center  outer-class">
+
+<div class="body px-3">
+  <div class="home-container mb-3">
+    <div class="d-flex justify-content-between align-items-center pb-3">
       <span class="head-title">Manage your policy</span>
       <a class="text-decoration-none fw-bold fs-sm font-blue" style="cursor: pointer" (click)="toggleMYP()">
         {{ showAllMYP ? "View Less <" : "View All >" }}</a>
     </div>
-    <div class="d-flex flex-wrap  align-items-start justify-content-start gap-3 row-gap-3 py-3 home-section">
-      <div class="home-icon-container mb-4" *ngFor="let item of mypList.slice(0, 4)" (click)="navigate(item.route)">
+    <div class="d-flex flex-wrap mb-4 align-items-start justify-content-start gap-3 row-gap-3 py-3 home-section">
+      <div class="home-icon-container" *ngFor="let item of mypList.slice(0, 4)" (click)="navigate(item.route)">
         <div class="home-icons">
           <img [src]="item.icon" />
         </div>
-        <span class="home-icon-lable" [innerHTML]="item.label"></span>
+        <span class="home-icon-lable">
+          {{ item.label }}
+        </span>
         <span class="heart heartTooltip" [ngClass]="isEditFav ? 'heartVisible' : 'heartInvisible'"
           [id]="getHeartId(item.label)">
           <i class="fa" [ngClass]="isFavourite(item) ? 'fa-heart' : 'fa-heart-o'"
@@ -112,13 +113,14 @@
         </span>
       </div>
     </div>
-    <div class="d-flex flex-wrap  align-items-start justify-content-start gap-3 row-gap-3 py-3 home-section"
+    <div class="d-flex flex-wrap mb-4 align-items-start justify-content-start gap-3 row-gap-3 py-3 home-section"
       *ngIf="showAllMYP">
       <div class="home-icon-container" *ngFor="let item of mypList.slice(4)" (click)="navigate(item.route)">
         <div class="home-icons">
+
           <img [src]="item.icon" />
         </div>
-        <span class="home-icon-lable" [innerHTML]="item.label"></span>
+        <span class="home-icon-lable">{{ item.label }}</span>
         <span class="heart heartTooltip" [ngClass]="isEditFav ? 'heartVisible' : 'heartInvisible'"
           [id]="getHeartId(item.label)">
           <i class="fa" [ngClass]="isFavourite(item) ? 'fa-heart' : 'fa-heart-o'"
@@ -132,19 +134,22 @@
     </div>
   </div>
 </div>
-<div class="body px-3" id="Payments">
-  <div class="home-container mb-4 pb-3">
-    <div class="d-flex justify-content-between align-items-center  outer-class">
+
+<div class="body px-3">
+  <div class="home-container mb-3">
+    <div class="d-flex justify-content-between align-items-center pb-3">
       <span class="head-title">Renewal Premium</span>
       <a class="text-decoration-none fw-bold fs-sm font-blue" style="cursor: pointer" (click)="toggleRenewalP()">
         {{ showAllRP ? "View Less <" : "View All >" }}</a>
     </div>
-    <div class="d-flex flex-wrap  align-items-start justify-content-start gap-3 row-gap-3 py-3 home-section">
+    <div class="d-flex flex-wrap mb-4 align-items-start justify-content-start gap-3 row-gap-3 py-3 home-section">
       <div class="home-icon-container" *ngFor="let item of rpList.slice(0, 4)" (click)="navigate(item.route)">
         <div class="home-icons">
           <img [src]="item.icon" />
         </div>
-        <span class="home-icon-lable" [innerHTML]="item.label"></span>
+        <span class="home-icon-lable">
+          {{ item.label }}
+        </span>
         <span class="heart heartTooltip" [ngClass]="isEditFav ? 'heartVisible' : 'heartInvisible'"
           [id]="getHeartId(item.label)">
           <i class="fa" [ngClass]="isFavourite(item) ? 'fa-heart' : 'fa-heart-o'"
@@ -156,14 +161,14 @@
         </span>
       </div>
     </div>
-    <div class="d-flex flex-wrap  align-items-start justify-content-start gap-3 row-gap-3 py-3 home-section"
+    <div class="d-flex flex-wrap mb-4 align-items-start justify-content-start gap-3 row-gap-3 py-3 home-section"
       *ngIf="showAllRP">
       <div class="home-icon-container" *ngFor="let item of rpList.slice(4)" (click)="navigate(item.route)">
         <div class="home-icons">
 
           <img [src]="item.icon" />
         </div>
-        <span class="home-icon-lable" [innerHTML]="item.label"></span>
+        <span class="home-icon-lable">{{ item.label }}</span>
         <span class="heart heartTooltip" [ngClass]="isEditFav ? 'heartVisible' : 'heartInvisible'"
           [id]="getHeartId(item.label)">
           <i class="fa" [ngClass]="isFavourite(item) ? 'fa-heart' : 'fa-heart-o'"
@@ -177,20 +182,22 @@
     </div>
   </div>
 </div>
+
+
 <div class="body px-3">
-  <div class="home-container mb-4 pb-3">
-    <div class="d-flex justify-content-between align-items-center  outer-class">
+  <div class="home-container mb-3">
+
+
+    <div class="d-flex justify-content-between align-items-center pb-3">
       <span class="head-title">KYC Update</span>
-      <a class="text-decoration-none fw-bold fs-sm font-blue" style="cursor: pointer" (click)="togglekyc()">
-        {{ showAllkyc ? "View Less <" : "View All >" }}</a>
     </div>
-    <div class="d-flex flex-wrap  align-items-start justify-content-start gap-3 row-gap-3 py-3 home-section">
-      <div class="home-icon-container" *ngFor="let item of kyclist.slice(0, 4)" (click)="navigate(item.route)">
+    <div class="d-flex flex-wrap mb-4 align-items-start justify-content-start gap-3 row-gap-3 py-3 home-section">
+      <div class="home-icon-container" *ngFor="let item of kyclist" (click)="navigate(item.route)">
         <div class="home-icons">
 
           <img [src]="item.icon" />
         </div>
-        <span class="home-icon-lable" [innerHTML]="item.label"></span>
+        <span class="home-icon-lable">{{ item.label }}</span>
         <span class="heart heartTooltip" [ngClass]="isEditFav ? 'heartVisible' : 'heartInvisible'"
           [id]="getHeartId(item.label)">
           <i class="fa" [ngClass]="isFavourite(item) ? 'fa-heart' : 'fa-heart-o'"
@@ -202,41 +209,28 @@
         </span>
       </div>
     </div>
-    <div class="d-flex flex-wrap  align-items-start justify-content-start gap-3 row-gap-3 py-3 home-section"
-      *ngIf="showAllkyc">
-      <div class="home-icon-container" *ngFor="let item of kyclist.slice(4)" (click)="navigate(item.route)">
-        <div class="home-icons">
 
-          <img [src]="item.icon" />
-        </div>
-        <span class="home-icon-lable" [innerHTML]="item.label"></span>
-        <span class="heart heartTooltip" [ngClass]="isEditFav ? 'heartVisible' : 'heartInvisible'"
-          [id]="getHeartId(item.label)">
-          <i class="fa" [ngClass]="isFavourite(item) ? 'fa-heart' : 'fa-heart-o'"
-            (click)="toggleFavourite(item, $event)">
-          </i>
-          <span class="tooltiptext">
-            {{ isFavourite(item) ? "Added to Favourites" : "Removed from Favourites" }}
-          </span>
-        </span>
-      </div>
-    </div>
   </div>
 </div>
-<div class="body px-3" id="Downloads">
-  <div class="home-container mb-4 pb-3">
-    <div class="d-flex justify-content-between align-items-center  outer-class">
+
+
+
+<div class="body px-3">
+  <div class="home-container mb-3">
+    <div class="d-flex justify-content-between align-items-center pb-3">
       <span class="head-title">Download</span>
       <a class="text-decoration-none fw-bold fs-sm font-blue" style="cursor: pointer" (click)="toggleDownloads()">
         {{ showAllDownloads ? "View Less <" : "View All >" }}</a>
     </div>
-    <div class="d-flex flex-wrap align-items-start justify-content-start gap-3 row-gap-3 py-3 home-section">
+    <div class="d-flex flex-wrap mb-4 align-items-start justify-content-start gap-3 row-gap-3 py-3 home-section">
       <div class="home-icon-container" *ngFor="let item of downloadlist.slice(0, 4)" (click)="navigate(item.route)"
         [ngStyle]="item.label === 'Acknowledgement'? { 'width': '100px' }: {}">
         <div class="home-icons">
           <img [src]="item.icon" />
         </div>
-        <span class="home-icon-lable" [innerHTML]="item.label"></span>
+        <span class="home-icon-lable">
+          {{ item.label }}
+        </span>
         <span class="heart heartTooltip" [ngClass]="isEditFav ? 'heartVisible' : 'heartInvisible'"
           [id]="getHeartId(item.label)">
           <i class="fa" [ngClass]="isFavourite(item) ? 'fa-heart' : 'fa-heart-o'"
@@ -248,14 +242,14 @@
         </span>
       </div>
     </div>
-    <div class="d-flex flex-wrap  align-items-start justify-content-start gap-3 row-gap-3 py-3 home-section"
+    <div class="d-flex flex-wrap mb-4 align-items-start justify-content-start gap-3 row-gap-3 py-3 home-section"
       *ngIf="showAllDownloads">
       <div class="home-icon-container" *ngFor="let item of downloadlist.slice(4)" (click)="navigate(item.route)">
         <div class="home-icons">
 
           <img [src]="item.icon" />
         </div>
-        <span class="home-icon-lable" [innerHTML]="item.label"></span>
+        <span class="home-icon-lable">{{ item.label }}</span>
         <span class="heart heartTooltip" [ngClass]="isEditFav ? 'heartVisible' : 'heartInvisible'"
           [id]="getHeartId(item.label)">
           <i class="fa" [ngClass]="isFavourite(item) ? 'fa-heart' : 'fa-heart-o'"
@@ -269,19 +263,23 @@
     </div>
   </div>
 </div>
-<div class="body px-3" id="Track">
-  <div class="home-container mb-3 pb-3">
-    <div class="d-flex justify-content-between align-items-center  outer-class">
-      <span class="head-title">Track</span>
+
+
+<div class="body px-3">
+  <div class="home-container mb-3">
+    <div class="d-flex justify-content-between align-items-center pb-3">
+      <span class="head-title">TRACK</span>
       <a class="text-decoration-none fw-bold fs-sm font-blue" style="cursor: pointer" (click)="toggleTracks()">
         {{ showAllTracks ? "View Less <" : "View All >" }}</a>
     </div>
-    <div class="d-flex flex-wrap align-items-start justify-content-start gap-3 row-gap-3 py-3 home-section">
+    <div class="d-flex flex-wrap mb-4 align-items-start justify-content-start gap-3 row-gap-3 py-3 home-section">
       <div class="home-icon-container" *ngFor="let item of trackList.slice(0, 4)" (click)="navigate(item.route)">
         <div class="home-icons">
           <img [src]="item.icon" />
         </div>
-        <span class="home-icon-lable" [innerHTML]="item.label"></span>
+        <span class="home-icon-lable">
+          {{ item.label }}
+        </span>
         <span class="heart heartTooltip" [ngClass]="isEditFav ? 'heartVisible' : 'heartInvisible'"
           [id]="getHeartId(item.label)">
           <i class="fa" [ngClass]="isFavourite(item) ? 'fa-heart' : 'fa-heart-o'"
@@ -293,14 +291,15 @@
         </span>
       </div>
     </div>
-    <div class="d-flex flex-wrap  align-items-start justify-content-start gap-3 row-gap-3 py-3 home-section"
+    <div class="d-flex flex-wrap mb-4 align-items-start justify-content-start gap-3 row-gap-3 py-3 home-section"
       *ngIf="showAllTracks">
       <div class="home-icon-container" *ngFor="let item of trackList.slice(4)"
         [ngClass]="{'disabled-item': item.disabled}" (click)="!item.disabled && navigate(item.route)">
         <div class="home-icons">
+
           <img [src]="item.icon" />
         </div>
-        <span class="home-icon-lable" [innerHTML]="item.label"></span>
+        <span class="home-icon-lable">{{ item.label }}</span>
         <span class="heart heartTooltip" [ngClass]="isEditFav ? 'heartVisible' : 'heartInvisible'"
           [id]="getHeartId(item.label)">
           <i class="fa" [ngClass]="isFavourite(item) ? 'fa-heart' : 'fa-heart-o'"
@@ -314,5 +313,5 @@
     </div>
   </div>
   <br>
-  <br>
+<br>
 </div>

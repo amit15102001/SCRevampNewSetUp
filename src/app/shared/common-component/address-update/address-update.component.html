@@ -601,25 +601,6 @@
                                             </div>
                                         </div> -->
                     </div>
-
-                    <div class="disclaimer mt-2">
-                        <div class="consent-container">
-                            <label class="checkbox-wrapper">
-                                <input type="checkbox" formControlName="cb_delaration" name="cb_delaration" />
-                            </label>
-                            <div class="text-section">
-                                {{ declarationTxt1 }}
-                                <!-- @if(!isShowDeclaration){} -->
-                                @if(isShowDeclaration){<span> {{ declarationTxt2 }}</span>}
-
-                                <a class="read-link" (click)="isShowDeclaration = !isShowDeclaration">
-                                    @if(!isShowDeclaration){<span>Read More</span>}
-                                    @else{<span>Read Less</span>}
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
                     <div class="d-grid gap-2 mb-2 mt-4 blue-btn">
                         <!-- <button class="btn sbi-btn" (click)="generateOTPAdd()">Generate OTP</button> -->
                         <button class="btn sbi-btn" (click)="generateOtpRestApiValidation()">Generate OTP</button>
@@ -747,7 +728,7 @@
                             <!-- OTP Input Boxes -->
                             <form class="d-flex flex-column h-100">
                                 <div class="d-flex justify-content-center gap-2 mb-3">
-                                    <input #otpInput type="tel" maxlength="1" inputmode="numeric"
+                                    <input #otpInput type="text" maxlength="1"
                                         class="form-control otp-input text-center"
                                         *ngFor="let item of otpArray; let i = index" (input)="onOtpInput($event, i)"
                                         (keydown)="onOtpKeyDown($event, i)" />

@@ -5,7 +5,7 @@
       <ul class="nav nav-pills gap-2 custom-pills justify-content-around py-2" id="inner-tabs-one" role="tablist">
         <li class="nav-item" role="presentation">
           <button class="custom-tab active fw-semibold" id="one-sec1-tab" data-bs-toggle="pill"
-            data-bs-target="#one-sec1" type="button" role="tab" (click)="toggleOpen(true)">
+            data-bs-target="#one-sec1" type="button" role="tab">
             Payments Received<br>
             <small class="fw-light sub-text">
               TOTAL PAID : ₹ {{totalPremiumPaid | currency: "INR" : "" : "1.0-0" : "en-IN"}}
@@ -14,7 +14,7 @@
         </li>
         <li class="nav-item" role="presentation">
           <button class="custom-tab fw-semibold" id="one-sec2-tab" data-bs-toggle="pill"
-            data-bs-target="#one-sec2" type="button" role="tab" (click)="toggleOpen(false)">
+            data-bs-target="#one-sec2" type="button" role="tab">
             Benefits Paid<br>
             <small class="fw-light sub-text">
               TOTAL RECEIVED : ₹ {{totalBenifitPaid | currency: "INR" : "" : "1.0-0" :
@@ -27,7 +27,7 @@
       <div class="tab-content p-0">
         <div class="tab-pane fade show active" id="one-sec1" role="tabpanel" aria-labelledby="one-sec1-tab">
           <div class="table-responsive">
-          <table class="table custom-table custom-table-brand mb-0">
+            <table class="table custom-table mb-0">
               <thead>
                 <tr>
                   <th class="text-center">Payment Date</th>
@@ -89,12 +89,7 @@
     </div>
   </div>
   
-<div class="text-center mt-2" *ngIf="paymentsRecived.length > 7 && isPaymentReceved">
-  <button style="margin-top: 0px;" class="btn-sbi-theme btn-sm" (click)="toggleRows()">
-    {{ isExpanded ? 'Load Less' : 'Load More' }}
-  </button>
-</div>
-<div class="text-center mt-2" *ngIf="benifitsPaid.length > 7 && !isPaymentReceved">
+<div class="text-center mt-2" *ngIf="paymentsRecived.length > 7">
   <button style="margin-top: 0px;" class="btn-sbi-theme btn-sm" (click)="toggleRows()">
     {{ isExpanded ? 'Load Less' : 'Load More' }}
   </button>

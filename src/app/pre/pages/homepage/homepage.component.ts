@@ -23,28 +23,31 @@ export class HomepageComponent extends BasePreComponent {
 
   quickAccessItems = [
     {
-      icon: 'assets/updated-icons/Premium paying_post login option.svg',
+      icon: 'assets/images/QCWALLET.svg',
       label: 'Pay <br> Premium',
       route: '/pay-renewal',
     },
     {
       icon: 'assets/updated-icons/Set Auto debit.svg',
-      label: 'Set  <br> Auto Debit',
+      label: 'Set Auto <br> Debit',
       route: '/set-auto-debit',
     },
-     {
-      icon: 'assets/updated-icons/Online revival.svg',
-      label: 'Online <br> Revival',
-      route: '/campaign/online-revival',
+    {
+      icon: 'assets/images/QCCOE.svg',
+      label: 'Loan<br>Repayment',
+      route: '/online-loan-repayment',
     },
     {
-      icon: 'assets/updated-icons/Premium payment acknowledgement.svg',
-      // icon: 'assets/images/certificate.png',
-      label: 'Payment <br> Confirmation',
-      route: '/acknowledgement',
+      icon: 'assets/updated-icons/Life certificate.svg',
+      // icon: 'assets/images/QCCOE.svg',
+      label: 'Life Certificate',
+      route: '/certificate-of-existence',
     },
-    
-   
+    {
+      icon: 'assets/updated-icons/Online revival.svg',
+      label: 'Online Revival',
+      route: '/campaign/online-revival',
+    },
   ];
 
   downloads = [
@@ -56,34 +59,33 @@ export class HomepageComponent extends BasePreComponent {
     {
       icon: 'assets/updated-icons/Renewal premium receipt.svg',
       // icon: 'assets/images/unit.png',
-      label: 'Renewal <br> Receipt',
+      label: 'Renewal Receipt',
       route: '/renewal-premium-receipt',
     },
     {
       icon: 'assets/updated-icons/Premium Paid certificate.svg',
       // icon: 'assets/images/certificate.png',
-      label: 'Premium <br> Certificate',
+      label: 'Premium Certificate',
       route: '/premium-certificate',
-    },
-    {
-      icon: 'assets/updated-icons/Policy document.svg',
-      // icon: 'assets/images/unit.png',
-      label: 'Policy <br> Document',
-      route: '/policy-document',
     },
     {
       icon: 'assets/updated-icons/Unit Statement.svg',
       // icon: 'assets/images/unit.png',
-      label: 'Fund <br> Statement',
+      label: 'Fund Statement',
       route: '/unit-statement',
     },
-    
-    // {
-    //   icon: 'assets/updated-icons/TDS certificate.svg',
-    //   // icon: 'assets/images/unit.png',
-    //   label: 'TDS <br> Certificate',
-    //   route: '/tds-certificate',
-    // },
+    {
+      icon: 'assets/updated-icons/Policy document.svg',
+      // icon: 'assets/images/unit.png',
+      label: 'Policy Document',
+      route: '/policy-document',
+    },
+    {
+      icon: 'assets/updated-icons/TDS certificate.svg',
+      // icon: 'assets/images/unit.png',
+      label: 'TDS Certificate',
+      route: '/tds-certificate',
+    },
 
 
 
@@ -93,7 +95,12 @@ export class HomepageComponent extends BasePreComponent {
     //   route: '/bonus-statement',
     // },
 
-    
+    {
+      icon: 'assets/updated-icons/Premium payment acknowledgement.svg',
+      // icon: 'assets/images/certificate.png',
+      label: 'Payment Confirmation',
+      route: '/acknowledgement',
+    },
 
   ];
 
@@ -101,26 +108,13 @@ export class HomepageComponent extends BasePreComponent {
     {
       icon: 'assets/updated-icons/Proposal tracker.svg',
       // icon: 'assets/images/switch.png',
-      label: 'Proposal <br> Tracker',
-      route: '/proposal-tracker',
+      label: 'Proposal Tracker',
+      routerLink: '/proposal-tracker',
     },
     {
       icon: 'assets/updated-icons/track loan.svg',
-      label: 'Loan  <br>Tracker',
-      route: '/track-loan',
-    },
-    {
-      icon: 'assets/updated-icons/Claim tracker_option 1.svg',
-      label: 'Claims <br> Tracker',
-      route: '/claim-tracker',
-    },
-    {
-      label: 'Branch <br> Locator', 
-      icon: 'assets/updated-icons/icons_SBIL Branch Locator.svg',
-      // icon: 'assets/images/PQ.svg', 
-      action: () =>
-      (window.location.href =
-        'https://www.sbilife.co.in/contact-us')
+      label: 'Loan Tracker',
+      routerLink: '/track-loan',
     },
     // {
     //   icon: 'assets/images/switch.png',
@@ -190,40 +184,26 @@ export class HomepageComponent extends BasePreComponent {
 
 
   claimSupport = [
-     {
-      icon: 'assets/updated-icons/Claim Intimation.svg',
-      label: 'Intimate <br> Claim',
+    {
+      icon: 'assets/images/certificate.png',
+      label: 'Intimate Claim',
       action: () =>
       (window.location.href =
         'https://smartcare.sbilife.co.in/OnlineServices/en/services/claims-and-maturity'),
     },
-    
     {
-      icon: 'assets/updated-icons/Life certificate.svg',
-      // icon: 'assets/images/QCCOE.svg',
-      label: 'Life <br> Certificate',
-      route: '/certificate-of-existence',
+      icon: 'assets/updated-icons/Claim tracker_option 1.svg',
+      label: 'Claims Tracker',
+      routerLink: '/claim-tracker',
     },
     {
-      icon: 'assets/updated-icons/Online loan repayment.svg',
-      label: 'Loan<br>Repayment',
-      route: '/online-loan-repayment',
+      icon: 'assets/updated-icons/Unclaimed Amount disclosure.svg',
+      // icon: 'assets/images/receipt.png',
+      label: 'Unclaimed Amount',
+      action: () =>
+      (window.location.href =
+        'https://epay.sbilife.co.in/Unclaimed-Amount-Disclosure'),
     },
-        { label: 'Payout <br>Schedule', icon: 'assets/updated-icons/Benefit Schedule.svg', disabled: true },
-   
-    // {
-    //   icon: 'assets/updated-icons/Claim Tracker.svg',
-    //   label: 'Claims <br> Tracker',
-    //   route: '/claim-tracker',
-    // },
-    // {
-    //   icon: 'assets/updated-icons/Unclaimed Amount disclosure.svg',
-    //   // icon: 'assets/images/receipt.png',
-    //   label: 'Unclaimed <br> Amount',
-    //   action: () =>
-    //   (window.location.href =
-    //     'https://epay.sbilife.co.in/Unclaimed-Amount-Disclosure'),
-    // },
   ];
 
   // quickLinks = [
@@ -289,36 +269,32 @@ export class HomepageComponent extends BasePreComponent {
 
   productSupport = [
     {
-      label: 'Generate <br> Quote',
-      icon: 'assets/updated-icons/Generate Quote.svg',
+      label: 'Generate Quote',
+      icon: 'assets/updated-icons/Premium quotes and Buy Online.svg',
       // icon: 'assets/images/TP.svg',
       route: '/bi',
     },
     // { label: 'Track Proposal', icon: 'assets/images/TP.svg', route: 'proposal-tracker-input' },
-    { label: 'Tools & <br> Calculators', 
+    { label: 'Tools & Calculators', 
       // icon: 'assets/images/PQ.svg', 
       icon: 'assets/updated-icons/Tools and calculators.svg', 
       route: 'tools-and-calculator',
    },
-   { label: 'Need <br> Analysis', icon: 'assets/updated-icons/Need Ananlysis.svg', action: () =>
+    {
+      label: 'Branch Locator', 
+      icon: 'assets/updated-icons/Branch Locator.svg',
+      // icon: 'assets/images/PQ.svg', 
+      action: () =>
+      (window.location.href =
+        'https://www.sbilife.co.in/contact-us')
+    },
+    { label: 'Product Info', icon: 'assets/images/PQ.svg', route: '' },
+   { label: 'ULIP Newsletters', icon: 'assets/updated-icons/ULIP newsletter.svg', action: () =>
+      (window.location.href =
+        'https://www.sbilife.co.in/services-check--nav') },
+    { label: 'Need Analysis', icon: 'assets/updated-icons/Need Ananlysis.svg', action: () =>
       (window.location.href =
         'https://needassessment.sbilife.co.in/Solution/NavigateToLandingPage?UserTypeid=4') },
-    // {
-    //   label: 'Branch <br> Locator', 
-    //   icon: 'assets/updated-icons/icons_SBIL Branch Locator.svg',
-    //   // icon: 'assets/images/PQ.svg', 
-    //   action: () =>
-    //   (window.location.href =
-    //     'https://www.sbilife.co.in/contact-us')
-    // },
-    
-    // { label: 'Product Info', icon: 'assets/images/PQ.svg', route: '' },
-   { label: 'ULIP<br> Newsletters', icon: 'assets/updated-icons/ULIP newsletter.svg', action: () =>
-      (window.location.href =
-        'https://www.sbilife.co.in/customer-services/nav-and-fund-performance') },
-  //   { label: 'Need Analysis', icon: 'assets/updated-icons/Need Ananlysis.svg', action: () =>
-  //     (window.location.href =
-  //       'https://needassessment.sbilife.co.in/Solution/NavigateToLandingPage?UserTypeid=4') },
   ];
 
   //  { label: 'ULIP Newsletters', icon: 'assets/images/PQ.svg', action: () =>
@@ -398,15 +374,15 @@ export class HomepageComponent extends BasePreComponent {
   onQuickLinkClick(item: any) {
     if (item.action) {
       item.action(); // external / window.location
-    } else if (item.route) {
-      this.router.navigate([item.route]); // internal routing
+    } else if (item.routerLink) {
+      this.router.navigate([item.routerLink]); // internal routing
     }
   }
   onProductSupportLink(item: any) {
     if (item.action) {
       item.action(); // external / window.location
-    } else if (item) {
-      this.router.navigate([item]); // internal routing
+    } else if (item.route) {
+      this.router.navigate([item.route]); // internal routing
     }
   }
 }

@@ -17,7 +17,7 @@
 </div>
 <app-shared-verify-otp-popup #otpPopup (otpResult)="onOtpResult($event)">
 </app-shared-verify-otp-popup>
-<div *ngIf="isShow && policyData.mobileNumber" class="tab-content mt-3">
+<div *ngIf="isShow && policyData.mobileNumber">
   <app-policy-tab-headers (policyNumber)="onPolicySelect($event)" [preLogin]='loginType'
     [policyData]="policyData"></app-policy-tab-headers>
 </div>

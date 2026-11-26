@@ -13,10 +13,10 @@
                                                     class="badge bg-warning text-dark d-flex align-items-center gap-2 px-3 py-2 rounded-pill">
                                                     <i class="bi bi-award-fill"></i>     {{ this.policyObj?.policyType | policyCategory: this.policyObj?.policySubType }}
                                                 </div>
-                                                <h5 class="mb-0" style="color:#2A2076">{{this.policyObj.productName | uppercase}}</h5>
+                                                <h5 class="mb-0" style="color:#2A2076">{{this.policyObj.productName}}</h5>
                                                 <div class="d-flex align-items-center gap-3 mt-md-0">
-                                                    <span class="text-muted ">POLICY NUMBER:
-                                                        <strong style="font-weight: normal;">{{this.policyObj.policyNumber}}</strong></span>
+                                                    <span class="text-muted small">POLICY NUMBER:
+                                                        <strong>{{this.policyObj.policyNumber}}</strong></span>
                                                 </div>
                                             </div>
                                             <span class="badge pill-active px-3 py-2 rounded-pill">{{this.policyObj.status}}</span>
@@ -35,7 +35,7 @@
                                         <tbody>
                                             <tr>
                                                 <td class="text-muted">Policy Number:</td>
-                                                <td class="text-end ">
+                                                <td class="text-end fw-semibold">
                                                     <div class="fs-table" tabindex="0">
                                                         {{ trackLoanObj.policyNumber }}
                                                     </div>
@@ -44,7 +44,7 @@
 
                                             <tr>
                                                 <td class="text-muted">Loan Application Date:</td>
-                                                <td class="text-end ">
+                                                <td class="text-end fw-semibold">
                                                     <div class="fs-table" tabindex="0">
                                                         {{ trackLoanObj.loanApplicationDate }}
                                                     </div>
@@ -53,7 +53,7 @@
 
                                             <tr>
                                                 <td class="text-muted">Loan Amount:</td>
-                                                <td class="text-end ">
+                                                <td class="text-end fw-semibold">
                                                     <div class="fs-table" tabindex="0">
                                                         {{
               trackLoanObj.loanAmount
@@ -65,7 +65,7 @@
 
                                             <tr>
                                                 <td class="text-muted">Status:</td>
-                                                <td class="text-end ">
+                                                <td class="text-end fw-semibold">
                                                     <div class="fs-table" tabindex="0">
                                                         {{ trackLoanObj.status }}
                                                     </div>

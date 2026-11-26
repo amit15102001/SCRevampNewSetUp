@@ -269,7 +269,7 @@ export class RenewalPremiumComponent {
     else this.route.navigate(["/update-email"]); //change the route
   }
 
-  proceedForStatement(action: any, inputData: any, toDate: any) {
+  proceedForStatement(action: any, inputData: any, toDate: any) { debugger
     var ranPolicy = "";
     let pol = this.inputData.policyNumber.split("");
     var counter = 0;

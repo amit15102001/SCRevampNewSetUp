@@ -115,6 +115,9 @@ export class FundSwitchNextComponent {
           this.loginType
         );
       }
+      // else {
+      //    this.validateAndGenerateOTP();
+      // }
     }
 
 
@@ -185,6 +188,8 @@ export class FundSwitchNextComponent {
             this.selectedPolicy =
               matched || this.fundSwitchPolicyList[0] || null;
           } else {
+            // no query param: just pick first policy or null
+            // this.selectedPolicy = this.fundSwitchPolicyList[0] ;
             this.fundSwitchPolicyList.filter((ele) => {
               if (ele.policyNumber == this.policyData.policyNumber) {
                 this.selectedPolicy = ele;
@@ -193,11 +198,12 @@ export class FundSwitchNextComponent {
           }
 
           console.log('selectedPolicy:', this.selectedPolicy);
+          // this.calculateRemainingDays(this.selectedPolicy?.FUP);
           this.calculateRemainingDays(this.selectedPolicy?.fup);
         }
-        
+        // this.cdr.detectChanges()
       });
-    
+    // this.cdr.detectChanges()
   }
   checkAssignee() {
     this.fundSwitchService
@@ -215,7 +221,8 @@ export class FundSwitchNextComponent {
         this.displayPopUpComponent.showPopUp(
           this.stringConstantService.serviceFailureMsg,
           () => this.router.navigate(['post/home'])
-         
+          // this.goBack,
+          // this.reloadFundSwitchRoute
         );
       });
   }
@@ -241,7 +248,8 @@ export class FundSwitchNextComponent {
         this.displayPopUpComponent.showPopUp(
           this.stringConstantService.serviceFailureMsg,
           () => this.router.navigate(['/post/home'])
-          
+          // this.goBack,
+          // this.reloadFundSwitchRoute
         );
       });
   }
@@ -255,7 +263,7 @@ export class FundSwitchNextComponent {
       }
     this.fundSwitchService
       .getFundValues(policyPipe,this.loginType, this.policyData.dob)
-  
+      // .getFundValues(policyPipe,'campaign')
       .then((response: any) => {
         if (response != null && response != '0' && response != undefined) {
           try {
@@ -302,8 +310,14 @@ export class FundSwitchNextComponent {
           } catch (error) {
             console.error(error);
 
+            // this.displayPopUpComponent.showPopUp(
+            //   this.stringConstantService.notAllowedForFundSwitch,
+            //   this.goBack,
+            // );
             this.displayPopUpComponent.showPopUp(
               this.stringConstantService.notAllowedForFundSwitch
+              // () => this.router.navigate(['/post'])
+              // this.reloadFundSwitchRoute
             );
             this.apiservice.showyesNoswitch = false;
           }
@@ -311,16 +325,24 @@ export class FundSwitchNextComponent {
           this.displayPopUpComponent.showPopUp(
             this.stringConstantService.otpVerificationFailed,
             () => this.router.navigate(['/post/home'])
+            // this.goBack,
+            // this.reloadFundSwitchRoute
           );
         else
           this.displayPopUpComponent.showPopUp(
             this.stringConstantService.notAllowedForFundSwitch
+            // () => this.router.navigate(['/post'])
+            // this.goBack,
+            // this.reloadFundSwitchRoute
           );
         this.apiservice.showyesNoswitch = false;
       })
       .catch((error) => {
         this.displayPopUpComponent.showPopUp(
           this.stringConstantService.notAllowedForFundSwitch
+          // () => this.router.navigate(['/post'])
+          // this.goBack,
+          // this.reloadFundSwitchRoute
         );
         this.apiservice.showyesNoswitch = false;
       });
@@ -371,6 +393,10 @@ export class FundSwitchNextComponent {
             }
             // 7. check  eligibility & proceed to display funds
             this.checkEligibilityAndDisplayEditableFunds(fundDetailsList);
+            //Change this 05-12-2025
+            // if (this.categoryPage == "campaign") {
+            //   this.isPlacedFundSwitchShow = true;
+            // }
           }
         } catch (error) { }
       });
@@ -399,6 +425,7 @@ export class FundSwitchNextComponent {
             );
             this.fundList.push(fundDetailsList[i]);
             this.edtValTo.length = this.fundList.length;
+            // this.edtValTo.fill(0);
             this.edtValTo = new Array(this.fundList.length).fill(null);
             this.summaryNewFV.length = this.fundList.length;
             this.summaryNewFV.fill(0);
@@ -418,6 +445,9 @@ export class FundSwitchNextComponent {
       // navigate to first view of parent component
       this.displayPopUpComponent.showPopUp(
         this.stringConstantService.notAllowedForFundSwitch
+        // () => this.router.navigate(['/post'])
+        // this.goBack,
+        // this.reloadFundSwitchRoute
       );
       this.apiservice.showyesNoswitch = false;
     }
@@ -454,7 +484,11 @@ export class FundSwitchNextComponent {
       ) / 100;
     return isNaN(percent) ? 0 : percent;
   }
-
+  // validateFundPercent(e: any) {
+  //   let fundPercent = e.target.value;
+  //   if (fundPercent?.length <= 3) return this.validationService.numberOnly(e);
+  //   else return fundPercent.slice(0, 3);
+  // }
 
   validateFundPercent(e: any) {
     let fundPercent = e.target.value;
@@ -480,11 +514,23 @@ export class FundSwitchNextComponent {
       fundPercent = fundPercent.replace(/^0+/, '');
     }
 
+    // limit to 3 digits
+    // if (fundPercent.length > 3) {
+    //   fundPercent = fundPercent.slice(0, 3);
+    // }
 
     return fundPercent;
   }
 
-
+  onChangeFundPercentOLD() {
+    for (var i = 0; i < this.edtValTo.length; i++) {
+      if (this.edtValTo[i] != null) {
+        var newFundPercent = this.edtValTo[i];
+        var newFundvalue = (newFundPercent * this.totalFundValue) / 100;
+        this.summaryNewFV[i] = Math.round(newFundvalue * 100) / 100;
+      }
+    }
+  }
 
   onChangeFundPercent() {
     clearTimeout(this.fundPercentTimer);
@@ -517,7 +563,14 @@ export class FundSwitchNextComponent {
     }, 500); //delay in milliseconds
   }
 
-
+  //sanidhy code
+  //   onClickGenerateOTP = () => {
+  //   console.log(this.PolicyInputWithDob.getData(), 'this.PolicyInputWithDob.getData()')
+  //   this.policyType = "PolicyData";
+  //   if (this.PolicyInputWithDob.validateInputs()) {
+  //     this.generateOtp(this.PolicyInputWithDob.getData());
+  //   }
+  // };
 
   isValidated() {
     
@@ -589,7 +642,23 @@ export class FundSwitchNextComponent {
   }
 
 
-
+  // sanidhy code
+  // onNextClicked() {
+  //   // A.
+  //   if (this.isValidated()) {
+  //     if (this.isOTPVerified) {
+  //       const fromToFundData = this.getFundFromAndTo();
+  //       this.placeFundSwitchRequest(
+  //         this.policyNumber,
+  //         fromToFundData.fromList,
+  //         fromToFundData.toList,
+  //         this.loginType
+  //       );
+  //     } else {
+  //       // this.validateAndGenerateOTP();
+  //     }
+  //   }
+  // }
 
   getFundFromAndTo() {
     var fromList = '',
@@ -674,12 +743,31 @@ export class FundSwitchNextComponent {
               console.log(response, 'response');
               if (response == 1) {
                 this.isOTPSent = true;
+                // this.enterOTPnow = true
+
+                // this.displayPopUpComponent.showPopUp(
+                //   this.errMsgServiceList.getOTPSentMsg(
+                //     this.policyData.custMobile,
+                //     this.policyData.custEmail
+                //   )
+                // );
                 this.isOTPVerified = false;
-                
+                // setTimeout(() => {
+                //   this.otpVerificationService.disableOTPBtn(
+                //     this.generateOTPBtn,
+                //     this.otpTimerComponent,
+                //     "anchor",
+                //     this.onClickGenerateOTP
+                //   );
+                // }, 1000);
               } else {
                 this.isOTPSent = false;
                 this.isOTPVerified = false;
-               
+                // this.displayPopUpComponent.showPopUp(
+                //   this.errMsgServiceList.serviceFailureMsg,
+                //   // this.reloadstate
+                //   this.routerParamsService.redirectToPreLoginHome,
+                // );
               }
             });
         }
@@ -700,6 +788,17 @@ export class FundSwitchNextComponent {
 
     this.closeModalManually();
 
+    // let policyData: any = this.PolicyInputWithDob.getData();
+
+    // this.policyObj = {
+    //   policyNumber: this.policyData.PolicyNumber,
+    //   DOB: this.policyData.dob,
+    //   loginType: this.policyData.loginType,
+    //   isCampaign: false,
+    //   mobileNo: this.policyData.custMobile,
+    //   emailId: this.policyData.custEmail,
+    //   otp: '12345',
+    // };
 
     this.isOTPSent = false;
     this.isOTPVerified = true;
@@ -710,7 +809,7 @@ export class FundSwitchNextComponent {
       fromToFundData.toList,
       this.loginType
     );
-   
+    // this.isShow = true;
   }
 
   placeFundSwitchRequest(
@@ -730,9 +829,11 @@ export class FundSwitchNextComponent {
           // }else{
           this.displayPopUpComponent.showPopUp(
             this.stringConstantService.notAllowedForFundSwitch
-            
+            // () => this.router.navigate(['/post'])
+            // this.goBack,
+            // this.reloadFundSwitchRoute
           );
-          
+          // }
         } else if (validationResponse?.toLowerCase() === 'ok') {
           // F.
           this.fundSwitchService
@@ -794,7 +895,9 @@ export class FundSwitchNextComponent {
     const today = moment();
     this.daysRemaining = targetDate.diff(today, 'days');
   }
- 
+  //   getFormattedValue(value: number): string {
+  //   return (value || 0).toFixed(2).replace(/,/g, '');
+  // }
 
   onnofundRedirection() {
     this.router.navigate(['/post/home']);

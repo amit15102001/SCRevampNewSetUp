@@ -706,72 +706,19 @@ export class AbrRiderDetailsService {
       });
     });
   }
-  // getLFdetail_sc(proposal: any) {
-  //   return new Promise((resolve, reject) => {
-  //     let serviceName = 'getLFdetail_sc';
-  //     let resultTag = serviceName + 'Result';
-  //     let requestBody = `<${serviceName} xmlns="http://tempuri.org/">
-  //                       <strProposalNo>${proposal}</strProposalNo>
-  //                       <strAuthKey>${this.apiService.get104AuthKey()}</strAuthKey>
-  //                     </${serviceName}>`;
-
-  //     this.apiService.makePostRequestPOS(serviceName, requestBody).subscribe({
-  //       next: (res) => {
-  //         let apiResponse = res?.[resultTag];
-  //         if (apiResponse) {
-  //           resolve(apiResponse);
-  //         } else {
-  //           reject(new Error('Empty or invalid response from API'));
-  //         }
-  //       },
-  //       error: (err) => {
-  //         reject(err);
-  //       },
-  //     });
-  //   });
-  // }
-  // getpoldetailabr_sc(proposal: any) {
-  //   return new Promise((resolve, reject) => {
-  //     let serviceName = 'getpoldetailabr_sc';
-  //     let resultTag = serviceName + 'Result';
-  //     let requestBody = `<${serviceName} xmlns="http://tempuri.org/">
-  //                       <strProposalNo>${proposal}</strProposalNo>
-  //                       <strAuthKey>${this.apiService.get104AuthKey()}</strAuthKey>
-  //                     </${serviceName}>`;
-
-  //     this.apiService.makePostRequestPOS(serviceName, requestBody).subscribe({
-  //       next: (res) => {
-  //         let apiResponse = res?.[resultTag];
-  //         if (apiResponse) {
-  //           resolve(apiResponse);
-  //         } else {
-  //           reject(new Error('Empty or invalid response from API'));
-  //         }
-  //       },
-  //       error: (err) => {
-  //         reject(err);
-  //       },
-  //     });
-  //   });
-  // }
-  getLFdetail_sc(proposal: any, loginType: any) {
+  getLFdetail_sc(proposal: any) {
     return new Promise((resolve, reject) => {
-      let serviceName = 'getLFdetail_scr';
+      let serviceName = 'getLFdetail_sc';
       let resultTag = serviceName + 'Result';
       let requestBody = `<${serviceName} xmlns="http://tempuri.org/">
-                        <BLN>${proposal}</BLN>
-                        <ARK>${this.apiService.get104AuthKey()}</ARK>
-                         ${this.apiService.getSecurityParameters('', loginType, true)}
+                        <strProposalNo>${proposal}</strProposalNo>
+                        <strAuthKey>${this.apiService.get104AuthKey()}</strAuthKey>
                       </${serviceName}>`;
 
       this.apiService.makePostRequestPOS(serviceName, requestBody).subscribe({
         next: (res) => {
-          let apiResponse = this.encryptDecryptService.decryptUsingAES256(
-            res?.[resultTag],
-          );
-          console.log(apiResponse);
+          let apiResponse = res?.[resultTag];
           if (apiResponse) {
-             apiResponse = this.apiService.xmlToJson(apiResponse, 'NewDataSet');
             resolve(apiResponse);
           } else {
             reject(new Error('Empty or invalid response from API'));
@@ -783,25 +730,19 @@ export class AbrRiderDetailsService {
       });
     });
   }
-  getpoldetailabr_sc(proposal: any, dob: any, loginType: any) {
+  getpoldetailabr_sc(proposal: any) {
     return new Promise((resolve, reject) => {
-      let serviceName = 'getpoldetailabr_scr';
+      let serviceName = 'getpoldetailabr_sc';
       let resultTag = serviceName + 'Result';
       let requestBody = `<${serviceName} xmlns="http://tempuri.org/">
-                        <BLN>${proposal}</BLN>
-                        <ARK>${this.apiService.get104AuthKey()}</ARK>
-                        ${this.apiService.getSecurityParameters('', loginType, true)}
+                        <strProposalNo>${proposal}</strProposalNo>
+                        <strAuthKey>${this.apiService.get104AuthKey()}</strAuthKey>
                       </${serviceName}>`;
 
       this.apiService.makePostRequestPOS(serviceName, requestBody).subscribe({
         next: (res) => {
-          // let apiResponse = res?.[resultTag];
-          let apiResponse = this.encryptDecryptService.decryptUsingAES256(
-            res?.[resultTag],
-          );
-          console.log(apiResponse);
+          let apiResponse = res?.[resultTag];
           if (apiResponse) {
-            apiResponse = this.apiService.xmlToJson(apiResponse, 'NewDataSet');
             resolve(apiResponse);
           } else {
             reject(new Error('Empty or invalid response from API'));
@@ -813,7 +754,6 @@ export class AbrRiderDetailsService {
       });
     });
   }
-
 
   getproductname(policyNumber: string, DOB?: string) {
     var formats = [
@@ -861,11 +801,8 @@ export class AbrRiderDetailsService {
       DocumentDataOfABR.base64,
       DocumentDataOfABR.fileName,
       DocumentDataOfABR.policydata,
-       DocumentDataOfABR.custId,
-      DocumentDataOfABR.mobileno,
       DocumentDataOfABR.ext,
       DocumentDataOfABR.loginType,
-        moment(DocumentDataOfABR.dob, "MM-DD-YYYY").format("DD-MMM-YYYY"),
     );
 
     if (uploadResult == 1) {

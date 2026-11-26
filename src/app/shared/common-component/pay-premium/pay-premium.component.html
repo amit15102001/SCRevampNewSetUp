@@ -1,7 +1,7 @@
 <app-display-pop-up></app-display-pop-up>
 <div class="page-container" *ngIf="showPolicyDetails">
     <div class="desktop-box">
-        <div class="mobile-container mt-3" style="padding: 0px !important;">
+        <div class="mobile-container mt-3">
             <div class="content">
                 <div class="tab-content">
                     <div class="date-box">
@@ -14,10 +14,10 @@
                                             <i class="bi bi-award-fill"></i> 
                                             {{ policyObj.policyType | policyCategory: policyObj.policySubType }}
                                         </div>
-                                        <h5 class="mb-0" style="color:#2A2076">{{ policyObj.ProdCode | uppercase}}</h5>
+                                        <h5 class="mb-0" style="color:#2A2076">{{ policyObj.ProdCode }}</h5>
                                         <div class="d-flex align-items-center gap-3 mt-md-0">
-                                            <span class="text-muted small"><strong>POLICY NUMBER:</strong>
-                                                {{ policyObj.PolNo }}</span>
+                                            <span class="text-muted small">POLICY NUMBER:
+                                                <strong>{{ policyObj.PolNo }}</strong></span>
                                         </div>
                                     </div>
                                     <span class="badge pill-active px-3 py-2 rounded-pill">{{policyObj.status}}</span>
@@ -34,7 +34,7 @@
                                 <div class="d-flex justify-content-between align-items-center">
                                     <!-- <p class="fw-semibold mb-0 card-font-w">{{ policyObj.policyHolderName }}</p> -->
                                       
-                                    <p class=" mb-0 card-font-w" style="color: gray;">{{
+                                    <p class="fw-semibold mb-0 card-font-w">{{
                                         policyObj.policyHolderName.trim()
                                         ? policyObj.policyHolderName
                                         : sessionStorageService.getHolderName()
@@ -44,7 +44,7 @@
                             <div class="mb-4" *ngIf="this.formInputs.loginType == 'post'">
                                 <p class="label-title">SUM ASSURED</p>
                                 <div class="d-flex justify-content-between align-items-center">
-                                    <p class=" mb-0 card-font-w" style="color: gray;">{{sumAssured | currency:'INR'}}</p>
+                                    <p class="fw-semibold mb-0 card-font-w">{{sumAssured | currency:'INR'}}</p>
                                 </div>
                             </div>
                         </div>
@@ -53,13 +53,13 @@
                             <div class="mb-4">
                                 <p class="label-title">DUE DATE</p>
                                 <div class="d-flex justify-content-between align-items-center">
-                                    <p class=" mb-0 card-font-w" style="color: gray;">{{ policyObj.DueDate }}</p>
+                                    <p class="fw-semibold mb-0 card-font-w">{{ policyObj.DueDate }}</p>
                                 </div>
                             </div>
                             <div class="mb-4">
                                 <p class="label-title">Payable</p>
                                 <div class="d-flex justify-content-between align-items-center">
-                                    <p class=" mb-0 card-font-w" style="color: gray;">{{ policyObj.Frequency }}</p>
+                                    <p class="fw-semibold mb-0 card-font-w">{{ policyObj.Frequency }}</p>
                                 </div>
                             </div>
                         </div>
@@ -68,26 +68,18 @@
                         <div class="mb-4">
                             <p class="label-title">PREMIUM AMOUNT</p>
                             <div class="d-flex justify-content-between align-items-center">
-                                <p class="mb-0 " style="color: gray;">{{ premiumPayable | currency : 'INR' }}</p>
+                                <p class="mb-0 fw-semibold">{{ premiumPayable | currency : 'INR' }}</p>
                                 <!-- <span class="day-tag">{{days}} DAYS</span> -->
                             </div>
                         </div>
 
                         <div class="d-flex justify-content-between p-3 mb-3"
-                            style="background-color: #fcecff; border-radius: 10px; cursor: pointer;">
+                            style="background-color: #E6F7FD; border-radius: 10px;">
                             <div class="me-2">
                                 <input class="form-check-input" type="checkbox" [(ngModel)]="declarationCheckBox"
                                     [ngModelOptions]="{ standalone: true }" id="robotCheck">
-                                <!-- <div class="pointerCursor mb-3" style="background-color: #fcecff; cursor: pointer;"> -->
-                                    {{ declarationTxt1 }}
-                                    @if(!isShowDeclaration){<span>...</span>} 
-                                    @if(isShowDeclaration){<span> {{ declarationTxt2 }}</span>}
-                                    <a style="float: right; color: #2a2076; text-decoration: underline;" (click)="isShowDeclaration = !isShowDeclaration">
-                                        @if(!isShowDeclaration){<span class="">Read More</span>}@else{<span>Read Less</span>}
-                                    </a>
-                                <!-- </div> -->
                             </div>
-                            <!-- <div class="ms-2" style="font-size: 12px;">
+                            <div class="ms-2" style="font-size: 12px;">
                                 <p class="mb-0">
                                     I hereby declare that all payments
                                     routed through this application are sourced from my bank
@@ -97,7 +89,7 @@
                                     refund, if any, due to any reason including but not limited to
                                     incorrect/incomplete information.
                                 </p>
-                            </div> -->
+                            </div>
                         </div>
 
 
@@ -118,7 +110,7 @@
                         </div>
 
                         <div class="d-flex justify-content-between p-3 mb-3"
-                            style="background-color: #fcecff; border-radius: 10px;">
+                            style="background-color: #E6F7FD; border-radius: 10px;">
                             <div class="ms-2" style="font-size: 12px;">
                                 <p>
                                     • Online Payment to be done by Policyholder only.

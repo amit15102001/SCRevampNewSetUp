@@ -6,6 +6,8 @@ import { SetAutoDebitComponent } from './pages/set-auto-debit/set-auto-debit.com
 import { PaymentFrequencyComponent } from './pages/payment-frequency/payment-frequency.component';
 import { PremiumReceiptDownloadComponent } from './pages/premium-receipt-download/premium-receipt-download.component';
 import { PayPremiumComponent } from './pages/pay-renewal/pay-premium/pay-premium.component';
+import { AutoPayDetailsComponent } from './pages/pay-renewal/auto-pay-details/auto-pay-details.component';
+import { PremiumConfirmationComponent } from './pages/pay-renewal/premium-confirmation/premium-confirmation.component';
 import { UpdateAddressComponent } from './pages/update-address/update-address.component';
 import { EKycComponent } from './pages/update-address/e-kyc/e-kyc.component';
 import { ResidenceAddressComponent } from './pages/update-address/residence-address/residence-address.component';
@@ -15,6 +17,8 @@ import { SuccessEmailUpdatedComponent } from './pages/update-email/success-email
 import { BankAccountUpdateComponent } from './pages/bank-account-update/bank-account-update.component';
 import { SuccessUpdatedBankAccComponent } from './pages/bank-account-update/success-updated-bank-acc/success-updated-bank-acc.component';
 import { UpdatePanComponent } from './pages/update-pan/update-pan.component';
+import { NewUploadPanComponent } from './pages/update-pan/new-upload-pan/new-upload-pan.component';
+import { SuccessUpdatePanComponent } from './pages/update-pan/success-update-pan/success-update-pan.component';
 import { SuccessSetAutoDebitComponent } from './pages/set-auto-debit/success-set-auto-debit/success-set-auto-debit.component';
 import { SuccessPaymentFrequencyComponent } from './pages/payment-frequency/success-payment-frequency/success-payment-frequency.component';
 import { MyPolicyComponent } from './pages/my-policy/my-policy.component';
@@ -66,9 +70,6 @@ import { LoanLedgerComponent } from './pages/loan-ledger/loan-ledger.component';
 import { TransactionsComponent } from '../shared/common-component/loan-ledger/transactions/transactions.component';
 import { LoanAdditionComponent } from './pages/loan-addition/loan-addition.component';
 import { ToolCalculatorPostComponent } from './pages/tool-calculator-post/tool-calculator-post.component';
-import { SurrenderQuoteComponent } from './pages/surrender-quote/surrender-quote.component';
-import { UpdateContactDetailsComponent } from './pages/update-contact-details/update-contact-details.component';
-import { PremiumHolidayComponent } from './pages/premium-holiday/premium-holiday.component';
 
 const routes: Routes = [
   {
@@ -98,7 +99,12 @@ const routes: Routes = [
         component: PayPremiumComponent,
         data: { title: 'Pay Premium' },
       },
-
+      {
+        path: 'set-auto-pay',
+        component: AutoPayDetailsComponent,
+        data: { title: 'Set-Auto-pay' },
+      },
+      { path: 'premium-confirmation', component: PremiumConfirmationComponent },
       {
         path: 'address-list',
         component: AddressListComponent,
@@ -113,11 +119,6 @@ const routes: Routes = [
         path: 'ekyc-address',
         component: EKycComponent,
         data: { title: 'Update Address' },
-      },
-      {
-        path: 'update-contact-details',
-        component: UpdateContactDetailsComponent,
-        data: { title: 'Update Contact Details' },
       },
       {
         path: 'residence-address',
@@ -145,6 +146,8 @@ const routes: Routes = [
         component: UpdatePanComponent,
         data: { title: 'Update PAN' },
       },
+      { path: 'new-pan', component: NewUploadPanComponent },
+      { path: 'pan-update', component: SuccessUpdatePanComponent },
       { path: 'success-debit-date', component: SuccessDebitDateComponent },
       {
         path: 'success-set-debit-date',
@@ -155,9 +158,8 @@ const routes: Routes = [
         component: SuccessPaymentFrequencyComponent,
       },
       {
-        path: 'my-policy',
-        component: MyPolicyComponent,
-        data: { title: 'My Policy' },
+        path: 'my-policy', component: MyPolicyComponent,
+        data: { title: 'My Policy' }
       },
       { path: 'milestone', component: MileStoneComponent },
       {
@@ -326,7 +328,7 @@ const routes: Routes = [
         data: { loginType: 'post' },
       },
       {
-        path: 'notifications',
+        path: "notifications",
         component: NotificationComponent,
         data: { title: 'Notifications' },
       },
@@ -336,16 +338,15 @@ const routes: Routes = [
         data: { title: 'Loan Repayment' },
       },
       {
-        path: 'policy-loan',
+        path: "policy-loan",
         canActivate: [AuthGuard],
         loadChildren: () =>
-          import('../policy-loan/policy-loan.module').then(
-            (m) => m.PolicyLoanModule,
-          ),
+          import("../policy-loan/policy-loan.module"
+          ).then((m) => m.PolicyLoanModule),
       },
 
       {
-        path: 'esign-link',
+        path: "esign-link",
         component: EsignLinkRedirectComponent,
       },
       {
@@ -364,45 +365,35 @@ const routes: Routes = [
         data: { title: 'Update Nominee' },
       },
       {
-        path: 'update-nominee',
+        path: "update-nominee",
         component: UpdateNomineeComponent,
         data: { title: 'Update Nominee' },
       },
       {
-        path: 'esign-link',
+        path: "esign-link",
         component: EsignLinkRedirectComponent,
       },
       {
-        path: 'bi',
+        path: "bi",
         loadChildren: () =>
-          import('./../products/products.module').then((m) => m.ProductsModule),
+          import("./../products/products.module").then((m) => m.ProductsModule),
       },
       {
-        path: 'loan-ledger',
+        path: "loan-ledger",
         component: LoanLedgerComponent,
       },
       {
-        path: 'transactions',
+        path: "transactions",
         component: TransactionsComponent,
       },
       {
-        path: 'loan-addition',
+        path: "loan-addition",
         component: LoanAdditionComponent,
       },
       {
         path: 'tools-and-calculator',
         component: ToolCalculatorPostComponent,
         data: { title: 'Tools & Calculators' },
-      },
-      {
-        path: 'surrender-quote',
-        data: { title: 'Generate Surrender Quote' },
-        component: SurrenderQuoteComponent,
-      },
-      {
-        path: "premium-holiday",
-        data: { title: 'Premium Holiday' },
-        component: PremiumHolidayComponent,
       },
     ],
   },

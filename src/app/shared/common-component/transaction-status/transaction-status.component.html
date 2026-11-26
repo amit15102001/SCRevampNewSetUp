@@ -25,11 +25,6 @@
               <b>Rs.{{ parsed.loanAmount ?? parsed.premiumAmountPayale }}</b>
             </div>
           </div>
-          <div *ngIf="paymentStatusSucess && requireMentType === 'pay-premium'">
-            <button type="button" class="btn-default" (click)="onClickViewReceiptPayPremium()">
-                View Receipt
-            </button>
-          </div>
           <div *ngIf="paymentStatusSucess && requireMentType === 'loan'">
             <button class="btn-default" (click)="onClickViewReceipt()">
               DOWNLOAD RECEIPT

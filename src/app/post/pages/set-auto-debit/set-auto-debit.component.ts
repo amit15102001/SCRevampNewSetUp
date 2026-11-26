@@ -50,7 +50,6 @@ export class SetAutoDebitComponent {
       dob: this.dob,
       loginType: this.loginType,
       otherData: this.otherData,
-      policyProposalNumber: this.otherData.policyProposalNumber,
     }
   }
 

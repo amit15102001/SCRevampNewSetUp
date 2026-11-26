@@ -14,7 +14,6 @@ import { BehaviorSubject } from 'rxjs';
 export class BiomatricService {
    private BIO_KEY = 'BIOMETRIC_ENABLED';
    biometricState = new BehaviorSubject<boolean>(false);
-   biomatricHideForOTP = new BehaviorSubject<boolean>(false);
 
   constructor(
     private secureStorage: SecureStorageService,

@@ -7,10 +7,10 @@
 
   <div class="policy-box">
 
-    <table class="policy-table custom-table-brand">
+    <table class="policy-table">
 
       <thead>
-        <tr >
+        <tr>
           <th class="col-policy" style="color: black;">Policy No</th>
           <th class="col-amount" *ngIf="splno" style="color: black;">Eligible Loan Amount</th>
         </tr>
@@ -100,11 +100,11 @@
                                     class="badge bg-warning text-dark d-flex align-items-center gap-2 px-3 py-2 rounded-pill">
                                     <i class="bi bi-award-fill"></i>   {{ loanObj.policy?.policyType | policyCategory: loanObj.policy?.policySubType }}
                                 </div>
-                                <h5 class="mb-0" style="color:#2A2076">{{ loanObj.policy?.productName | uppercase}}</h5>
+                                <h5 class="mb-0" style="color:#2A2076">{{ loanObj.policy?.productName}}</h5>
                                 <div class="d-flex align-items-center gap-3 mt-md-0">
-                                    <span class="text-muted small ">POLICY NUMBER:
-                                        <span style="font-weight: normal;">{{ selectedloanPolicyObj?.policyNumber ?? selectedpolicyNumber
-                                            }}</span></span>
+                                    <span class="text-muted small">POLICY NUMBER:
+                                        <strong>{{ selectedloanPolicyObj?.policyNumber ?? selectedpolicyNumber
+                                            }}</strong></span>
                                 </div>
                             </div>
                             <span class="badge pill-active px-3 py-2 rounded-pill">{{ loanObj.policy?.status}}</span>
@@ -129,8 +129,8 @@
                     <table class="table table-borderless align-middle mb-0">
                         <tbody>
                             <tr>
-                                <td class="text-muted ">Maximum Eligible Loan</td>
-                                <td class="text-end ">
+                                <td class="text-muted">Maximum Eligible Loan</td>
+                                <td class="text-end fw-semibold">
                                     <div class="num-scroll" tabindex="0" [(ngModel)]='maxLoanAmount'
                                         (ngModelChange)="maxLoanAmount=$event" disabled>
                                         {{maxLoanAmount}}
@@ -140,7 +140,7 @@
 
                             <tr style="border-top: 1px solid lightgray; border-bottom: 1px solid lightgray;">
                                 <td class="text-muted">Interest Rate</td>
-                                <td class="text-end ">
+                                <td class="text-end fw-semibold">
                                     <div class="num-scroll" tabindex="0" [(ngModel)]="interestRate" disabled>
                                         {{interestRate}}
                                     </div>
@@ -151,7 +151,7 @@
 
 
                             <tr>
-                                <td class="text-dark small py-3 text-muted ">Enter required loan amount</td>
+                                <td class="text-dark small py-3">Enter required loan amount</td>
                                 <td class="text-end loan-amount-input-w py-3">
                                     <div class="input-group input-group-sm justify-content-end">
                                         <span class="input-group-text">₹</span>
@@ -194,7 +194,7 @@
                 </div> -->
 
                 <div
-                    style="background-color: #fcecff; font-size: 12px; border-radius: 10px; padding-bottom: 1rem; margin-bottom: 1rem;margin-top: 10px;">
+                    style="background-color: #E6F7FD; font-size: 12px; border-radius: 10px; padding-bottom: 1rem; margin-bottom: 1rem;margin-top: 10px;">
                     <div class="container d-flex align-items-baseline gap-2 p-2 justify-content-start">
                         <img src="assets/images/exclaim.svg" class="w-10" />
                         <p class="font-blue mb-0 text-uppercase">
@@ -220,10 +220,10 @@
                             Request initiated will be valid for 24 hours afterwards it will be
                             auto-cancelled
                         </li>
-                        <!-- <li>
+                        <li>
                             Policy loan through Smart Care is allowed only for DEMAT policies. For other
                             you may apporach SBI LIfe office.
-                        </li> -->
+                        </li>
                     </ul>
                 </div>
 

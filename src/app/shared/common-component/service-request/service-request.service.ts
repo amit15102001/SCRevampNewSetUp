@@ -15,7 +15,9 @@ export class ServiceRequestService {
     private serviceListService: ServiceListService,
     private sessionStorageService: SessionStorageService,
   ) { }
+
   SRNumber: string;
+
   getSRStatus(srNo: string, loginType: string) {
     return new Promise((resolve, reject) => {
       var serviceName = (this.serviceListService.apiNameList.srStatus as any)?.[

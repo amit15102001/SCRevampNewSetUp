@@ -390,6 +390,183 @@ export class AbrRiderDetailsComponent {
     }
   }
 
+  // async ngOnInit(): Promise<void> {
+  //   console.log('hi');
+  //   this.policyForm.get('insuranceHistory')?.valueChanges.subscribe((value) => {
+  //     const otherDetailsControl = this.policyForm.get(
+  //       'insuranceHistoryDetails',
+  //     );
+  //     if (value === true) {
+  //       otherDetailsControl?.setValidators([Validators.required]);
+  //     } else {
+  //       otherDetailsControl?.clearValidators();
+  //       otherDetailsControl?.setValue('', { emitEvent: false });
+  //     }
+  //   });
+
+  //   this.policyForm.get('showADB')?.valueChanges.subscribe((val) => {
+  //     console.log('ADB value changed:', val);
+  //     this.calculatePremium();
+  //     this.ShowTable = false;
+  //     this.ValidationPassed = false;
+  //     this.mandateconfig = false;
+  //     this.isOTPSent = false;
+  //     this.isOTPVerified = false;
+  //     this.iAgreeFlag = true;
+  //     this.isTermsAndConditionViewed = true;
+  //     this.isformPreview = false;
+  //   });
+
+  //   this.policyForm.get('showATPD')?.valueChanges.subscribe((val) => {
+  //     console.log('showATPD value changed:', val);
+  //     this.calculatePremium();
+  //     this.ShowTable = false;
+  //     this.ValidationPassed = false;
+  //     this.mandateconfig = false;
+  //     this.isOTPSent = false;
+  //     this.isOTPVerified = false;
+  //     this.iAgreeFlag = true;
+  //     this.isTermsAndConditionViewed = true;
+  //     this.isformPreview = false;
+  //   });
+
+  //   //occupationalHazard
+  //   this.policyForm
+  //     .get('occupationalHazard')
+  //     ?.valueChanges.subscribe((value) => {
+  //       const otherDetailsControl = this.policyForm.get(
+  //         'occupationalHazardDetails',
+  //       );
+  //       if (value === true) {
+  //         otherDetailsControl?.setValidators([Validators.required]);
+  //       } else {
+  //         otherDetailsControl?.clearValidators();
+  //         otherDetailsControl?.setValue('', { emitEvent: false });
+  //       }
+  //     });
+  //   //hazardactivity
+  //   this.policyForm
+  //     .get('hazardousActivity')
+  //     ?.valueChanges.subscribe((value) => {
+  //       const otherDetailsControl = this.policyForm.get(
+  //         'hazardousActivityDetails',
+  //       );
+  //       if (value === true) {
+  //         otherDetailsControl?.setValidators([Validators.required]);
+  //       } else {
+  //         otherDetailsControl?.clearValidators();
+  //         otherDetailsControl?.setValue('', { emitEvent: false });
+  //       }
+  //     });
+  //   //healthConditionDetails
+  //   this.policyForm.get('healthCondition')?.valueChanges.subscribe((value) => {
+  //     const otherDetailsControl = this.policyForm.get('healthConditionDetails');
+  //     if (value === true) {
+  //       otherDetailsControl?.setValidators([Validators.required]);
+  //     } else {
+  //       otherDetailsControl?.clearValidators();
+  //       otherDetailsControl?.setValue('', { emitEvent: false });
+  //     }
+  //   });
+  //   //other
+  //   this.originalOccupation = this.policyForm.get('occupationCategory')?.value;
+  //   this.policyForm
+  //     .get('occupationCategory')
+  //     ?.valueChanges.subscribe((value) => {
+  //       const otherDetailsControl = this.policyForm.get(
+  //         'otherOccupationDetails',
+  //       );
+  //       this.isformPreview = false;
+
+  //       const occ = this.policyForm.get('occupationNew')?.value;
+  //       const { isDefence } = this.getOccupationCategory(value);
+
+  //       //initital check if defence set the sum assured as per the term/non term product
+  //       if (isDefence) {
+  //         const isTermProduct = (policyNumber: string): boolean =>
+  //           policyNumber?.toUpperCase().startsWith('3K') ||
+  //           policyNumber?.toUpperCase().startsWith('2N');
+  //         const isTerm = isTermProduct(this.policyData.policyNumber);
+  //         this.DefenceSumassured = isTerm ? 1500000 : 3000000;
+  //         this.minmax(
+  //           this.policyForm.get('sumAmount')?.value,
+  //           50000,
+  //           Math.min(
+  //             this.maxSumassured['ADB'],
+  //             this.DefenceSumassured,
+  //             this.policyDetail?.policySumAssured || 0,
+  //           ),
+  //         );
+  //         this.minmax1(
+  //           this.policyForm.get('sumAmountATPDtext')?.value,
+  //           50000,
+  //           Math.min(
+  //             this.maxSumassured['APPD'],
+  //             this.DefenceSumassured,
+  //             this.policyDetail?.policySumAssured || 0,
+  //           ),
+  //         );
+  //         this.calculatePremium();
+  //       }
+
+  //       if (value === 'Others') {
+  //         otherDetailsControl?.setValidators([Validators.required]);
+  //       } else {
+  //         otherDetailsControl?.clearValidators();
+  //         otherDetailsControl?.setValue('', { emitEvent: false });
+  //       }
+  //       otherDetailsControl?.updateValueAndValidity();
+  //     });
+
+  //   //occupation new check validation
+  //   // this.policyForm
+  //   //   .get('occupationNew')
+  //   //   ?.valueChanges.subscribe((val: boolean) => {
+  //   //     const occupationControl = this.policyForm.get('occupationCategory');
+  //   //     if (val == true) {
+  //   //       occupationControl?.disable({ emitEvent: false });
+  //   //     } else {
+  //   //       occupationControl?.enable({ emitEvent: false });
+  //   //     }
+  //   //   });
+
+  //   // //occupation new nationlity check validation
+  //   // this.policyForm
+  //   //   .get('nationalityNew')
+  //   //   ?.valueChanges.subscribe((val: boolean) => {
+  //   //     const nationalityControl = this.policyForm.get('nationality');
+  //   //     const residentStatusControl = this.policyForm.get('residentStatus');
+  //   //     if (val == true) {
+  //   //       nationalityControl?.disable({ emitEvent: true });
+  //   //       residentStatusControl?.disable({ emitEvent: true });
+  //   //     } else {
+  //   //       nationalityControl?.enable({ emitEvent: true });
+  //   //       residentStatusControl?.enable({ emitEvent: true });
+  //   //     }
+  //   //   });
+  //   this.policyForm.get('nationality')?.valueChanges.subscribe((value) => {
+  //     console.log('Selected nationality:', value);
+  //     this.isformPreview = false;
+  //   });
+
+  //   //user can change value till the end of process and start from begining
+  //   this.policyForm.valueChanges.subscribe(async () => {
+  //     this.isformPreview = false;
+  //     this.policyFormData = this.policyForm.value;
+  //     if (this.ShowTable) {
+  //       this.ShowTable = false;
+  //       this.ValidationPassed = false;
+  //       this.mandateconfig = false;
+  //       this.isOTPSent = false;
+  //       this.isOTPVerified = false;
+  //       this.iAgreeFlag = true;
+  //       this.isTermsAndConditionViewed = true;
+  //       await this.abrRiderEligibilityService.updtABRPropstatus_sc(
+  //         this.policyDetail.policyProposalNumber,
+  //       );
+  //     }
+  //   });
+  // }
   async ngOnInit(): Promise<void> {
     // Insurance History
     this.policyForm
@@ -667,23 +844,6 @@ export class AbrRiderDetailsComponent {
             if (!policyExtId) return;
 
             const planIds = policy['TableMIR-DETAIL-PLAN-ID-T'] || [];
-            let existRiderFound = planIds.some((rider: any) => {
-              console.log(rider);
-              return AbrRiderList.includes(rider["MIR-DETAIL-PLAN-ID-T"]);
-            });
-            if(existRiderFound){
-               this.displayPopUpComponent.showPopUp(
-                "You have already added the ABR Rider to this policy. No further request is required.",
-                this.redirectToABrHome,
-              );
-              // this.failedConditionhandle = true;
-              const interval = setInterval(() => {
-                if (!this.displayPopUpComponent.show) {
-                  clearInterval(interval);
-                  this.redirectToABrHome();
-                }
-              }, 200);
-            }
             const faceAmts = policy['TableMIR-DETAIL-CVG-FACE-AMT-T'] || [];
             const claimStatus = policy['TableMIR-RDR-CLM-DCSN-T'] || [];
             const notEligible = claimStatus.some((obj: any) =>
@@ -1128,14 +1288,11 @@ export class AbrRiderDetailsComponent {
     //it help to get the life assured details
     const laDetils: any = await this.abrRiderService.getLFdetail_sc(
       this.policyDetail.policyProposalNumber,
-        this.loginType,
     );
 
     //It help to get the holder details
     const holderDetails: any = await this.abrRiderService.getpoldetailabr_sc(
       this.policyDetail.policyProposalNumber,
-      this.holderDetails.dob,
-      this.loginType,
     );
 
     this.holderDetails = {
@@ -1404,6 +1561,9 @@ export class AbrRiderDetailsComponent {
             this.displayPopUpComponent.showPopUp('Something Went Wrong');
             return;
           }
+          // this.premiumAmountPayale =
+          //   parseFloat(res.ToatalRiderPremium) +
+          //   parseFloat(this.policyForm.value.PremiumAmount);
 
           this.premiumAmountPayale = +(
             parseFloat(res.ToatalRiderPremium) +
@@ -1741,9 +1901,14 @@ export class AbrRiderDetailsComponent {
     if (this.failedConditionhandle) {
       return false;
     }
+    // await this.calculatePremium();
 
     this.showPolicyForm = true;
- 
+    // this.apiService.callServiceHits(
+    //   `${this.policyData?.loginType}ABRFormLoaded`,
+    //   this.policyDetail?.policyProposalNumber,
+    //   this.policyDetail.policyNumber,
+    // );
     return true;
   }
 
@@ -1884,7 +2049,283 @@ export class AbrRiderDetailsComponent {
       this.ValidationPassed = !this.ValidationPassed;
     }
   }
+  //   async onclickGetButton() {
+  //     if (this.cachedPremiumDetails) {
+  //       console.log('Returning cached premium details...');
+  //       return this.cachedPremiumDetails;
+  //     }
+  //     if (this.isLoadingPayPremiumDetails) {
+  //       console.log(
+  //         'Already fetching pay premium details, skipping duplicate call.',
+  //       );
+  //       return;
+  //     }
 
+  //     this.isLoadingPayPremiumDetails = true;
+  //     try {
+  //       // Convert Observable to Promise
+  //       // const apiResponse: any = await firstValueFrom(
+  //       //   this.payrenewalService.getPolicyPayPremiumDetails(
+  //       //     this.policyData.policyNumber,
+
+  //       //     this.policyData.dob
+  //       //       ? this.policyData.dob
+  //       //       : this.dateService.convertDate(
+  //       //           this.sessionStorageService.getCustomerDOB(),
+  //       //         ),
+  //       //     this.policyData.loginType == "pre"
+  //       //       ? "chatbot"
+  //       //       : this.policyData.loginType,
+  //       //     false,
+  //       //     this.policyData.otp || "",
+  //       //   ),
+  //       // );
+  //       const apiResponse: any =
+  //         this.payrenewalService.getPolicyPayPremiumDetails(
+  //           this.policyData.policyNumber,
+
+  //           this.policyData.dob
+  //             ? this.policyData.dob
+  //             : this.dateService.convertDate(
+  //                 this.sessionStorageService.getCustomerDOB(),
+  //               ),
+  //           this.policyData.loginType == 'pre'
+  //             ? 'chatbot'
+  //             : this.policyData.loginType,
+  //           false,
+  //           // this.policyData.otp || "",
+  //         );
+
+  //       if (apiResponse == 1) {
+  //         this.failedConditionhandle = true;
+  //         this.displayPopUpComponent.showPopUp(
+  //           'server Down',
+  //           this.redirectToABrHome,
+  //         );
+
+  //         this.showPolicyForm = false;
+
+  //         this.ShowTable = false;
+
+  //         return;
+  //       }
+
+  //       const response = apiResponse?.PolicyDetails?.ScreenData;
+
+  //       if (response?.ErrCode == 1) {
+  //         this.displayPopUpComponent.showPopUp(response.ErrDesc);
+  //         this.failedConditionhandle = true;
+  //         setTimeout(() => {
+  //           this.showPolicyForm = false;
+  //           this.ShowTable = false;
+  //         }, 0);
+
+  //         const interval = setInterval(() => {
+  //           if (!this.displayPopUpComponent.show) {
+  //             clearInterval(interval);
+
+  //             this.redirectToABrHome();
+  //           }
+  //         }, 200);
+
+  //         return;
+  //       }
+  // console.log(response);
+  //       if (response.ErrCode == 0) {
+  //         //  Use emitEvent: false to avoid triggering form valueChanges
+
+  //         this.policyForm
+  //           .get('GrossAmount')
+  //           ?.patchValue(response.GrossAmt, { emitEvent: false });
+
+  //         this.policyForm
+  //           .get('PremiumAmount')
+  //           ?.patchValue(response.PremAmt, { emitEvent: false });
+  //       }
+
+  //       if (this.failedConditionhandle) {
+  //         return;
+  //       }
+
+  //       let getAccountNumber: any =
+  //         await this.setAutoDebitService.getPolicyDetails(this.policyData);
+
+  //       if (getAccountNumber == '0') {
+  //         this.failedConditionhandle = true;
+  //         this.displayPopUpComponent.showPopUp('try after sometime');
+  //       } else {
+  //         if (getAccountNumber.CustDls) {
+  //           getAccountNumber = getAccountNumber.CustDls;
+
+  //           const custDetails = getAccountNumber.CustomerPolicyDetails;
+
+  //           const lowerCaseStatus = custDetails.STATUS.toLowerCase();
+
+  //           const AccountDetails = getAccountNumber.AccountDetails;
+
+  //           // Only below mentioned policies are allowed to set Emandate
+
+  //           const mandateAllowedStatus = [
+  //             'inforce',
+
+  //             'in force',
+
+  //             'lapse',
+
+  //             'tech lapse',
+
+  //             'technical lapse',
+
+  //             'lapse surrendered reinvested auto',
+  //           ];
+
+  //           if (mandateAllowedStatus.includes(lowerCaseStatus)) {
+  //             const maturitypptEnddate = this.getPPTEndDate(
+  //               custDetails.PAYMENT_TERM,
+  //               custDetails.DOC,
+  //             );
+
+  //             this.policyDetail = {
+  //               ...this.policyDetail,
+  //               maturitypptEnddate,
+  //               ...AccountDetails,
+  //             };
+  //           } else {
+  //             this.displayPopUpComponent.showPopUp('try again');
+  //           }
+  //         }
+
+  //         this.cachedPremiumDetails = response;
+
+  //         return response;
+  //       }
+  //     } catch (error) {
+  //       console.error('Error in onclickGetButton:', error);
+  //     } finally {
+  //       this.isLoadingPayPremiumDetails = false;
+  //     }
+  //   }
+  // async onclickGetButton() {
+  //   if (this.cachedPremiumDetails) {
+  //     console.log('Returning cached premium details...');
+  //     return this.cachedPremiumDetails;
+  //   }
+  //   if (this.isLoadingPayPremiumDetails) {
+  //     console.log(
+  //       'Already fetching pay premium details, skipping duplicate call.',
+  //     );
+  //     return;
+  //   }
+
+  //   this.isLoadingPayPremiumDetails = true;
+
+  //   try {
+  //     let response: any;
+  //     await this.payrenewalService
+  //       .getPolicyPayPremiumDetails(
+  //         this.policyData.policyNumber,
+  //         this.policyData.dob
+  //           ? this.policyData.dob
+  //           : this.dateService.convertDate(
+  //             this.sessionStorageService.getCustomerDOB(),
+  //           ),
+  //         'pre',
+  //         false,
+  //       )
+  //       .subscribe((response: any) => {
+  //         if (response == 1) {
+  //           this.displayPopUpComponent.showPopUp('server Down');
+
+  //           setTimeout(() => {
+  //             this.showPolicyForm = false;
+  //             this.ShowTable = false;
+  //           }, 0);
+
+  //           return;
+  //         }
+  //         response = response?.PolicyDetails?.ScreenData;
+  //         if (response.ErrCode == 1) {
+  //           if (response.ErrDesc == "Please check your policy no") {
+  //             this.displayPopUpComponent.showPopUp("Policy not eleigible for ABR Rider");
+  //           } else {
+  //             this.displayPopUpComponent.showPopUp(response.ErrDesc);
+  //           }
+  //           // this.displayPopUpComponent.showPopUp(response.ErrDesc);
+  //           this.failedConditionhandle = true;
+  //           setTimeout(() => {
+  //             this.showPolicyForm = false;
+  //             this.ShowTable = false;
+  //           }, 0);
+  //           // const interval = setInterval(() => {
+  //           //   if (!this.displayPopUpComponent.show) {
+  //           //     clearInterval(interval);
+  //           //     this.redirectToABrHome();
+  //           //   }
+  //           // }, 200);
+  //           const interval = setInterval(() => {
+  //             if (!this.displayPopUpComponent.show) {
+  //               clearInterval(interval);
+  //               // this.redirectToABrHome();
+  //             }
+  //           }, 200);
+  //           return;
+  //         }
+  //         if (response.ErrCode == 0) {
+  //           this.policyForm.get('GrossAmount')?.patchValue(response.GrossAmt);
+  //           this.policyForm.get('PremiumAmount')?.patchValue(response.PremAmt);
+  //         }
+  //       });
+  //     if (this.failedConditionhandle) {
+  //       return;
+  //     }
+
+  //     let getAccountNumber: any =
+  //       await this.setAutoDebitService.getPolicyDetails(this.policyData);
+  //     if (getAccountNumber == '0') {
+  //       // failure occured
+  //       // this.displayPopUpComponent.showPopUp('try after sometime');
+  //     } else {
+  //       try {
+  //         if (getAccountNumber.CustDls !== undefined) {
+  //           getAccountNumber = getAccountNumber.CustDls;
+  //           const custDetails = getAccountNumber.CustomerPolicyDetails;
+  //           const lowerCaseStatus = custDetails.STATUS.toLowerCase();
+  //           const AccountDetails = getAccountNumber.AccountDetails;
+
+  //           // Only below mentioned policies are allowed to set Emandate
+  //           const mandateAllowedStatus = [
+  //             'inforce',
+  //             'in force',
+  //             'lapse',
+  //             'tech lapse',
+  //             'technical lapse',
+  //             'lapse surrendered reinvested auto',
+  //           ];
+
+  //           if (mandateAllowedStatus.includes(lowerCaseStatus)) {
+  //             let maturitypptEnddate = this.getPPTEndDate(
+  //               custDetails.PAYMENT_TERM,
+  //               custDetails.DOC,
+  //             );
+  //             this.policyDetail = {
+  //               ...this.policyDetail,
+  //               maturitypptEnddate,
+  //               ...AccountDetails,
+  //             };
+  //           } else {
+  //             this.displayPopUpComponent.showPopUp('try again');
+  //           }
+  //         }
+  //         this.cachedPremiumDetails = response;
+  //         return response;
+  //       } catch (error) {
+  //         console.log(error);
+  //       }
+  //     }
+  //   } finally {
+  //     this.isLoadingPayPremiumDetails = false;
+  //   }
+  // }
    async onclickGetButton() {
     if (this.cachedPremiumDetails) {
       console.log("Returning cached premium details...");
@@ -1916,32 +2357,6 @@ export class AbrRiderDetailsComponent {
           this.policyData.otp || "",
         ),
       );
-      // const apiResponse: any = await firstValueFrom(
-      //   this.payrenewalService.getPolicyPayPremiumDetails(
-      //     this.policyData.policyNumber,
-
-      //     this.policyData.dob
-      //       ? this.policyData.dob
-      //       : this.dateService.convertDate(
-      //           this.sessionStorageService.getCustomerDOB(),
-      //         ),
-      //     "pre",
-      //     false,
-      //     this.policyData.otp || "",
-      //   ),
-      // );
-      if (apiResponse == '' || apiResponse == undefined) {
-         this.failedConditionhandle = true;
-         this.showPolicyForm = false;
-
-        this.ShowTable = false;
-        this.displayPopUpComponent.showPopUp(
-          'Please Try After Sometime',
-          this.redirectToABrHome,
-        );
-        
-        return;
-      }
 
       if (apiResponse == 1) {
         this.failedConditionhandle = true;
@@ -2138,6 +2553,21 @@ export class AbrRiderDetailsComponent {
 
     return OnlyNumber;
   }
+  //existing code
+  // mutipleof(control: AbstractControl) {
+  //   //removing commas from number
+  //   var parts = control.value.toString().split(',');
+  //   var val = parts.join('');
+  //   //Min max logic
+  //   if (!isNaN(Number(val))) {
+  //     var numberValue = Number(val);
+  //     if (numberValue % 1000 != 0) {
+  //       return { multipleErr: true };
+  //     }
+  //     return null;
+  //   }
+  //   return { invalidInput: true };
+  // }
 
   minmax(val: any, min: number, max: number) {
     //  handle null/empty safely
@@ -2207,6 +2637,38 @@ export class AbrRiderDetailsComponent {
       ?.setValue(input.value, { emitEvent: false });
   }
 
+  // generateOTP = () => {
+  //   console.log(
+  //     this.policyDetail.HOLDER_MOBILE,
+  //     this.policyDetail.HOLDER_EMAILID,
+  //   );
+  //   this.otpService
+  //     .generateOTPGlobal(
+  //       this.policyDetail.HOLDER_MOBILE,
+  //       this.policyDetail.HOLDER_EMAILID,
+  //     )
+  //     .then((result) => {
+  //       if (result == 1) {
+  //         this.isOTPSent = true;
+  //         this.isOTPVerified = false;
+  //         this.otpService.disableOTPBtn(
+  //           this.generateOTPBtn,
+  //           this.otpTimerComponent,
+  //           'anchor',
+  //           this.generateOTP,
+  //         );
+  //         this.displayPopUpComponent.showPopUp(
+  //           this.errMsgServiceList.getOTPSentMsg(
+  //             this.policyDetail.HOLDER_MOBILE,
+  //             this.policyDetail.HOLDER_EMAILID,
+  //           ),
+  //         );
+  //       }
+  //     })
+  //     .catch((err) => {
+  //       alert(err);
+  //     });
+  // };
   generateOTP = () => {
     this.otpPopup.openModal({
       logintype: this.policyData.loginType,
@@ -2277,6 +2739,100 @@ export class AbrRiderDetailsComponent {
     }
   }
 
+  // validate otp & proceed to save frequency change request
+  // validateOTP() {
+  //   if (this.otpInputComponent.otp.value == '') {
+  //     this.displayPopUpComponent.showPopUp(this.stringConstantService.enterOTP);
+  //     return false;
+  //   }
+  //   if (this.isOTPSent && !this.otpInputComponent.validateOTP()) {
+  //     return false;
+  //   }
+  //   this.otpService
+  //     .validateOTPGlobal(
+  //       this.policyDetail.HOLDER_MOBILE,
+  //       this.otpInputComponent.otp.value,
+  //     )
+  //     .then(async (result) => {
+  //       if (result == 1) {
+  //         try {
+  //           // otp verified, proceed to save frequency change request
+  //           this.apiService.callServiceHits(
+  //             `${this.policyData?.loginType}ABROTPSucess`,
+  //             `${this.policyDetail?.policyProposalNumber}`,
+  //             this.policyDetail.policyNumber,
+  //           );
+  //           const formValues = this.policyForm.getRawValue();
+  //           const isSTP =
+  //             await this.abrRiderEligibilityService.checkSTPCondition(
+  //               formValues,
+  //               this.extraObject,
+  //               this.isNstpSucFailed,
+  //               this.isAbrRiderProposalValid,
+  //               this.isAbrRiderProposalFailed,
+  //               this.existRiderSumTotalObj,
+  //               this.policyDetail,
+  //             );
+  //           const pdfData = await this.AbrPdfService.generatePdf(
+  //             this.getFormValues(),
+  //             this.policyForm.value.adbpolicyTerm,
+  //             this.premiumData,
+  //             this.policyData.policyNumber,
+  //             this.policyDetail,
+  //             isSTP,
+  //           );
+  //           console.log(this.policyDetail);
+  //           const modifiedPdfBase64 = await this.AbrPdfService.ModifyPDF(
+  //             pdfData.pdf,
+  //             this.policyDetail.HOLDER_MOBILE,
+  //             this.policyDetail.PROPOSAL_NO,
+  //           );
+  //           console.log(modifiedPdfBase64);
+  //           this.loginType = 'pre';
+  //           this.documentData = {
+  //             base64: modifiedPdfBase64,
+  //             fileName: `${this.policyDetail.PROPOSAL_NO}_P_Rider.pdf`,
+  //             ext: 'pdf',
+  //             policydata: this.policyData.policyNumber,
+  //             logintype: this.loginType,
+  //             policyProposalNumber: this.policyDetail?.PROPOSAL_NO,
+  //             mobileno: this.policyDetail.HOLDER_MOBILE,
+  //           };
+  //           sessionStorage.setItem(
+  //             'DocumentDataOfABR',
+  //             JSON.stringify(this.documentData),
+  //           );
+  //           sessionStorage.setItem('PdfDataOfABR', pdfData.pdf);
+  //           this.submitRequesttoTable();
+  //         } catch (error) {
+  //           console.error('Error during OTP validation or file upload:', error);
+  //           this.apiService.callServiceHits(
+  //             `${this.policyData?.loginType}ABRPDFOrOtpFailed.`,
+  //             `${this.policyDetail?.policyProposalNumber}`,
+  //             this.policyDetail.policyNumber,
+  //           );
+  //           this.displayPopUpComponent.showPopUp(
+  //             'Something went wrong. Please try again.',
+  //           );
+  //         }
+  //       } else {
+  //         // otp verification failed
+  //         this.apiService.callServiceHits(
+  //           `${this.policyData?.loginType}ABROTPFailed`,
+  //           this.policyDetail?.policyProposalNumber,
+  //           this.policyDetail.policyNumber,
+  //         );
+  //         this.displayPopUpComponent.showPopUp(
+  //           this.errMsgServiceList.otpVerificationFailed,
+  //         );
+  //       }
+  //     })
+  //     .catch(function (err) {
+  //       // code crashed
+  //       alert(err);
+  //     });
+  // }
+
   //submit request table
   submitRequesttoTable = async () => {
     try {
@@ -2299,6 +2855,11 @@ export class AbrRiderDetailsComponent {
         this.policyDetail.HOLDEROCCUPATION.toUpperCase();
       formValues.holderNation =
         this.policyDetail.HOLDERCOUNTRY == 'INDIA' ? '01' : '02';
+      // const isEmandatePresent =
+      //   await this.setAutoDebitService.getIsAlreadyEmandatePresent(
+      //     this.policyDetail.policyNumber,
+      //     this.policyData.loginType,
+      //   );
       const isEmandatePresent =
         await this.setAutoDebitService.getIsAlreadyEmandatePresent(
           this.policyDetail.policyNumber,

@@ -19,9 +19,6 @@ export class LoanQuoteComponent {
       proposalNumber:policy.policyProposalNumber,
       policyNumber: this.policyNumber,
       loginType: "post",
-      policyType:policy.policyType,
-      policySubtype:policy.policySubType,
-      status:policy.status
       // };
     }
   }

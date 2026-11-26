@@ -265,6 +265,39 @@ export class AbrRiderStatusDetailsComponent {
         //  Use emitEvent: false to avoid triggering form valueChanges
         premiumAmount = apiResponse?.PolicyDetails?.ScreenData?.PremAmt;
       }
+      // let premiumAmount: any;
+
+      // this.payrenewalService
+      //   .getPolicyPayPremiumDetails(
+      //     this.policyData.policyNumber,
+      //     this.policyData.dob
+      //       ? this.policyData.dob
+      //       : this.dateService.convertDate(
+      //           this.sessionStorageService.getCustomerDOB(),
+      //         ),
+      //     this.policyData.loginType === 'pre' ? 'chatbot' : 'post',
+      //     false,
+      //     // this.policyData.otp || ''
+      //   )
+
+      //   .subscribe((apiResponse: any) => {
+      //     console.log(apiResponse?.PolicyDetails?.ScreenData);
+
+      //     if (apiResponse?.PolicyDetails?.ScreenData?.ErrCode === 1) {
+      //       this.displayPopUpComponent.showPopUp(
+      //         apiResponse?.PolicyDetails?.ScreenData?.ErrDesc,
+      //       );
+      //       return;
+      //     }
+
+      //     if (apiResponse?.PolicyDetails?.ScreenData?.ErrCode === 0) {
+      //       premiumAmount = apiResponse?.PolicyDetails?.ScreenData?.PremAmt;
+      //       // Use premiumAmount here
+      //     }
+      //   },(error) => {
+      //     console.error('API Error:', error);
+      //     this.displayPopUpComponent.showPopUp('Something went wrong');
+      //   });
       const listOfProducts = list.find(
         (res) => res.proposalNumber == this.policyDetails,
       );

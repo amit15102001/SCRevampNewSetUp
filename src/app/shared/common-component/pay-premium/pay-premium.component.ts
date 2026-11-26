@@ -55,12 +55,6 @@ export class PayPremiumComponent implements OnInit, OnChanges {
   policypaypremium = "";
   isDGH = "";
   policyBasicDetails: any;
-  declarationTxt1: string = 'I hereby declare that all payments routed through this application';
-  declarationTxt2: string = `I hereby declare that all payments routed through this application are sourced from my bank 
-  account/credit card/debit card and the details furnished are true and correct. 
-  I shall not hold SBI Life responsible for technical errors in the payment process or non-credit/non-payment of payout or refund, 
-  if any, due to any reason including but not limited to incorrect/incomplete information.`;
-  isShowDeclaration: boolean = false;
 
   constructor(
     private apiService: ApiServiceService,
@@ -397,9 +391,12 @@ export class PayPremiumComponent implements OnInit, OnChanges {
     this.policyDataForPDF = response;
     this.premiumPayable = parseInt(response.GrossAmt);
     const policyStatus = this.policyObj.PolicyStatus;
+    // few products are allowed to pay premium even if they are lapse
+    // check for those products here
     var today = moment();
     var dif = Math.abs(fup.diff(today, "days"));
     if (policyStatus.includes("lapse") && dif > 180) {
+      // these products allowed even if lapse, proceeed with revival premium
       this.revivalService
         .getRevivalQuatation(
           policyNumber,
@@ -473,36 +470,9 @@ export class PayPremiumComponent implements OnInit, OnChanges {
               this.formInputs.policyNumber,
             )
             .then(async () => {
-              let data = {
-                policyNumber: this.formInputs.policyNumber,
-                premiumAmountPayale: this.premiumPayable,
-                loginType: this.formInputs.loginType,
-                DOB: moment(this.policyObj.DOB, "DD-MM-YYYY").format("DD-MMM-yyyy"),
-                otp: this.formInputs?.otp
-              };
-
-              sessionStorage.setItem(
-                'payPremiumDetails',
-                this.encryptionService.encryptUsingAES256(JSON.stringify(data)),
-              );
-              let formattedCurrentDate = formatDate(
-                new Date(),
-                "dd-MM-yyyy",
-                "en-IN",
-              );
-              let startDate =
-                this.policyObj.executionStartDate != "Invalid date"
-                  ? this.policyObj.executionStartDate
-                  : "";
-              let endDate =
-                this.policyObj.executionEndDate != "Invalid date"
-                  ? this.policyObj.executionEndDate
-                  : "";
-              let url =
-                this.policyObj.executionStartDate != "Invalid date"
-                  ? `&startDate=${startDate}&EndDate=${endDate}`
-                  : "";
-              let finalUrl = `https://sbiluatposservices.sbilife.co.in/RPPay/payment.aspx?policyNo=${this.formInputs.policyNumber}&PremiumAmount=${this.premiumPayable}&Date=${formattedCurrentDate}${url}&strcug=CUG`;
+              let formattedDate = formatDate(new Date(), "dd-MM-yyyy", "en-IN");
+              let finalUrl = `https://sbiluatposservices.sbilife.co.in/razorpay/payment.aspx?PolicyNo=${this.formInputs.policyNumber}&PremiumAmount=${this.premiumPayable}&quotation=2AOL5117000990134795030820114127&date=${formattedDate}&Source=PL&PLDate=${formattedDate}`;
+              // let finalUrl = `https://sbiluatposservices.sbilife.co.in/razorpay/payment.aspx?PolicyNo=${this.formInputs.policyNumber}&&PremiumAmount=${this.premiumPayable}&Date=${formattedDate}`;
               if (Capacitor.isNativePlatform()) window.open(finalUrl, "_self");
               else if (this.deviceVerificationService.isIOS()) {
                 window.location.href = finalUrl;
@@ -599,8 +569,6 @@ export class PayRenewalModel {
   policyType: string
   policySubType: string
   status: string
-  executionStartDate: string;
-  executionEndDate: string;
 
   constructor(
     ChanId: string = "",
@@ -626,8 +594,6 @@ export class PayRenewalModel {
     policyType: string = "",
     policySubType: string = "",
     status: string = "",
-    executionStartDate: string = "",
-    executionEndDate: string = "",
   ) {
     this.ChanId = ChanId ? ChanId : "";
     this.ChanType = ChanType ? ChanType : "";
@@ -655,7 +621,756 @@ export class PayRenewalModel {
     this.policyType = policyType ? policyType : ""
     this.policySubType = policySubType ? policySubType : ""
     this.status = status ? status : ""
-    this.executionStartDate = executionStartDate ? executionStartDate : "";
-    this.executionEndDate = executionEndDate ? executionEndDate : "";
   }
 }
+
+// export class PayRenewalModel {
+//   secondPayment: boolean
+//   thirdPayment: boolean
+//   ChanId: string
+//   ChanType: string
+//   DOB: string
+//   DueDate: string
+//   ErrCode: string
+//   Frequency: string
+//   GrossAmt: string
+//   IntAmt: string
+//   Pancard: string
+//   PolNo: string
+//   PolicyStatus: string
+//   PremAmt: string
+//   ProdCode: string
+//   SSB: string
+//   policyHolderName: string
+//   Sbi_Title: string
+//   ServTax: string
+//   PolicyUIN: string
+//   policyType: string
+//   policySubType: string
+//   status: string
+
+//   constructor(
+//     secondPayment: boolean = false,
+//     thirdPayment: boolean = false,
+//     ChanId: string = "",
+//     ChanType: string = "",
+//     DOB: string = "",
+//     DueDate: string = "",
+//     ErrCode: string = "",
+//     Frequency: string = "",
+//     GrossAmt: string = "",
+//     IntAmt: string = "",
+//     Pancard: string = "",
+//     PolNo: string = "",
+//     PolicyStatus: string = "",
+//     PremAmt: string = "",
+//     ProdCode: string = "",
+//     SSB: string = "",
+//     Sbi_First_Name: string = "",
+//     Sbi_Last_Name: string = "",
+//     Sbi_Middle_Name: string = "",
+//     Sbi_Title: string = "",
+//     ServTax: string = "",
+//     PolicyUIN: string = "",
+//     policyType: string = "",
+//     policySubType: string = "",
+//     status: string = "",
+//   ) {
+//     this.secondPayment = secondPayment
+//     this.thirdPayment = thirdPayment
+//     this.ChanId = ChanId ? ChanId : ''
+//     this.ChanType = ChanType ? ChanType : ""
+//     this.DOB = DOB ? DOB : ""
+//     this.DueDate = DueDate ? DueDate : ""
+//     this.ErrCode = ErrCode ? ErrCode : ""
+//     this.Frequency = Frequency ? Frequency : ""
+//     this.GrossAmt = GrossAmt ? Math.round(Number(GrossAmt)).toString() : ""
+//     this.IntAmt = IntAmt ? IntAmt : ""
+//     this.Pancard = Pancard ? Pancard : ""
+//     this.PolNo = PolNo ? PolNo : ""
+//     this.PolicyStatus = PolicyStatus ? PolicyStatus : ""
+//     this.PremAmt = PremAmt ? PremAmt : ""
+//     this.ProdCode = ProdCode ? ProdCode : ""
+//     this.SSB = SSB ? SSB : ""
+//     this.policyHolderName = (Sbi_First_Name ? Sbi_First_Name : "") + " " + (Sbi_Middle_Name ? Sbi_Middle_Name : "") + " " + (Sbi_Last_Name ? Sbi_Last_Name : "")
+//     this.Sbi_Title = Sbi_Title ? Sbi_Title : ""
+//     this.ServTax = ServTax ? ServTax : ""
+//     this.PolicyUIN = PolicyUIN ? PolicyUIN : ""
+//     this.policyType = policyType ? policyType : ""
+//     this.policySubType = policySubType ? policySubType : ""
+//     this.status = status ? status : ""
+//   }
+
+// }
+
+// getPremiumDue = (
+  //   policyNumber: any,
+  //   // mobileNumber:any,
+  //   DOB: any,
+  //   loginType: any,
+  //   isFromOR: any = false,
+  //   otp: any = "",
+  // ) => {
+  //   let isAdvancePremiumAllowed = () => {
+  //     let fup = moment(this.policyObj.DueDate, "DD/MM/YYYY");
+  //     let frequency = this.policyObj.Frequency;
+  //     let advancePremAllowedBeforeDays =
+  //       frequency.toLowerCase() == "monthly" ? 15 : 30;
+  //     if (fup.diff(moment(), "days") > advancePremAllowedBeforeDays) {
+  //       let advancePremMsg = `Premium can be paid only ${advancePremAllowedBeforeDays} days in advance. Your next due date is ${moment(
+  //         fup,
+  //         "DD MM YYYY hh:mm:ss",
+  //       ).format("DD-MM-YYYY")}`;
+  //       this.errorDisplay(advancePremMsg);
+  //       return false;
+  //     }else{
+  //       return true;
+  //     }
+  //   };
+  //   let isLapsedPolicy = () => {
+  //     return new Promise<boolean>((resolve) => {
+  //       let fup = moment(this.policyObj?.DueDate, "DD/MM/YYYY");
+  //       const policyStatus = this.policyObj.PolicyStatus.toLowerCase();
+  //       if (policyStatus == this.errMsgListService.policyStatus) {
+  //         this.errorDisplay(this.errMsgListService.lapseSurrenderedNotAllowed);
+  //         return resolve(true);
+  //       }
+  //       if (
+  //         this.revivalService.productsCompulsoryAllowedForRenewal.includes(
+  //           this.formInputs.policyNumber.slice(0, 2),
+  //         )
+  //       ) {
+  //         return resolve(false);
+  //       }
+
+  //       let today = moment();
+  //       let dif = Math.abs(fup.diff(today, "days"));
+  //       if (policyStatus.includes("lapse") && dif > 179) {
+  //         this.revivalService
+  //           .isDHGFilledOnSameDay(this.formInputs.policyNumber)
+  //           .then((isDGHFilled) => {
+  //             if (isDGHFilled) 
+  //               resolve(false);
+  //             else {
+  //               if (this.formInputs.loginType == "post")
+  //                 this.errorDisplay(this.errMsgListService.postLoginReviveMsg);
+  //               else this.errorDisplay(this.errMsgListService.preloginReviveMsg);
+  //               resolve(true);
+  //             }
+  //           });
+  //       }else{
+  //         resolve(false);
+  //       }
+  //     });
+  //   };
+
+  //   // let isLapsedPolicy = () => {
+  //   //   //2. check if policy is lapsed
+  //   //   let fup = moment(this.policyObj?.DueDate, "DD/MM/YYYY");
+  //   //   const policyStatus = this.policyObj.PolicyStatus.toLowerCase();
+  //   //   if (policyStatus == this.errMsgListService.policyStatus) {
+  //   //     this.errorDisplay(this.errMsgListService.lapseSurrenderedNotAllowed);
+  //   //     return true;
+  //   //   }
+  //   //   if (
+  //   //     this.revivalService.productsCompulsoryAllowedForRenewal.includes(
+  //   //       this.formInputs.policyNumber.slice(0, 2),
+  //   //     )
+  //   //   ) {
+  //   //     return false;
+  //   //   }
+  //   //   let today = moment();
+  //   //   let dif = Math.abs(fup.diff(today, "days"));
+  //   //   if (policyStatus.includes("lapse") && dif > 179) {
+  //   //     this.revivalService
+  //   //       .isDHGFilledOnSameDay(this.formInputs.policyNumber)
+  //   //       .then((isDGHFilled) => {
+  //   //         if (isDGHFilled)
+  //   //           return false; // dgh submitted, then it should allowed to pay renewal
+  //   //         else {
+  //   //           if (this.formInputs.loginType == "post")
+  //   //             this.errorDisplay(this.errMsgListService.postLoginReviveMsg);
+  //   //           else this.errorDisplay(this.errMsgListService.preloginReviveMsg);
+  //   //           return true;
+  //   //         }
+  //   //       });
+  //   //   }
+  //   // };
+  //   let displayPolicyDetails = (response: any, policyNumber: any) => {
+  //     let isPremiumAlreadyPaid = (premiumPayable: any) => {
+  //       if (premiumPayable <= 0) {
+  //         this.errorDisplay(this.errMsgListService.premiumAlreadyPaidMsg);
+
+  //         return true;
+  //       }
+  //       return false;
+  //     };
+  //     let fup = moment(this.policyObj?.DueDate, "DD/MM/YYYY");
+  //     this.policyDataForPDF = response;
+  //     this.premiumPayable = parseInt(response.GrossAmt);
+  //     const policyStatus = this.policyObj.PolicyStatus;
+  //     // few products are allowed to pay premium even if they are lapse
+  //     // check for those products here
+  //     let today = moment();
+  //     let dif = Math.abs(fup.diff(today, "days"));
+  //     if (policyStatus.includes("lapse") && dif > 180) {
+  //       // these products allowed even if lapse, proceeed with revival premium
+  //       this.revivalService
+  //         .getRevivalQuatation(
+  //           policyNumber,
+  //           this.policyObj.DOB,
+  //           this.formInputs.loginType,
+  //         )
+  //         .then((quotationResponse: any) => {
+  //           if (
+  //             quotationResponse != undefined &&
+  //             quotationResponse !== null &&
+  //             quotationResponse !== ""
+  //           ) {
+  //             this.premiumPayable = Math.round(quotationResponse);
+  //           } else {
+  //             this.errorDisplay(this.errMsgListService.serviceFailureMsg);
+  //           }
+  //         });
+  //     }
+  //     if (!isPremiumAlreadyPaid(this.premiumPayable)) {
+  //       this.showPolicyDetails = true;
+  //     }
+  //   };
+
+  //   //1. get premium details
+  //   if (loginType == "pre") {
+  //     if (isFromOR) this.policypaypremium = policyNumber + "_payPremOR";
+  //     if (this.formInputs?.isCampaign)
+  //       this.policypaypremium = policyNumber + "_payPremCampaign";
+  //     else this.policypaypremium = policyNumber + "_payPremPre";
+  //   } else {
+  //     if (isFromOR)
+  //       this.policypaypremium =
+  //         this.sessionStorageService.getCustomerId() + "_payPremOR";
+  //     else
+  //       this.policypaypremium =
+  //         policyNumber +
+  //         "_payPrem_" +
+  //         this.sessionStorageService.getCustomerId();
+  //   }
+
+  //   this.apiService.callServiceHits(
+  //     "PayPremiumPageLoad",
+  //     this.policypaypremium,
+  //     "",
+  //   );
+  //   this.payRenewalService
+  //     .getPolicyPayPremiumDetails(
+  //       policyNumber,
+  //       DOB,
+  //       this.isFromCampaign ? "campaign" : loginType,
+  //       isFromOR,
+  //     )
+  //     .then(async (response: any) => {
+  //       if (response == 1) {
+  //         this.errorDisplay(this.errMsgListService.technicalDifficulty);
+  //         return;
+  //       }
+  //       response = response?.PolicyDetails?.ScreenData;
+  //       if (response.PolNo.includes("2D")) {
+  //         let productName = response.ProdCode.split(" - ");
+  //         response.ProdCode = productName[0] + " - " + productName[1];
+  //       }
+
+  //       if (response?.PolNo != "" && response?.PolNo != undefined) {
+  //         let policies: any = this.sessionStorageService.getUserPolicies();
+  //         policies = policies.filter(
+  //           (policy: any) => policy.policyNumber == response?.PolNo,
+  //         );
+  //         this.policyBasicDetails = policies?.[0];
+  //         response.PolicyUIN = this.policyBasicDetails?.policyuin;
+  //         // this.productname = this.policyBasicDetails?.productName;
+  //       }
+        
+  //       const uin$ = this.policydetailsevice
+  //         .getPolicyUIN(policyNumber, DOB, "")!
+  //         .pipe(
+  //           catchError((error) => {
+  //             console.error("Error fetching UIN:", error);
+  //             return of(null); // Or a specific error object
+  //           }),
+  //         );
+
+  //       const results = await firstValueFrom(
+  //         concat(uin$).pipe(
+  //           toArray(),
+  //           catchError((error) => {
+  //             console.error("Error in one of the Observables:", error);
+  //             return of([null, null]); // Or handle as needed
+  //           }),
+  //         ),
+  //       );
+
+  //       console.log(this.formInputs,'this.formInputssss')
+  //       response.PolicyUIN = results[0]?.CustDls?.Table?.UIN;
+  //       response.ProdCode = results[0]?.PRODUCT_NAME;
+  //       response.policyType = this.formInputs.policytype;
+  //       response.policySubType = this.formInputs.policytypesub;
+  //       response.status = this.formInputs.status;
+        
+  //       // const productnames$ = this.policydetailsevice.getproductname(policyNumber, DOB, "")!
+  //       //   .pipe(
+  //       //     catchError((error) => {
+  //       //       console.error("Error fetching UIN:", error);
+  //       //       return of(null); // Or a specific error object
+  //       //     }),
+  //       //   );
+  //       // const resultsnew = await firstValueFrom(productnames$);
+  //       // console.log("RAW API RESPONSE ===>", JSON.stringify(resultsnew, null, 2));
+  //       // console.log(resultsnew);
+
+
+  //       // if (resultsnew) {
+  //       //   this.policyUIN = resultsnew.UIN ?? "";
+  //       //   this.productname = resultsnew.PRODUCT_NAME ?? "";
+  //       // }
+
+  //       // response.ProdCode = resultsnew[0]?.PRODUCT_NAME;
+  //       // console.log(" response.ProdCode 2", response.ProdCode)
+
+  //       if (response.ErrCode == 0) {
+  //         this.policyObj = new PayRenewalModel(
+  //           true,
+  //           true,
+  //           response.ChanId,
+  //           response.ChanType,
+  //           response.DOB,
+  //           response.DueDate,
+  //           response.ErrCode,
+  //           response.Frequency,
+  //           response.GrossAmt,
+  //           response.IntAmt,
+  //           response.Pancard,
+  //           response.PolNo,
+  //           response.PolicyStatus,
+  //           response.PremAmt,
+  //           response.ProdCode, //Product Name
+  //           response.SSB,
+  //           response.Sbi_First_Name,
+  //           response.Sbi_Last_Name,
+  //           JSON.stringify(response.Sbi_Middle_Name) == "{}"
+  //             ? ""
+  //             : response.Sbi_Middle_Name,
+  //           response.Sbi_Title,
+  //           response.ServTax,
+  //           response.PolicyUIN,
+  //           response.policyType,
+  //           response.policySubType,      
+  //           response.status,      
+
+  //         );
+  //         if (await isLapsedPolicy()) {
+  //           return;
+  //         } else if (!isAdvancePremiumAllowed()) {
+  //           return;
+  //         }
+  //         displayPolicyDetails(response, this.formInputs.policyNumber);
+  //         this.payRenewalService.saveTaxDetails(
+  //           this.policyObj.PolNo,
+  //           parseFloat(this.policyObj.PremAmt),
+  //           parseFloat(this.policyObj.GrossAmt),
+  //           parseFloat(this.policyObj.IntAmt),
+  //           parseFloat(this.policyObj.ServTax),
+  //           parseFloat(this.policyObj.SSB),
+  //         );
+  //         this.lastRPReceipt = false;
+
+  //         console.log(
+  //           "policyoobbjj",
+  //           this.policyObj,
+  //           this.sessionStorageService.getUserPolicies(),
+  //         );
+  //       } else if (response.ErrCode == 1) {
+  //         let popUpmsg;
+  //         if (JSON.stringify(response.ErrDesc) == "{}")
+  //           popUpmsg = this.errMsgListService.technicalDifficulty;
+  //         else if (response.ErrDesc == "Policy is not eligible for EFT") {
+  //           popUpmsg = this.errMsgListService.premiumNotDue;
+  //         } else if (
+  //           response.ErrDesc ==
+  //           "Policy requires a revival please raise a revival request"
+  //         ) {
+  //           if (this.formInputs.loginType == "post")
+  //             popUpmsg = this.errMsgListService.postLoginReviveMsg;
+  //           else if (this.formInputs.loginType == "pre")
+  //             popUpmsg = {
+  //               msg: this.errMsgListService.preloginReviveMsg,
+  //               policy: this.formInputs.policyNumber,
+  //             };
+  //           else popUpmsg = this.errMsgListService.preloginReviveMsg;
+  //         } else if(response.ErrDesc == "Please check your policy no"){
+  //           popUpmsg = 'Policy is not eligible for pay premium';
+  //         } else {
+  //           popUpmsg = response.ErrDesc;
+  //         }
+  //         this.errorDisplay(popUpmsg);
+  //         this.showPolicyDetails = false;
+  //         return;
+  //       }
+  //     })
+  //     .catch((error) => {
+  //       this.showPolicyDetails = false;
+
+  //       this.errorDisplay("Try After Sometime!!");
+  //     });
+  // };
+
+  // getPremiumDue = (
+  //   policyNumber: any,
+  //   // mobileNumber:any,
+  //   DOB: any,
+  //   loginType: any,
+  //   isFromOR: any = false,
+  //   otp: any = "",
+  // ) => { 
+  //   let isAdvancePremiumAllowed = () => {
+  //     let fup = moment(this.policyObj.DueDate, "DD/MM/YYYY");
+  //     let frequency = this.policyObj.Frequency;
+  //     let advancePremAllowedBeforeDays =
+  //       frequency.toLowerCase() == "monthly" ? 15 : 30;
+  //     if (fup.diff(moment(), "days") > advancePremAllowedBeforeDays) {
+  //       let advancePremMsg = `Premium can be paid only ${advancePremAllowedBeforeDays} days in advance. Your next due date is ${moment(
+  //         fup,
+  //         "DD MM YYYY hh:mm:ss",
+  //       ).format("DD-MM-YYYY")}`;
+  //       this.errorDisplay(advancePremMsg);
+
+  //       return false;
+  //     }
+  //     return true;
+  //   };
+  //   let isLapsedPolicy = () => {
+  //     return new Promise<boolean>((resolve) => {
+  //       let fup = moment(this.policyObj?.DueDate, "DD/MM/YYYY");
+  //       const policyStatus = this.policyObj.PolicyStatus.toLowerCase();
+  //       if (policyStatus == this.errMsgListService.policyStatus) {
+  //         this.errorDisplay(this.errMsgListService.lapseSurrenderedNotAllowed);
+
+  //         return resolve(true);
+  //       }
+  //       if (
+  //         this.revivalService.productsCompulsoryAllowedForRenewal.includes(
+  //           this.formInputs.policyNumber.slice(0, 2),
+  //         )
+  //       ) {
+  //         return resolve(false);
+  //       }
+
+  //       let today = moment();
+  //       let dif = Math.abs(fup.diff(today, "days"));
+  //       if (policyStatus.includes("lapse") && dif > 179) {
+  //         this.revivalService
+  //           .isDHGFilledOnSameDay(this.formInputs.policyNumber)
+  //           .then((isDGHFilled) => {
+  //             if (isDGHFilled) 
+  //               resolve(false);
+  //             else {
+  //               if (this.formInputs.loginType == "post")
+  //                 this.errorDisplay(this.errMsgListService.postLoginReviveMsg);
+  //               else this.errorDisplay(this.errMsgListService.preloginReviveMsg);
+  //               resolve(true);
+  //             }
+  //           });
+  //       }
+  //     });
+  //   };
+
+  //   // let isLapsedPolicy = () => {
+  //   //   //2. check if policy is lapsed
+  //   //   let fup = moment(this.policyObj?.DueDate, "DD/MM/YYYY");
+  //   //   const policyStatus = this.policyObj.PolicyStatus.toLowerCase();
+  //   //   if (policyStatus == this.errMsgListService.policyStatus) {
+  //   //     this.errorDisplay(this.errMsgListService.lapseSurrenderedNotAllowed);
+
+  //   //     return true;
+  //   //   }
+  //   //   if (
+  //   //     this.revivalService.productsCompulsoryAllowedForRenewal.includes(
+  //   //       this.formInputs.policyNumber.slice(0, 2),
+  //   //     )
+  //   //   ) {
+  //   //     return false;
+  //   //   }
+  //   //   // 179 = 5months & 29 days
+  //   //   // (if policy is lapsed & fup is older than 5months 29 days then it should perform revival quotation)
+
+  //   //   let today = moment();
+  //   //   let dif = Math.abs(fup.diff(today, "days"));
+  //   //   if (policyStatus.includes("lapse") && dif > 179) {
+  //   //     this.revivalService
+  //   //       .isDHGFilledOnSameDay(this.formInputs.policyNumber)
+  //   //       .then((isDGHFilled) => {
+  //   //         if (isDGHFilled)
+  //   //           return false; // dgh submitted, then it should allowed to pay renewal
+  //   //         else {
+  //   //           if (this.formInputs.loginType == "post")
+  //   //             this.errorDisplay(this.errMsgListService.postLoginReviveMsg);
+  //   //           else this.errorDisplay(this.errMsgListService.preloginReviveMsg);
+  //   //           return true;
+  //   //         }
+  //   //       });
+  //   //   }
+  //   //   return false;
+  //   // };
+  //   let displayPolicyDetails = (response: any, policyNumber: any) => {
+  //     let isPremiumAlreadyPaid = (premiumPayable: any) => {
+  //       if (premiumPayable <= 0) {
+  //         this.errorDisplay(this.errMsgListService.premiumAlreadyPaidMsg);
+
+  //         return true;
+  //       }
+  //       return false;
+  //     };
+  //     let fup = moment(this.policyObj?.DueDate, "DD/MM/YYYY");
+  //     this.policyDataForPDF = response;
+  //     this.premiumPayable = parseInt(response.GrossAmt);
+  //     const policyStatus = this.policyObj.PolicyStatus;
+  //     // few products are allowed to pay premium even if they are lapse
+  //     // check for those products here
+  //     let today = moment();
+  //     let dif = Math.abs(fup.diff(today, "days"));
+  //     if (policyStatus.includes("lapse") && dif > 180) {
+  //       // these products allowed even if lapse, proceeed with revival premium
+  //       this.revivalService
+  //         .getRevivalQuatation(
+  //           policyNumber,
+  //           this.policyObj.DOB,
+  //           this.formInputs.loginType,
+  //         )
+  //         .then((quotationResponse: any) => {
+  //           if (
+  //             quotationResponse != undefined &&
+  //             quotationResponse !== null &&
+  //             quotationResponse !== ""
+  //           ) {
+  //             this.premiumPayable = Math.round(quotationResponse);
+  //           } else {
+  //             this.errorDisplay(this.errMsgListService.serviceFailureMsg);
+  //           }
+  //         });
+  //     }
+  //     if (!isPremiumAlreadyPaid(this.premiumPayable)) {
+  //       this.showPolicyDetails = true;
+  //     }
+  //   };
+
+  //   //1. get premium details
+  //   if (loginType == "pre") {
+  //     if (isFromOR) this.policypaypremium = policyNumber + "_payPremOR";
+  //     if (this.formInputs?.isCampaign)
+  //       this.policypaypremium = policyNumber + "_payPremCampaign";
+  //     else this.policypaypremium = policyNumber + "_payPremPre";
+  //   } else {
+  //     if (isFromOR)
+  //       this.policypaypremium =
+  //         this.sessionStorageService.getCustomerId() + "_payPremOR";
+  //     else
+  //       this.policypaypremium =
+  //         policyNumber +
+  //         "_payPrem_" +
+  //         this.sessionStorageService.getCustomerId();
+  //   }
+
+  //   this.apiService.callServiceHits(
+  //     "PayPremiumPageLoad",
+  //     this.policypaypremium,
+  //     "",
+  //   );
+  //   this.payRenewalService
+  //     .getPolicyPayPremiumDetails(
+  //       policyNumber,
+  //       DOB,
+  //       this.isFromCampaign ? "campaign" : loginType,
+  //       isFromOR,
+  //     )
+  //     .then(async (response: any) => {
+  //       if (response == 1) {
+  //         this.errorDisplay(this.errMsgListService.technicalDifficulty);
+
+  //         return;
+  //       }
+  //       response = response?.PolicyDetails?.ScreenData;
+  //       if (response.PolNo.includes("2D")) {
+  //         let productName = response.ProdCode.split(" - ");
+  //         response.ProdCode = productName[0] + " - " + productName[1];
+  //       }
+
+  //       console.log("responsekkk", response);
+  //       // this.sessionStorageService.getUserPolicies().map((val: any) => {
+  //       //   console.log("val", val);
+
+  //       //   if (val.policyNumber == response.PolNo) {
+  //       //     console.log("responseval", val);
+
+  //       //     response.ProdCode = val.productName
+  //       //     response.PolicyUIN = val.policyuin
+  //       //   }
+  //       // })
+
+  //       if (response?.PolNo != "" && response?.PolNo != undefined) {
+  //         let policies: any = this.sessionStorageService.getUserPolicies();
+  //         console.log("policiesall", policies);
+
+  //         policies = policies.filter(
+  //           (policy: any) => policy.policyNumber == response?.PolNo,
+  //         );
+  //         console.log("policies", policies);
+
+  //         this.policyBasicDetails = policies?.[0];
+  //         response.PolicyUIN = this.policyBasicDetails?.policyuin;
+  //         // this.productname = this.policyBasicDetails?.productName;
+  //         console.log("policyBasicDetails", this.policyBasicDetails);
+  //       }
+  //       const productnames$ = this.policydetailsevice
+  //         .getPolicyUIN(policyNumber, DOB, "")!
+  //         .pipe(
+  //           catchError((error) => {
+  //             console.error("Error fetching UIN:", error);
+  //             return of(null);
+  //           }),
+  //         );
+  //       const resultsnew = await firstValueFrom(
+  //         concat(productnames$).pipe(
+  //           toArray(),
+  //           catchError((error) => {
+  //             console.error("Error in one of the Observables:", error);
+  //             return of([null, null]);
+  //           }),
+  //         ),
+  //       );
+  //       response.ProdCode = resultsnew[0]?.CustDls?.Table?.PRODUCTNAME;
+  //       if (response.ErrCode == 0) {
+  //         this.policyObj = new PayRenewalModel(
+  //           true,
+  //           true,
+  //           response.ChanId,
+  //           response.ChanType,
+  //           response.DOB,
+  //           response.DueDate,
+  //           response.ErrCode,
+  //           response.Frequency,
+  //           response.GrossAmt,
+  //           response.IntAmt,
+  //           response.Pancard,
+  //           response.PolNo,
+  //           response.PolicyStatus,
+  //           response.PremAmt,
+  //           response.ProdCode, //Product Name
+  //           response.SSB,
+  //           response.Sbi_First_Name,
+  //           response.Sbi_Last_Name,
+  //           JSON.stringify(response.Sbi_Middle_Name) == "{}"
+  //             ? ""
+  //             : response.Sbi_Middle_Name,
+  //           response.Sbi_Title,
+  //           response.ServTax,
+  //           response.PolicyUIN,
+
+
+  //         );
+
+  //         if (await isLapsedPolicy()) {
+  //           return;
+  //         } else if (!isAdvancePremiumAllowed()) {
+  //           return;
+  //         }
+  //         displayPolicyDetails(response, this.formInputs.policyNumber);
+  //         this.payRenewalService.saveTaxDetails(
+  //           this.policyObj.PolNo,
+  //           parseFloat(this.policyObj.PremAmt),
+  //           parseFloat(this.policyObj.GrossAmt),
+  //           parseFloat(this.policyObj.IntAmt),
+  //           parseFloat(this.policyObj.ServTax),
+  //           parseFloat(this.policyObj.SSB),
+  //         );
+  //         this.lastRPReceipt = false;
+  //       } else if (response.ErrCode == 1) {
+  //         let popUpmsg;
+  //         if (JSON.stringify(response.ErrDesc) == "{}")
+  //           popUpmsg = this.errMsgListService.technicalDifficulty;
+  //         else if (response.ErrDesc == "Policy is not eligible for EFT") {
+  //           popUpmsg = this.errMsgListService.premiumNotDue;
+  //         } else if (
+  //           response.ErrDesc ==
+  //           "Policy requires a revival please raise a revival request"
+  //         ) {
+  //           if (this.formInputs.loginType == "post")
+  //             popUpmsg = this.errMsgListService.postLoginReviveMsg;
+  //           else if (this.formInputs.loginType == "pre")
+  //             popUpmsg = {
+  //               msg: this.errMsgListService.preloginReviveMsg,
+  //               policy: this.formInputs.policyNumber,
+  //             };
+  //           else popUpmsg = this.errMsgListService.preloginReviveMsg;
+  //         } else {
+  //           popUpmsg = response.ErrDesc;
+  //         }
+  //         this.errorDisplay(popUpmsg);
+  //         this.showPolicyDetails = false;
+  //         return;
+  //       }
+  //     })
+  //     .catch((error) => {
+  //       this.showPolicyDetails = false;
+  //       this.errorDisplay("Try After Sometime!!");
+  //     });
+  // };
+
+
+    // checkVisibility(): void {
+  //   document.addEventListener("visibilitychange", () => {
+  //     if (document.hidden) {
+  //       console.log("Tab is now inactive");
+  //     } else {
+  //       console.log("Tab is now active");
+  //       if (this.TXN_STATUS === "Success") {
+  //         clearInterval(this.timer);
+  //         this.timer = null;
+  //         console.log("TXN_STATUS is noow  SUccess");
+  //       } else {
+  //         this.openAndCheckWindow();
+  //       }
+  //     }
+  //   });
+  // }
+
+  // openAndCheckWindow() {
+  //   this.timer = setInterval(() => {
+  //     console.log("check", this.TXN_STATUS);
+  //     this.revivalService
+  //       .getRPPaymentStatusGlobal(
+  //         this.formInputs.policyNumber,
+  //         moment(this.policyObj.DOB, "DD-MM-YYYY").format("DD-MMM-yyyy"),
+  //         this.formInputs.loginType,
+  //       )
+  //       .then((data: any) => {
+  //         this.feedbackDivId = true;
+  //         try {
+  //           this.TXN_STATUS =
+  //             data.PolicyData?.Table !== undefined
+  //               ? data.PolicyData.Table.TXN_STATUS
+  //               : "";
+  //           setTimeout(() => {
+  //             if (this.TXN_STATUS !== "Success") {
+  //               this.TXN_STATUS = "Success";
+  //               clearInterval(this.timer);
+  //               this.timer = null;
+
+  //               console.log("TXN_STATUS updated to Success after 10 seconds.");
+  //             }
+  //           }, 10000);
+  //         } catch (e) {
+  //           console.error("Error in processing payment status: ", e);
+  //         }
+  //       })
+  //       .catch((err) => {
+  //         console.error("Error fetching payment status:", err);
+  //       });
+  //   }, 2000);
+  // }

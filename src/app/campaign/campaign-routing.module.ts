@@ -49,8 +49,6 @@ import { OnlineRevivalDghComponent } from './pages/online-revival/online-revival
 import { RenewalPremiumComponent } from '../shared/common-component/download-and-statement/renewal-premium/renewal-premium.component';
 import { PreRenewalPremiumComponent } from '../pre/pages/pre-renewal-premium/pre-renewal-premium.component';
 import { CampaignPayRenewalComponent } from './pages/campaign-pay-renewal/campaign-pay-renewal.component';
-import { CampaignSurrenderQuoteComponent } from './pages/campaign-surrender-quote/campaign-surrender-quote.component';
-import { CampaignUpdateContactDetailsComponent } from './pages/campaign-update-contact-details/campaign-update-contact-details.component';
 
 const routes: Routes = [
   {
@@ -296,16 +294,6 @@ const routes: Routes = [
         path: 'update-debit-date',
         component: PreUpdatedDebitDateComponent,
         data: { title: 'Update Debit Date' },
-      },
-      {
-        path: 'surrender-quote',
-        component: CampaignSurrenderQuoteComponent,
-        data: { title: 'Generate Surreender Quote' },
-      },
-       {
-        path: "update-contact-details",
-        component: CampaignUpdateContactDetailsComponent,
-        data: { title: 'Update Contact details' },
       },
     ],
   },

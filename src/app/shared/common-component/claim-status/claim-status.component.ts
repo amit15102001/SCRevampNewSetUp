@@ -44,7 +44,17 @@ export class ClaimStatusComponent implements OnChanges, OnInit {
       this.retreiveClaim(); // 2. fetch claim status
     }
 
-   
+    // if (
+    //   (this.inputData?.loginType == "post" &&
+    //     changes?.["inputData"]?.currentValue?.policyNumber !==
+    //     changes?.["inputData"]?.previousValue?.policyNumber) ||
+    //   (this.inputData?.loginType == "pre" &&
+    //     changes?.["inputData"]?.currentValue?.dob !==
+    //     changes?.["inputData"]?.previousValue?.dob)
+    // ) {
+    //   this.claimStatusData = []; // 1. reset status
+    //   this.retreiveClaim(); // 2. fetch claim status
+    // }
   }
 
   retreiveClaim() {

@@ -72,6 +72,15 @@
     </div>
   </ng-template>
 
+  <div class="bottom-btn text-center mt-3" *ngIf="policyWiseNomineeAppointees[policySelected]?.nominees?.length <= 0 &&
+         policySelected != ''">
+
+    <button (click)="updateNominee()" type="button" class="sbi-btn btn-lg px-4">
+      Add New Nominee
+    </button>
+
+  </div>
+
   <ng-container *ngIf="
       policyWiseNomineeAppointees[policySelected]?.appointees?.length > 0
     ">
@@ -122,72 +131,38 @@
   </ng-container>
 
   <div class="note-box p-2 mt-2" style="max-width: 600px; margin: 0 auto;">
-
-    <!-- Intro Content (Always Visible) -->
-    <p class="note-text mb-0 d-flex">
-      <span class="me-2 flex-shrink-0">
+    <p class="note-text mb-0 d-flex justify-content-center">
+      <span class="me-1">
         <img src="assets/images/exclaim.svg" />
       </span>
-
-      <span>
-        We are happy to see that you are aware of the importance of having
-        nominee/s updated against a policy. It always helps to keep nominee
-        updated! Please read the below instructions carefully.
-
-        <a *ngIf="!isExpanded" class="see-more fw-semibold text-decoration-none font-blue ms-1" role="button"
-          (click)="toggleContent()">
-          Read More...
-        </a>
-      </span>
+      We are happy to see that you are aware of the importance of having
+      nominee/s updated against a policy. It always helps to keep nominee
+      updated! Please read the below instructions carefully.
     </p>
 
-    <!-- Expanded Instructions -->
-    <div *ngIf="isExpanded" class="d-flex mt-2">
+    <a class="see-more text-center fw-semibold text-decoration-none font-blue collapsed note-text ms-3" role="button"
+      (click)="toggleContent()">
+      {{ isExpanded ? 'Read Less' : 'Read More' }}
+    </a>
 
-      <!-- Icon aligned with instructions -->
-      <span class="me-2 flex-shrink-0">
-        <img src="assets/images/exclaim.svg" />
-      </span>
-
-      <div class="w-100 note-text">
-
-        <div>1. Nomination updation can happen only for beneficial nominee relationship like Father / Mother / Spouse /
-          Children.</div>
-
-        <div class="mt-2">2. Only one nominee may be added with 100% share.</div>
-
-        <div class="mt-2">3. All previous nomination and/or Appointee shall be automatically cancelled.</div>
-
-        <div class="mt-2">4. For making multiple nomination, visit SBI Life.</div>
-
-        <div class="mt-2">5. If nomination is in favor of a minor, an appointee who is a major must be named.</div>
-
-        <div class="mt-2">6. The company expresses no opinion as to the validity of the nomination.</div>
-
-        <div class="mt-2">7. It takes up to 1 business day for the Nominee details to reflect against your policy.</div>
-
-        <div class="mt-2">8. Nominee Change through Smart Care is allowed only for Inforce/Active policies. For others,
-          you may approach SBI Life office.</div>
-
-        <!-- Read Less -->
-        <div class="text-end mt-3">
-          <a class="see-more fw-semibold text-decoration-none font-blue" role="button" (click)="toggleContent()">
-            Read Less
-          </a>
-        </div>
-
-      </div>
-    </div>
-
-  </div>
-
-  <div class="bottom-btn text-center mt-3" *ngIf="policyWiseNomineeAppointees[policySelected]?.nominees?.length <= 0 &&
-         policySelected != ''">
-
-    <button (click)="updateNominee()" type="button" class="sbi-btn btn-lg px-4">
-      Add New Nominee
-    </button>
-
+    <p *ngIf="isExpanded" class="mt-2 note-text ms-3">
+      1. Please keep your Aadhar number ready for completing KYC during
+      nomination. <br />
+      2. Nomination updation can happen only for beneficial nominee relationship
+      like Father / Mother / Spouse / Children. <br />
+      3. Only one nominee may be added with 100% share. <br />
+      4. All previous nomination and / or Appointee shall be automatically
+      cancelled. <br />
+      5. For making multiple nomination, visit SBI Life. <br />
+      6. If nomination is in favor of a minor, an appointee who is a major must
+      be named. <br />
+      7. The company expresses no opinion as to the validity of the
+      nomination. <br />
+      8. It takes up to 1 business day for the Nominee details to reflect
+      against your policy. <br />
+      9. Nominee Change through Smart Care is allowed only for Inforce/Active
+      policies. For other you may approach SBI Life office.
+    </p>
   </div>
 
 </div>

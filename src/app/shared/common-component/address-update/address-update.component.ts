@@ -49,12 +49,6 @@ export class AddressUpdateComponent implements OnInit, AfterViewInit {
   otpErrorMsg: string = "";
   showEkycForm: boolean = false;
   showCkcycForm: boolean = false;
-  declarationTxt1 =
-    "I hereby give my consent to the Company to consider the data";
-  declarationTxt2 =
-    "data furnished specified above and in this declaration for the purpose of retrieving KYC identifier from the Central KYC Registry (CKYCR) and to provide/update my KYC details to the CKYCR (i.e. the Central Registry of Securitisation Asset Reconstruction and Security Interest) and vice versa (in case CKYCR informs the Company about an update in data) in the prescribed KYC templates. I hereby further consent to receive information from CKYCR through SMS/email on the above registered number/email address.";
-  // cb_delaration: boolean = true;
-  isShowDeclaration = false;
   //timer & disable
   // timer = 30;
   intervalId: any;
@@ -140,8 +134,8 @@ export class AddressUpdateComponent implements OnInit, AfterViewInit {
   // displayDoc: boolean[] = [true, false, false];
   // fileAddress: (File | null)[] = [null, null, null];
   documentsList: any[] = [];
-  docFileName: string[] = [];
-  fileAddress: (File | null)[] = [];
+docFileName: string[] = [];
+fileAddress: (File | null)[] = [];
   @ViewChildren('addressFileInput')
   addressFileInputs!: QueryList<ElementRef<HTMLInputElement>>;
   dghData: DghData = new DghData();
@@ -193,7 +187,6 @@ export class AddressUpdateComponent implements OnInit, AfterViewInit {
     addressProofType: new FormControl("Select"),
     addressDocument: new FormControl(),
     OTP: new FormControl(""),
-    cb_delaration: new FormControl(true),
   });
 
   countries: { Country_Name: string; Country_Code: string }[] = [];
@@ -202,17 +195,17 @@ export class AddressUpdateComponent implements OnInit, AfterViewInit {
   >;
   isNriUser: boolean = false;
   addNewRow() {
-    if (this.documentsList.length < 3) {
-      setTimeout(() => {
-        this.documentsList.push(null);
-        this.docFileName.push("");
-        this.fileAddress.push(null);
-      }, 0);
-    }
+  if (this.documentsList.length < 3) {
+    setTimeout(() => {
+      this.documentsList.push(null);
+      this.docFileName.push("");
+      this.fileAddress.push(null);
+    }, 0);
   }
+}
 
   ngOnInit(): void {
-    this.addNewRow();
+     this.addNewRow();
     console.log(this.loginType, 'this.loginType')
     console.log(this.loginType)
     console.log(this.holderPersonalDetails)
@@ -477,9 +470,9 @@ export class AddressUpdateComponent implements OnInit, AfterViewInit {
         // this.fileAddress = file;
         this.fileAddress[index] = file;
         console.log(this.fileAddress)
-        //  if (index === this.documentsList.length - 1) {
-        //     this.addNewRow();
-        //   }
+//  if (index === this.documentsList.length - 1) {
+//     this.addNewRow();
+//   }
         // });
       } else {
         this.displayPopUpComponent.showPopUp(
@@ -505,16 +498,16 @@ export class AddressUpdateComponent implements OnInit, AfterViewInit {
   };
 
   removeDoc(index: number) {
-    this.documentsList.splice(index, 1);
-    this.docFileName.splice(index, 1);
-    this.fileAddress.splice(index, 1);
+  this.documentsList.splice(index, 1);
+  this.docFileName.splice(index, 1);
+  this.fileAddress.splice(index, 1);
 
-    // Optional: ensure at least one row exists
-    if (this.documentsList.length === 0) {
-      // this.addNewRow();
-      setTimeout(() => this.addNewRow(), 0);
-    }
+  // Optional: ensure at least one row exists
+  if (this.documentsList.length === 0) {
+    // this.addNewRow();
+    setTimeout(() => this.addNewRow(), 0);
   }
+}
 
   // removeDoc = (index: number) => {
   //   console.log(index)
@@ -1042,13 +1035,8 @@ export class AddressUpdateComponent implements OnInit, AfterViewInit {
       fileName = fileName.split(".")[0] + ".jpeg";
       fileExt = ".jpeg";
     }
-    let custId =
-      this.sessionStorageService.getCustomerId() == ""
-        ? this.holderPersonalDetails.CUSTOMER_ID
-        : this.sessionStorageService.getCustomerId();
     this.fileUploadService
-      // .uploadFilePayoutService(base64, fileName, policyNumber, fileExt, "open")
-      .uploadFilePayoutService(base64, fileName, policyNumber, custId, this.holderMobileNo, fileExt, "open", moment(this.customerDob, "MM-DD-YYYY").format("DD-MMM-YYYY"),)
+      .uploadFilePayoutService(base64, fileName, policyNumber, fileExt, "open")
       .then((data: any) => {
         if (data == "1") {
           let custId =
@@ -1751,15 +1739,6 @@ export class AddressUpdateComponent implements OnInit, AfterViewInit {
   // loader
 
   generateOtpRestApiValidation() {
-    const cb_delaration = this.addressUpdateForm.get(
-      "cb_delaration"
-    )?.value;
-
-    if (!cb_delaration) {
-      return this.displayPopUpComponent.showPopUp(
-        "Please select the declaration to proceed further"
-      )
-    }
     // this.bsModal.show();
     const errorMsg = this.validationMsg();
     if (errorMsg) {
@@ -1772,7 +1751,7 @@ export class AddressUpdateComponent implements OnInit, AfterViewInit {
     // this.generateOtpRestApi();
     this.checkAddressStatus()
   }
-  //working
+//working
   // generateOtpRestApi() {
 
   //   let strRequest: any = {
@@ -2159,7 +2138,7 @@ export class AddressUpdateComponent implements OnInit, AfterViewInit {
 
   // }
 
-  validateOtpRestApiManual() {
+   validateOtpRestApiManual() {
     const form = this.addressUpdateForm.getRawValue();
     let strRequest: any = {
       'type': this.personalDetailsAdd.type,
@@ -2182,8 +2161,8 @@ export class AddressUpdateComponent implements OnInit, AfterViewInit {
       'city': (form.city ?? '').trim(),
       'stateCode': (form.state ?? '').trim(),
       'district': '',
-      'Country': this.isNriUser ? form?.country : 'India',
-      'source': 'SmartAdvisor'
+      'Country': this.isNriUser? form?.country : 'India',
+      'source':'SmartAdvisor'
     }
     // let strRequest: any = {
     //   'type': this.personalDetailsAdd.type,
@@ -2289,7 +2268,7 @@ export class AddressUpdateComponent implements OnInit, AfterViewInit {
 
   }
 
-  //working api
+//working api
   // ManualRestApiCall() {
   //   let fileValue = this.addressUpdateForm.controls.addressProofType.value;
   //   console.log(fileValue)
@@ -2442,13 +2421,13 @@ export class AddressUpdateComponent implements OnInit, AfterViewInit {
       'Address2': form.addressTwo?.trim(),
       'Address3': form.addressThree?.trim(),
       'Pin': form.PIN,
-      'City': (form.city ?? '').trim(),
+       'City': (form.city ?? '').trim(),
       'State': (form.state ?? '').trim(),
       'Module': 'Address Manual',
       'Action': 'Update Address Called',
       'type': this.personalDetailsAdd.type,
       'imagetype': fileValue,
-      'Country': this.isNriUser ? form?.country : 'India'
+      'Country':this.isNriUser? form?.country : 'India'
     }
 
 
@@ -2915,22 +2894,22 @@ export class AddressUpdateComponent implements OnInit, AfterViewInit {
     this.addressUpdateForm.controls[controlName].setValue(value, { emitEvent: false });
   }
 
-  sanitizeCountryInput(event: any, controlName: keyof typeof this.addressUpdateForm.controls) {
-    let value: string = event.target.value;
+ sanitizeCountryInput(event: any, controlName: keyof typeof this.addressUpdateForm.controls) {
+  let value: string = event.target.value;
 
-    // Allow letters, spaces, dot, hyphen, apostrophe, parentheses
-    value = value.replace(/[^a-zA-ZÀ-ÖØ-öø-ÿ\s.\-()']/g, '');
+  // Allow letters, spaces, dot, hyphen, apostrophe, parentheses
+  value = value.replace(/[^a-zA-ZÀ-ÖØ-öø-ÿ\s.\-()']/g, '');
 
-    // Remove consecutive spaces
-    value = value.replace(/  +/g, ' ');
+  // Remove consecutive spaces
+  value = value.replace(/  +/g, ' ');
 
-    // Trim leading spaces
-    value = value.trimStart();
+  // Trim leading spaces
+  value = value.trimStart();
 
-    // Limit to 40 characters
-    value = value.substring(0, 40);
+  // Limit to 40 characters
+  value = value.substring(0, 40);
 
-    // Update form control
-    this.addressUpdateForm.controls[controlName].setValue(value, { emitEvent: false });
-  }
+  // Update form control
+  this.addressUpdateForm.controls[controlName].setValue(value, { emitEvent: false });
+}
 }

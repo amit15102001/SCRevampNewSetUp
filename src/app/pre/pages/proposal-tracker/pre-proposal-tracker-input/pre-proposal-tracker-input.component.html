@@ -1,7 +1,6 @@
 <app-display-pop-up></app-display-pop-up>
 
 @if (!proposalsData.isProposalsAvailable) {
-  <div class="mobile-container position-relative">
   <div class="content tracker-content">
     <h6 class="font-blue mb-4 text-center">Track your proposal here</h6>
     <div class="row w-100 mt-3 tracker-login">
@@ -56,7 +55,6 @@
         <div class="col-md-12 blue-btn">
           <button class="sbi-btn w-100" data-bs-toggle="modal" data-bs-target="#otpModal"  (click)="onClickGenerateOTP()">Generate OTP</button>
         </div>
-      </div>
       </div>
       <app-shared-verify-otp-popup #otpPopup (otpResult)="onOtpResult($event)"></app-shared-verify-otp-popup>
     }

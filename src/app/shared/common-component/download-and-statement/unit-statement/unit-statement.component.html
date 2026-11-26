@@ -1,7 +1,10 @@
 <app-display-pop-up></app-display-pop-up>
-
+<!-- <app-double-action-popup (nextAction2)="updateEmailAction()"></app-double-action-popup> -->
+<!-- <div class="page-container ">
+    <div class="desktop-box"> -->
 <form [formGroup]="unitStatementForm">
     <div class="tab-content mt-3">
+        <!-- ========== MAIN TAB 1 ========== -->
         <div class="tab-pane fade show active" id="pills-one" role="tabpanel" aria-labelledby="pills-one-tab">
             <div class="content">
                 <div class="date-box mb-3">
@@ -13,7 +16,7 @@
                                         class="badge bg-warning text-dark d-flex align-items-center gap-2 px-3 py-2 rounded-pill">
                                         {{ inputData?.policyType }}
                                     </div>
-                                    <h5 class="mb-0" style="color:#2A2076;font-size: 1rem;"> {{inputData?.productName | uppercase}}</h5>
+                                    <h5 class="mb-0" style="color:#2A2076"> {{inputData?.productName }}</h5>
                                     <div class="d-flex align-items-center gap-3 mt-md-0">
                                         <span class="text-muted small">POLICY NUMBER:
                                             <strong>{{ inputData?.policyNumber }}</strong></span>
@@ -59,8 +62,10 @@
                     </div>
                     <div class="col-12 pb-2 d-flex justify-content-center align-items-center">
                         <div class="errColor">{{ validationErr }}</div>
+
                     </div>
                 </div>
+
                 <div class="row w-100">
                     <div class="col-6 small-screen-full" (click)="
           onClickDownload(
@@ -80,8 +85,11 @@
           )
         "> <button class=" btn sbi-btn w-100 mb-3 mb-sm-0">Send on Mail</button>
                     </div>
+
                 </div>
             </div>
         </div>
+
     </div>
 </form>
+<!-- </div> -->

@@ -124,7 +124,6 @@ import { AppUpdate, AppUpdateInfo } from '@capawesome/capacitor-app-update';
 import { Device } from '@capacitor/device';
 
 import { SafeArea } from 'capacitor-plugin-safe-area';
-import { Subject } from 'rxjs';
 
 
 @Injectable({
@@ -132,14 +131,8 @@ import { Subject } from 'rxjs';
 })
 export class DeviceService {
   private DEVICE_KEY = 'device_uuid';
-   private closeMenuSource = new Subject<void>();
-  closeMenu$ = this.closeMenuSource.asObservable();
 
   constructor() {}
-
-   triggerCloseMenu() {
-    this.closeMenuSource.next();
-  }
 
   async getUUID(): Promise<string> {
     try {

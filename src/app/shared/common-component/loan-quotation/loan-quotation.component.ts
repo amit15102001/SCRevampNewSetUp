@@ -30,7 +30,6 @@ export class LoanQuotationComponent implements OnInit, OnChanges {
   policyBasicDetails: any;
   uinno: any;
   productname: any;
-  loanData: any;
 
   constructor(
     private loanQuoteService: LoanQuoteService,
@@ -55,7 +54,6 @@ export class LoanQuotationComponent implements OnInit, OnChanges {
 
       const newData = changes['inputData'].currentValue;
       console.log("inputData changed:", newData);
-      this.loanData=newData;
 
       // Extract proposalNumber from inputData
       this.proposalNumber = newData.proposalNumber;  // <-- adjust key name
@@ -92,7 +90,6 @@ export class LoanQuotationComponent implements OnInit, OnChanges {
             isQuotationAvailable: true,
             data: response.data,
           };
-          console.log(this.quotationData.data,"data")
 
           if (response?.data[0]?.MIR_POL_EXT_ID) {
             let policies = this.sessionStorageService.getUserPolicies();

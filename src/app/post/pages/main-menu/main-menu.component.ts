@@ -2,8 +2,6 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { NavigationStart, Router } from '@angular/router';
 import { NavMenuService } from '../../../shared/services/nav-menu/nav-menu.service';
 import { Location } from '@angular/common';
-import { DeviceService } from '../../../shared/device.service';
-
 
 @Component({
   selector: 'app-main-menu',
@@ -21,7 +19,6 @@ export class MainMenuComponent {
   constructor(
     private router: Router,
     private location: Location,
-        private deviceService:DeviceService
 
     // private navmenu: NavMenuService,
   ) {
@@ -41,10 +38,6 @@ export class MainMenuComponent {
         this.hideMenu();
       }
     });
-
-      this.deviceService.closeMenu$.subscribe(() => {
-    this.hideMenu();
-  });
   }
 
   hideMenu() {
@@ -85,7 +78,6 @@ export class MainMenuComponent {
   }
 
   navigateToReferFriend() {
-   
     this.showMenu = false;
     this.closeMenu.emit();
 
@@ -96,13 +88,7 @@ export class MainMenuComponent {
     this.closeMenu.emit();
     this.router.navigate(['post/paisa-genie']);
   }
-  navigateToTS() {
-    this.showMenu = false;
-    this.closeMenu.emit();
-    this.router.navigate(['post/tools-and-calculator']);
-  }
-
-   navigateToHomepage() {
+  navigateToHomepage() {
     this.showMenu = false;
     this.closeMenu.emit();
     this.router.navigate(['post/home']);
@@ -110,16 +96,5 @@ export class MainMenuComponent {
   navigateToPolicyGuidence() {
     this.closeMenu.emit();
     this.router.navigate(['post/policy-holder-guide']);
-  }
-
-  navigateToTransactpage() {
-    this.showMenu = false;
-    this.closeMenu.emit();
-    this.router.navigate(['post/transact-now']);
-  }
-    navigateToProductpage() {
-    this.showMenu = false;
-    this.closeMenu.emit();
-    this.router.navigate(['post/bi']);
   }
 }
